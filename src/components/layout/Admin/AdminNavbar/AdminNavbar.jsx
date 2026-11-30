@@ -111,8 +111,7 @@ export default function AdminNavbar() {
       label: "Configuración",
       items: [
         { label: "Usuarios", path: "/admin/usuarios" },
-        { label: "Relaciones de Terceros", path: "/admin/tipos-relacion-socio" },
-        { label: "Tipos de Documento", path: "/admin/tipos-documento-archivo" },
+        { label: "Requisitos del Legajo", path: "/admin/requisitos-legajo" },
         { label: "Variables Parametrizables", path: "/admin/variables-parametrizacion" },
         { label: "Modo Offline", path: "/admin/modo-offline" },
         { label: "Términos y Condiciones", path: "/admin/terminos" },

@@ -41,14 +41,14 @@ export const normalizarCatalogoActivo = (data) => {
 // participación, pide DNI, tiene reglas de CDA propias sobre la
 // composición accionaria - es información que la SGR necesita sí o sí) -
 // es el único de los 4 que no se apaga aunque el admin todavía no lo haya
-// activado en /admin/tipos-relacion-socio para este ambiente. Los otros 3
+// activado en /admin/requisitos-legajo para este ambiente. Los otros 3
 // (representanteLegal/apoderados/agentesBolsa) sí dependen de estar
 // activados: si no lo están, quedan afuera.
 const CLAVE_SIEMPRE_ACTIVA = "accionistas";
 
 // De los 4 tipos de terceros con flujo de carga propio (ver
 // constants/tiposRelacionSocio.js), devuelve los que el admin efectivamente
-// activó en /admin/tipos-relacion-socio para este ambiente (más Accionista,
+// activó en /admin/requisitos-legajo para este ambiente (más Accionista,
 // que siempre está), con la descripción viva que le hayan puesto (o
 // `undefined` si ese ID no está en el catálogo - el caller cae a su propio
 // título estático de respaldo). Un ambiente que todavía no cargó nada de
@@ -65,7 +65,7 @@ export const resolverRelacionesBaseActivas = (catalogoActivo) => {
 // Pestañas por tipo de persona/sociedad - la parametrización de requisitos
 // (documentos y relaciones) varía por cada una, así que cualquier pantalla
 // que edite esa parametrización (RequisitosConfigModal, y la mini
-// parametrización de terceros en TiposRelacionSocio.jsx) las necesita.
+// parametrización de terceros en RequisitosLegajo.jsx) las necesita.
 export const TABS_TIPO_PERSONA = [
   { id: "sa", label: "S.A.", icon: FiBriefcase },
   { id: "srl", label: "S.R.L.", icon: FiBriefcase },
@@ -77,7 +77,7 @@ export const TABS_TIPO_PERSONA = [
 // Título/descripción de arranque para los 4 tipos con flujo de carga propio
 // en el legajo - se usan mientras carga el catálogo curado (ver
 // construirRelationMetadata más abajo) o si por algún motivo esa relación
-// todavía no está activada en /admin/tipos-relacion-socio. Una vez que el
+// todavía no está activada en /admin/requisitos-legajo. Una vez que el
 // catálogo responde, el título real sale de ahí (renombrar una relación en
 // esa pantalla se refleja acá solo).
 const RELATION_METADATA_BASE = [
@@ -101,7 +101,7 @@ export const esRelacionVisible = (key, tab) => {
 
 // Combina los 4 tipos "de siempre" (con su título vivo del catálogo, si ya
 // está activado) con cualquier relación extra que el admin haya agregado en
-// /admin/tipos-relacion-socio (ver comentario en RequisitosConfigModal.jsx
+// /admin/requisitos-legajo (ver comentario en RequisitosConfigModal.jsx
 // sobre cómo se cargan esas en el legajo), más "Vincular Usuarios" siempre
 // al final.
 export const construirRelationMetadata = (catalogoActivo, isLoadingCatalogoActivo) => {

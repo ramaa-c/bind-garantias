@@ -52,7 +52,7 @@ const REPRESENTANTE_FORM_ID = "representante-modal-form";
 // sin campos propios de accionista ni de agente de bolsa) - lo usan
 // RepresentanteLegalModal y ApoderadoModal (con su ID fijo de siempre) y
 // TerceroRelacionSection para cualquier relación que el admin dé de alta en
-// /admin/tipos-relacion-socio. `tipoRelacionSocioId` + `etiquetaRol` los fija
+// /admin/requisitos-legajo. `tipoRelacionSocioId` + `etiquetaRol` los fija
 // el caller, el modal no ofrece forma de cambiarlos - antes el mismo modal
 // dejaba elegir Representante Legal o Apoderado sin importar el tipo de
 // persona del socio (una persona física podía terminar con "Representante

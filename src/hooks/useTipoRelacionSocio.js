@@ -20,7 +20,7 @@ export const useTiposRelacionSocioActivos = () =>
 // Metadata de relaciones (título/descripción por clave) lista para pintar -
 // combina el catálogo curado con los 4 tipos "de siempre" + extras. Única
 // fuente para RequisitosConfigModal y la mini parametrización de terceros
-// en TiposRelacionSocio.jsx, para no mantener la misma lógica en dos
+// en RequisitosLegajo.jsx, para no mantener la misma lógica en dos
 // lugares (ver construirRelationMetadata en utils/relacionesTercerosUtils).
 export const useRelationMetadata = () => {
   const { data: catalogoActivosData, isLoading: isLoadingCatalogoActivo } =

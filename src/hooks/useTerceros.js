@@ -39,7 +39,7 @@ export const useObtenerDatosSocioLegajo = (socioId) => {
       const repMap = {};
       const bolsaMap = {};
       // Cualquier TipoRelacionSocioID que el admin haya activado en
-      // /admin/tipos-relacion-socio más allá de los 4 con flujo propio (ver
+      // /admin/requisitos-legajo más allá de los 4 con flujo propio (ver
       // constants/tiposRelacionSocio.js) cae acá, agrupado por ID - así
       // TerceroRelacionSection puede mostrar cualquier relación nueva sin
       // que este hook tenga que conocerla de antemano.

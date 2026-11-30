@@ -6,7 +6,7 @@
 // uno propio), pero antes vivía repetido a mano en ~10 archivos distintos.
 // Acá se centraliza para que cambiarlo (si algún día correspondiera) sea un
 // solo lugar, y para que la parametrización por cadena (requisitosService.js)
-// pueda cruzarlo contra lo que el admin activó en /admin/tipos-relacion-socio
+// pueda cruzarlo contra lo que el admin activó en /admin/requisitos-legajo
 // en vez de asumir que siempre existe.
 //
 // Lo que SÍ es dinámico desde acá en adelante es el NOMBRE que se muestra

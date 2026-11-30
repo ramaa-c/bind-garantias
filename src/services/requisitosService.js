@@ -142,7 +142,7 @@ export const TIPO_RELACION_MAP = {
 // Traduce un TipoRelacionSocioID a la clave interna del objeto `relaciones`:
 // para los 4 tipos con flujo de carga propio, la clave semántica de siempre
 // (accionistas/apoderados/...); para cualquier otro que el admin haya dado
-// de alta en /admin/tipos-relacion-socio (ver TIPO_RELACION_MAP), el ID
+// de alta en /admin/requisitos-legajo (ver TIPO_RELACION_MAP), el ID
 // mismo como string, para no perder su parametrización guardada aunque
 // todavía no tenga una sección propia en el legajo (ver Fase 3, pendiente).
 const resolverClaveRelacion = (relIdVal) => {
