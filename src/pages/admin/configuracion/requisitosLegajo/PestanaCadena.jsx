@@ -11,8 +11,15 @@ import { useRequisitos } from "../../../../hooks/useRequisitos";
 import { TABS_TIPO_PERSONA, esRelacionVisible } from "../../../../utils/relacionesTercerosUtils";
 import { DOCUMENTOS_REQUISITOS } from "../../../../constants/documentosRequisitos";
 import { mensajeNegocio } from "../../../../utils/mensajesError";
-import { TripleRequisito } from "./ControlesRequisito";
-import { NO_SE_PIDE, OBLIGATORIO, OPCIONAL, cambiosDeCadena, copiar, detallePorTipo, idDeRelacion } from "./requisitosLegajoUtils";
+import { CabeceraPanel, Conteo, ListaRequisitos } from "./PanelRequisitos";
+import {
+  NO_SE_PIDE,
+  cambiosDeCadena,
+  contarValores,
+  copiar,
+  detallePorTipo,
+  idDeRelacion,
+} from "./requisitosLegajoUtils";
 import styles from "./RequisitosLegajo.module.css";
 
 const AYUDAS_DOCUMENTOS = {
@@ -27,8 +34,6 @@ const AYUDAS_RELACIONES = {
 };
 
 const comoLista = (data) => (Array.isArray(data) ? data : data?.items || data?.data || []);
-const valorComun = (valores) =>
-  valores.length > 0 && valores.every((v) => v === valores[0]) ? valores[0] : null;
 const iniciales = (nombre) =>
   String(nombre || "CV")
     .split(" ")
@@ -37,61 +42,31 @@ const iniciales = (nombre) =>
     .map((p) => p[0].toUpperCase())
     .join("");
 
-function ListaRequisitos({ titulo, icono, filas, grupo, tipo, local, guardado, onCambiar, ayudas, deshabilitado }) {
-  const valores = filas.map((f) => local?.[tipo]?.[grupo]?.[f.clave] ?? NO_SE_PIDE);
-  const obligatorios = valores.filter((v) => v === OBLIGATORIO).length;
-  const opcionales = valores.filter((v) => v === OPCIONAL).length;
+function ListaCadena({ titulo, icono, filas, grupo, tipo, local, guardado, onCambiar, ayudas, deshabilitado }) {
+  const valorDe = (fuente, clave) => fuente?.[tipo]?.[grupo]?.[clave] ?? NO_SE_PIDE;
+  const conteo = contarValores(filas.map((f) => valorDe(local, f.clave)));
   return (
     <section className={styles.panel} aria-label={titulo}>
-      <div className={styles.panelCabecera}>
-        <span className={styles.panelIcono} aria-hidden="true">
-          {icono}
-        </span>
-        <div className={styles.panelTitulos}>
-          <h2>{titulo}</h2>
-          <span>
-            {obligatorios} obligatorio{obligatorios === 1 ? "" : "s"} · {opcionales} opcional
-            {opcionales === 1 ? "" : "es"}
-          </span>
-        </div>
-        <div className={styles.aplicarTodos}>
-          <span className={styles.rotulo}>Aplicar a todos</span>
-          <TripleRequisito
-            valor={valorComun(valores)}
-            onCambiar={(v) => onCambiar(filas.map((f) => ({ clave: f.clave, valor: v })))}
-            etiqueta={`Aplicar a todos: ${titulo}`}
-            ayudas={ayudas}
-            disabled={deshabilitado}
-          />
-        </div>
-      </div>
-      <div className={styles.paramCuerpo}>
-        {filas.length === 0 ? (
-          <div className={styles.vacio}>
-            <FiInbox aria-hidden="true" />
-            <span>No hay nada habilitado para parametrizar.</span>
-          </div>
-        ) : (
-          <div className={styles.relaciones}>
-            {filas.map((fila) => (
-              <div key={fila.clave} className={styles.relacion}>
-                <div className={styles.relacionTextos}>
-                  <strong>{fila.titulo}</strong>
-                  {fila.desc && <span>{fila.desc}</span>}
-                </div>
-                <TripleRequisito
-                  valor={local?.[tipo]?.[grupo]?.[fila.clave] ?? NO_SE_PIDE}
-                  guardado={guardado?.[tipo]?.[grupo]?.[fila.clave] ?? NO_SE_PIDE}
-                  onCambiar={(v) => onCambiar([{ clave: fila.clave, valor: v }])}
-                  etiqueta={fila.titulo}
-                  ayudas={ayudas}
-                  disabled={deshabilitado}
-                />
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+      <CabeceraPanel
+        icono={icono}
+        titulo={titulo}
+        sub={<Conteo {...conteo} />}
+        distribucion={conteo}
+      />
+      <ListaRequisitos
+        vacio={filas.length === 0 ? { texto: "No hay nada habilitado para parametrizar." } : null}
+        ayudas={ayudas}
+        disabled={deshabilitado}
+        filas={filas.map((f) => ({
+          key: f.clave,
+          titulo: f.titulo,
+          detalle: f.desc,
+          valor: valorDe(local, f.clave),
+          guardado: valorDe(guardado, f.clave),
+        }))}
+        onCambiar={(fila, valor) => onCambiar([{ clave: fila.key, valor }])}
+        onAplicarTodos={(valor) => onCambiar(filas.map((f) => ({ clave: f.clave, valor })))}
+      />
     </section>
   );
 }
@@ -186,8 +161,8 @@ export function PestanaCadena({ verificando, resumenTercero, esMobile }) {
     return (
       <div className={styles.cadenaInicio}>
         <div className={styles.cadenaInicioCabecera}>
-          <div className={styles.buscador}>
-            <FiSearch className={styles.buscadorIcono} aria-hidden="true" />
+          <label className={styles.buscador}>
+            <FiSearch aria-hidden="true" />
             <input
               type="text"
               placeholder="Buscar cadena de valor"
@@ -195,7 +170,7 @@ export function PestanaCadena({ verificando, resumenTercero, esMobile }) {
               onChange={(e) => setBusqueda(e.target.value)}
               aria-label="Buscar cadena de valor"
             />
-          </div>
+          </label>
           <span className={styles.rotulo}>Elegí una cadena para ver qué pide en el legajo, según el tipo de persona.</span>
         </div>
         {cargandoCadenas ? (
@@ -221,9 +196,9 @@ export function PestanaCadena({ verificando, resumenTercero, esMobile }) {
                 <span className={styles.cadenaAvatar} aria-hidden="true">
                   {iniciales(c.denominacion)}
                 </span>
-                <span className={styles.catalogoTextos}>
-                  <span className={styles.catalogoNombre}>{c.denominacion || "Cadena sin nombre"}</span>
-                  <span className={styles.catalogoSub}>
+                <span className={styles.itemTextos}>
+                  <span className={styles.itemNombre}>{c.denominacion || "Cadena sin nombre"}</span>
+                  <span className={styles.itemSub}>
                     ID {c.cadenavalorid}
                     {!c.activaOperativa && " · inactiva"}
                   </span>
@@ -293,18 +268,17 @@ export function PestanaCadena({ verificando, resumenTercero, esMobile }) {
 
       {cargando ? (
         <div className={styles.dosColumnas}>
-          {Array.from({ length: 2 }).map((_, i) => (
-            <div key={i} className={styles.paramCuerpo}>
-              {Array.from({ length: 5 }).map((__, j) => (
-                <Skeleton key={j} height="3.25rem" width="100%" radius="0.6rem" />
-              ))}
-            </div>
+          {["Documentos de la empresa", "Terceros que se declaran"].map((titulo) => (
+            <section key={titulo} className={styles.panel} aria-label={titulo}>
+              <CabeceraPanel icono={<FiInbox />} titulo={titulo} />
+              <ListaRequisitos cargando />
+            </section>
           ))}
         </div>
       ) : (
         <div className={styles.dosColumnas}>
           {(!esMobile || grupoMobile === "documentos") && (
-            <ListaRequisitos
+            <ListaCadena
               titulo="Documentos de la empresa"
               icono={<FiBriefcase />}
               filas={docsEmpresa}
@@ -315,7 +289,7 @@ export function PestanaCadena({ verificando, resumenTercero, esMobile }) {
             />
           )}
           {(!esMobile || grupoMobile === "relaciones") && (
-            <ListaRequisitos
+            <ListaCadena
               titulo="Terceros que se declaran"
               icono={<FiUsers />}
               filas={relaciones}

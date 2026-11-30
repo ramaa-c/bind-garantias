@@ -81,3 +81,9 @@ export const detallePorTipo = (cambios) => {
 };
 
 export const copiar = (obj) => JSON.parse(JSON.stringify(obj ?? {}));
+
+export const contarValores = (valores) => ({
+  obligatorios: valores.filter((v) => v === OBLIGATORIO).length,
+  opcionales: valores.filter((v) => v === OPCIONAL).length,
+  total: valores.length,
+});

@@ -35,9 +35,9 @@ const useEsMobile = () =>
   useSyncExternalStore(suscribirMobile, () => window.matchMedia(MQ_MOBILE).matches, () => false);
 
 const SOLAPAS = [
-  { id: "relaciones", texto: "Relaciones de terceros", icono: <FiUsers aria-hidden="true" /> },
-  { id: "documentos", texto: "Tipos de documento", icono: <FiFileText aria-hidden="true" /> },
-  { id: "cadena", texto: "Parametrización por cadena", icono: <FiSliders aria-hidden="true" /> },
+  { id: "relaciones", texto: "Relaciones de terceros", corto: "Relaciones", icono: <FiUsers aria-hidden="true" /> },
+  { id: "documentos", texto: "Tipos de documento", corto: "Documentos", icono: <FiFileText aria-hidden="true" /> },
+  { id: "cadena", texto: "Parametrización por cadena", corto: "Por cadena", icono: <FiSliders aria-hidden="true" /> },
 ];
 
 // Relaciones de terceros, tipos de documento y la parametrización por
@@ -192,10 +192,11 @@ export default function RequisitosLegajo() {
     <div className={styles.container}>
       <div className={styles.header}>
         <h1>Relaciones y documentos</h1>
+        <p>Qué relaciones y documentos usa la web, qué se le pide a cada tercero y a la empresa en cada cadena.</p>
       </div>
 
       <div className={styles.solapas} role="tablist" aria-label="Secciones">
-        {SOLAPAS.map(({ id, texto, icono }) => (
+        {SOLAPAS.map(({ id, texto, corto, icono }) => (
           <button
             key={id}
             type="button"
@@ -205,7 +206,8 @@ export default function RequisitosLegajo() {
             onClick={() => setSolapa(id)}
           >
             {icono}
-            {texto}
+            <span className={styles.solapaTexto}>{texto}</span>
+            <span className={styles.solapaCorto}>{corto}</span>
             {id === "relaciones" && !cargandoCatalogos && <span className={styles.contador}>{relaciones.length}</span>}
             {id === "documentos" && !cargandoCatalogos && <span className={styles.contador}>{documentos.length}</span>}
             {id !== "cadena" && cambios.length > 0 && <i className={styles.puntoCambio} aria-label="con cambios" />}
