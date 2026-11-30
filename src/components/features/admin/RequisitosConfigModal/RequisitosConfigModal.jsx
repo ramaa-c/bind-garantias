@@ -25,7 +25,7 @@ export const RequisitosConfigModal = ({ isOpen, onClose, activeItem }) => {
   const { requisitos, updateRequisitos, isUpdating, refetch } = useRequisitos(cadenaId);
 
   // Fuente de verdad para qué relaciones se pueden parametrizar y cómo se
-  // llaman: lo que el admin activó en /admin/requisitos-legajo (ver
+  // llaman: lo que el admin activó en /admin/relaciones-documentos (ver
   // Compartida con la mini parametrización de
   // terceros en RequisitosLegajo.jsx - ver useRelationMetadata.
   const { relationMetadata } = useRelationMetadata();

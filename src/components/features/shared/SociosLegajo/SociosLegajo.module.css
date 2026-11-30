@@ -118,7 +118,7 @@
   display: block;
   /* Los dos hacen falta para que el ellipsis de arriba realmente corte un
      nombre largo (ej. una relación de terceros con descripción larga
-     cargada desde /admin/requisitos-legajo):
+     cargada desde /admin/relaciones-documentos):
      - min-width: 0 para el layout de fila (mobile), donde como item de flex
        el mínimo por default es "auto" (el ancho del contenido sin cortar).
      - max-width: 100% para el layout de columna (desktop, ver
@@ -1119,7 +1119,7 @@
   }
 
   /* Con un nombre largo (una relación de terceros cargada desde
-     /admin/requisitos-legajo) el título tomaba todo su ancho natural y
+     /admin/relaciones-documentos) el título tomaba todo su ancho natural y
      empujaba el botón de acción a una segunda línea. Truncándolo, los dos
      entran en la misma fila como en el resto de las pantallas. En mobile
      no aplica: ahí el botón va al 100% en su propia línea a propósito (ver

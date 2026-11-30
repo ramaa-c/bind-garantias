@@ -405,7 +405,7 @@ export const useValidacionLegajo = ({
     const fiadorForzado = esFisica || accionistas.length === 1;
     const accionistaUnico = !esFisica && accionistas.length === 1 ? accionistas[0] : null;
 
-    // Relaciones activadas dinámicamente desde /admin/requisitos-legajo
+    // Relaciones activadas dinámicamente desde /admin/relaciones-documentos
     // (ver TerceroRelacionSection) - misma lógica de validación que
     // Apoderado/Representante Legal: contacto + domicilio + CUIT, documentación y
     // CDA no rechazado.

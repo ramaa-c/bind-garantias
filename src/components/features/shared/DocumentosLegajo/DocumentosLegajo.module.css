@@ -1094,7 +1094,7 @@
 
 /* Las secciones de siempre tienen una etiqueta corta y fija ("Agregar
    Accionista"), pero TerceroRelacionSection arma la suya con el nombre que
-   el admin haya cargado en /admin/requisitos-legajo - sin tope, un
+   el admin haya cargado en /admin/relaciones-documentos - sin tope, un
    nombre largo estira el botón a lo ancho de todo el header. En mobile no
    aplica: ahí .headerActionPortal ya lo pone al 100% a propósito. */
 @media (min-width: 48rem) {

@@ -7,19 +7,10 @@ export const OBLIGATORIO = 1;
 export const OPCIONAL = 2;
 
 export const OPCIONES_REQUISITO = [
-  { valor: NO_SE_PIDE, texto: "No mostrar", corto: "No", clase: "valorNo" },
-  { valor: OPCIONAL, texto: "Opcional", corto: "Opc.", clase: "valorOpcional" },
-  { valor: OBLIGATORIO, texto: "Obligatorio", corto: "Oblig.", clase: "valorObligatorio" },
+  { valor: NO_SE_PIDE, texto: "No mostrar", clase: "opcionNo" },
+  { valor: OPCIONAL, texto: "Opcional", clase: "opcionOpcional" },
+  { valor: OBLIGATORIO, texto: "Obligatorio", clase: "opcionObligatorio" },
 ];
-
-export const textoDeValor = (valor) =>
-  OPCIONES_REQUISITO.find((o) => o.valor === valor)?.texto ?? "No mostrar";
-
-// Un clic en la celda avanza: no se pide → opcional → obligatorio → no se pide.
-export const siguienteValor = (valor) =>
-  valor === NO_SE_PIDE ? OPCIONAL : valor === OPCIONAL ? OBLIGATORIO : NO_SE_PIDE;
-
-export const etiquetaTipo = (tipo) => TABS_TIPO_PERSONA.find((t) => t.id === tipo)?.label || tipo;
 
 const ID_POR_CLAVE_RELACION = Object.fromEntries(
   RELACIONES_TERCEROS_BASE.map((r) => [r.clave, r.tipoRelacionSocioId]),

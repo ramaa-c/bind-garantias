@@ -34,7 +34,7 @@ const calcularFaltantes = (t) => {
 // agente de bolsa - ver RepresentanteModal), pero parametrizada por
 // `tipoRelacionSocioId` + `titulo` en vez de tener el rol fijo en el código.
 // La usa SociosLegajo.jsx para cualquier relación que el admin haya
-// activado en /admin/requisitos-legajo más allá de las 4 con sección
+// activado en /admin/relaciones-documentos más allá de las 4 con sección
 // propia de siempre.
 export function TerceroRelacionSection({
   loadingSocios,

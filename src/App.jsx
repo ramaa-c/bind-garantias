@@ -404,7 +404,7 @@ const rutasAdmin = (
       }
     />
     <Route
-      path="/admin/requisitos-legajo"
+      path="/admin/relaciones-documentos"
       element={
         <AdminGuard>
           <AdminLayout>
@@ -413,8 +413,9 @@ const rutasAdmin = (
         </AdminGuard>
       }
     />
-    <Route path="/admin/tipos-relacion-socio" element={<Navigate to="/admin/requisitos-legajo" replace />} />
-    <Route path="/admin/tipos-documento-archivo" element={<Navigate to="/admin/requisitos-legajo" replace />} />
+    <Route path="/admin/requisitos-legajo" element={<Navigate to="/admin/relaciones-documentos" replace />} />
+    <Route path="/admin/tipos-relacion-socio" element={<Navigate to="/admin/relaciones-documentos" replace />} />
+    <Route path="/admin/tipos-documento-archivo" element={<Navigate to="/admin/relaciones-documentos" replace />} />
     <Route
       path="/admin/variables-parametrizacion"
       element={

@@ -6,7 +6,7 @@ import { normalizarCatalogoActivo } from "../../../../utils/relacionesTercerosUt
 // Solo aplica a personas jurídicas - una persona física no tiene
 // "Representante Legal" (ver ApoderadoModal para ese caso). La etiqueta
 // sale de api/TipoRelacionSocio (renombrar la relación en
-// /admin/requisitos-legajo se ve acá solo); si ese ID todavía no está
+// /admin/relaciones-documentos se ve acá solo); si ese ID todavía no está
 // activado para este ambiente, se usa el nombre de siempre como respaldo -
 // en la práctica no debería llegar a abrirse sin estar activado, porque
 // SociosLegajo ya oculta la pestaña en ese caso (ver resolverRelacionesBaseActivas).
