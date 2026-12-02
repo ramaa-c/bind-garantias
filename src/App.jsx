@@ -87,10 +87,7 @@ const LineasProducto = lazy(
 const ModoOffline = lazy(
   () => import("./pages/admin/configuracion/ModoOffline"),
 );
-const TiposRelacionSocio = lazy(
-  () => import("./pages/admin/configuracion/TiposRelacionSocio"),
-);
-const TiposDocumentoArchivo = lazy(() => import("./pages/admin/configuracion/TiposDocumentoArchivo"));
+const RequisitosLegajo = lazy(() => import("./pages/admin/configuracion/RequisitosLegajo"));
 const VariablesParametrizacion = lazy(
   () => import("./pages/admin/configuracion/VariablesParametrizacion"),
 );
@@ -407,25 +404,18 @@ const rutasAdmin = (
       }
     />
     <Route
-      path="/admin/tipos-relacion-socio"
+      path="/admin/relaciones-documentos"
       element={
         <AdminGuard>
           <AdminLayout>
-            <TiposRelacionSocio />
+            <RequisitosLegajo />
           </AdminLayout>
         </AdminGuard>
       }
     />
-    <Route
-      path="/admin/tipos-documento-archivo"
-      element={
-        <AdminGuard>
-          <AdminLayout>
-            <TiposDocumentoArchivo />
-          </AdminLayout>
-        </AdminGuard>
-      }
-    />
+    <Route path="/admin/requisitos-legajo" element={<Navigate to="/admin/relaciones-documentos" replace />} />
+    <Route path="/admin/tipos-relacion-socio" element={<Navigate to="/admin/relaciones-documentos" replace />} />
+    <Route path="/admin/tipos-documento-archivo" element={<Navigate to="/admin/relaciones-documentos" replace />} />
     <Route
       path="/admin/variables-parametrizacion"
       element={

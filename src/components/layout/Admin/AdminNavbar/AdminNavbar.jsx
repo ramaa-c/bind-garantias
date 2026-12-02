@@ -1,6 +1,26 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { FiChevronDown, FiChevronRight, FiLogOut, FiMenu, FiSettings, FiX } from "react-icons/fi";
+import {
+  FiAward,
+  FiBox,
+  FiBriefcase,
+  FiChevronDown,
+  FiChevronRight,
+  FiFileText,
+  FiGlobe,
+  FiInbox,
+  FiLayers,
+  FiLink,
+  FiLogOut,
+  FiMenu,
+  FiPercent,
+  FiSettings,
+  FiShield,
+  FiSliders,
+  FiUsers,
+  FiWifiOff,
+  FiX,
+} from "react-icons/fi";
 import logoBind from "../../../../assets/images/bind-g-logo.svg";
 import styles from "./AdminNavbar.module.css";
 import { useAuthStore } from "../../../../store/useAuthStore";
@@ -92,30 +112,32 @@ export default function AdminNavbar() {
     {
       key: "cadenas",
       label: "Cadenas de Valor",
+      icono: FiLink,
       items: [
-        { label: "Cadenas de Valor", path: "/admin/cadenas-valor" },
-        { label: "Líneas", path: "/admin/lineas-cadenas" },
-        { label: "Productos de Líneas", path: "/admin/lineas-productos" },
+        { label: "Cadenas de Valor", path: "/admin/cadenas-valor", icono: FiLink },
+        { label: "Líneas", path: "/admin/lineas-cadenas", icono: FiLayers },
+        { label: "Productos de Líneas", path: "/admin/lineas-productos", icono: FiBox },
       ],
     },
     {
       key: "cdas",
       label: "CDAs",
+      icono: FiAward,
       items: [
-        { label: "CDAs Globales", path: "/admin/cdas" },
-        { label: "CDAs por Cadena", path: "/admin/cadenas-cda" },
+        { label: "CDAs Globales", path: "/admin/cdas", icono: FiGlobe },
+        { label: "CDAs por Cadena", path: "/admin/cadenas-cda", icono: FiPercent },
       ],
     },
     {
       key: "configuracion",
       label: "Configuración",
+      icono: FiSettings,
       items: [
-        { label: "Usuarios", path: "/admin/usuarios" },
-        { label: "Relaciones de Terceros", path: "/admin/tipos-relacion-socio" },
-        { label: "Tipos de Documento", path: "/admin/tipos-documento-archivo" },
-        { label: "Variables Parametrizables", path: "/admin/variables-parametrizacion" },
-        { label: "Modo Offline", path: "/admin/modo-offline" },
-        { label: "Términos y Condiciones", path: "/admin/terminos" },
+        { label: "Usuarios", path: "/admin/usuarios", icono: FiUsers },
+        { label: "Relaciones y Documentos", path: "/admin/relaciones-documentos", icono: FiFileText },
+        { label: "Variables Parametrizables", path: "/admin/variables-parametrizacion", icono: FiSliders },
+        { label: "Modo Offline", path: "/admin/modo-offline", icono: FiWifiOff },
+        { label: "Términos y Condiciones", path: "/admin/terminos", icono: FiShield },
       ],
     },
   ];
@@ -140,6 +162,7 @@ export default function AdminNavbar() {
             className={`${styles.navButton} ${isActive("/admin") ? styles.active : ""}`}
             onClick={() => handleNavigate("/admin")}
           >
+            <FiInbox className={styles.navIcono} aria-hidden="true" />
             Mis Pendientes
           </button>
 
@@ -150,6 +173,7 @@ export default function AdminNavbar() {
                 className={`${styles.navButton} ${isActive("/admin/empresas") ? styles.active : ""}`}
                 onClick={() => handleNavigate("/admin/empresas")}
               >
+                <FiBriefcase className={styles.navIcono} aria-hidden="true" />
                 Empresas
               </button>
 
@@ -163,6 +187,7 @@ export default function AdminNavbar() {
                     aria-expanded={activeDropdown === grupo.key}
                     onClick={() => toggleDropdown(grupo.key)}
                   >
+                    <grupo.icono className={styles.navIcono} aria-hidden="true" />
                     {grupo.label} <FiChevronDown className={styles.chevron} />
                   </button>
                   {activeDropdown === grupo.key && (
@@ -174,6 +199,7 @@ export default function AdminNavbar() {
                           className={`${styles.dropdownItem} ${isActive(item.path) ? styles.dropdownItemActive : ""}`}
                           onClick={() => handleNavigate(item.path)}
                         >
+                          <item.icono className={styles.dropdownIcono} aria-hidden="true" />
                           {item.label}
                         </button>
                       ))}

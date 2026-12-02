@@ -25,9 +25,9 @@ export const RequisitosConfigModal = ({ isOpen, onClose, activeItem }) => {
   const { requisitos, updateRequisitos, isUpdating, refetch } = useRequisitos(cadenaId);
 
   // Fuente de verdad para qué relaciones se pueden parametrizar y cómo se
-  // llaman: lo que el admin activó en /admin/tipos-relacion-socio (ver
+  // llaman: lo que el admin activó en /admin/relaciones-documentos (ver
   // Compartida con la mini parametrización de
-  // terceros en TiposRelacionSocio.jsx - ver useRelationMetadata.
+  // terceros en RequisitosLegajo.jsx - ver useRelationMetadata.
   const { relationMetadata } = useRelationMetadata();
   const { tituloDe, estaHabilitado } = useDocumentMetadata();
 

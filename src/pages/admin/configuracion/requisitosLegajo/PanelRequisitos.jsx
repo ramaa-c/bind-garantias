@@ -1,0 +1,241 @@
+import React, { useState } from "react";
+import { FiChevronLeft, FiChevronRight, FiEdit2, FiInbox, FiInfo, FiPlus, FiSearch } from "react-icons/fi";
+import { Button, Skeleton } from "../../../../components/ui";
+import { TripleRequisito } from "./ControlesRequisito";
+import { NO_SE_PIDE, OBLIGATORIO, OPCIONAL } from "./requisitosLegajoUtils";
+import styles from "./RequisitosLegajo.module.css";
+
+const valorComun = (valores) =>
+  valores.length > 0 && valores.every((v) => v === valores[0]) ? valores[0] : null;
+
+const ESTADO = { [OBLIGATORIO]: "obligatorio", [OPCIONAL]: "opcional", [NO_SE_PIDE]: "no" };
+
+/** "● 3 obligatorios ● 2 opcionales" (puntos de color). */
+export function Conteo({ obligatorios, opcionales, vacio = "No se pide nada" }) {
+  if (!obligatorios && !opcionales) return <span className={styles.conteoVacio}>{vacio}</span>;
+  return (
+    <span className={styles.conteo}>
+      {obligatorios > 0 && (
+        <span>
+          <i className={styles.puntoObligatorio} aria-hidden="true" />
+          {obligatorios} obligatorio{obligatorios === 1 ? "" : "s"}
+        </span>
+      )}
+      {opcionales > 0 && (
+        <span>
+          <i className={styles.puntoOpcional} aria-hidden="true" />
+          {opcionales} opcional{opcionales === 1 ? "" : "es"}
+        </span>
+      )}
+    </span>
+  );
+}
+
+/** Línea al pie de la cabecera: cuánto es obligatorio, opcional y no se pide. */
+function LineaDistribucion({ obligatorios, opcionales, total }) {
+  if (!total) return <span className={styles.linea} aria-hidden="true" />;
+  return (
+    <span className={styles.linea} aria-hidden="true">
+      <i className={styles.lineaObligatorio} style={{ width: `${(obligatorios / total) * 100}%` }} />
+      <i className={styles.lineaOpcional} style={{ width: `${(opcionales / total) * 100}%` }} />
+    </span>
+  );
+}
+
+/** Cabecera de los paneles de detalle: ícono, título, resumen y la línea. */
+export function CabeceraPanel({ icono, titulo, etiqueta, sub, extra, distribucion, onVolver, textoVolver }) {
+  return (
+    <div className={styles.cabecera}>
+      {onVolver && (
+        <button type="button" className={styles.volver} onClick={onVolver}>
+          <FiChevronLeft aria-hidden="true" /> {textoVolver}
+        </button>
+      )}
+      <div className={styles.cabeceraFila}>
+        <span className={styles.icono} aria-hidden="true">
+          {icono}
+        </span>
+        <div className={styles.cabeceraTextos}>
+          <h2>
+            <span className={styles.cabeceraTitulo}>{titulo}</span>
+            {etiqueta}
+          </h2>
+          {sub && <div className={styles.cabeceraSub}>{sub}</div>}
+        </div>
+        {extra && <div className={styles.cabeceraExtra}>{extra}</div>}
+      </div>
+      {distribucion && <LineaDistribucion {...distribucion} />}
+    </div>
+  );
+}
+
+/**
+ * Lista de requisitos con el control de tres estados. "Aplicar a todos" es
+ * la primera fila, así queda alineado con el resto.
+ */
+export function ListaRequisitos({ filas, onCambiar, onAplicarTodos, ayudas, disabled = false, cargando, vacio, pie }) {
+  if (cargando) {
+    return (
+      <div className={styles.lista}>
+        {Array.from({ length: 7 }).map((_, i) => (
+          <div key={i} className={styles.filaSkeleton}>
+            <Skeleton width="40%" height="0.9rem" />
+            <Skeleton width="19rem" height="2.1rem" radius="0.6rem" />
+          </div>
+        ))}
+      </div>
+    );
+  }
+  if (vacio) {
+    return (
+      <div className={styles.vacio}>
+        {vacio.icono || <FiInbox aria-hidden="true" />}
+        <span>{vacio.texto}</span>
+      </div>
+    );
+  }
+  const valores = filas.map((f) => f.valor);
+  return (
+    <div className={styles.lista} role="list">
+      {onAplicarTodos && !disabled && (
+        <div className={styles.filaTodos}>
+          <span>Aplicar a todos</span>
+          <TripleRequisito valor={valorComun(valores)} onCambiar={onAplicarTodos} etiqueta="Aplicar a todos" ayudas={ayudas} />
+        </div>
+      )}
+      {filas.map((fila) => (
+        <div key={fila.key} className={styles.fila} data-estado={ESTADO[fila.valor] || "no"} role="listitem">
+          <div className={styles.filaTextos}>
+            <strong>
+              {fila.prefijo}
+              <span className={styles.filaTitulo}>{fila.titulo}</span>
+            </strong>
+            {fila.detalle && <span>{fila.detalle}</span>}
+          </div>
+          <TripleRequisito
+            valor={fila.valor}
+            guardado={fila.guardado}
+            onCambiar={(v) => onCambiar(fila, v)}
+            etiqueta={fila.titulo}
+            ayudas={ayudas}
+            disabled={disabled}
+          />
+        </div>
+      ))}
+      {pie}
+    </div>
+  );
+}
+
+/** Catálogo de SGR+ (relaciones o documentos) con buscador y selección. */
+export function Catalogo({
+  titulo,
+  icono,
+  items,
+  elegidoId,
+  onElegir,
+  onEditar,
+  onNuevo,
+  textoNuevo,
+  placeholder,
+  nota,
+  cargando,
+  error,
+  textoVacio,
+}) {
+  const [busqueda, setBusqueda] = useState("");
+  const termino = busqueda.trim().toLowerCase();
+  const filtrados = items.filter(
+    (i) => !termino || i.titulo.toLowerCase().includes(termino) || String(i.id).includes(termino),
+  );
+
+  const renderLista = () => {
+    if (cargando) {
+      return Array.from({ length: 6 }).map((_, i) => (
+        <div key={i} className={styles.itemSkeleton}>
+          <Skeleton width="2.25rem" height="2.25rem" radius="0.65rem" />
+          <Skeleton width="55%" height="0.85rem" />
+        </div>
+      ));
+    }
+    if (error) {
+      return (
+        <div className={styles.vacio}>
+          <FiInbox aria-hidden="true" />
+          <span>{error}</span>
+        </div>
+      );
+    }
+    if (filtrados.length === 0) {
+      return (
+        <div className={styles.vacio}>
+          <FiInbox aria-hidden="true" />
+          <span>{items.length === 0 ? textoVacio : "Nada coincide con la búsqueda."}</span>
+        </div>
+      );
+    }
+    return filtrados.map((item) => {
+      const activo = item.id === elegidoId;
+      return (
+        <div key={item.id} className={`${styles.item} ${activo ? styles.itemActivo : ""}`}>
+          <button
+            type="button"
+            className={styles.itemElegir}
+            onClick={() => onElegir(item.id)}
+            aria-pressed={activo}
+          >
+            <span className={styles.itemIcono} aria-hidden="true">
+              {icono}
+            </span>
+            <span className={styles.itemTextos}>
+              <span className={styles.itemNombre}>
+                {item.titulo || "-"}
+                <span className={styles.idTag}>#{item.id}</span>
+              </span>
+              <span className={styles.itemSub}>{item.sub}</span>
+            </span>
+            <FiChevronRight className={styles.itemFlecha} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className={styles.botonIcono}
+            onClick={() => onEditar(item.id)}
+            title="Editar el nombre"
+            aria-label={`Editar ${item.titulo}`}
+          >
+            <FiEdit2 aria-hidden="true" />
+          </button>
+        </div>
+      );
+    });
+  };
+
+  return (
+    <section className={`${styles.panel} ${styles.panelCatalogo}`} aria-label={titulo}>
+      <div className={styles.catalogoCabecera}>
+        <h2>
+          {titulo}
+          {!cargando && !error && <span className={styles.contador}>{items.length}</span>}
+        </h2>
+        <Button type="button" variant="adminSuave" size="sm" onClick={onNuevo}>
+          <FiPlus aria-hidden="true" /> {textoNuevo}
+        </Button>
+      </div>
+      <label className={styles.buscador}>
+        <FiSearch aria-hidden="true" />
+        <input
+          type="text"
+          placeholder={placeholder}
+          value={busqueda}
+          onChange={(e) => setBusqueda(e.target.value)}
+          aria-label={placeholder}
+        />
+      </label>
+      <div className={styles.items}>{renderLista()}</div>
+      <p className={styles.nota}>
+        <FiInfo aria-hidden="true" />
+        <span>{nota}</span>
+      </p>
+    </section>
+  );
+}

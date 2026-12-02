@@ -202,7 +202,7 @@ export function SociosLegajo({
   // Ninguna de las 4 relaciones con pestaña propia de siempre (accionista/
   // representante legal/apoderado/agente de bolsa) se asume disponible: se
   // arman acá desde lo que el admin efectivamente activó en
-  // /admin/tipos-relacion-socio (ver resolverRelacionesBaseActivas). Un
+  // /admin/relaciones-documentos (ver resolverRelacionesBaseActivas). Un
   // ambiente que todavía no cargó ninguna (ej. desa recién levantado) no
   // muestra esas pestañas - quedan vacías, no rotas. Mientras el catálogo
   // no terminó de cargar se las deja ver con el título estático de siempre
