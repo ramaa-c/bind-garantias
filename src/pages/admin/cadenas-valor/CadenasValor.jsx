@@ -5,11 +5,7 @@ import l from "../../../components/features/admin/ListadoAdmin/ListadoAdmin.modu
 import { useObtenerTodasWebConEstado, useActualizarCadenaValor } from "../../../hooks/useCadenaValor";
 import { cadenaValorService } from "../../../services/cadenaValorService";
 import { lineaService } from "../../../services/lineaService";
-import {
-  useTipoCanalComercializacion,
-  useEquipoComercial,
-  useCatalogoMonedas,
-} from "../../../hooks/useCatalogos";
+import { useTipoCanalComercializacion, useEquipoComercial } from "../../../hooks/useCatalogos";
 import { Spinner, Button, Skeleton, Switch, FiltroDesplegable } from "../../../components/ui";
 import { Paginacion } from "../../../components/ui/Paginacion/Paginacion";
 import {
@@ -65,10 +61,6 @@ const CadenaRowSkeleton = () => (
       <Skeleton width="70%" height="0.8rem" />
       <Skeleton width="50%" height="0.65rem" style={{ marginTop: "0.35rem" }} />
     </div>
-    <div className={styles.celdaCupo}>
-      <Skeleton width="80%" height="0.75rem" />
-      <Skeleton width="100%" height="0.35rem" style={{ marginTop: "0.45rem" }} />
-    </div>
     <div className={styles.acciones}>
       {Array.from({ length: 4 }).map((_, i) => (
         <Skeleton key={i} width="5rem" height="1.9rem" radius="0.5rem" />
@@ -88,13 +80,6 @@ const ESTADOS_FILTRO = [
 
 const OPCION_TODOS = { value: "todos", label: "Todos" };
 
-const formatearMontoCorto = (valor) => {
-  if (valor >= 1000000) {
-    return `${(valor / 1000000).toLocaleString("es-AR", { maximumFractionDigits: 1 })}M`;
-  }
-  return valor.toLocaleString("es-AR");
-};
-
 const ACCIONES = [
   { tipo: "edit", texto: "Editar", titulo: "Editar los datos de la cadena", icono: <FiEdit2 aria-hidden="true" /> },
   { tipo: "users", texto: "Usuarios", titulo: "Usuarios autorizados de la cadena", icono: <FiUsers aria-hidden="true" /> },
@@ -105,7 +90,6 @@ const ACCIONES = [
 export default function CadenasValor() {
   // Defensa en profundidad: ver useBloqueoAdminRestringido.
   const { bloqueado, verificando } = useBloqueoAdminRestringido();
-  const { simboloDe } = useCatalogoMonedas();
   const [searchTerm, setSearchTerm] = useState("");
   const [estadoFiltro, setEstadoFiltro] = useState("todas");
   const [canalFiltro, setCanalFiltro] = useState(OPCION_TODOS.value);
@@ -306,35 +290,6 @@ export default function CadenasValor() {
     setPagina(1);
   };
 
-  // Cupo disponible = Monto Máximo CV de la cadena en SGR+ menos el Monto
-  // Máximo asignado en la web. La barra muestra la parte ya asignada.
-  const renderCupo = (item) => {
-    const cupoCore = Number(item.montoMaximoCore) || 0;
-    if (cupoCore <= 0) return <span className={styles.cupoVacio}>Sin cupo en SGR+</span>;
-    const asignado = Number(item.montomaximo) || 0;
-    const disponible = Math.max(0, cupoCore - asignado);
-    const porcentajeAsignado = Math.min(100, Math.round((asignado / cupoCore) * 100));
-    const simbolo = simboloDe(item.monedaid);
-    const nivel =
-      porcentajeAsignado >= 90 ? styles.cupoPeligro : porcentajeAsignado >= 70 ? styles.cupoAlerta : "";
-    return (
-      <div
-        className={styles.cupo}
-        title={`Monto Máximo CV ${simbolo} ${cupoCore.toLocaleString("es-AR")} − Monto Máximo ${simbolo} ${asignado.toLocaleString("es-AR")}`}
-      >
-        <div className={styles.cupoTextos}>
-          <span>
-            <strong>{simbolo} {formatearMontoCorto(disponible)}</strong> de {simbolo} {formatearMontoCorto(cupoCore)}
-          </span>
-        </div>
-        <div className={styles.cupoBarra}>
-          <span className={nivel} style={{ width: `${porcentajeAsignado}%` }} />
-        </div>
-        <span className={styles.cupoPie}>{100 - porcentajeAsignado}% libre</span>
-      </div>
-    );
-  };
-
   if (bloqueado) return null;
 
   return (
@@ -404,7 +359,6 @@ export default function CadenasValor() {
         <div className={`${styles.fila} ${styles.cabecera}`} aria-hidden="true">
           <span>Cadena</span>
           <span>Canal · Equipo</span>
-          <span>Cupo disponible</span>
           <span className={styles.cabeceraDerecha}>Configuración</span>
           <span className={styles.cabeceraCentro}>Activa</span>
         </div>
@@ -443,8 +397,6 @@ export default function CadenasValor() {
                   <strong>{getCatalogLabel(canalesOpciones, item.tipocanalcomercializacionid)}</strong>
                   <span>{getCatalogLabel(equiposOpciones, item.equipocomercialid)}</span>
                 </div>
-
-                <div className={styles.celdaCupo}>{renderCupo(item)}</div>
 
                 <div className={styles.acciones}>
                   {ACCIONES.map(({ tipo, texto, titulo, icono }) => (
