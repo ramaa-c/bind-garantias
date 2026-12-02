@@ -109,8 +109,14 @@
   box-shadow: inset 0 0 0 1px rgba(76, 101, 230, 0.32);
 }
 
-.navIcono {
+.navIcono,
+.chevron {
+  position: relative;
+  top: -0.05em;
   flex-shrink: 0;
+}
+
+.navIcono {
   font-size: 0.95rem;
   opacity: 0.85;
 }
