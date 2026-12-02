@@ -175,21 +175,23 @@ export const useTipoModeloDocumento = () =>
     },
   });
 
+const armarDescripcionPorTipoDocumento = (data) => {
+  const arrayReal = Array.isArray(data) ? data : data?.list || [];
+  const descripcionPorId = new Map();
+  arrayReal.forEach((item) => {
+    const id = Number(item?.tipodocumentoarchivoid);
+    const descripcion = item?.descripcion?.trim();
+    if (id && descripcion) descripcionPorId.set(id, descripcion);
+  });
+  return descripcionPorId;
+};
+
 export const useTipoDocumentoArchivo = () =>
   useQuery({
     queryKey: ["catalogos", "tipoDocumentoArchivo"],
     queryFn: catalogosService.obtenerTipoDocumentoArchivo,
     staleTime: STALE_TIME,
-    select: (data) => {
-      const arrayReal = Array.isArray(data) ? data : data?.list || [];
-      const descripcionPorId = new Map();
-      arrayReal.forEach((item) => {
-        const id = Number(item?.tipodocumentoarchivoid);
-        const descripcion = item?.descripcion?.trim();
-        if (id && descripcion) descripcionPorId.set(id, descripcion);
-      });
-      return descripcionPorId;
-    },
+    select: armarDescripcionPorTipoDocumento,
   });
 
 export const useTipoDocumentoArchivoReal = () =>
