@@ -72,6 +72,7 @@ export function SociosLegajo({
   nombreEmpresaOverride,
   adminMode = false,
   cadenaIdOverride,
+  cuitOverride,
 } = {}) {
   const empresaActiva = useEmpresaActiva(adminMode);
 
@@ -251,6 +252,19 @@ export function SociosLegajo({
   // o sin fianza).
   const fiadorForzado = esPersonaFisica || accionistas.length === 1;
   const accionistaUnico = !esPersonaFisica && accionistas.length === 1 ? accionistas[0] : null;
+  const cuitSocio = adminMode ? cuitOverride : cuitActivo;
+  const coincidenciasProhibidasFiador = [
+    cuitSocio && {
+      cuit: cuitSocio,
+      mensaje: "El fiador no puede ser el mismo CUIT que solicita la línea.",
+    },
+    accionistaUnico && {
+      cuit: accionistaUnico.cuit,
+      mensaje: "El fiador no puede ser la misma persona que el accionista único.",
+      email: accionistaUnico.email,
+      mensajeEmail: "El fiador no puede tener el mismo email que el accionista único.",
+    },
+  ].filter(Boolean);
 
   // Cualquier relación que el admin haya activado más allá de las 4 de
   // siempre se agrega acá como pestaña extra con TerceroRelacionSection -
@@ -904,9 +918,7 @@ export function SociosLegajo({
                     socioIdActivo={socioIdActivo}
                     cadenaValorId={cadenaId}
                     evitarCoincidenciaCon={
-                      idRelacionExtra === RELACION_FIADOR_ID && accionistaUnico
-                        ? { cuit: accionistaUnico.cuit, email: accionistaUnico.email }
-                        : undefined
+                      idRelacionExtra === RELACION_FIADOR_ID ? coincidenciasProhibidasFiador : undefined
                     }
                   />
                 ) : null}

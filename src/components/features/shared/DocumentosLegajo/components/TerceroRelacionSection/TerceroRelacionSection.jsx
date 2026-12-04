@@ -186,7 +186,7 @@ export function TerceroRelacionSection({
 
       <RepresentanteModal
         pestanaInicial={pestanaInicial}
-        sugerencias={sugerenciasPara(personasLegajo, items, evitarCoincidenciaCon?.cuit)}
+        sugerencias={sugerenciasPara(personasLegajo, items, (evitarCoincidenciaCon || []).map((c) => c?.cuit))}
         isOpen={modalOpen}
         onClose={cerrarModal}
         onSuccess={() => cargarSocios()}

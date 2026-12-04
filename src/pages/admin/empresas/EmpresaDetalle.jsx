@@ -671,6 +671,7 @@ function TercerosTab({ socio, cadenaValorIdDetectada, nombreCadenaDetectada, ori
         cadenaIdOverride={cadenaValorIdDetectada}
         tipoPersonaIdOverride={Number(socio.tipopersonaid) || null}
         nombreEmpresaOverride={socio.denominacion}
+        cuitOverride={socio.cuit}
       />
     </div>
   );

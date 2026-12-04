@@ -67,7 +67,7 @@ export function RepresentanteModal({
   onGuardar,              // Form mode: callback to update parent React Hook Form state
   tipoRelacionSocioId,    // TipoRelacionSocioID a usar para la relación (fijo, no editable)
   etiquetaRol,            // Nombre a mostrar (viene de api/TipoRelacionSocio para relaciones dinámicas)
-  evitarCoincidenciaCon,  // { cuit, email } a rechazar si coinciden (ver Fiador con accionista único, SGRPLUSPLA-137)
+  evitarCoincidenciaCon = [], // [{ cuit, mensaje, email?, mensajeEmail? }] a rechazar si coinciden (Fiador: SGRPLUSPLA-137 y SGRPLUSPLA-344)
   sugerencias = [],       // Personas ya cargadas en otras pestañas que se pueden reutilizar (ver SugerenciasTerceros)
   itemsExistentes = [],   // Resto de los items ya cargados para este mismo tipoRelacionSocioId (ver duplicado de email entre Fiadores, SGRPLUSPLA-137)
   pestanaInicial = "datos", // "documentacion" desde el botón Documentación de la tarjeta
@@ -84,6 +84,17 @@ export function RepresentanteModal({
   const [showConfirm, setShowConfirm] = useState(false);
 
   const [procesoModal, setProcesoModal] = useState({ isOpen: false, titulo: "", pasos: [], hasError: false, isSystemError: false });
+
+  const coincidenciasProhibidas = (evitarCoincidenciaCon || []).filter(Boolean);
+  const buscarCoincidenciaCuit = (cuit) => {
+    const cuitLimpio = String(cuit || "").replace(/\D/g, "");
+    if (!cuitLimpio) return null;
+    return (
+      coincidenciasProhibidas.find(
+        (c) => String(c.cuit || "").replace(/\D/g, "") === cuitLimpio,
+      ) || null
+    );
+  };
 
   const { ejecutarValidaciones } = useCdaEngine();
   const queryClient = useQueryClient();
@@ -320,18 +331,15 @@ export function RepresentanteModal({
       return;
     }
 
-    // Fiador con accionista único (SGRPLUSPLA-137): se corta ACÁ, antes de
+    // Fiador = socio o accionista único (SGRPLUSPLA-344/137): se corta ACÁ, antes de
     // vincular/consultar ARCA/correr CDA - si no, el usuario ve todo el
     // flujo completarse "con éxito" (auto-completa los mismos datos del
     // accionista, CDA aprobado) y recién se entera del rechazo al final,
     // en el submit (reportado en vivo: probó cargar al mismo accionista y
     // pareció "dejarlo" porque el bloqueo real llegaba demasiado tarde).
-    const cuitAEvitarTemprano = String(evitarCoincidenciaCon?.cuit || "").replace(/\D/g, "");
-    if (cuitAEvitarTemprano && cuitLimpio === cuitAEvitarTemprano) {
-      setError("cuit", {
-        type: "manual",
-        message: "El fiador no puede ser la misma persona que el accionista único.",
-      });
+    const coincidenciaCuitTemprana = buscarCoincidenciaCuit(cuitLimpio);
+    if (coincidenciaCuitTemprana) {
+      setError("cuit", { type: "manual", message: coincidenciaCuitTemprana.mensaje });
       return;
     }
 
@@ -815,30 +823,22 @@ export function RepresentanteModal({
       }
     }
 
-    // Fiador con accionista único (SGRPLUSPLA-137): no puede ser la misma
-    // persona que ya está cargada como accionista - se compara CUIT y email
-    // (case-insensitive, mismo criterio que el resto de las comparaciones de
-    // email de este modal/SocioAccionistaModal).
-    if (evitarCoincidenciaCon) {
-      const cuitLimpio = String(getValues("cuit") || "").replace(/\D/g, "");
-      const cuitAEvitar = String(evitarCoincidenciaCon.cuit || "").replace(/\D/g, "");
-      const emailValue = (getValues("email") || "").trim().toLowerCase();
-      const emailAEvitar = (evitarCoincidenciaCon.email || "").trim().toLowerCase();
-
-      if (cuitAEvitar && cuitLimpio === cuitAEvitar) {
-        setError("cuit", {
-          type: "manual",
-          message: "El fiador no puede ser la misma persona que el accionista único.",
-        });
-        return;
-      }
-      if (emailAEvitar && emailValue === emailAEvitar) {
-        setError("email", {
-          type: "manual",
-          message: "El fiador no puede tener el mismo email que el accionista único.",
-        });
-        return;
-      }
+    // Fiador: no puede ser el propio socio (SGRPLUSPLA-344) ni el accionista
+    // único (SGRPLUSPLA-137) - se compara CUIT y, si corresponde, email.
+    const coincidenciaCuit = buscarCoincidenciaCuit(getValues("cuit"));
+    if (coincidenciaCuit) {
+      setError("cuit", { type: "manual", message: coincidenciaCuit.mensaje });
+      return;
+    }
+    const emailValue = (getValues("email") || "").trim().toLowerCase();
+    const coincidenciaEmail = emailValue
+      ? coincidenciasProhibidas.find(
+          (c) => c.mensajeEmail && (c.email || "").trim().toLowerCase() === emailValue,
+        )
+      : null;
+    if (coincidenciaEmail) {
+      setError("email", { type: "manual", message: coincidenciaEmail.mensajeEmail });
+      return;
     }
 
     // Tampoco puede repetirse el email entre Fiadores (SGRPLUSPLA-137) -
