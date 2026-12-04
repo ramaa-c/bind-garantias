@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
@@ -318,6 +318,10 @@ export const SeleccionarEmpresa = () => {
 
   const sinEmpresas = !cargandoEmpresas && empresas.length === 0;
 
+  if (sinEmpresas && vista === "solicitudes") {
+    return <Navigate to={`${basePath}/seleccionar-empresa?vista=empresas`} replace />;
+  }
+
   return (
     <div key={vista} className={styles.pageContainer}>
       {/* Mobile: selector de empresa y las dos vistas como pestañas (en
@@ -336,6 +340,7 @@ export const SeleccionarEmpresa = () => {
           />
         </div>
       )}
+      {!sinEmpresas && (
       <div className={styles.tabsMovil} role="tablist" aria-label="Vistas">
         <button
           type="button"
@@ -356,6 +361,7 @@ export const SeleccionarEmpresa = () => {
           Empresas
         </button>
       </div>
+      )}
 
       <header className={styles.header}>
         <div className={styles.headerIzq}>
@@ -365,13 +371,15 @@ export const SeleccionarEmpresa = () => {
           <div className={styles.headerTextos}>
             <h1 className={styles.titulo}>{vista === "empresas" ? "Empresas" : "Solicitudes"}</h1>
             <p className={styles.subtitulo}>
-              {vista === "empresas"
-                ? "Arrancamos por las que no tienen una solicitud en curso."
-                : "Las de todas tus empresas, lo que está en evaluación primero."}
+              {vista === "solicitudes"
+                ? "Las de todas tus empresas, lo que está en evaluación primero."
+                : sinEmpresas
+                  ? "Desde acá gestionás las empresas que acompañás."
+                  : "Arrancamos por las que no tienen una solicitud en curso."}
             </p>
           </div>
         </div>
-        {vista === "empresas" && (
+        {vista === "empresas" && !sinEmpresas && (
           <button
             type="button"
             className={`${styles.btnSecundario} ${styles.soloAncho}`}

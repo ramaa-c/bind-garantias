@@ -372,7 +372,7 @@ export const OnboardingGuard = ({ children }) => {
   } else if (usuarioWebId && !tieneEmpresas) {
     if (isVendor) {
       if (!isSeleccionarEmpresaPage && !isAltaDatosPage) {
-        return <Navigate to={`${basePath}/seleccionar-empresa`} replace />;
+        return <Navigate to={`${basePath}/seleccionar-empresa?vista=empresas`} replace />;
       }
     } else if (!debeAceptarTerminos && !isAltaDatosPage) {
       // El chequeo de arriba ya lo mandó a /terminos si todavía le faltaba

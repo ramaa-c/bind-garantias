@@ -366,6 +366,7 @@ export function PanelVendor({
   socioIdActivo,
   empresaActiva,
   vistaActiva,
+  sinEmpresas = false,
   onElegir,
   onIrVista,
   compacto,
@@ -384,7 +385,7 @@ export function PanelVendor({
         onVerTodas={() => onIrVista("empresas")}
       />
       <ul className={styles.vistas}>
-        {VISTAS_VENDOR.map(({ clave, label, icono }) => {
+        {VISTAS_VENDOR.filter(({ clave }) => !(sinEmpresas && clave === "solicitudes")).map(({ clave, label, icono }) => {
           const activa = vistaActiva === clave;
           return (
             <li key={clave}>

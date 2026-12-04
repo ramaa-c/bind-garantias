@@ -69,7 +69,7 @@ export default function Sidebar({ isOpen, onClose }) {
   const { channelInfo, basePath } = useChannel();
   const { data: vendorData } = useVendor();
   const isVendor = vendorData?.isVendor || false;
-  const { empresas: empresasVendor } = useEmpresasVendor(!isVendor);
+  const { empresas: empresasVendor, cargando: cargandoEmpresasVendor } = useEmpresasVendor(!isVendor);
   const { empresas: empresasCliente } = useEmpresasDelUsuario(isVendor);
   const clienteMultiEmpresa = !isVendor && empresasCliente.length > 1;
   const socioEnAlta = location.state?.socioParaCompletar;
@@ -332,6 +332,7 @@ export default function Sidebar({ isOpen, onClose }) {
             socioIdActivo={socioIdActivo}
             empresaActiva={empresaActivaVendor}
             vistaActiva={enPanelVendor ? vistaPanel : null}
+            sinEmpresas={!cargandoEmpresasVendor && empresasVendor.length === 0}
             onElegir={(socioId) => handleElegirEmpresa(socioId)}
             onIrVista={(vista) => handleElegirEmpresa(null, vista)}
             compacto={compacto}
