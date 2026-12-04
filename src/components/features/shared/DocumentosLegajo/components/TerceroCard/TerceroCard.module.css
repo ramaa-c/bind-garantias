@@ -550,6 +550,39 @@
   color: var(--color-azul-bind-600);
 }
 
+/* ── ADMIN ─────────────────────────────────────────────────────────────── */
+
+/* En .legajoAdmin el token amarillo pasa a azul: el estado pendiente usa el
+   ámbar de "pendiente" del resto del panel admin. */
+:global(.legajoAdmin) .estadoPendiente {
+  --tc: 245, 166, 35;
+}
+
+:global(.legajoAdmin) .chipFalta {
+  background: rgba(245, 166, 35, 0.12);
+  color: #f5a623;
+}
+
+:global(.legajoAdmin) .btnEditarPendiente,
+:global(.legajoAdmin) .btnDocsPendiente {
+  border-color: rgba(245, 166, 35, 0.4);
+  background: rgba(245, 166, 35, 0.08);
+  color: #f5a623;
+}
+
+:global(.legajoAdmin) .btnEditarPendiente:hover,
+:global(.legajoAdmin) .btnDocsPendiente:hover {
+  background: rgba(245, 166, 35, 0.16);
+}
+
+:global(.legajoAdmin) .btnDocsPendiente .btnDocsCuenta {
+  background: rgba(245, 166, 35, 0.18);
+}
+
+:global(.legajoAdmin) .btnEditarDot {
+  background: #f5a623;
+}
+
 /* ── ≥ 36rem ───────────────────────────────────────────────────────────── */
 
 @media (min-width: 36rem) {
