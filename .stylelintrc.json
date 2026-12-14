@@ -43,7 +43,6 @@
         "src/components/features/admin/CadenaHeaderCard/CadenaHeaderCard.module.css",
         "src/components/features/admin/CadenaSelectCard/CadenaSelectCard.module.css",
         "src/components/features/admin/CdaConfigModal/CdaConfigModal.module.css",
-        "src/components/features/admin/CdaPanel/CdaPanel.module.css",
         "src/components/features/admin/CertificadoPymeAdmin/CertificadoPymeAdmin.module.css",
         "src/components/features/admin/CriteriosAceptacionModal/CriteriosAceptacionModal.module.css",
         "src/components/features/admin/CuentaUsuarioModal/CuentaUsuarioModal.module.css",
