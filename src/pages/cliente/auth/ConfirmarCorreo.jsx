@@ -240,8 +240,8 @@ const ConfirmarCorreo = () => {
             style={{
               marginTop: "1rem",
               padding: "0.75rem 1rem",
-              background: "rgba(245, 244, 0, 0.08)",
-              border: "1px solid rgba(245, 244, 0, 0.15)",
+              background: "rgba(var(--color-acento-rgb), 0.08)",
+              border: "1px solid rgba(var(--color-acento-rgb), 0.15)",
               borderRadius: "0.75rem",
               display: "inline-block",
             }}
@@ -249,7 +249,7 @@ const ConfirmarCorreo = () => {
             <p
               className={styles.brandSubtitle}
               style={{
-                color: "var(--white, #fff)",
+                color: "var(--color-texto)",
                 fontWeight: "600",
                 fontSize: "0.95rem",
                 display: "flex",

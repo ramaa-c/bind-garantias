@@ -1,0 +1,214 @@
+{
+  "ignoreFiles": [
+    "src/index.css",
+    "src/styles/tokens.css",
+    "dist/**"
+  ],
+  "rules": {
+    "color-named": "never",
+    "declaration-property-value-disallowed-list": {
+      "/color$|^background|^border(-[a-z]+)?$|^outline|^fill$|^stroke$|^box-shadow$|^text-shadow$|^--/": [
+        "/#[0-9a-fA-F]{3,8}/",
+        "/(rgb|hsl)a?\\(\\s*\\d/",
+        "/var\\(--[a-zA-Z0-9-]+\\s*,/"
+      ],
+      "font-size": [
+        "/\\d(px|rem)/"
+      ],
+      "font-weight": [
+        "/^\\d+$/",
+        "/^(bold|bolder|lighter)$/"
+      ],
+      "/radius$/": [
+        "/\\d(px|rem)/"
+      ],
+      "box-shadow": [
+        "/\\d(px|rem)/"
+      ],
+      "/^(padding|margin|gap|row-gap|column-gap)(-[a-z-]+)?$/": [
+        "/\\d(px|rem)/"
+      ],
+      "z-index": [
+        "/^([2-9]|\\d{2,})$/"
+      ],
+      "/^transition(-duration)?$/": [
+        "/\\d+m?s/"
+      ]
+    }
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/components/features/admin/ActividadSocioModal/ActividadSocioModal.module.css",
+        "src/components/features/admin/CadenaHeaderCard/CadenaHeaderCard.module.css",
+        "src/components/features/admin/CadenaSelectCard/CadenaSelectCard.module.css",
+        "src/components/features/admin/CdaConfigModal/CdaConfigModal.module.css",
+        "src/components/features/admin/CdaPanel/CdaPanel.module.css",
+        "src/components/features/admin/CdaWorkbench/CdaWorkbench.module.css",
+        "src/components/features/admin/CertificadoPymeAdmin/CertificadoPymeAdmin.module.css",
+        "src/components/features/admin/CriteriosAceptacionModal/CriteriosAceptacionModal.module.css",
+        "src/components/features/admin/CuentaUsuarioModal/CuentaUsuarioModal.module.css",
+        "src/components/features/admin/FichaModal/FichaModal.module.css",
+        "src/components/features/admin/FormularioCadena/FormularioCadena.module.css",
+        "src/components/features/admin/ListadoAdmin/ListadoAdmin.module.css",
+        "src/components/features/admin/NotificarSocioModal/NotificarSocioModal.module.css",
+        "src/components/features/admin/RechazarSolicitudModal/RechazarSolicitudModal.module.css",
+        "src/components/features/admin/ReglaAsistente/ReglaAsistente.module.css",
+        "src/components/features/admin/RequisitosConfigModal/RequisitosConfigModal.module.css",
+        "src/components/features/admin/SolicitudPanel/SolicitudPanel.module.css",
+        "src/components/features/admin/TipoDocumentoArchivoModal/TipoDocumentoArchivoModal.module.css",
+        "src/components/features/admin/TipoRelacionSocioModal/TipoRelacionSocioModal.module.css",
+        "src/components/features/admin/UsuariosRelacionadosModal/UsuariosRelacionadosModal.module.css",
+        "src/components/features/admin/VariableParametrizacionModal/VariableParametrizacionModal.module.css",
+        "src/components/features/cheques/Paso6Bolsa/Paso6Bolsa.module.css",
+        "src/components/features/cliente/AvisoBloqueoLegajoModal/AvisoBloqueoLegajoModal.module.css",
+        "src/components/features/cliente/ConfirmacionBorradorModal/ConfirmacionBorradorModal.module.css",
+        "src/components/features/cliente/DocumentosEmpresaModal/DocumentosEmpresaModal.module.css",
+        "src/components/features/cliente/InformativoModal/InformativoModal.module.css",
+        "src/components/features/cliente/InvitarUsuarioModal/InvitarUsuarioModal.module.css",
+        "src/components/features/cliente/PanelDudas/ContenidoDudas.module.css",
+        "src/components/features/cliente/PanelDudas/PanelDudas.module.css",
+        "src/components/features/cliente/Paso1Cuit/Paso1Cuit.module.css",
+        "src/components/features/cliente/Paso1Cuit/VinculacionModal.module.css",
+        "src/components/features/cliente/Paso3Simulador/Paso3Simulador.module.css",
+        "src/components/features/cliente/Paso4Socios/Paso4Socios.module.css",
+        "src/components/features/cliente/Paso5Documentacion/Paso5Documentacion.module.css",
+        "src/components/features/cliente/Paso7Exito/Paso7Exito.module.css",
+        "src/components/features/cliente/PendientesEmpresa/PendientesEmpresa.module.css",
+        "src/components/features/cliente/SocioTaskCard/SocioTaskCard.module.css",
+        "src/components/features/shared/ConfirmacionModal/ConfirmacionModal.module.css",
+        "src/components/features/shared/ContactoModal/ContactoModal.module.css",
+        "src/components/features/shared/DocumentosLegajo/DocumentosLegajo.module.css",
+        "src/components/features/shared/DocumentosLegajo/components/BolsaModal/BolsaModal.module.css",
+        "src/components/features/shared/DocumentosLegajo/components/DocumentacionTercero/DocumentosTerceroPanel.module.css",
+        "src/components/features/shared/DocumentosLegajo/components/SocioAccionistaModal/SocioAccionistaModal.module.css",
+        "src/components/features/shared/DocumentosLegajo/components/TerceroCard/TerceroCard.module.css",
+        "src/components/features/shared/EstadoMigracionModal/EstadoMigracionModal.module.css",
+        "src/components/features/shared/FacturacionModal/FacturacionModal.module.css",
+        "src/components/features/shared/LegajoUniversalBar/LegajoUniversalBar.module.css",
+        "src/components/features/shared/MigracionExitosaModal/MigracionExitosaModal.module.css",
+        "src/components/features/shared/Paso2Datos/Paso2Datos.module.css",
+        "src/components/features/shared/PerfilModal/PerfilModal.module.css",
+        "src/components/features/shared/RepresentanteModal/RepresentanteModal.module.css",
+        "src/components/features/shared/SociosLegajo/SociosLegajo.module.css",
+        "src/components/features/shared/UbicacionModal/UbicacionModal.module.css",
+        "src/components/features/solicitudes/DetalleSolicitudModal/DetalleSolicitudModal.module.css",
+        "src/components/features/solicitudes/EstadoSolicitudPasos/EstadoSolicitudPasos.module.css",
+        "src/components/features/solicitudes/FilaSolicitudHistorial/FilaSolicitudHistorial.module.css",
+        "src/components/features/solicitudes/TarjetaSolicitud/TarjetaSolicitud.module.css",
+        "src/components/guards/SessionTimeoutManager/SessionExpiryNotice.module.css",
+        "src/components/layout/Admin/AdminLayout/AdminLayout.module.css",
+        "src/components/layout/Admin/AdminNavbar/AdminNavbar.module.css",
+        "src/components/layout/AuthLayout/AuthLayout.module.css",
+        "src/components/layout/Client/HelpDrawer/HelpDrawer.module.css",
+        "src/components/layout/Client/Navbar/Navbar.module.css",
+        "src/components/layout/Client/Sidebar/Sidebar.module.css",
+        "src/components/layout/Client/Sidebar/VendorSidebar.module.css",
+        "src/components/layout/DashboardLayout/DashboardLayout.module.css",
+        "src/components/ui/Acordeon/Acordeon.module.css",
+        "src/components/ui/Aviso/Aviso.module.css",
+        "src/components/ui/Badge/Badge.module.css",
+        "src/components/ui/BarraProgreso/BarraProgreso.module.css",
+        "src/components/ui/BotonVolver/BotonVolver.module.css",
+        "src/components/ui/BuscadorCuit/BuscadorCuit.module.css",
+        "src/components/ui/Button/Button.module.css",
+        "src/components/ui/CampoBusqueda/CampoBusqueda.module.css",
+        "src/components/ui/CargaArchivos/CargaArchivos.module.css",
+        "src/components/ui/CustomScroll/Scroll.module.css",
+        "src/components/ui/Drawer/Drawer.module.css",
+        "src/components/ui/EstadoVacio/EstadoVacio.module.css",
+        "src/components/ui/FiltroDesplegable/FiltroDesplegable.module.css",
+        "src/components/ui/InfoTooltip/InfoTooltip.module.css",
+        "src/components/ui/InputMonto/InputMonto.module.css",
+        "src/components/ui/InputOtp/InputOtp.module.css",
+        "src/components/ui/InputPasswordSeguro/InputPasswordSeguro.module.css",
+        "src/components/ui/InputSimple/InputSimple.module.css",
+        "src/components/ui/ListaFilas/ListaFilas.module.css",
+        "src/components/ui/LoadingScreen/LoadingScreen.module.css",
+        "src/components/ui/Modal/Modal.module.css",
+        "src/components/ui/MontoEnPalabras/MontoEnPalabras.module.css",
+        "src/components/ui/Paginacion/Paginacion.module.css",
+        "src/components/ui/Pestanas/Pestanas.module.css",
+        "src/components/ui/ProcesamientoModal/ProcesamientoModal.module.css",
+        "src/components/ui/PuntoEstado/PuntoEstado.module.css",
+        "src/components/ui/SelectFechaSimple/SelectFechaSimple.module.css",
+        "src/components/ui/Skeleton/Skeleton.module.css",
+        "src/components/ui/Switch/Switch.module.css",
+        "src/components/ui/Tabla/Tabla.module.css",
+        "src/components/ui/Tarjeta/Tarjeta.module.css",
+        "src/pages/admin/cadenas-valor/CadenasCda.module.css",
+        "src/pages/admin/cadenas-valor/CadenasValor.module.css",
+        "src/pages/admin/cdas/CdaFormPage.module.css",
+        "src/pages/admin/cdas/CdasGlobales.module.css",
+        "src/pages/admin/configuracion/ModoOffline.module.css",
+        "src/pages/admin/configuracion/TasasMontos.module.css",
+        "src/pages/admin/configuracion/Terminos.module.css",
+        "src/pages/admin/configuracion/VariablesParametrizacion.module.css",
+        "src/pages/admin/configuracion/requisitosLegajo/RequisitosLegajo.module.css",
+        "src/pages/admin/dashboard/Dashboard.module.css",
+        "src/pages/admin/empresas/EmpresaDetalle.module.css",
+        "src/pages/admin/empresas/Empresas.module.css",
+        "src/pages/admin/lineas/LineasProductos.module.css",
+        "src/pages/admin/usuarios/Usuarios.module.css",
+        "src/pages/cliente/auth/AceptarTerminos.module.css",
+        "src/pages/cliente/auth/CrearClave.module.css",
+        "src/pages/cliente/onboarding/AltaDatosEmpresa/AltaDatosEmpresa.module.css",
+        "src/pages/cliente/onboarding/ElegirEmpresa/ElegirEmpresa.module.css",
+        "src/pages/cliente/onboarding/SeleccionarEmpresa/SeleccionarEmpresa.module.css",
+        "src/pages/cliente/operaciones/alta-operacion/AltaOperacion.module.css",
+        "src/pages/cliente/operaciones/documentacion/DocumentacionView.module.css",
+        "src/pages/cliente/operaciones/socios/SociosView.module.css",
+        "src/pages/cliente/solicitudes/Solicitudes.module.css",
+        "src/pages/cliente/usuarios/UsuariosEmpresa.module.css",
+        "src/pages/legacy/posicion-consolidada/PosicionConsolidada.module.css",
+        "src/pages/shared/CadenaInactiva/CadenaInactiva.module.css",
+        "src/pages/shared/ErrorServicio/ErrorServicio.module.css",
+        "src/pages/shared/FueraDeServicio/FueraDeServicio.module.css",
+        "src/pages/shared/NotFound/NotFound.module.css",
+        "src/pages/shared/auth/Login.module.css"
+      ],
+      "rules": {
+        "color-named": [
+          "never",
+          {
+            "severity": "warning"
+          }
+        ],
+        "declaration-property-value-disallowed-list": [
+          {
+            "/color$|^background|^border(-[a-z]+)?$|^outline|^fill$|^stroke$|^box-shadow$|^text-shadow$|^--/": [
+              "/#[0-9a-fA-F]{3,8}/",
+              "/(rgb|hsl)a?\\(\\s*\\d/",
+              "/var\\(--[a-zA-Z0-9-]+\\s*,/"
+            ],
+            "font-size": [
+              "/\\d(px|rem)/"
+            ],
+            "font-weight": [
+              "/^\\d+$/",
+              "/^(bold|bolder|lighter)$/"
+            ],
+            "/radius$/": [
+              "/\\d(px|rem)/"
+            ],
+            "box-shadow": [
+              "/\\d(px|rem)/"
+            ],
+            "/^(padding|margin|gap|row-gap|column-gap)(-[a-z-]+)?$/": [
+              "/\\d(px|rem)/"
+            ],
+            "z-index": [
+              "/^([2-9]|\\d{2,})$/"
+            ],
+            "/^transition(-duration)?$/": [
+              "/\\d+m?s/"
+            ]
+          },
+          {
+            "severity": "warning"
+          }
+        ]
+      }
+    }
+  ]
+}
