@@ -20,6 +20,7 @@ import { useBloqueoAdminRestringido } from "../../../hooks/useBloqueoAdminRestri
 import { mensajeNegocio } from "../../../utils/mensajesError";
 import { obtenerInicialesEmpresa, obtenerVarianteAvatarEmpresa } from "../../../utils/empresaAvatar";
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
+import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
 
 // Mismo criterio que Empresas.jsx/CdasGlobales.jsx: con el alto de fila
 // blindado a una sola línea (table-layout:fixed + truncado, ver
@@ -318,21 +319,18 @@ export default function CadenasValor() {
           aria-label="Buscar por denominación o referencia"
           onLimpiar={() => handleBusqueda("")}
         />
-        <div className={l.segmentado} role="radiogroup" aria-label="Estado">
-          {ESTADOS_FILTRO.map(({ value, label }) => (
-            <button
-              key={value}
-              type="button"
-              role="radio"
-              aria-checked={estadoFiltro === value}
-              className={`${l.segOpcion} ${estadoFiltro === value ? l.segActiva : ""}`}
-              onClick={() => conReinicioDePagina(setEstadoFiltro)(value)}
-            >
-              {label}
-              <span className={l.segCantidad}>{isLoadingActive ? "–" : cantidadPorEstado[value]}</span>
-            </button>
-          ))}
-        </div>
+        <Pestanas
+          modo="filtro"
+          etiqueta="Estado"
+          className={l.segmentado}
+          valor={estadoFiltro}
+          onChange={conReinicioDePagina(setEstadoFiltro)}
+          opciones={ESTADOS_FILTRO.map(({ value, label }) => ({
+            valor: value,
+            etiqueta: label,
+            contador: isLoadingActive ? "–" : cantidadPorEstado[value],
+          }))}
+        />
         <FiltroDesplegable
           etiqueta="Canal"
           valor={canalFiltro}

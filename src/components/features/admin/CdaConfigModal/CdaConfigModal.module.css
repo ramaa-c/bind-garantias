@@ -5,62 +5,7 @@
 }
 
 .pestanas {
-  display: flex;
-  gap: 0.25rem;
   margin-bottom: 0.9rem;
-  border-bottom: 1px solid #21262d;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.pestana {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-shrink: 0;
-  margin-bottom: -1px;
-  padding: 0.6rem 0.75rem;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: none;
-  color: #8b949e;
-  font-size: 0.82rem;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.pestana:hover {
-  color: #ffffff;
-}
-
-.pestanaActiva,
-.pestanaActiva:hover {
-  color: #ffffff;
-  border-bottom-color: var(--color-azul-bind, #4c65e6);
-}
-
-.contador {
-  min-width: 1.3rem;
-  padding: 0.05rem 0.4rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.07);
-  color: #9aa4b0;
-  font-size: 0.68rem;
-  font-weight: 700;
-  text-align: center;
-}
-
-.contadorOk {
-  background: rgba(61, 220, 132, 0.12);
-  color: #3ddc84;
-}
-
-.contadorCargando {
-  width: 1.3rem;
-  height: 0.95rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
 }
 
 .cargando,

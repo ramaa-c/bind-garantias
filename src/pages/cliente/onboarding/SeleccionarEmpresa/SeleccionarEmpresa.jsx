@@ -36,6 +36,7 @@ import { FilaSolicitudVendor, FilaEmpresaVendor } from "./FilasPanelVendor";
 import { SelectorEmpresaVendor } from "../../../../components/layout/Client/Sidebar/VendorSidebar";
 import styles from "./SeleccionarEmpresa.module.css";
 import { CampoBusqueda } from "../../../../components/ui/CampoBusqueda/CampoBusqueda";
+import { Pestanas } from "../../../../components/ui/Pestanas/Pestanas";
 
 const POR_PAGINA = 10;
 
@@ -341,25 +342,21 @@ export const SeleccionarEmpresa = () => {
         </div>
       )}
       {!sinEmpresas && (
-      <div className={styles.tabsMovil} role="tablist" aria-label="Vistas">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={vista === "solicitudes"}
-          className={`${styles.tabMovil} ${vista === "solicitudes" ? styles.tabMovilActiva : ""}`}
-          onClick={() => irAVista("solicitudes")}
-        >
-          Solicitudes{conteosEstado.encurso > 0 ? ` · ${conteosEstado.encurso}` : ""}
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={vista === "empresas"}
-          className={`${styles.tabMovil} ${vista === "empresas" ? styles.tabMovilActiva : ""}`}
-          onClick={() => irAVista("empresas")}
-        >
-          Empresas
-        </button>
+      <div className={styles.tabsMovil}>
+        <Pestanas
+          llenar
+          etiqueta="Vistas"
+          valor={vista}
+          onChange={irAVista}
+          opciones={[
+            {
+              valor: "solicitudes",
+              etiqueta: "Solicitudes",
+              contador: conteosEstado.encurso > 0 ? conteosEstado.encurso : undefined,
+            },
+            { valor: "empresas", etiqueta: "Empresas" },
+          ]}
+        />
       </div>
       )}
 

@@ -1204,7 +1204,6 @@ export function RepresentanteModal({
               total={documentos.total}
               faltan={documentos.faltantes.length > 0}
               datosCompletos={datosCompletos}
-              admin={isAdmin}
             />
           ) : null
         }

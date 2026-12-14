@@ -29,12 +29,6 @@
   color: #b4c0ff;
 }
 
-
-
-
-
-
-
 .cerrar {
   display: flex;
   align-items: center;
@@ -56,7 +50,6 @@
 }
 
 .cerrar:focus-visible,
-.pestana:focus-visible,
 .acceso:focus-visible,
 .linkTexto:focus-visible {
   outline: 2px solid rgba(76, 101, 230, 0.7);
@@ -125,42 +118,7 @@
 }
 
 .pestanas {
-  display: flex;
-  gap: 0.25rem;
   margin-top: 1rem;
-}
-
-.pestana {
-  position: relative;
-  padding: 0.7rem 0.9rem;
-  background: none;
-  border: none;
-  color: var(--text-muted);
-  font-family: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: color 0.15s ease;
-}
-
-.pestana:hover {
-  color: var(--white);
-}
-
-.pestanaActiva,
-.pestanaActiva:hover {
-  color: #b4c0ff;
-}
-
-.pestanaActiva::after {
-  content: "";
-  position: absolute;
-  left: 0.6rem;
-  right: 0.6rem;
-  bottom: -1px;
-  height: 2px;
-  border-radius: 2px;
-  background: #5b72f0;
 }
 
 .cuerpo {

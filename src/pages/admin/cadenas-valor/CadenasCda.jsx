@@ -12,6 +12,7 @@ import { esCdaActivo } from "../../../utils/cdaUtils";
 import { obtenerInicialesEmpresa, obtenerVarianteAvatarEmpresa } from "../../../utils/empresaAvatar";
 import { useBloqueoAdminRestringido } from "../../../hooks/useBloqueoAdminRestringido";
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
+import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
 
 const PANTALLAS = [
   { value: PANTALLAS_CDA[0].value, label: "Validación de CUIT", icono: <FiFileText aria-hidden="true" /> },
@@ -239,22 +240,18 @@ export default function CadenasCda() {
                 </span>
               </div>
 
-              <div className={styles.pantallas} role="tablist" aria-label="Pantalla">
-                {PANTALLAS.map((p) => (
-                  <button
-                    key={p.value}
-                    type="button"
-                    role="tab"
-                    aria-selected={selectedPantalla === p.value}
-                    className={`${styles.pantalla} ${selectedPantalla === p.value ? styles.pantallaActiva : ""}`}
-                    onClick={() => setSelectedPantalla(p.value)}
-                  >
-                    {p.icono}
-                    {p.label}
-                    {renderEstadoPantalla(p.value)}
-                  </button>
-                ))}
-              </div>
+              <Pestanas
+                variante="subrayada"
+                etiqueta="Pantalla"
+                valor={selectedPantalla}
+                onChange={setSelectedPantalla}
+                opciones={PANTALLAS.map((p) => ({
+                  valor: p.value,
+                  etiqueta: p.label,
+                  icono: p.icono,
+                  adorno: renderEstadoPantalla(p.value),
+                }))}
+              />
 
               {esLineas && (
                 <div className={styles.alcance}>

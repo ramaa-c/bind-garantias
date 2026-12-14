@@ -127,6 +127,7 @@ import { mensajeNegocio } from "../../../utils/mensajesError";
 import { Badge } from "../../../components/ui/Badge/Badge";
 import { PuntoEstado } from "../../../components/ui/PuntoEstado/PuntoEstado";
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
+import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
 
 const getTipoPersonaLabel = (tipoPersonaId) => {
   const id = Number(tipoPersonaId);
@@ -2891,7 +2892,7 @@ export default function EmpresaDetalle() {
         <div className={styles.tabsRow}>
           <nav className={styles.tabs} aria-hidden="true">
             {TABS.map((tab) => (
-              <span key={tab.key} className={styles.tabBtn}>
+              <span key={tab.key} className={styles.tabCargando}>
                 <Skeleton width="6.5rem" height="0.85rem" />
               </span>
             ))}
@@ -3034,21 +3035,15 @@ export default function EmpresaDetalle() {
       </header>
 
       <div className={styles.tabsRow}>
-        <nav className={styles.tabs}>
-          {TABS.map((tab) => {
+        <Pestanas
+          etiqueta="Secciones de la empresa"
+          valor={activeTab}
+          onChange={setActiveTab}
+          opciones={TABS.map((tab) => {
             const Icon = tab.icon;
-            return (
-              <button
-                key={tab.key}
-                type="button"
-                className={`${styles.tabBtn} ${activeTab === tab.key ? styles.tabActive : ""}`}
-                onClick={() => setActiveTab(tab.key)}
-              >
-                <Icon size={15} /> {tab.label}
-              </button>
-            );
+            return { valor: tab.key, etiqueta: tab.label, icono: <Icon /> };
           })}
-        </nav>
+        />
 
         {activeTab === "cdas" && (
           <button

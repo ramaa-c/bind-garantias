@@ -221,7 +221,6 @@ export function BolsaModal({ isOpen, onClose, onSuccess, agenteBolsa, socioIdAct
               total={documentos.total}
               faltan={documentos.faltantes.length > 0}
               datosCompletos={Boolean(sociedadElegida && cuentaBolsa)}
-              admin={isAdmin}
             />
           ) : null
         }

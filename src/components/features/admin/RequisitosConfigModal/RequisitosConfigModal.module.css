@@ -27,38 +27,6 @@
   font-size: 0.75rem;
 }
 
-.tipos {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.15rem;
-  padding: 0.2rem;
-  border-radius: 0.625rem;
-  background: #161b22;
-  border: 1px solid #262c36;
-}
-
-.tabBtn {
-  padding: 0.35rem 0.7rem;
-  border: 0;
-  border-radius: 0.45rem;
-  background: none;
-  color: #8b949e;
-  font-size: 0.78rem;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.tabBtn:hover {
-  color: var(--white);
-}
-
-.tabActive,
-.tabActive:hover {
-  background: rgba(76, 101, 230, 0.2);
-  color: #c3cdff;
-}
-
 .solapas {
   display: flex;
   gap: 0.25rem;
@@ -214,9 +182,6 @@
 
 .puntoObligatorio,
 .puntoOpcional,
-
-
-
 
 .helpButton {
   display: grid;

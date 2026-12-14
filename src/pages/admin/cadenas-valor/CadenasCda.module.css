@@ -298,41 +298,6 @@
   font-size: 0.82rem;
 }
 
-.pantallas {
-  display: flex;
-  gap: 0.25rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.pantalla {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-shrink: 0;
-  margin-bottom: -1px;
-  padding: 0.65rem 0.75rem;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: none;
-  color: #8b949e;
-  font-size: 0.9rem;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.pantalla:hover {
-  color: #ffffff;
-}
-
-.pantallaActiva,
-.pantallaActiva:hover {
-  color: #ffffff;
-  border-bottom-color: var(--color-azul-bind, #4c65e6);
-}
-
 .estado {
   padding: 0.1rem 0.45rem;
   border-radius: 999px;

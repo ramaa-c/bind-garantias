@@ -21,6 +21,7 @@ import {
   idDeRelacion,
 } from "./requisitosLegajoUtils";
 import styles from "./RequisitosLegajo.module.css";
+import { Pestanas } from "../../../../components/ui/Pestanas/Pestanas";
 
 const AYUDAS_DOCUMENTOS = {
   0: "No se mostrará esta carga en el legajo del cliente",
@@ -171,21 +172,16 @@ export function PestanaCadena({ verificando, resumenTercero, esMobile }) {
         </div>
         {cadenaId && <span className={styles.rotulo}>Tipo de persona</span>}
         {cadenaId && (
-          <div className={styles.tipos} role="tablist" aria-label="Tipo de persona">
-            {TABS_TIPO_PERSONA.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                role="tab"
-                aria-selected={tipo === t.id}
-                className={`${styles.tipo} ${tipo === t.id ? styles.tipoActivo : ""}`}
-                onClick={() => setTipo(t.id)}
-              >
-                {t.label}
-                {tiposConCambios.has(t.id) && <i className={styles.puntoCambio} aria-label="con cambios sin guardar" />}
-              </button>
-            ))}
-          </div>
+          <Pestanas
+            etiqueta="Tipo de persona"
+            valor={tipo}
+            onChange={setTipo}
+            opciones={TABS_TIPO_PERSONA.map((t) => ({
+              valor: t.id,
+              etiqueta: t.label,
+              adorno: tiposConCambios.has(t.id) && <i className={styles.puntoCambio} aria-label="con cambios sin guardar" />,
+            }))}
+          />
         )}
         <span className={styles.notaCadena}>También se edita desde Cadenas de valor → Requisitos</span>
       </div>
@@ -204,23 +200,16 @@ export function PestanaCadena({ verificando, resumenTercero, esMobile }) {
       )}
 
       {cadenaId && esMobile && (
-        <div className={styles.segmento} role="tablist">
-          {[
-            ["documentos", `Empresa · ${docsEmpresa.length}`],
-            ["relaciones", `Terceros · ${relaciones.length}`],
-          ].map(([id, texto]) => (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={grupoMobile === id}
-              className={grupoMobile === id ? styles.segmentoActivo : ""}
-              onClick={() => setGrupoMobile(id)}
-            >
-              {texto}
-            </button>
-          ))}
-        </div>
+        <Pestanas
+          llenar
+          etiqueta="Grupo de requisitos"
+          valor={grupoMobile}
+          onChange={setGrupoMobile}
+          opciones={[
+            { valor: "documentos", etiqueta: "Empresa", contador: docsEmpresa.length },
+            { valor: "relaciones", etiqueta: "Terceros", contador: relaciones.length },
+          ]}
+        />
       )}
 
       {!cadenaId ? null : cargando ? (

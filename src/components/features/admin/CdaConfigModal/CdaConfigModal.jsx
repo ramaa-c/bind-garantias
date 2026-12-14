@@ -8,6 +8,7 @@ import { PANTALLAS_CDA, PANTALLA_LINEAS } from "../../../../utils/pantallasCda";
 import { useObtenerGrupoCdaConCdas, esCdaVigenteEnGrupo } from "../../../../hooks/useCadenaValor";
 import { getCdaId, getCdaProp } from "../../../../utils/cdaUtils";
 import styles from "./CdaConfigModal.module.css";
+import { Pestanas } from "../../../ui/Pestanas/Pestanas";
 
 const PANTALLAS = [
   { value: PANTALLAS_CDA[0].value, label: "Validación de CUIT", vacio: "la validación de CUIT" },
@@ -84,31 +85,24 @@ export const CdaConfigModal = ({ isOpen, onClose, activeItem }) => {
         </>
       }
     >
-      <div className={styles.pestanas} role="tablist" aria-label="Pantalla">
-        {PANTALLAS.map((p) => {
+      <Pestanas
+        variante="subrayada"
+        etiqueta="Pantalla"
+        className={styles.pestanas}
+        valor={selectedPantalla}
+        onChange={setSelectedPantalla}
+        opciones={PANTALLAS.map((p) => {
           const c = consultas[p.value];
           const cantidad = cdasActivos(c.data).length;
-          return (
-            <button
-              key={p.value}
-              type="button"
-              role="tab"
-              aria-selected={selectedPantalla === p.value}
-              className={`${styles.pestana} ${selectedPantalla === p.value ? styles.pestanaActiva : ""}`}
-              onClick={() => setSelectedPantalla(p.value)}
-            >
-              {p.label}
-              {c.isLoading ? (
-                <span className={styles.contadorCargando} />
-              ) : (
-                <span className={`${styles.contador} ${cantidad > 0 ? styles.contadorOk : ""}`}>
-                  {c.isError ? "!" : cantidad > 0 ? cantidad : "—"}
-                </span>
-              )}
-            </button>
-          );
+          return {
+            valor: p.value,
+            etiqueta: p.label,
+            cargando: c.isLoading,
+            contador: c.isError ? "!" : cantidad > 0 ? cantidad : "—",
+            tonoContador: c.isError ? "error" : cantidad > 0 ? "exito" : undefined,
+          };
         })}
-      </div>
+      />
 
       {consulta.isLoading ? (
         <div className={styles.cargando}>

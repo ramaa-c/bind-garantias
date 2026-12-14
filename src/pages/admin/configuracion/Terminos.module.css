@@ -297,40 +297,6 @@
   margin-left: 0.5rem;
 }
 
-/* Mode Tabs */
-.modeTabs {
-  display: flex;
-  align-items: center;
-  background: rgba(255, 255, 255, 0.02);
-  padding: 0.25rem;
-  border-radius: 0.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.modeBtn {
-  background: none;
-  border: none;
-  color: #8b949e;
-  padding: 0.4rem 0.75rem;
-  border-radius: 0.375rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  transition: all 0.2s;
-}
-
-.modeBtn:hover {
-  color: #ffffff;
-}
-
-.modeActive {
-  background: #30363d;
-  color: var(--color-azul-bind, #4c65e6);
-}
-
 .editorBody {
   display: flex;
   flex-direction: column;

@@ -41,6 +41,7 @@ import {
 import { obtenerInicialesEmpresa } from "../../../../utils/empresaAvatar";
 import paso2Styles from "../Paso2Datos/Paso2Datos.module.css";
 import styles from "./PerfilModal.module.css";
+import { Pestanas } from "../../../ui/Pestanas/Pestanas";
 
 const usernameSchema = z.object({
   denominacion: z
@@ -448,26 +449,6 @@ export const PerfilModal = ({ isOpen, onClose }) => {
     },
   ];
   const seccionActiva = secciones.find((s) => s.key === tab) || secciones[0];
-  const tabRefs = useRef({});
-
-  // Navegación con flechas/Home/End entre pestañas (patrón WAI-ARIA de
-  // tablist): solo la pestaña activa queda en el orden de Tab, el resto se
-  // alcanza con las flechas - sirve igual para el menú vertical de
-  // escritorio y para los segmentos horizontales de mobile.
-  const handleTabKeyDown = (e, index) => {
-    const ultimo = secciones.length - 1;
-    let siguiente = null;
-    if (e.key === "ArrowDown" || e.key === "ArrowRight") siguiente = index === ultimo ? 0 : index + 1;
-    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") siguiente = index === 0 ? ultimo : index - 1;
-    else if (e.key === "Home") siguiente = 0;
-    else if (e.key === "End") siguiente = ultimo;
-    if (siguiente === null) return;
-    e.preventDefault();
-    const destino = secciones[siguiente].key;
-    setTab(destino);
-    tabRefs.current[destino]?.focus();
-  };
-
   // Mismo bloque de carga/error para "Mi cuenta" y "Seguridad": los dos
   // formularios dependen de haber identificado al usuario web.
   const renderEstadoUsuario = (alturas) =>
@@ -512,38 +493,25 @@ export const PerfilModal = ({ isOpen, onClose }) => {
           </div>
         </div>
 
-        <div className={styles.tabs} role="tablist" aria-label="Secciones de mi perfil">
-          {secciones.map((seccion, index) => {
-            const Icono = seccion.icon;
-            const activa = seccion.key === seccionActiva.key;
-            return (
-              <button
-                key={seccion.key}
-                ref={(el) => {
-                  tabRefs.current[seccion.key] = el;
-                }}
-                type="button"
-                role="tab"
-                id={`perfil-tab-${seccion.key}`}
-                aria-selected={activa}
-                aria-controls="perfil-panel"
-                tabIndex={activa ? 0 : -1}
-                className={`${styles.tab} ${activa ? styles.tabActiva : ""}`}
-                onClick={() => setTab(seccion.key)}
-                onKeyDown={(e) => handleTabKeyDown(e, index)}
-              >
-                <Icono aria-hidden="true" />
-                {seccion.label}
-              </button>
-            );
+        <Pestanas
+          variante="subrayada"
+          sinLinea
+          etiqueta="Secciones de mi perfil"
+          idPanel="perfil-panel"
+          className={styles.tabs}
+          valor={seccionActiva.key}
+          onChange={setTab}
+          opciones={secciones.map((s) => {
+            const Icono = s.icon;
+            return { valor: s.key, etiqueta: s.label, icono: <Icono /> };
           })}
-        </div>
+        />
       </div>
 
       <section
         id="perfil-panel"
         role="tabpanel"
-        aria-labelledby={`perfil-tab-${seccionActiva.key}`}
+        aria-labelledby={`perfil-panel-tab-${seccionActiva.key}`}
         className={styles.panel}
       >
         <p className={styles.panelHint}>{seccionActiva.hint}</p>

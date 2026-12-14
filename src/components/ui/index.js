@@ -28,6 +28,7 @@ export * from './BuscadorCuit/BuscadorCuit'
 
 export * from './Skeleton/Skeleton';
 export * from './Paginacion/Paginacion';
+export * from './Pestanas/Pestanas';
 export * from './PuntoEstado/PuntoEstado';
 export * from './InputOtp/InputOtp';
 export * from './InfoTooltip/InfoTooltip';export * from './FiltroDesplegable/FiltroDesplegable';

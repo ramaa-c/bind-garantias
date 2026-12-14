@@ -16,6 +16,7 @@ import styles from "./RequisitosConfigModal.module.css";
 import { DOCUMENTOS_REQUISITOS } from "../../../../constants/documentosRequisitos";
 import { mensajeNegocio } from "../../../../utils/mensajesError";
 import { PuntoEstado } from "../../../ui/PuntoEstado/PuntoEstado";
+import { Pestanas } from "../../../ui/Pestanas/Pestanas";
 
 const DOCUMENT_METADATA = DOCUMENTOS_REQUISITOS;
 
@@ -243,20 +244,12 @@ export const RequisitosConfigModal = ({ isOpen, onClose, activeItem }) => {
             extra={
               <div className={styles.tipoPersona}>
                 <span className={styles.tipoPersonaEtiqueta}>Tipo de persona</span>
-                <div className={styles.tipos} role="tablist" aria-label="Tipo de persona">
-                  {TABS.map((tab) => (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={activeTab === tab.id}
-                      className={`${styles.tabBtn} ${activeTab === tab.id ? styles.tabActive : ""}`}
-                      onClick={() => setActiveTab(tab.id)}
-                    >
-                      {tab.label}
-                    </button>
-                  ))}
-                </div>
+                <Pestanas
+                  etiqueta="Tipo de persona"
+                  valor={activeTab}
+                  onChange={setActiveTab}
+                  opciones={TABS.map((tab) => ({ valor: tab.id, etiqueta: tab.label }))}
+                />
               </div>
             }
           />

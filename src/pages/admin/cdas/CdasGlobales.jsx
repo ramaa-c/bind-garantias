@@ -14,6 +14,7 @@ import styles from "./CdasGlobales.module.css";
 import l from "../../../components/features/admin/ListadoAdmin/ListadoAdmin.module.css";
 import { Badge } from "../../../components/ui/Badge/Badge";
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
+import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
 
 // Mismo criterio que Empresas.jsx: con el alto de fila blindado a una sola
 // línea (table-layout:fixed + truncado con elipsis + tope de 2 badges de
@@ -176,21 +177,18 @@ export default function CdasGlobales() {
           aria-label="Buscar por descripción o expresión"
           onLimpiar={() => handleBusqueda("")}
         />
-        <div className={l.segmentado} role="radiogroup" aria-label="Pantalla">
-          {[{ value: "TODAS", label: "Todas" }, ...TODAS_PANTALLAS_CDA_GLOBAL].map((p) => (
-            <button
-              key={p.value}
-              type="button"
-              role="radio"
-              aria-checked={pantallaFiltro === p.value}
-              className={`${l.segOpcion} ${pantallaFiltro === p.value ? l.segActiva : ""}`}
-              onClick={() => handlePantallaFiltro(p.value)}
-            >
-              {p.value === "TODAS" ? p.label : ETIQUETA_CORTA_PANTALLA[p.value] || p.label}
-              <span className={l.segCantidad}>{isLoadingLista ? "–" : cantidadEnPantalla(p.value)}</span>
-            </button>
-          ))}
-        </div>
+        <Pestanas
+          modo="filtro"
+          etiqueta="Pantalla"
+          className={l.segmentado}
+          valor={pantallaFiltro}
+          onChange={handlePantallaFiltro}
+          opciones={[{ value: "TODAS", label: "Todas" }, ...TODAS_PANTALLAS_CDA_GLOBAL].map((p) => ({
+            valor: p.value,
+            etiqueta: p.value === "TODAS" ? p.label : ETIQUETA_CORTA_PANTALLA[p.value] || p.label,
+            contador: isLoadingLista ? "–" : cantidadEnPantalla(p.value),
+          }))}
+        />
         {hayFiltrosActivos && (
           <button
             type="button"

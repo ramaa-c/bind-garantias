@@ -9,6 +9,7 @@ import { useUsuarioWebIdActual } from "../../../hooks/useUsuario";
 import { useBloqueoAdminRestringido } from "../../../hooks/useBloqueoAdminRestringido";
 import styles from "./Terminos.module.css";
 import { mensajeNegocio } from "../../../utils/mensajesError";
+import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
 
 const formatearMomento = (momento) => {
   if (!momento) return "—";
@@ -148,20 +149,15 @@ export default function Terminos() {
                 </div>
 
                 {/* Selector de Tabs Editor / Preview */}
-                <div className={styles.modeTabs}>
-                  <button type="button"
-                    className={`${styles.modeBtn} ${modoVista === "editar" ? styles.modeActive : ""}`}
-                    onClick={() => setModoVista("editar")}
-                  >
-                    <FiEdit3 /> Modo Editor
-                  </button>
-                  <button type="button"
-                    className={`${styles.modeBtn} ${modoVista === "vista" ? styles.modeActive : ""}`}
-                    onClick={() => setModoVista("vista")}
-                  >
-                    <FiEye /> Vista Previa
-                  </button>
-                </div>
+                <Pestanas
+                  etiqueta="Modo"
+                  valor={modoVista}
+                  onChange={setModoVista}
+                  opciones={[
+                    { valor: "editar", etiqueta: "Modo Editor", icono: <FiEdit3 /> },
+                    { valor: "vista", etiqueta: "Vista Previa", icono: <FiEye /> },
+                  ]}
+                />
               </div>
 
               <div className={styles.editorBody}>

@@ -4,6 +4,7 @@ import { FiSave, FiRefreshCw, FiPercent, FiDollarSign, FiInfo } from "react-icon
 import { toast } from "sonner";
 import { ConfirmacionModal } from "../../../components/features/shared/ConfirmacionModal/ConfirmacionModal";
 import styles from "./TasasMontos.module.css";
+import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
 
 const STORAGE_KEY = "tasas_y_montos_config";
 
@@ -267,32 +268,17 @@ export default function TasasMontos() {
       </div>
 
       {/* Product Tabs */}
-      <div className={styles.tabsWrapper}>
-        <button type="button"
-          className={`${styles.tabBtn} ${activeTab === "lineas" ? styles.tabActive : ""}`}
-          onClick={() => handleTabChange("lineas")}
-        >
-          Líneas de Crédito
-        </button>
-        <button type="button"
-          className={`${styles.tabBtn} ${activeTab === "cheques" ? styles.tabActive : ""}`}
-          onClick={() => handleTabChange("cheques")}
-        >
-          Cheques Avalados
-        </button>
-        <button type="button"
-          className={`${styles.tabBtn} ${activeTab === "pagares" ? styles.tabActive : ""}`}
-          onClick={() => handleTabChange("pagares")}
-        >
-          Pagarés Bursátiles
-        </button>
-        <button type="button"
-          className={`${styles.tabBtn} ${activeTab === "prestamos" ? styles.tabActive : ""}`}
-          onClick={() => handleTabChange("prestamos")}
-        >
-          Préstamos
-        </button>
-      </div>
+      <Pestanas
+        etiqueta="Producto"
+        valor={activeTab}
+        onChange={handleTabChange}
+        opciones={[
+          { valor: "lineas", etiqueta: "Líneas de Crédito" },
+          { valor: "cheques", etiqueta: "Cheques Avalados" },
+          { valor: "pagares", etiqueta: "Pagarés Bursátiles" },
+          { valor: "prestamos", etiqueta: "Préstamos" },
+        ]}
+      />
 
       {/* Editor Cards Grid */}
       <div className={styles.contentGrid}>

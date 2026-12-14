@@ -163,15 +163,20 @@
 
 .tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  flex: 0 0 auto;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 0.75rem;
-  padding: 0.35rem;
+  gap: 0.15rem;
   width: fit-content;
   max-width: 100%;
+  padding: 0.25rem;
+  background: rgba(var(--overlay-rgb), 0.03);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+}
+
+.tabCargando {
+  display: inline-flex;
+  align-items: center;
+  height: 2rem;
+  padding: 0 0.75rem;
 }
 
 /* Disparador del historial completo: vive en la misma fila que los tabs pero
@@ -199,38 +204,6 @@
   background: rgba(76, 101, 230, 0.14);
   border-color: rgba(76, 101, 230, 0.5);
   color: #ffffff;
-}
-
-.tabBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: transparent;
-  border: none;
-  color: #8b949e;
-  border-radius: 0.55rem;
-  padding: 0.55rem 0.95rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  white-space: nowrap;
-}
-
-.tabBtn:hover {
-  color: #c9d1d9;
-  background: rgba(255, 255, 255, 0.04);
-}
-
-.tabActive {
-  background: linear-gradient(135deg, rgba(76, 101, 230, 0.9), rgba(76, 101, 230, 0.65));
-  color: #ffffff;
-  box-shadow: 0 4px 14px rgba(76, 101, 230, 0.3);
-}
-
-.tabActive:hover {
-  color: #ffffff;
-  background: linear-gradient(135deg, rgba(76, 101, 230, 0.9), rgba(76, 101, 230, 0.65));
 }
 
 /* ── CONTENT ─────────────────────────────────────────────── */
@@ -1143,11 +1116,6 @@
 
   .tabs::-webkit-scrollbar {
     display: none;
-  }
-
-  .tabBtn {
-    flex-shrink: 0;
-    white-space: nowrap;
   }
 
   .cdasSectionHeaderRow,

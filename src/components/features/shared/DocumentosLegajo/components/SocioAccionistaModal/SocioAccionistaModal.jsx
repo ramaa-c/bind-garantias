@@ -1326,7 +1326,6 @@ export function SocioAccionistaModal({ isOpen, onClose, onSuccess, socio, socioI
               total={totalPanel}
               faltan={faltantesPanel.length > 0}
               datosCompletos={datosCompletos}
-              admin={isAdmin}
             />
           ) : null
         }

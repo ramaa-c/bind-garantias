@@ -28,6 +28,7 @@ import {
 import { cerrarSesionLocal } from "../../../../api/axios";
 import { mensajeNegocio } from "../../../../utils/mensajesError";
 import styles from "./CuentaUsuarioModal.module.css";
+import { Pestanas } from "../../../ui/Pestanas/Pestanas";
 
 const usernameSchema = z.object({
   denominacion: z
@@ -342,25 +343,17 @@ export const CuentaUsuarioModal = ({ isOpen, onClose }) => {
             </span>
           </div>
 
-          <div className={styles.selectorMovil} role="tablist" aria-label="Qué querés cambiar">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={seccionMovil === "usuario"}
-              className={seccionMovil === "usuario" ? styles.selectorActivo : ""}
-              onClick={() => setSeccionMovil("usuario")}
-            >
-              Usuario
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={seccionMovil === "password"}
-              className={seccionMovil === "password" ? styles.selectorActivo : ""}
-              onClick={() => setSeccionMovil("password")}
-            >
-              Contraseña
-            </button>
+          <div className={styles.selectorMovil}>
+            <Pestanas
+              llenar
+              etiqueta="Qué querés cambiar"
+              valor={seccionMovil}
+              onChange={setSeccionMovil}
+              opciones={[
+                { valor: "usuario", etiqueta: "Usuario" },
+                { valor: "password", etiqueta: "Contraseña" },
+              ]}
+            />
           </div>
 
           <div className={styles.columnsGrid}>

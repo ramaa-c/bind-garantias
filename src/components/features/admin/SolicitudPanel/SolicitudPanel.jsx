@@ -41,6 +41,7 @@ import {
 import { tonoDeEstado } from "../../../../utils/tonoDeEstado";
 import { Badge } from "../../../ui/Badge/Badge";
 import { Drawer } from "../../../ui/Drawer/Drawer";
+import { Pestanas } from "../../../ui/Pestanas/Pestanas";
 import styles from "./SolicitudPanel.module.css";
 
 const PESTANAS = [
@@ -490,20 +491,15 @@ export const SolicitudPanel = ({
           </strong>
         </div>
 
-        <nav className={styles.pestanas} role="tablist">
-          {PESTANAS.map((p) => (
-            <button
-              key={p.key}
-              type="button"
-              role="tab"
-              aria-selected={pestana === p.key}
-              className={`${styles.pestana} ${pestana === p.key ? styles.pestanaActiva : ""}`}
-              onClick={() => setPestana(p.key)}
-            >
-              {p.label}
-            </button>
-          ))}
-        </nav>
+        <Pestanas
+          variante="subrayada"
+          sinLinea
+          etiqueta="Secciones de la solicitud"
+          className={styles.pestanas}
+          valor={pestana}
+          onChange={setPestana}
+          opciones={PESTANAS.map((p) => ({ valor: p.key, etiqueta: p.label }))}
+        />
       </header>
 
       <div className={styles.cuerpo}>

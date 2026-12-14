@@ -24,6 +24,7 @@ import {
   resumenPedidos,
 } from "./requisitosLegajo/requisitosLegajoUtils";
 import styles from "./requisitosLegajo/RequisitosLegajo.module.css";
+import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
 
 const MQ_MOBILE = "(max-width: 63.99rem)";
 const suscribirMobile = (avisar) => {
@@ -195,25 +196,21 @@ export default function RequisitosLegajo() {
         <p>Qué relaciones y documentos usa la web, qué se le pide a cada tercero y a la empresa en cada cadena.</p>
       </div>
 
-      <div className={styles.solapas} role="tablist" aria-label="Secciones">
-        {SOLAPAS.map(({ id, texto, corto, icono }) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={solapa === id}
-            className={`${styles.solapa} ${solapa === id ? styles.solapaActiva : ""}`}
-            onClick={() => setSolapa(id)}
-          >
-            {icono}
-            <span className={styles.solapaTexto}>{texto}</span>
-            <span className={styles.solapaCorto}>{corto}</span>
-            {id === "relaciones" && !cargandoCatalogos && <span className={styles.contador}>{relaciones.length}</span>}
-            {id === "documentos" && !cargandoCatalogos && <span className={styles.contador}>{documentos.length}</span>}
-            {id !== "cadena" && cambios.length > 0 && <i className={styles.puntoCambio} aria-label="con cambios" />}
-          </button>
-        ))}
-      </div>
+      <Pestanas
+        etiqueta="Secciones"
+        className={styles.solapas}
+        valor={solapa}
+        onChange={setSolapa}
+        opciones={SOLAPAS.map(({ id, texto, corto, icono }) => ({
+          valor: id,
+          etiqueta: texto,
+          etiquetaCorta: corto,
+          icono,
+          contador:
+            cargandoCatalogos || id === "cadena" ? undefined : id === "relaciones" ? relaciones.length : documentos.length,
+          adorno: id !== "cadena" && cambios.length > 0 && <i className={styles.puntoCambio} aria-label="con cambios" />,
+        }))}
+      />
 
       {/* Las tres quedan montadas para no perder los cambios al cambiar de solapa. */}
       <div className={styles.solapaContenido} hidden={solapa !== "relaciones"}>

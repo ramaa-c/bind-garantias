@@ -13,6 +13,7 @@ import { useDescargaConFeedback } from "../../../../../../hooks/useDescargaConFe
 import { REQUERIMIENTO_OBLIGATORIO, esDocumentoDni } from "../../../../../../utils/documentacionTerceros";
 import { DibujoDniDorso, DibujoDniFrente } from "./DibujosDni";
 import styles from "./DocumentosTerceroPanel.module.css";
+import { Pestanas } from "../../../../../ui/Pestanas/Pestanas";
 
 // Lo que se muestra de un archivo: el elegido en esta sesión (File, o el
 // objeto del DNI que arma SocioAccionistaModal) o el que ya está en el backend.
@@ -269,50 +270,32 @@ export function AvisoDocumentacionPie({ cantidad, onClick }) {
   );
 }
 
-export function PestanasTercero({ activa, onCambiar, cargados, total, faltan, datosCompletos, admin = false }) {
+export function PestanasTercero({ activa, onCambiar, cargados, total, faltan, datosCompletos }) {
   const docCompleta = !faltan && cargados === total;
   return (
-    <div className={`${styles.pestanas} ${admin ? styles.pestanasAdmin : ""}`} role="tablist" aria-label="Secciones del tercero">
-      <button
-        type="button"
-        role="tab"
-        aria-selected={activa === "datos"}
-        className={`${styles.pestana} ${
-          activa === "datos" ? `${styles.pestanaActiva} ${datosCompletos ? styles.pestanaActivaOk : ""}` : ""
-        }`}
-        onClick={() => onCambiar("datos")}
-      >
-        <FiUser className={styles.pestanaIcono} aria-hidden="true" />
-        Datos
-        {datosCompletos && (
-          <span className={`${styles.pestanaEstado} ${styles.pestanaEstadoOk}`} aria-label="completos">
-            <FiCheck aria-hidden="true" />
-          </span>
-        )}
-      </button>
-      <button
-        type="button"
-        role="tab"
-        aria-selected={activa === "documentacion"}
-        className={`${styles.pestana} ${
-          activa === "documentacion" ? `${styles.pestanaActiva} ${docCompleta ? styles.pestanaActivaOk : ""}` : ""
-        }`}
-        onClick={() => onCambiar("documentacion")}
-      >
-        <FiFileText className={styles.pestanaIcono} aria-hidden="true" />
-        Documentación
-        <span
-          className={`${styles.pestanaCuenta} ${
-            faltan ? styles.pestanaCuentaPendiente : docCompleta ? styles.pestanaCuentaOk : ""
-          }`}
-          aria-label={`${cargados} de ${total} cargados`}
-        >
-          {docCompleta && <FiCheck aria-hidden="true" />}
-          {cargados}/{total}
-        </span>
-        {faltan && <span className={styles.pestanaPunto} aria-hidden="true" />}
-      </button>
-    </div>
+    <Pestanas
+      llenar
+      etiqueta="Secciones del tercero"
+      valor={activa}
+      onChange={onCambiar}
+      opciones={[
+        {
+          valor: "datos",
+          etiqueta: "Datos",
+          icono: <FiUser />,
+          contador: datosCompletos ? <FiCheck aria-label="completos" /> : undefined,
+          tonoContador: "exito",
+        },
+        {
+          valor: "documentacion",
+          etiqueta: "Documentación",
+          icono: <FiFileText />,
+          contador: `${cargados}/${total}`,
+          tonoContador: faltan ? "advertencia" : docCompleta ? "exito" : undefined,
+          title: `${cargados} de ${total} cargados`,
+        },
+      ]}
+    />
   );
 }
 

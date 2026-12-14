@@ -56,36 +56,6 @@
 }
 
 /* ── Pestañas (solo mobile) ── */
-.tabsMovil {
-  display: flex;
-  padding: 0.2rem;
-  border-radius: 0.85rem;
-  border: 1px solid rgba(var(--overlay-rgb), 0.08);
-  background: var(--bg-elevado);
-}
-
-.tabMovil {
-  flex: 1;
-  min-height: 2.4rem;
-  border: 0;
-  border-radius: 0.65rem;
-  background: none;
-  color: var(--text-muted);
-  font-family: inherit;
-  font-size: 0.85rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.tabMovilActiva {
-  background: rgba(245, 244, 0, 0.12);
-  color: var(--color-amarillo-bind);
-}
-
-.tabMovil:focus-visible {
-  outline: 2px solid var(--color-amarillo-bind);
-  outline-offset: 2px;
-}
 
 /* ── Encabezado ── */
 .header {
