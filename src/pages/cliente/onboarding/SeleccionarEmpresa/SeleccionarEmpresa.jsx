@@ -39,6 +39,7 @@ import { CampoBusqueda } from "../../../../components/ui/CampoBusqueda/CampoBusq
 import { Pestanas } from "../../../../components/ui/Pestanas/Pestanas";
 import { EstadoVacio } from "../../../../components/ui/EstadoVacio/EstadoVacio";
 import { Aviso } from "../../../../components/ui/Aviso/Aviso";
+import { ListaFilas } from "../../../../components/ui/ListaFilas/ListaFilas";
 
 const POR_PAGINA = 10;
 
@@ -472,7 +473,7 @@ export const SeleccionarEmpresa = () => {
               }
             />
           ) : vista === "empresas" ? (
-            <div className={`${styles.lista} ${styles.areaLista}`}>
+            <ListaFilas variante="tarjetas" className={styles.areaLista} etiqueta="Empresas">
               {visibles.map((e) => {
                 const resumen = resumenPorEmpresa.get(String(e.socioId));
                 return (
@@ -487,7 +488,7 @@ export const SeleccionarEmpresa = () => {
                   />
                 );
               })}
-            </div>
+            </ListaFilas>
           ) : (
             <div className={`${styles.secciones} ${styles.areaLista}`}>
               {enCursoVisibles.length > 0 && (
@@ -495,7 +496,7 @@ export const SeleccionarEmpresa = () => {
                   <h2 className={styles.seccionTitulo}>
                     En evaluación <span className={styles.seccionCuenta}>{totalEnCurso}</span>
                   </h2>
-                  <div className={styles.lista}>{enCursoVisibles.map(renderFilaSolicitud)}</div>
+                  <ListaFilas variante="tarjetas">{enCursoVisibles.map(renderFilaSolicitud)}</ListaFilas>
                 </section>
               )}
               {resueltasVisibles.length > 0 && (
@@ -503,7 +504,7 @@ export const SeleccionarEmpresa = () => {
                   <h2 className={styles.seccionTitulo}>
                     Resueltas <span className={styles.seccionCuenta}>{totalResueltas}</span>
                   </h2>
-                  <div className={styles.lista}>{resueltasVisibles.map(renderFilaSolicitud)}</div>
+                  <ListaFilas variante="tarjetas">{resueltasVisibles.map(renderFilaSolicitud)}</ListaFilas>
                 </section>
               )}
             </div>

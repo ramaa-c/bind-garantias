@@ -1,0 +1,202 @@
+.lista {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fila:not([data-tono]) {
+  --tono: var(--color-texto-suave);
+}
+
+.fila {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--fila-columnas-movil);
+  grid-template-areas: var(--fila-areas-movil);
+  align-items: center;
+  column-gap: 0.8rem;
+  row-gap: 0.45rem;
+  padding: 0.8rem 0.25rem;
+  border-bottom: 1px solid rgba(var(--overlay-rgb), 0.07);
+  transition:
+    background-color var(--dur-rapida) ease,
+    border-color var(--dur-rapida) ease;
+}
+
+.clickeable {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cubre {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+.cubre:focus-visible {
+  outline: none;
+}
+
+.fila:has(.cubre:focus-visible) {
+  outline: 2px solid var(--color-acento);
+  outline-offset: -2px;
+  border-radius: var(--radio-md);
+}
+
+.clickeable:active {
+  background-color: rgba(var(--overlay-rgb), 0.04);
+}
+
+@media (hover: hover) {
+  .clickeable:hover {
+    background-color: rgba(var(--overlay-rgb), 0.03);
+  }
+
+  .clickeable:hover .chevron {
+    color: var(--color-texto);
+    transform: translateX(2px);
+  }
+}
+
+.inicio {
+  grid-area: inicio;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cuerpo {
+  grid-area: cuerpo;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.linea {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.5rem;
+  min-width: 0;
+}
+
+.titulo {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--texto-md);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-texto);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.etiquetas {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.meta {
+  font-size: var(--texto-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-texto-suave);
+}
+
+.lado {
+  grid-area: lado;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.acciones {
+  grid-area: acciones;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.chevron {
+  grid-area: chevron;
+  font-size: 1.05rem;
+  color: var(--color-texto-suave);
+  transition:
+    transform var(--dur-rapida) ease,
+    color var(--dur-rapida) ease;
+}
+
+.soloEscritorio {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .fila {
+    grid-template-columns: var(--fila-columnas);
+    grid-template-areas: var(--fila-areas);
+    column-gap: 1rem;
+  }
+
+  .soloEscritorio {
+    display: block;
+  }
+
+  .lista[data-variante="agrupada"] {
+    overflow: hidden;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-tarjeta);
+  }
+
+  .lista[data-variante="agrupada"] > .fila {
+    padding: 0.8rem 1rem;
+  }
+
+  .lista[data-variante="agrupada"] > .fila:last-child {
+    border-bottom: 0;
+  }
+
+  .lista[data-variante="tarjetas"] {
+    gap: 0.55rem;
+  }
+
+  .lista[data-variante="tarjetas"] > .fila {
+    padding: 0.7rem 1rem 0.7rem 1.1rem;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-tarjeta);
+  }
+
+  .lista[data-variante="tarjetas"] > .fila[data-tono] {
+    box-shadow: inset var(--barra-acento) 0 0 var(--tono);
+  }
+}
+
+@media (min-width: 48rem) and (hover: hover) {
+  .lista[data-variante="tarjetas"] > .clickeable:hover {
+    border-color: var(--color-borde-fuerte);
+    background-color: color-mix(in srgb, var(--color-superficie) 94%, var(--color-texto));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clickeable:hover .chevron {
+    transform: none;
+  }
+}

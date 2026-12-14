@@ -29,6 +29,7 @@ import { InvitarUsuarioModal } from "../../../components/features/shared/Invitar
 import styles from "./UsuariosEmpresa.module.css";
 import { Badge } from "../../../components/ui/Badge/Badge";
 import { Aviso } from "../../../components/ui/Aviso/Aviso";
+import { ListaFilas, FilaLista } from "../../../components/ui/ListaFilas/ListaFilas";
 
 
 const formatearFecha = (iso) => {
@@ -176,28 +177,26 @@ export default function UsuariosEmpresa() {
   const vendors = vinculados.filter((u) => u.rol === ROL_VENDOR).length;
 
   const renderInvitacion = (usuario) => (
-    <li key={usuario.id} className={`${styles.fila} ${styles.filaInvitacion}`}>
-      <span className={styles.avatar} aria-hidden="true">
-        <FiMail />
-      </span>
-
-      <span className={styles.info}>
-        <span className={styles.linea}>
-          <span className={styles.email} title={usuario.email}>
-            {usuario.nombre || usuario.email}
-          </span>
-          <span className={styles.etiquetas}>
-            <Badge tono="advertencia" icono={<FiClock />}>
-              Pendiente
-            </Badge>
-          </span>
+    <FilaLista
+      key={usuario.id}
+      className={styles.filaInvitacion}
+      inicio={
+        <span className={styles.avatar} aria-hidden="true">
+          <FiMail />
         </span>
-        <span className={styles.meta}>
-          {usuario.nombre ? `${usuario.email} · ` : ""}Todavía no se registró
+      }
+      titulo={
+        <span className={styles.email} title={usuario.email}>
+          {usuario.nombre || usuario.email}
         </span>
-      </span>
-
-      <span className={styles.acciones}>
+      }
+      etiquetas={
+        <Badge tono="advertencia" icono={<FiClock />}>
+          Pendiente
+        </Badge>
+      }
+      meta={`${usuario.nombre ? `${usuario.email} · ` : ""}Todavía no se registró`}
+      acciones={
         <button
           type="button"
           className={styles.botonReenviar}
@@ -210,105 +209,107 @@ export default function UsuariosEmpresa() {
             {reenviando === usuario.id ? "Reenviando…" : "Reenviar invitación"}
           </span>
         </button>
-      </span>
-    </li>
+      }
+    />
   );
 
   const renderVinculado = (usuario) => {
     const esUltimoAdmin = usuario.rol === ROL_ADMIN && cantidadAdmins <= 1;
     const textoQuitar = usuario.esVos ? "Dejar la empresa" : "Quitar acceso";
     return (
-      <li key={usuario.id} className={styles.fila}>
-        <span className={styles.avatar} aria-hidden="true">
-          {inicialesDeEmail(usuario.email)}
-        </span>
-
-        <span className={styles.info}>
-          <span className={styles.linea}>
-            <span className={styles.email} title={usuario.email}>
-              {usuario.email}
-            </span>
-            <span className={styles.etiquetas}>
-              {usuario.esVos && <Badge>Vos</Badge>}
-              <Badge tono={TONO_ROL[usuario.rol]}>
-                {usuario.rol === ROL_ADMIN && <FiShield aria-hidden="true" />}
-                {usuario.rol === ROL_VENDOR && <FiBriefcase aria-hidden="true" />}
-                {ETIQUETA_ROL[usuario.rol]}
-              </Badge>
-            </span>
+      <FilaLista
+        key={usuario.id}
+        inicio={
+          <span className={styles.avatar} aria-hidden="true">
+            {inicialesDeEmail(usuario.email)}
           </span>
-          <span className={styles.meta}>
-            {usuario.desde ? `Con acceso desde el ${formatearFecha(usuario.desde)}` : "Con acceso"}
+        }
+        titulo={
+          <span className={styles.email} title={usuario.email}>
+            {usuario.email}
           </span>
-        </span>
-
-        {soyAdmin && usuario.rol !== ROL_VENDOR && (
-          <span className={styles.acciones}>
-            {esUltimoAdmin && <span className={styles.unicoAdmin}>Único administrador</span>}
-            <span className={styles.accionesEscritorio}>
-              <SelectSimple
-                label="Rol"
-                options={OPCIONES_ROL}
-                value={usuario.rol}
-                onChange={(valor) => valor && valor !== usuario.rol && alternarRol(usuario)}
-                disabled={esUltimoAdmin || cambiandoRol === usuario.id}
-                compact
-                hideErrorSpace
-                className={styles.selectRol}
-              />
-              {!esUltimoAdmin && (
-                <button type="button" className={styles.botonQuitar} onClick={() => setAQuitar(usuario)}>
-                  <FiUserX aria-hidden="true" />
-                  {textoQuitar}
-                </button>
-              )}
-            </span>
-            {!esUltimoAdmin && (
-              <span className={styles.accionesMovil}>
-                <button
-                  type="button"
-                  className={styles.botonMenu}
-                  onClick={() => setMenuAbierto(menuAbierto === usuario.id ? null : usuario.id)}
-                  aria-haspopup="menu"
-                  aria-expanded={menuAbierto === usuario.id}
-                  aria-label={`Acciones para ${usuario.email}`}
-                >
-                  <FiMoreVertical aria-hidden="true" />
-                </button>
-                {menuAbierto === usuario.id && (
-                  <span className={styles.menu} role="menu">
-                    <button
-                      type="button"
-                      role="menuitem"
-                      className={styles.menuItem}
-                      disabled={cambiandoRol === usuario.id}
-                      onClick={() => {
-                        setMenuAbierto(null);
-                        alternarRol(usuario);
-                      }}
-                    >
-                      <FiShield aria-hidden="true" />
-                      {usuario.rol === ROL_ADMIN ? "Quitar administrador" : "Hacer administrador"}
-                    </button>
-                    <button
-                      type="button"
-                      role="menuitem"
-                      className={`${styles.menuItem} ${styles.menuItemPeligro}`}
-                      onClick={() => {
-                        setMenuAbierto(null);
-                        setAQuitar(usuario);
-                      }}
-                    >
-                      <FiUserX aria-hidden="true" />
-                      {textoQuitar}
-                    </button>
-                  </span>
+        }
+        etiquetas={
+          <>
+            {usuario.esVos && <Badge>Vos</Badge>}
+            <Badge tono={TONO_ROL[usuario.rol]}>
+              {usuario.rol === ROL_ADMIN && <FiShield aria-hidden="true" />}
+              {usuario.rol === ROL_VENDOR && <FiBriefcase aria-hidden="true" />}
+              {ETIQUETA_ROL[usuario.rol]}
+            </Badge>
+          </>
+        }
+        meta={usuario.desde ? `Con acceso desde el ${formatearFecha(usuario.desde)}` : "Con acceso"}
+        acciones={
+          soyAdmin &&
+          usuario.rol !== ROL_VENDOR && (
+            <>
+              {esUltimoAdmin && <span className={styles.unicoAdmin}>Único administrador</span>}
+              <span className={styles.accionesEscritorio}>
+                <SelectSimple
+                  label="Rol"
+                  options={OPCIONES_ROL}
+                  value={usuario.rol}
+                  onChange={(valor) => valor && valor !== usuario.rol && alternarRol(usuario)}
+                  disabled={esUltimoAdmin || cambiandoRol === usuario.id}
+                  compact
+                  hideErrorSpace
+                  className={styles.selectRol}
+                />
+                {!esUltimoAdmin && (
+                  <button type="button" className={styles.botonQuitar} onClick={() => setAQuitar(usuario)}>
+                    <FiUserX aria-hidden="true" />
+                    {textoQuitar}
+                  </button>
                 )}
               </span>
-            )}
-          </span>
-        )}
-      </li>
+              {!esUltimoAdmin && (
+                <span className={styles.accionesMovil}>
+                  <button
+                    type="button"
+                    className={styles.botonMenu}
+                    onClick={() => setMenuAbierto(menuAbierto === usuario.id ? null : usuario.id)}
+                    aria-haspopup="menu"
+                    aria-expanded={menuAbierto === usuario.id}
+                    aria-label={`Acciones para ${usuario.email}`}
+                  >
+                    <FiMoreVertical aria-hidden="true" />
+                  </button>
+                  {menuAbierto === usuario.id && (
+                    <span className={styles.menu} role="menu">
+                      <button
+                        type="button"
+                        role="menuitem"
+                        className={styles.menuItem}
+                        disabled={cambiandoRol === usuario.id}
+                        onClick={() => {
+                          setMenuAbierto(null);
+                          alternarRol(usuario);
+                        }}
+                      >
+                        <FiShield aria-hidden="true" />
+                        {usuario.rol === ROL_ADMIN ? "Quitar administrador" : "Hacer administrador"}
+                      </button>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        className={`${styles.menuItem} ${styles.menuItemPeligro}`}
+                        onClick={() => {
+                          setMenuAbierto(null);
+                          setAQuitar(usuario);
+                        }}
+                      >
+                        <FiUserX aria-hidden="true" />
+                        {textoQuitar}
+                      </button>
+                    </span>
+                  )}
+                </span>
+              )}
+            </>
+          )
+        }
+      />
     );
   };
 
@@ -379,7 +380,7 @@ export default function UsuariosEmpresa() {
             </span>
           )}
         </div>
-        <ul className={styles.lista}>
+        <ListaFilas variante="agrupada" etiqueta="Usuarios con acceso">
           {cargando
             ? Array.from({ length: 3 }).map((_, i) => (
                 <li key={i} className={styles.filaEsqueleto}>
@@ -387,7 +388,7 @@ export default function UsuariosEmpresa() {
                 </li>
               ))
             : vinculados.map(renderVinculado)}
-        </ul>
+        </ListaFilas>
       </section>
 
       {puedeInvitar && !cargando && invitaciones.length > 0 && (
@@ -397,7 +398,7 @@ export default function UsuariosEmpresa() {
               Invitaciones pendientes <span className={styles.cuenta}>{invitaciones.length}</span>
             </h2>
           </div>
-          <ul className={styles.lista}>{invitaciones.map(renderInvitacion)}</ul>
+          <ListaFilas variante="agrupada" etiqueta="Invitaciones pendientes">{invitaciones.map(renderInvitacion)}</ListaFilas>
         </section>
       )}
 

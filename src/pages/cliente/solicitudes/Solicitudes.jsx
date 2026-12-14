@@ -50,6 +50,7 @@ import {
 import styles from "./Solicitudes.module.css";
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
+import { ListaFilas } from "../../../components/ui/ListaFilas/ListaFilas";
 
 
 
@@ -752,13 +753,15 @@ export default function Solicitudes() {
                   gruposHistorial.map((grupo) => (
                     <div key={grupo.clave} className={styles.grupoMes}>
                       <h3 className={styles.mesTitulo}>{grupo.titulo}</h3>
-                      {grupo.items.map((item) => (
-                        <FilaSolicitudHistorial
-                          key={item.id}
-                          solicitud={item}
-                          onVerDetalle={setSolicitudSeleccionada}
-                        />
-                      ))}
+                      <ListaFilas etiqueta={`Solicitudes de ${grupo.titulo}`}>
+                        {grupo.items.map((item) => (
+                          <FilaSolicitudHistorial
+                            key={item.id}
+                            solicitud={item}
+                            onVerDetalle={setSolicitudSeleccionada}
+                          />
+                        ))}
+                      </ListaFilas>
                     </div>
                   ))
                 )}
