@@ -50,6 +50,7 @@ const textoFaltantes = (faltantes) => {
  *   muestra: la documentación sigue a mano desde "Editar".
  */
 export function TerceroCard({
+  id,
   nombre,
   detalle,
   faltantes = [],
@@ -139,7 +140,7 @@ export function TerceroCard({
   );
 
   return (
-    <div className={`${s.card} ${estado}`}>
+    <div id={id} className={`${s.card} ${estado}`}>
       <div className={s.header}>
         {expandible ? (
           <button

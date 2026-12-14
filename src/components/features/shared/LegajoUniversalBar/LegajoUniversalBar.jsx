@@ -60,7 +60,7 @@ export function LegajoUniversalBar({
     faltanDocumentos,
     faltanLegajo,
     documentosFaltantes,
-    seccionesFaltantes,
+    rutaLegajoPendiente,
     socioLegajoData,
     tipoPersonaId,
     cadenaId,
@@ -72,7 +72,7 @@ export function LegajoUniversalBar({
     cadenaId: cadenaIdOverride,
   });
 
-  const rutaLegajo = seccionesFaltantes?.[0] ? `/legajo?seccion=${seccionesFaltantes[0]}` : "/legajo";
+  const rutaLegajo = rutaLegajoPendiente || "/legajo";
   const rutaDocumentacion = documentosFaltantes?.[0]
     ? `/documentacion?documento=${documentosFaltantes[0]}`
     : "/documentacion";

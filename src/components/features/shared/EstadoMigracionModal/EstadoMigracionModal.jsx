@@ -129,6 +129,7 @@ export function EstadoMigracionModal({ isOpen, onClose }) {
     representanteLegalCompletos,
     apoderadosCompletos,
     agentesBolsaCompletos,
+    rutaLegajoPendiente,
     isLoading: cargandoValidacion,
   } = useValidacionLegajo();
   const { hayLineaActiva, legajoDesbloqueado, documentacionDesbloqueada } =
@@ -213,11 +214,7 @@ export function EstadoMigracionModal({ isOpen, onClose }) {
   };
 
   const mostrarCtas = !cargando && !legajoCompleto && (faltanDocumentos || faltanLegajo);
-  const primeraSeccionPendiente = legajoChecklist.find((i) => !i.done);
-  const irALegajo =
-    faltanLegajo && legajoDesbloqueado
-      ? () => irA(`/legajo?seccion=${primeraSeccionPendiente.key}`)
-      : null;
+  const irALegajo = faltanLegajo && legajoDesbloqueado ? () => irA(rutaLegajoPendiente) : null;
   const primerDocumentoPendiente = documentosChecklist.find((i) => !i.done);
   const irADocumentacion =
     faltanDocumentos && documentacionDesbloqueada

@@ -13,6 +13,7 @@ import { useEstadoCdaTerceros } from "../../../../../../hooks/useTerceros";
 import { usePortalTarget } from "../../../../../../hooks/usePortalTarget";
 import { AvisoRevisionTercero } from "../EstadoRevisionChip/EstadoRevisionChip";
 import { useLegajoAdmin } from "../../../../../../context/legajoAdminContext";
+import { useTerceroDeUrl, anclaTercero } from "../TerceroCard/useTerceroDeUrl";
 
 // Contacto + domicilio + CUIT (sin DNI: ver el comentario de la sección).
 const calcularFaltantes = (t) => {
@@ -47,6 +48,7 @@ export function RepresentantesSection({
   const [modalOpen, setModalOpen] = useState(false);
   const [editRepresentante, setEditRepresentante] = useState(null);
   const [expandedRep, setExpandedRep] = useState(null);
+  useTerceroDeUrl(representantes, setExpandedRep);
   const portalTarget = usePortalTarget("socios-header-action-portal");
   const isAdmin = useLegajoAdmin();
 
@@ -107,6 +109,7 @@ export function RepresentantesSection({
               {entradas.map(({ rep, docs, faltantes, cdaRechazado, cdaPendiente }) => (
                 <TerceroCard
                   key={rep.id}
+                  id={anclaTercero(rep.id)}
                   nombre={rep.nombre}
                   detalle={`CUIT ${rep.cuit}`}
                   faltantes={faltantes}

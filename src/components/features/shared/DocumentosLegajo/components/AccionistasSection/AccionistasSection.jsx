@@ -13,6 +13,7 @@ import { AvisoRevisionTercero } from "../EstadoRevisionChip/EstadoRevisionChip";
 import { useDocumentacionTerceros } from "../DocumentacionTercero/documentacionTercerosContext";
 import { RELACION_ACCIONISTA_ID } from "../../../../../../constants/tiposRelacionSocio";
 import { useLegajoAdmin } from "../../../../../../context/legajoAdminContext";
+import { useTerceroDeUrl, anclaTercero } from "../TerceroCard/useTerceroDeUrl";
 
 // Contacto + domicilio + CUIT. La documentación configurada para el tipo de
 // relación se suma aparte con useDocumentacionTerceros.
@@ -97,6 +98,7 @@ export function AccionistasSection({
   const [modalAccionistaOpen, setModalAccionistaOpen] = useState(false);
   const [editAccionista, setEditAccionista] = useState(null);
   const [expandedSocio, setExpandedSocio] = useState(null);
+  useTerceroDeUrl(accionistas, setExpandedSocio);
   // "Editar" abre la pestaña Datos; "Documentación", la pestaña Documentación.
   const [pestanaInicial, setPestanaInicial] = useState("datos");
   const portalTarget = usePortalTarget("socios-header-action-portal");
@@ -163,6 +165,7 @@ export function AccionistasSection({
               {entradas.map(({ socio, docs, faltantes, cdaRechazado, cdaPendiente, color }) => (
                 <TerceroCard
                   key={socio.id}
+                  id={anclaTercero(socio.id)}
                   nombre={socio.nombre}
                   detalle={`CUIT ${socio.cuit}`}
                   faltantes={faltantes}
