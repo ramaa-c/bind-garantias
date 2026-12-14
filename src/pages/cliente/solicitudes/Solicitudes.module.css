@@ -388,10 +388,7 @@
     box-shadow: 0 4px 12px rgba(244, 245, 0, 0.15);
   }
 
-  .emptyState {
-    padding: 4rem;
-  }
-
+  
   .filterBar {
     flex-direction: row;
     flex-wrap: wrap;

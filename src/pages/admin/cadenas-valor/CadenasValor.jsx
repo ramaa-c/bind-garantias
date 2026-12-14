@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { FiPlus, FiEdit2, FiList, FiUsers, FiShield } from "react-icons/fi";
+import { FiPlus, FiEdit2, FiList, FiUsers, FiShield, FiInbox } from "react-icons/fi";
 import styles from "./CadenasValor.module.css";
 import l from "../../../components/features/admin/ListadoAdmin/ListadoAdmin.module.css";
 import { useObtenerTodasWebConEstado, useActualizarCadenaValor } from "../../../hooks/useCadenaValor";
@@ -21,6 +21,7 @@ import { mensajeNegocio } from "../../../utils/mensajesError";
 import { obtenerInicialesEmpresa, obtenerVarianteAvatarEmpresa } from "../../../utils/empresaAvatar";
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
+import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
 
 // Mismo criterio que Empresas.jsx/CdasGlobales.jsx: con el alto de fila
 // blindado a una sola línea (table-layout:fixed + truncado, ver
@@ -436,11 +437,10 @@ export default function CadenasValor() {
           })}
 
         {!isLoadingActive && filteredCadenas.length === 0 && (
-          <p className={styles.vacio}>
-            {hayFiltrosActivos
-              ? "Ninguna cadena coincide con los filtros."
-              : "No hay cadenas de valor activas en la web."}
-          </p>
+          <EstadoVacio
+            icon={FiInbox}
+            message={hayFiltrosActivos ? "Ninguna cadena coincide con los filtros." : "No hay cadenas de valor activas en la web."}
+          />
         )}
       </div>
 

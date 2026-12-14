@@ -15,6 +15,7 @@ import styles from "./Empresas.module.css";
 import l from "../../../components/features/admin/ListadoAdmin/ListadoAdmin.module.css";
 import { Badge } from "../../../components/ui/Badge/Badge";
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
+import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
 
 // Filas más altas que antes (avatar + contacto en dos líneas): con 10
 // se generaba scroll de página en full HD, por eso se bajó a 8.
@@ -308,10 +309,11 @@ export default function Empresas() {
               ) : empresasPagina.length === 0 ? (
                 <tr>
                   <td colSpan={6} style={{ padding: 0, height: "auto" }}>
-                    <div className={l.vacio}>
-                      <FiInbox aria-hidden="true" />
-                      <span>No se encontraron empresas que coincidan con los criterios de búsqueda.</span>
-                    </div>
+                    <EstadoVacio
+                      borde={false}
+                      icon={FiInbox}
+                      message="No se encontraron empresas que coincidan con los criterios de búsqueda."
+                    />
                   </td>
                 </tr>
               ) : (

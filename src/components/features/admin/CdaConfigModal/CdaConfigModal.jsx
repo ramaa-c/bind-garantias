@@ -9,6 +9,7 @@ import { useObtenerGrupoCdaConCdas, esCdaVigenteEnGrupo } from "../../../../hook
 import { getCdaId, getCdaProp } from "../../../../utils/cdaUtils";
 import styles from "./CdaConfigModal.module.css";
 import { Pestanas } from "../../../ui/Pestanas/Pestanas";
+import { EstadoVacio } from "../../../ui/EstadoVacio/EstadoVacio";
 
 const PANTALLAS = [
   { value: PANTALLAS_CDA[0].value, label: "Validación de CUIT", vacio: "la validación de CUIT" },
@@ -110,15 +111,17 @@ export const CdaConfigModal = ({ isOpen, onClose, activeItem }) => {
           <Skeleton height="8rem" radius="0.75rem" />
         </div>
       ) : consulta.isError ? (
-        <div className={styles.vacio}>No se pudieron cargar los CDAs de esta pantalla. Probá de nuevo más tarde.</div>
+        <EstadoVacio
+          tamano="sm"
+          tono="error"
+          message="No se pudieron cargar los CDAs de esta pantalla. Probá de nuevo más tarde."
+        />
       ) : activos.length === 0 ? (
-        <div className={styles.vacio}>
-          <FiShield aria-hidden="true" className={styles.vacioIcono} />
-          <span>Esta cadena no tiene CDAs en {pantallaActual.vacio}.</span>
+        <EstadoVacio tamano="sm" icon={FiShield} message={`Esta cadena no tiene CDAs en ${pantallaActual.vacio}.`}>
           <button type="button" className={styles.enlace} onClick={irAEditar}>
             Configurar en CDAs por cadena <FiArrowRight aria-hidden="true" />
           </button>
-        </div>
+        </EstadoVacio>
       ) : (
         <div className={styles.contenido}>
           <div className={styles.combinacion}>

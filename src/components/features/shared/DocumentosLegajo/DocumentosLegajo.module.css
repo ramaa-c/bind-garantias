@@ -9,55 +9,6 @@
   overflow: hidden;
 }
 
-/* Cadena sin ningún documento obligatorio ni opcional habilitado (los 14
-   tipos de ESTRUCTURA_LEGAJO en Requerimiento=0). Mismo lenguaje visual que
-   el resto de la pantalla (tarjeta con borde sutil), pero en tono positivo
-   (verde) en vez de neutro: no es un error, es "no hay nada que hacer acá". */
-.emptyState {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 0.6rem;
-  padding: 3.5rem 1.5rem;
-  min-height: 260px;
-  background: rgba(var(--overlay-rgb), 0.015);
-  border: 1px solid rgba(var(--overlay-rgb), 0.06);
-  border-radius: 1rem;
-}
-
-.emptyStateIconWrap {
-  width: 3rem;
-  height: 3rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: rgba(61, 220, 132, 0.1);
-  margin-bottom: 0.15rem;
-}
-
-.emptyStateIcon {
-  font-size: 1.4rem;
-  color: var(--success-green, #3ddc84);
-}
-
-.emptyStateTitle {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--white);
-  margin: 0;
-}
-
-.emptyStateText {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  margin: 0;
-  max-width: 26rem;
-  line-height: 1.5;
-}
-
 /* SIDEBAR BG */
 .sidebarBg {
   display: none;
@@ -141,7 +92,6 @@
   margin-top: 0.5rem;
   padding-top: 0.875rem;
 }
-
 
 /* ── VIEWER ──────────────────────────────────────────────────────────────────── */
 
@@ -415,39 +365,6 @@
     flex-direction: column;
     align-items: stretch;
   }
-}
-/* ── EMPTY SLOT (socios) ─────────────────────────────────────────────────────── */
-
-.emptySlot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.625rem;
-  border: 1.5px dashed rgba(var(--overlay-rgb), 0.06);
-  border-radius: 0.75rem;
-  padding: 3rem 1.5rem;
-  text-align: center;
-  min-height: 12rem;
-  flex: 1;
-}
-
-.emptyIcon {
-  color: var(--border-hover);
-}
-
-.emptyTitle {
-  margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.emptyText {
-  font-size: 0.8125rem;
-  color: var(--border-hover);
-  max-width: 20rem;
-  line-height: 1.5;
 }
 
 /* ── DROPZONE ────────────────────────────────────────────────────────────────── */
@@ -1476,15 +1393,6 @@
   align-items: flex-start;
   justify-content: center;
   width: 100%;
-}
-
-.errorText {
-  color: var(--danger-bright);
-  font-size: 0.72rem;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
 }
 
 /* Desktop: summary card en split horizontal */

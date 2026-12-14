@@ -58,6 +58,7 @@ import { mensajeNegocio } from "../../../../utils/mensajesError";
 import { soloArchivosEmpresa } from "../../../../utils/documentacionTerceros";
 import { Badge } from "../../../ui/Badge/Badge";
 import { PuntoEstado } from "../../../ui/PuntoEstado/PuntoEstado";
+import { EstadoVacio } from "../../../ui/EstadoVacio/EstadoVacio";
 
 // Ícono de los botones de descarga en ZIP según en qué fase esté
 // (ver useDescargaConFeedback). A diferencia de la descarga de un archivo
@@ -1092,15 +1093,12 @@ export function DocumentosLegajo({
       <>
         {fechaBalanceModal}
         {confirmarEliminarArchivoModal}
-        <div className={styles.emptyState}>
-          <div className={styles.emptyStateIconWrap}>
-            <FiCheckCircle className={styles.emptyStateIcon} />
-          </div>
-          <h3 className={styles.emptyStateTitle}>Sin documentación requerida</h3>
-          <p className={styles.emptyStateText}>
-            Por el momento no necesitás subir ningún documento para esta cadena.
-          </p>
-        </div>
+        <EstadoVacio
+          icon={FiCheckCircle}
+          tono="exito"
+          title="Sin documentación requerida"
+          message="Por el momento no necesitás subir ningún documento para esta cadena."
+        />
       </>
     );
   }

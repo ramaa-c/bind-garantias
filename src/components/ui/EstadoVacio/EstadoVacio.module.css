@@ -1,0 +1,88 @@
+.vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  text-align: center;
+  color: var(--color-texto-suave);
+}
+
+.conBorde {
+  border: 1px dashed rgba(var(--overlay-rgb), 0.12);
+  border-radius: var(--radio-lg);
+}
+
+.md {
+  padding: 2.5rem 1.5rem;
+}
+
+.sm {
+  padding: 1.25rem 1rem;
+}
+
+.icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.35rem;
+  color: var(--tono, var(--color-texto-suave));
+  background: rgba(var(--overlay-rgb), 0.05);
+  border-radius: 50%;
+}
+
+[data-tono] > .icono {
+  background: color-mix(in srgb, var(--tono) 12%, transparent);
+}
+
+.md .icono {
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.375rem;
+}
+
+.sm .icono {
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: 1.05rem;
+}
+
+.titulo {
+  margin: 0;
+  font-weight: var(--peso-semi);
+  color: var(--color-texto);
+}
+
+.md .titulo {
+  font-size: var(--texto-base);
+}
+
+.sm .titulo {
+  font-size: var(--texto-md);
+}
+
+[data-tono="error"] > .titulo,
+[data-tono="error"] > .icono + .mensaje,
+[data-tono="error"] > .mensaje:first-child {
+  color: var(--color-error);
+}
+
+.mensaje {
+  max-width: 32rem;
+  margin: 0;
+  font-size: var(--texto-sm);
+  line-height: 1.5;
+}
+
+.accion,
+.extra {
+  margin-top: 0.6rem;
+}
+
+.extra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}

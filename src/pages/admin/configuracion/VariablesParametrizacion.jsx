@@ -6,6 +6,7 @@ import { useVariablesParametrizacion } from "../../../hooks/useVariablesParametr
 import styles from "./VariablesParametrizacion.module.css";
 import l from "../../../components/features/admin/ListadoAdmin/ListadoAdmin.module.css";
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
+import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
 
 const RowSkeleton = () => (
   <tr>
@@ -99,10 +100,7 @@ export default function VariablesParametrizacion() {
               ) : listaFiltrada.length === 0 ? (
                 <tr>
                   <td colSpan={3} style={{ padding: 0, height: "auto" }}>
-                    <div className={l.vacio}>
-                      <FiInbox aria-hidden="true" />
-                      <span>Todavía no hay variables cargadas.</span>
-                    </div>
+                    <EstadoVacio borde={false} icon={FiInbox} message="Todavía no hay variables cargadas." />
                   </td>
                 </tr>
               ) : (

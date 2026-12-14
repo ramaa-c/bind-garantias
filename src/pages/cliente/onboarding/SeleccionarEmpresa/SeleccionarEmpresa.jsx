@@ -37,6 +37,7 @@ import { SelectorEmpresaVendor } from "../../../../components/layout/Client/Side
 import styles from "./SeleccionarEmpresa.module.css";
 import { CampoBusqueda } from "../../../../components/ui/CampoBusqueda/CampoBusqueda";
 import { Pestanas } from "../../../../components/ui/Pestanas/Pestanas";
+import { EstadoVacio } from "../../../../components/ui/EstadoVacio/EstadoVacio";
 
 const POR_PAGINA = 10;
 
@@ -388,20 +389,15 @@ export const SeleccionarEmpresa = () => {
       </header>
 
       {sinEmpresas ? (
-        <div className={styles.vacio}>
-          <span className={styles.vacioIcono} aria-hidden="true">
-            <FiArchive />
-          </span>
-          <h3 className={styles.vacioTitulo}>Aún no tenés empresas vinculadas</h3>
-          <p className={styles.vacioTexto}>Para comenzar a operar, vinculá tu primera empresa.</p>
-          <button
-            type="button"
-            className={styles.btnPrimario}
-            onClick={() => navigate(`${basePath}/alta-datos-empresa`)}
-          >
+        <EstadoVacio
+          icon={FiArchive}
+          title="Aún no tenés empresas vinculadas"
+          message="Para comenzar a operar, vinculá tu primera empresa."
+        >
+          <button type="button" className={styles.btnPrimario} onClick={() => navigate(`${basePath}/alta-datos-empresa`)}>
             <FiPlus aria-hidden="true" /> Vincular empresa
           </button>
-        </div>
+        </EstadoVacio>
       ) : (
         <>
           <div className={styles.filtros}>
@@ -463,17 +459,18 @@ export const SeleccionarEmpresa = () => {
           {cargandoLista ? (
             <FilasCargando />
           ) : lista.length === 0 ? (
-            <div className={`${styles.vacio} ${styles.areaLista}`}>
-              <p className={styles.vacioTexto}>
-                {vista === "empresas"
+            <EstadoVacio
+              className={styles.areaLista}
+              message={
+                vista === "empresas"
                   ? texto || empresaFiltro !== "todas"
                     ? "No hay empresas con esos filtros."
                     : "No hay empresas para mostrar."
                   : solicitudes.length > 0
                     ? "No encontramos solicitudes con esos filtros."
-                    : "Tus empresas todavía no tienen solicitudes."}
-              </p>
-            </div>
+                    : "Tus empresas todavía no tienen solicitudes."
+              }
+            />
           ) : vista === "empresas" ? (
             <div className={`${styles.lista} ${styles.areaLista}`}>
               {visibles.map((e) => {

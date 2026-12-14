@@ -15,6 +15,7 @@ import { ConfirmacionModal } from "../../shared/ConfirmacionModal/ConfirmacionMo
 import styles from "./CertificadoPymeAdmin.module.css";
 import { Badge } from "../../../ui/Badge/Badge";
 import { Tarjeta } from "../../../ui/Tarjeta/Tarjeta";
+import { EstadoVacio } from "../../../ui/EstadoVacio/EstadoVacio";
 
 const TONO_VIGENCIA = { ok: "exito", porVencer: "advertencia", vencido: "error" };
 
@@ -300,16 +301,12 @@ export function CertificadoPymeAdmin({ socioId, cuit }) {
         )}
 
         {!isLoading && !tieneCertificado && (
-          <section className={styles.emptyState}>
-            <span className={styles.emptyIcon}>
-              <FiXCircle size={26} />
-            </span>
-            <h4>Sin Certificado PyME cargado</h4>
-            <p>
-              El socio no va a poder migrar a SGR+ hasta que tenga uno cargado. Reverificá contra CASFOG/LUFE o
-              cargalo a mano con los botones de abajo.
-            </p>
-          </section>
+          <EstadoVacio
+            icon={FiXCircle}
+            tono="error"
+            title="Sin Certificado PyME cargado"
+            message="El socio no va a poder migrar a SGR+ hasta que tenga uno cargado. Reverificá contra CASFOG/LUFE o cargalo a mano con los botones de abajo."
+          />
         )}
       </div>
 

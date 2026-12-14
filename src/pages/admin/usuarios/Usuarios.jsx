@@ -23,6 +23,7 @@ import styles from "./Usuarios.module.css";
 import l from "../../../components/features/admin/ListadoAdmin/ListadoAdmin.module.css";
 import { Badge } from "../../../components/ui/Badge/Badge";
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
+import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
 
 const ELEMENTOS_POR_PAGINA = 8;
 
@@ -272,14 +273,16 @@ export default function Usuarios() {
               ) : isError || usuariosPagina.length === 0 ? (
                 <tr>
                   <td colSpan={5} style={{ padding: 0, height: "auto" }}>
-                    <div className={l.vacio}>
-                      <FiInbox aria-hidden="true" />
-                      <span>
-                        {isError
+                    <EstadoVacio
+                      borde={false}
+                      icon={FiInbox}
+                      tono={isError ? "error" : undefined}
+                      message={
+                        isError
                           ? "No se pudo cargar el listado de usuarios. Intentá más tarde."
-                          : "No se encontraron usuarios que coincidan con los criterios de búsqueda."}
-                      </span>
-                    </div>
+                          : "No se encontraron usuarios que coincidan con los criterios de búsqueda."
+                      }
+                    />
                   </td>
                 </tr>
               ) : (

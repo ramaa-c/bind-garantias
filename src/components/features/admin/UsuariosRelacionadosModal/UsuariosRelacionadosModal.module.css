@@ -114,28 +114,6 @@
   color: #56d364;
 }
 
-.emptyContainer {
-  padding: 1.25rem 1rem;
-  border-radius: 0.875rem;
-  border: 1px dashed #30363d;
-  text-align: center;
-}
-
-.emptyError {
-  border-color: rgba(248, 81, 73, 0.3);
-}
-
-.emptyText,
-.errorText {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-}
-
-.errorText {
-  color: #ff7b72;
-}
-
 @media (max-width: 35.99rem) {
   .formRow {
     flex-direction: column;

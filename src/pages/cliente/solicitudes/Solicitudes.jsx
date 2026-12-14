@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useNavigate, useLocation, useSearchParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { useForm, useWatch } from "react-hook-form";
-import { FiPlus, FiClock, FiX, FiXCircle, FiSliders, FiChevronDown, FiUserCheck } from "react-icons/fi";
+import { FiPlus, FiClock, FiX, FiXCircle, FiSliders, FiChevronDown, FiUserCheck, FiInbox } from "react-icons/fi";
 import { FaFileInvoiceDollar } from "react-icons/fa";
 import { toast } from "sonner";
 import {
@@ -49,6 +49,7 @@ import {
 
 import styles from "./Solicitudes.module.css";
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
+import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
 
 
 
@@ -607,9 +608,10 @@ export default function Solicitudes() {
           {isLoadingData ? (
             Array.from({ length: 3 }).map((_, i) => <TarjetaSolicitudSkeleton key={i} />)
           ) : listaSolicitudes.length === 0 ? (
-            <div className={styles.emptyState}>
-              <p>Todavía no tenés solicitudes. Cargá la primera con "Nueva operación".</p>
-            </div>
+            <EstadoVacio
+              icon={FiInbox}
+              message={'Todavía no tenés solicitudes. Cargá la primera con "Nueva operación".'}
+            />
           ) : (
             <>
               {solicitudesEnCurso.length > 0 && (

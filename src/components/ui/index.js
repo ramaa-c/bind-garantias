@@ -17,7 +17,7 @@ export * from './MontoEnPalabras/MontoEnPalabras';
 export * from './Modal/Modal';
 export * from './Drawer/Drawer';
 
-export * from './SinResultados/SinResultados';
+export * from './EstadoVacio/EstadoVacio';
 export { default as Spinner } from './Spinner/Spinner';
 export { default as LoadingScreen } from './LoadingScreen/LoadingScreen';
 export * from './ProcesamientoModal/ProcesamientoModal';

@@ -4,6 +4,7 @@ import s from "./TerceroCard.module.css";
 import { inicialesDe } from "./terceroCardUtils";
 import { Badge } from "../../../../../ui/Badge/Badge";
 import { Skeleton } from "../../../../../ui/Skeleton/Skeleton";
+import { EstadoVacio } from "../../../../../ui/EstadoVacio/EstadoVacio";
 
 // Cuántos faltantes se nombran en el chip antes de resumir con "+N": con la
 // lista completa (hasta 6 en Accionistas) el chip ocupaba más que el nombre.
@@ -226,13 +227,7 @@ export function TerceroCard({
 // header (portal), acá solo se explica qué falta.
 export function TerceroEmpty({ icon, titulo, hint }) {
   return (
-    <div className={s.empty}>
-      <span className={s.emptyIcon} aria-hidden="true">
-        {icon}
-      </span>
-      <p className={s.emptyTitle}>{titulo}</p>
-      {hint && <span className={s.emptyHint}>{hint}</span>}
-    </div>
+    <EstadoVacio icon={icon} title={titulo} message={hint} />
   );
 }
 

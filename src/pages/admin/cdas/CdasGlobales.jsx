@@ -15,6 +15,7 @@ import l from "../../../components/features/admin/ListadoAdmin/ListadoAdmin.modu
 import { Badge } from "../../../components/ui/Badge/Badge";
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
+import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
 
 // Mismo criterio que Empresas.jsx: con el alto de fila blindado a una sola
 // línea (table-layout:fixed + truncado con elipsis + tope de 2 badges de
@@ -223,14 +224,15 @@ export default function CdasGlobales() {
               ) : cdasFiltrados.length === 0 ? (
                 <tr>
                   <td colSpan={7} style={{ padding: 0, height: "auto" }}>
-                    <div className={l.vacio}>
-                      <FiInbox aria-hidden="true" />
-                      <span>
-                        {todosCdasList.length === 0
+                    <EstadoVacio
+                      icon={FiInbox}
+                      borde={false}
+                      message={
+                        todosCdasList.length === 0
                           ? "No hay criterios de aceptación cargados todavía."
-                          : "Ningún criterio coincide con los filtros."}
-                      </span>
-                    </div>
+                          : "Ningún criterio coincide con los filtros."
+                      }
+                    />
                   </td>
                 </tr>
               ) : (

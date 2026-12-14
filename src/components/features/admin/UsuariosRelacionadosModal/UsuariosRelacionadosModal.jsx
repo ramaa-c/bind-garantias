@@ -11,6 +11,7 @@ import { usuarioService } from "../../../../services/usuarioService";
 import { sociosService } from "../../../../services/sociosService";
 import styles from "./UsuariosRelacionadosModal.module.css";
 import { FiUserPlus, FiUsers } from "react-icons/fi";
+import { EstadoVacio } from "../../../ui/EstadoVacio/EstadoVacio";
 
 const EMPTY_ARRAY = [];
 
@@ -271,13 +272,13 @@ export const UsuariosRelacionadosModal = ({ isOpen, onClose, activeItem }) => {
             ))}
           </div>
         ) : errorRelations ? (
-          <div className={`${styles.emptyContainer} ${styles.emptyError}`}>
-            <p className={styles.errorText}>Error al cargar los usuarios relacionados. Reintente más tarde.</p>
-          </div>
+          <EstadoVacio
+            tamano="sm"
+            tono="error"
+            message="Error al cargar los usuarios relacionados. Reintente más tarde."
+          />
         ) : relationsList.length === 0 ? (
-          <div className={styles.emptyContainer}>
-            <p className={styles.emptyText}>No hay usuarios vinculados a esta cadena de valor.</p>
-          </div>
+          <EstadoVacio tamano="sm" message="No hay usuarios vinculados a esta cadena de valor." />
         ) : (
           <ul className={styles.lista}>
             {relationsList.map((relation) => {

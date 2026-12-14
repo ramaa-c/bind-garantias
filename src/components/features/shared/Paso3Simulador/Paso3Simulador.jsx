@@ -11,6 +11,7 @@ import styles from "./Paso3Simulador.module.css";
 import { useMonedas, useTiposProducto } from "../../../../hooks/useCatalogos";
 import { esMonedaPesos } from "../../../../utils/monedaUtils";
 import { Tarjeta } from "../../../ui/Tarjeta/Tarjeta";
+import { EstadoVacio } from "../../../ui/EstadoVacio/EstadoVacio";
 
 export default function Paso3Simulador({
   onContinuar,
@@ -275,12 +276,12 @@ export default function Paso3Simulador({
             </div>
           </>
         ) : (
-          <div className={styles.panelVacio}>
-            <strong>
-              {tipoProductoValue ? "Ingresá un monto" : "Elegí una línea"}
-            </strong>
-            <span>Vas a ver acá el resumen de lo que vas a solicitar.</span>
-          </div>
+          <EstadoVacio
+            tamano="sm"
+            borde={false}
+            title={tipoProductoValue ? "Ingresá un monto" : "Elegí una línea"}
+            message="Vas a ver acá el resumen de lo que vas a solicitar."
+          />
         )}
 
         <Button

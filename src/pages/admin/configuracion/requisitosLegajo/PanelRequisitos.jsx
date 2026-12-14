@@ -6,6 +6,7 @@ import { NO_SE_PIDE, OBLIGATORIO, OPCIONAL } from "./requisitosLegajoUtils";
 import styles from "./RequisitosLegajo.module.css";
 import { PuntoEstado } from "../../../../components/ui/PuntoEstado/PuntoEstado";
 import { CampoBusqueda } from "../../../../components/ui/CampoBusqueda/CampoBusqueda";
+import { EstadoVacio } from "../../../../components/ui/EstadoVacio/EstadoVacio";
 
 const valorComun = (valores) =>
   valores.length > 0 && valores.every((v) => v === valores[0]) ? valores[0] : null;
@@ -90,10 +91,7 @@ export function ListaRequisitos({ filas, onCambiar, onAplicarTodos, ayudas, disa
   }
   if (vacio) {
     return (
-      <div className={styles.vacio}>
-        {vacio.icono || <FiInbox aria-hidden="true" />}
-        <span>{vacio.texto}</span>
-      </div>
+      <EstadoVacio borde={false} icon={vacio.icono || FiInbox} message={vacio.texto} />
     );
   }
   const valores = filas.map((f) => f.valor);
@@ -162,18 +160,16 @@ export function Catalogo({
     }
     if (error) {
       return (
-        <div className={styles.vacio}>
-          <FiInbox aria-hidden="true" />
-          <span>{error}</span>
-        </div>
+        <EstadoVacio borde={false} tono="error" icon={FiInbox} message={error} />
       );
     }
     if (filtrados.length === 0) {
       return (
-        <div className={styles.vacio}>
-          <FiInbox aria-hidden="true" />
-          <span>{items.length === 0 ? textoVacio : "Nada coincide con la búsqueda."}</span>
-        </div>
+        <EstadoVacio
+          borde={false}
+          icon={FiInbox}
+          message={items.length === 0 ? textoVacio : "Nada coincide con la búsqueda."}
+        />
       );
     }
     return filtrados.map((item) => {

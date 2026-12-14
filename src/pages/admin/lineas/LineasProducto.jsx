@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { FiEdit, FiLink, FiPlus } from "react-icons/fi";
+import { FiEdit, FiLink, FiPlus, FiInbox } from "react-icons/fi";
 import { toast } from "sonner";
 
 import { useTiposProducto, useObligaciones } from "../../../hooks/useCatalogos";
@@ -20,6 +20,7 @@ import { CadenaSelectCard } from "../../../components/features/admin/CadenaSelec
 import { useBloqueoAdminRestringido } from "../../../hooks/useBloqueoAdminRestringido";
 import { PieModal } from "../../../components/features/admin/PieModal/PieModal";
 import styles from "./LineasProductos.module.css";
+import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
 
 // --- CHILD COMPONENT: SKELETON CARD ---
 const LineaSkeletonCard = () => {
@@ -305,10 +306,10 @@ export default function LineasProducto() {
           </div>
         ) : selectedTipoLimiteId &&
           (!productosAsociados || productosAsociados.length === 0) ? (
-          <div className={styles.emptyMsg}>
-            Esta línea global no tiene productos financieros vinculados. Hacé
-            clic en "NUEVO PRODUCTO" para vincular uno.
-          </div>
+          <EstadoVacio
+            icon={FiInbox}
+            message={'Esta línea global no tiene productos financieros vinculados. Hacé clic en "NUEVO PRODUCTO" para vincular uno.'}
+          />
         ) : selectedTipoLimiteId && productosAsociados ? (
           <div className={styles.productoCardGrid}>
             {productosAsociados.map((prod) => (
@@ -321,9 +322,7 @@ export default function LineasProducto() {
             ))}
           </div>
         ) : (
-          <div className={styles.emptyMsg}>
-            Seleccioná una línea en el buscador para ver sus productos.
-          </div>
+          <EstadoVacio icon={FiInbox} message="Seleccioná una línea en el buscador para ver sus productos." />
         )}
       </div>
 

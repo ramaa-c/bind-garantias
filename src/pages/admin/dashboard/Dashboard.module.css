@@ -553,21 +553,7 @@
   }
 }
 
-.listWrapper .emptyState {
-  margin-top: 0;
-}
-
-.emptyState {
-  padding: 3rem 2rem;
-  text-align: center;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px dashed rgba(255, 255, 255, 0.12);
-  border-radius: 0.875rem;
-  color: var(--text-muted);
-  font-size: 0.9rem;
-}
-
-/* ── FILA DE SOLICITUD ───────────────────────────────────────*/
+.listWrapper /* ── FILA DE SOLICITUD ───────────────────────────────────────*/
 .row {
   position: relative;
   background: rgba(255, 255, 255, 0.02);

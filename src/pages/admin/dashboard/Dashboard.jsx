@@ -1,13 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { FiCheck, FiX, FiFileText, FiList, FiGlobe, FiGrid, FiChevronRight, FiChevronDown, FiSliders, FiRefreshCw, FiClock, FiFolder, FiLayers, FiEye } from "react-icons/fi";
+import { FiCheck, FiX, FiFileText, FiList, FiGlobe, FiGrid, FiChevronRight, FiChevronDown, FiSliders, FiRefreshCw, FiClock, FiFolder, FiLayers, FiEye, FiInbox } from "react-icons/fi";
 import { toast } from "sonner";
 import { Button } from "../../../components/ui/Button/Button";
 import { LoadingScreen } from "../../../components/ui/LoadingScreen/LoadingScreen";
 import { obtenerInicialesEmpresa } from "../../../utils/empresaAvatar";
 import { BotonIcono } from "../../../components/ui/BotonIcono/BotonIcono";
 import { Modal } from "../../../components/ui/Modal/Modal";
-import { SinResultados } from "../../../components/ui/SinResultados/SinResultados";
+import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
 import { SelectSimple, SelectFechaSimple } from "../../../components/ui";
 import { Skeleton } from "../../../components/ui";
 import { Paginacion } from "../../../components/ui/Paginacion/Paginacion";
@@ -1012,8 +1012,8 @@ export default function Dashboard() {
             {loading ? (
               Array.from({ length: filasPorPagina }).map((_, i) => <SolicitudRowSkeleton key={i} />)
             ) : filtradas.length === 0 ? (
-              <SinResultados
-                className={styles.emptyState}
+              <EstadoVacio
+                icon={FiInbox}
                 message="No se encontraron solicitudes que coincidan con los criterios de búsqueda."
               />
             ) : (

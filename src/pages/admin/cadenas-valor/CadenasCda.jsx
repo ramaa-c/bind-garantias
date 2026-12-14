@@ -14,6 +14,7 @@ import { useBloqueoAdminRestringido } from "../../../hooks/useBloqueoAdminRestri
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
 import { Tarjeta } from "../../../components/ui/Tarjeta/Tarjeta";
+import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
 
 const PANTALLAS = [
   { value: PANTALLAS_CDA[0].value, label: "Validación de CUIT", icono: <FiFileText aria-hidden="true" /> },
@@ -178,9 +179,11 @@ export default function CadenasCda() {
               })}
 
             {!isLoadingActive && filtradas.length === 0 && (
-              <p className={styles.vacioLista}>
-                {activeList.length === 0 ? "No hay cadenas activas." : "Ninguna cadena coincide con la búsqueda."}
-              </p>
+              <EstadoVacio
+                tamano="sm"
+                borde={false}
+                message={activeList.length === 0 ? "No hay cadenas activas." : "Ninguna cadena coincide con la búsqueda."}
+              />
             )}
           </div>
         </aside>
@@ -221,10 +224,7 @@ export default function CadenasCda() {
                 </Tarjeta>
               </div>
             ) : (
-              <div className={styles.vacio}>
-                <FiInbox aria-hidden="true" />
-                Activá una cadena de valor para configurar sus CDAs.
-              </div>
+              <EstadoVacio icon={FiInbox} message="Activá una cadena de valor para configurar sus CDAs." />
             )
           ) : (
             <>

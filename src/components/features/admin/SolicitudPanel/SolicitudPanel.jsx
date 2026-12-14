@@ -43,6 +43,7 @@ import { Badge } from "../../../ui/Badge/Badge";
 import { Drawer } from "../../../ui/Drawer/Drawer";
 import { Pestanas } from "../../../ui/Pestanas/Pestanas";
 import styles from "./SolicitudPanel.module.css";
+import { EstadoVacio } from "../../../ui/EstadoVacio/EstadoVacio";
 
 const PESTANAS = [
   { key: "resumen", label: "Resumen" },
@@ -366,10 +367,11 @@ export const SolicitudPanel = ({
             ))}
           </div>
         ) : filasCriterios.length === 0 ? (
-          <div className={styles.vacio}>
-            <FiInbox aria-hidden="true" />
-            <p>No hay evaluaciones de criterios registradas para esta línea.</p>
-          </div>
+          <EstadoVacio
+            tamano="sm"
+            icon={FiInbox}
+            message="No hay evaluaciones de criterios registradas para esta línea."
+          />
         ) : (
           <ul className={styles.criterios}>
             {filasCriterios.map((fila, i) => {

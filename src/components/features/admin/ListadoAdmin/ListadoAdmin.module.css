@@ -207,17 +207,3 @@
   cursor: not-allowed;
 }
 
-.vacio {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 3rem 1rem;
-  color: #8b949e;
-  font-size: 0.88rem;
-  text-align: center;
-}
-
-.vacio svg {
-  font-size: 1.6rem;
-}

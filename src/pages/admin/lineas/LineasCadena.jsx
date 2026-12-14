@@ -10,6 +10,7 @@ import {
   FiCalendar,
   FiLink,
   FiPackage,
+  FiInbox,
 } from "react-icons/fi";
 import { toast } from "sonner";
 
@@ -38,6 +39,7 @@ import {
 import { CadenaSelectCard } from "../../../components/features/admin/CadenaSelectCard/CadenaSelectCard";
 import styles from "./LineasProductos.module.css";
 import { Tarjeta } from "../../../components/ui/Tarjeta/Tarjeta";
+import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
 
 // El input de días usa thousandsSeparator "." (ej: "3.000"), y ese punto
 // hace que parseInt corte en el primer separador (parseInt("3.000", 10) da
@@ -695,10 +697,10 @@ export default function LineasCadena() {
           ))}
         </div>
       ) : selectedCadenaId && listLineas.length === 0 ? (
-        <div className={styles.emptyMsg}>
-          Esta cadena de valor no tiene líneas de financiamiento configuradas.
-          Hacé clic en "NUEVA LÍNEA" para crear una.
-        </div>
+        <EstadoVacio
+          icon={FiInbox}
+          message={'Esta cadena de valor no tiene líneas de financiamiento configuradas. Hacé clic en "NUEVA LÍNEA" para crear una.'}
+        />
       ) : (
         <div className={styles.cardGrid}>
           {listLineas.map((linea) => (

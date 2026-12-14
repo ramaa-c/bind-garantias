@@ -17,6 +17,7 @@ import { useActividadSocio } from "../../../../hooks/useSocios";
 import { useObtenerUsuarioPorId } from "../../../../hooks/useUsuario";
 import styles from "./ActividadSocioModal.module.css";
 import { Badge } from "../../../ui/Badge/Badge";
+import { EstadoVacio } from "../../../ui/EstadoVacio/EstadoVacio";
 
 const ELEMENTOS_POR_TANDA = 12;
 
@@ -455,26 +456,22 @@ export const ActividadSocioModal = ({ isOpen, onClose, cuit, denominacion }) => 
           ))}
         </div>
       ) : isError || actividad.length === 0 ? (
-        <div className={styles.emptyState}>
-          <FiInbox className={styles.emptyStateIcon} />
-          <span>
-            {isError
-              ? "No se pudo obtener el log de actividad."
-              : "Sin actividad registrada para esta empresa."}
-          </span>
-        </div>
+        <EstadoVacio
+          icon={FiInbox}
+          borde={false}
+          tono={isError ? "error" : undefined}
+          message={isError ? "No se pudo obtener el log de actividad." : "Sin actividad registrada para esta empresa."}
+        />
       ) : actividadFiltrada.length === 0 ? (
-        <div className={styles.emptyState}>
-          <FiInbox className={styles.emptyStateIcon} />
-          <span>
-            No hay actividad que coincida con los filtros aplicados
-            {hayMasRegistros ? " entre los registros cargados" : ""}.
-            {hayMasRegistros && hayFiltroDeFecha ? " Cargá más para buscar en fechas más recientes." : ""}
-          </span>
+        <EstadoVacio
+          icon={FiInbox}
+          borde={false}
+          message={`No hay actividad que coincida con los filtros aplicados${hayMasRegistros ? " entre los registros cargados" : ""}.${hayMasRegistros && hayFiltroDeFecha ? " Cargá más para buscar en fechas más recientes." : ""}`}
+        >
           <button type="button" className={styles.limpiarFiltrosInline} onClick={limpiarFiltros}>
             Limpiar filtros
           </button>
-        </div>
+        </EstadoVacio>
       ) : (
         <div className={styles.dias}>
           {dias.map((dia) => (
