@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useMemo, useRef } from "react";
+import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
 
 import { useFormContext, useWatch, Controller } from "react-hook-form";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -169,7 +170,23 @@ export function DocumentosLegajo({
     });
   }, [requisitos, estructuraLegajo]);
 
-  const [activeTab, setActiveTab] = useState(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeTab = searchParams.get("documento");
+  const setActiveTab = useCallback(
+    (valor) => {
+      setSearchParams(
+        (previos) => {
+          const nuevos = new URLSearchParams(previos);
+          const documento = typeof valor === "function" ? valor(previos.get("documento")) : valor;
+          if (documento) nuevos.set("documento", documento);
+          else nuevos.delete("documento");
+          return nuevos;
+        },
+        { replace: true },
+      );
+    },
+    [setSearchParams],
+  );
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
 
   useEffect(() => {
@@ -195,7 +212,7 @@ export function DocumentosLegajo({
         setActiveTab(isMobile ? null : estructuraFiltrada[0].key);
       }
     }
-  }, [estructuraFiltrada, activeTab, isMobile]);
+  }, [estructuraFiltrada, activeTab, isMobile, setActiveTab]);
 
   // Vía useQuery (no useState + fetch manual, como antes) para que
   // invalidateQueries(["socioArchivos", socioIdActivo]) - que ya disparan
@@ -294,7 +311,7 @@ export function DocumentosLegajo({
     };
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
-  }, [activeTab, estructuraFiltrada]);
+  }, [activeTab, estructuraFiltrada, setActiveTab]);
 
   // Obtener archivos de la categoría activa ordenados de más nuevo a más viejo
   const categoryFiles = useMemo(() => {

@@ -218,8 +218,11 @@ export function EstadoMigracionModal({ isOpen, onClose }) {
     faltanLegajo && legajoDesbloqueado
       ? () => irA(`/legajo?seccion=${primeraSeccionPendiente.key}`)
       : null;
+  const primerDocumentoPendiente = documentosChecklist.find((i) => !i.done);
   const irADocumentacion =
-    faltanDocumentos && documentacionDesbloqueada ? () => irA("/documentacion") : null;
+    faltanDocumentos && documentacionDesbloqueada
+      ? () => irA(`/documentacion?documento=${primerDocumentoPendiente.key}`)
+      : null;
   // Acción principal: lo primero que falta y está habilitado.
   const accionPrincipal = irALegajo || irADocumentacion;
 

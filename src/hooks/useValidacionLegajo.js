@@ -59,6 +59,15 @@ const validarContactoDomicilioYDocumentacion = (persona, archivosBackend, etique
 // y la cadena de valor se reciben ya resueltos (la cadena se detecta del
 // historial de CDAs del socio, ver detectarCadenaValorId en utils/executeCda.js)
 // en vez de salir de useEmpresaActiva/useParams.
+const ORDEN_SECCIONES = ["accionistas", "representanteLegal", "apoderados", "agentesBolsa"];
+
+const ordenarSecciones = (claves) =>
+  [...claves].sort((a, b) => {
+    const ia = ORDEN_SECCIONES.indexOf(a);
+    const ib = ORDEN_SECCIONES.indexOf(b);
+    return (ia < 0 ? ORDEN_SECCIONES.length : ia) - (ib < 0 ? ORDEN_SECCIONES.length : ib);
+  });
+
 export const useValidacionLegajo = ({
   adminMode = false,
   socioIdActivo: socioIdOverride,
@@ -140,6 +149,8 @@ export const useValidacionLegajo = ({
       totalRequisitos: 0,
       requisitosCompletados: 0,
       completitudPorRelacionExtra: {},
+      documentosFaltantes: [],
+      seccionesFaltantes: [],
       isLoading: true,
       cadenaId,
     };
@@ -154,6 +165,8 @@ export const useValidacionLegajo = ({
   const errores = [];
   const erroresDocumentos = [];
   const erroresLegajo = [];
+  const documentosFaltantes = [];
+  const seccionesFaltantes = [];
   let totalRequisitos = 0;
   let totalDocumentosObligatorios = 0;
   let totalLegajoObligatorios = 0;
@@ -177,6 +190,7 @@ export const useValidacionLegajo = ({
           const msg = `Falta subir el documento obligatorio: ${docTitle}.`;
           errores.push(msg);
           erroresDocumentos.push(msg);
+          documentosFaltantes.push(key);
         }
       }
     });
@@ -266,6 +280,7 @@ export const useValidacionLegajo = ({
       } else {
         errores.push(...erroresAccionistas);
         erroresLegajo.push(...erroresAccionistas);
+        seccionesFaltantes.push("accionistas");
       }
     }
 
@@ -311,6 +326,7 @@ export const useValidacionLegajo = ({
       } else {
         errores.push(...erroresApoderados);
         erroresLegajo.push(...erroresApoderados);
+        seccionesFaltantes.push("apoderados");
       }
     }
 
@@ -355,6 +371,7 @@ export const useValidacionLegajo = ({
       } else {
         errores.push(...erroresRepLegal);
         erroresLegajo.push(...erroresRepLegal);
+        seccionesFaltantes.push("representanteLegal");
       }
     }
 
@@ -394,6 +411,7 @@ export const useValidacionLegajo = ({
       } else {
         errores.push(...erroresAgentes);
         erroresLegajo.push(...erroresAgentes);
+        seccionesFaltantes.push("agentesBolsa");
       }
     }
 
@@ -477,6 +495,7 @@ export const useValidacionLegajo = ({
       } else {
         errores.push(...erroresExtra);
         erroresLegajo.push(...erroresExtra);
+        seccionesFaltantes.push(String(idKey));
       }
     });
   }
@@ -500,6 +519,8 @@ export const useValidacionLegajo = ({
     isLoading: false,
     faltanDocumentos: erroresDocumentos.length > 0,
     faltanLegajo: erroresLegajo.length > 0,
+    documentosFaltantes,
+    seccionesFaltantes: ordenarSecciones(seccionesFaltantes),
     archivosBackend,
     socioLegajoData,
     requisitos,

@@ -59,6 +59,8 @@ export function LegajoUniversalBar({
     isLoading,
     faltanDocumentos,
     faltanLegajo,
+    documentosFaltantes,
+    seccionesFaltantes,
     socioLegajoData,
     tipoPersonaId,
     cadenaId,
@@ -69,6 +71,11 @@ export function LegajoUniversalBar({
     nombreEmpresa: nombreEmpresaOverride,
     cadenaId: cadenaIdOverride,
   });
+
+  const rutaLegajo = seccionesFaltantes?.[0] ? `/legajo?seccion=${seccionesFaltantes[0]}` : "/legajo";
+  const rutaDocumentacion = documentosFaltantes?.[0]
+    ? `/documentacion?documento=${documentosFaltantes[0]}`
+    : "/documentacion";
 
   // Cambio de flujo pedido en llamada el 2026-09-14 (todavía sin ticket
   // propio en Plane): si la cadena tiene líneas habilitadas, esta barra deja
@@ -800,7 +807,7 @@ export function LegajoUniversalBar({
                 tamano="sm"
                 onClick={(e) => {
                   e.stopPropagation();
-                  navigate(`${basePath}${context === "legajo" ? "/documentacion" : "/legajo"}`);
+                  navigate(`${basePath}${context === "legajo" ? rutaDocumentacion : rutaLegajo}`);
                 }}
                 className={styles.ctaBtn}
                 iconRight={<FiArrowRight size={14} />}
@@ -825,7 +832,7 @@ export function LegajoUniversalBar({
                   tamano="sm"
                   onClick={(e) => {
                     e.stopPropagation();
-                    navigate(`${basePath}/legajo`);
+                    navigate(`${basePath}${rutaLegajo}`);
                   }}
                   className={styles.ctaBtn}
                   iconRight={<FiArrowRight size={14} />}
@@ -841,9 +848,9 @@ export function LegajoUniversalBar({
                 onClick={(e) => {
                   e.stopPropagation();
                   if (faltanLegajo) {
-                    navigate(`${basePath}/legajo`);
+                    navigate(`${basePath}${rutaLegajo}`);
                   } else if (faltanDocumentos) {
-                    navigate(`${basePath}/documentacion`);
+                    navigate(`${basePath}${rutaDocumentacion}`);
                   }
                 }}
                 className={styles.ctaBtn}
