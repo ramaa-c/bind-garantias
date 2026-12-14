@@ -16,6 +16,7 @@ import { Badge } from "../../../components/ui/Badge/Badge";
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
 import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
+import { Tabla, FilaTabla } from "../../../components/ui/Tabla/Tabla";
 
 // Mismo criterio que Empresas.jsx: con el alto de fila blindado a una sola
 // línea (table-layout:fixed + truncado con elipsis + tope de 2 badges de
@@ -204,117 +205,109 @@ export default function CdasGlobales() {
         )}
       </div>
 
-      <div className={l.tablaCaja}>
-        <div className={l.tablaScroll} ref={listaRef}>
-          <table className={`${l.tabla} ${styles.table}`}>
-            <thead>
-              <tr>
-                <th style={{ width: "21%" }}>Descripción</th>
-                <th style={{ width: "8rem" }}>Integración</th>
-                <th style={{ width: "20%" }}>Pantallas</th>
-                <th style={{ width: "17%" }}>Expresión</th>
-                <th style={{ width: "17%" }}>Mensaje de Rechazo</th>
-                <th style={{ textAlign: "center", width: "6.5rem" }} title="Vinculación default">Default</th>
-                <th style={{ width: "2.5rem" }}></th>
-              </tr>
-            </thead>
-            <tbody>
-              {isLoadingLista ? (
-                Array.from({ length: 6 }).map((_, i) => <CdaRowSkeleton key={i} />)
-              ) : cdasFiltrados.length === 0 ? (
-                <tr>
-                  <td colSpan={7} style={{ padding: 0, height: "auto" }}>
-                    <EstadoVacio
-                      icon={FiInbox}
-                      borde={false}
-                      message={
-                        todosCdasList.length === 0
-                          ? "No hay criterios de aceptación cargados todavía."
-                          : "Ningún criterio coincide con los filtros."
-                      }
-                    />
-                  </td>
-                </tr>
-              ) : (
-                cdasPagina.map((cda) => {
-                  const id = getCdaId(cda);
-                  const defaultCv = String(getCdaProp(cda, "vinculadefaultcv"));
-                  const esDefault = defaultCv === "1" || defaultCv.toUpperCase() === "S";
-                  const integ = detectarIntegracion(getCdaProp(cda, "expresion"));
-                  const integColor = INTEGRACION_COLORS[integ] || INTEGRACION_COLOR_DEFAULT;
-                  const pantallasCda = pantallasDeCda(id);
-                  const descripcion = getCdaProp(cda, "descripcion") || "-";
-                  const expresion = getCdaProp(cda, "expresion") || "-";
-                  const mensajeRechazo = getCdaProp(cda, "mensajerechazo") || "-";
-                  const pantallasVisibles = pantallasCda.slice(0, 2);
-                  const pantallasOcultas = pantallasCda.slice(2);
-                  return (
-                    <tr key={id} data-fila className={`${l.filaClickeable} ${styles.clickableRow}`} onClick={() => navigate(`/admin/cdas/${id}`)}>
-                      <td className={styles.truncateCell}>
-                        <strong title={descripcion}>{descripcion}</strong>
-                        <span className={styles.rowIdTag}>ID #{id}</span>
-                      </td>
-                      <td>
-                        <span
-                          className={styles.integracionBadge}
-                          style={{ background: integColor.bg, color: integColor.color, borderColor: integColor.border }}
-                        >
-                          {integ || "—"}
-                        </span>
-                      </td>
-                      <td data-label="Pantallas">
-                        {pantallasCda.length === 0 ? (
-                          <span className={styles.pantallaBadgeVacio}>Sin vincular</span>
-                        ) : (
-                          <div className={styles.pantallaBadgeGroup}>
-                            {pantallasVisibles.map((p, i) => (
-                              <span
-                                key={p.value}
-                                className={`${styles.pantallaBadge} ${i > 0 ? styles.soloAncho : ""}`}
-                                title={p.label}
-                              >
-                                {ETIQUETA_CORTA_PANTALLA[p.value] || p.label}
-                              </span>
-                            ))}
-                            {pantallasOcultas.length > 0 && (
-                              <span
-                                className={`${styles.pantallaBadgeMore} ${styles.soloAncho}`}
-                                title={pantallasOcultas.map((p) => p.label).join(", ")}
-                              >
-                                +{pantallasOcultas.length}
-                              </span>
-                            )}
-                            {pantallasCda.length > 1 && (
-                              <span
-                                className={`${styles.pantallaBadgeMore} ${styles.soloAngosto}`}
-                                title={pantallasCda.slice(1).map((p) => p.label).join(", ")}
-                              >
-                                +{pantallasCda.length - 1}
-                              </span>
-                            )}
-                          </div>
-                        )}
-                      </td>
-                      <td className={styles.truncateCell} data-label="Expresión">
-                        <code className={styles.tableCode} title={expresion}>{expresion}</code>
-                      </td>
-                      <td className={styles.truncateCell} data-label="Rechazo">
-                        <span title={mensajeRechazo}>{mensajeRechazo}</span>
-                      </td>
-                      <td style={{ textAlign: "center" }} data-label="Vinculación default">
-                        <Badge tono={esDefault ? "exito" : "neutro"}>{esDefault ? "Sí" : "No"}</Badge>
-                      </td>
-                      <td style={{ textAlign: "center" }}>
-                        <FiChevronRight className={styles.rowChevron} />
-                      </td>
-                    </tr>
-                  );
-                })
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <Tabla
+        ref={listaRef}
+        tablaClassName={styles.table}
+        columnas={[
+          { titulo: "Descripción", ancho: "21%" },
+          { titulo: "Integración", ancho: "8rem" },
+          { titulo: "Pantallas", ancho: "20%" },
+          { titulo: "Expresión", ancho: "17%" },
+          { titulo: "Mensaje de Rechazo", ancho: "17%" },
+          { titulo: "Default", alineacion: "center", ancho: "6.5rem", title: "Vinculación default" },
+          { ancho: "2.5rem" },
+        ]}
+        cargando={isLoadingLista}
+        filasCargando={6}
+        renderCargando={(i) => <CdaRowSkeleton key={i} />}
+        mostrarVacio={cdasFiltrados.length === 0}
+        vacio={
+          <EstadoVacio
+            icon={FiInbox}
+            borde={false}
+            message={
+              todosCdasList.length === 0
+                ? "No hay criterios de aceptación cargados todavía."
+                : "Ningún criterio coincide con los filtros."
+            }
+          />
+        }
+      >
+        {cdasPagina.map((cda) => {
+          const id = getCdaId(cda);
+          const defaultCv = String(getCdaProp(cda, "vinculadefaultcv"));
+          const esDefault = defaultCv === "1" || defaultCv.toUpperCase() === "S";
+          const integ = detectarIntegracion(getCdaProp(cda, "expresion"));
+          const integColor = INTEGRACION_COLORS[integ] || INTEGRACION_COLOR_DEFAULT;
+          const pantallasCda = pantallasDeCda(id);
+          const descripcion = getCdaProp(cda, "descripcion") || "-";
+          const expresion = getCdaProp(cda, "expresion") || "-";
+          const mensajeRechazo = getCdaProp(cda, "mensajerechazo") || "-";
+          const pantallasVisibles = pantallasCda.slice(0, 2);
+          const pantallasOcultas = pantallasCda.slice(2);
+          return (
+            <FilaTabla key={id} data-fila className={styles.clickableRow} onClick={() => navigate(`/admin/cdas/${id}`)}>
+              <td className={styles.truncateCell}>
+                <strong title={descripcion}>{descripcion}</strong>
+                <span className={styles.rowIdTag}>ID #{id}</span>
+              </td>
+              <td>
+                <span
+                  className={styles.integracionBadge}
+                  style={{ background: integColor.bg, color: integColor.color, borderColor: integColor.border }}
+                >
+                  {integ || "—"}
+                </span>
+              </td>
+              <td data-label="Pantallas">
+                {pantallasCda.length === 0 ? (
+                  <span className={styles.pantallaBadgeVacio}>Sin vincular</span>
+                ) : (
+                  <div className={styles.pantallaBadgeGroup}>
+                    {pantallasVisibles.map((p, i) => (
+                      <span
+                        key={p.value}
+                        className={`${styles.pantallaBadge} ${i > 0 ? styles.soloAncho : ""}`}
+                        title={p.label}
+                      >
+                        {ETIQUETA_CORTA_PANTALLA[p.value] || p.label}
+                      </span>
+                    ))}
+                    {pantallasOcultas.length > 0 && (
+                      <span
+                        className={`${styles.pantallaBadgeMore} ${styles.soloAncho}`}
+                        title={pantallasOcultas.map((p) => p.label).join(", ")}
+                      >
+                        +{pantallasOcultas.length}
+                      </span>
+                    )}
+                    {pantallasCda.length > 1 && (
+                      <span
+                        className={`${styles.pantallaBadgeMore} ${styles.soloAngosto}`}
+                        title={pantallasCda.slice(1).map((p) => p.label).join(", ")}
+                      >
+                        +{pantallasCda.length - 1}
+                      </span>
+                    )}
+                  </div>
+                )}
+              </td>
+              <td className={styles.truncateCell} data-label="Expresión">
+                <code className={styles.tableCode} title={expresion}>{expresion}</code>
+              </td>
+              <td className={styles.truncateCell} data-label="Rechazo">
+                <span title={mensajeRechazo}>{mensajeRechazo}</span>
+              </td>
+              <td style={{ textAlign: "center" }} data-label="Vinculación default">
+                <Badge tono={esDefault ? "exito" : "neutro"}>{esDefault ? "Sí" : "No"}</Badge>
+              </td>
+              <td style={{ textAlign: "center" }}>
+                <FiChevronRight className={styles.rowChevron} />
+              </td>
+            </FilaTabla>
+          );
+        })}
+      </Tabla>
 
       {!isLoadingLista && cdasFiltrados.length > 0 && (
         <Paginacion

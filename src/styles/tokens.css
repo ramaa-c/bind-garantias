@@ -91,6 +91,11 @@
   --padding-panel: 1.5rem;
   --radio-tarjeta: var(--radio-xl);
   --sombra-tarjeta: 0 0 #0000;
+  --tabla-fondo: rgba(var(--overlay-rgb), 0.02);
+  --tabla-borde: rgba(var(--overlay-rgb), 0.06);
+  --tabla-separador: rgba(var(--overlay-rgb), 0.05);
+  --tabla-sombra: 0 8px 28px rgba(0, 0, 0, 0.22);
+  --tabla-cabecera: color-mix(in srgb, var(--color-superficie) 94%, var(--color-texto));
 }
 
 .admin-theme {

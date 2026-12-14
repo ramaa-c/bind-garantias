@@ -16,6 +16,7 @@ import l from "../../../components/features/admin/ListadoAdmin/ListadoAdmin.modu
 import { Badge } from "../../../components/ui/Badge/Badge";
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
+import { Tabla, FilaTabla, AccionFila } from "../../../components/ui/Tabla/Tabla";
 
 // Filas más altas que antes (avatar + contacto en dos líneas): con 10
 // se generaba scroll de página en full HD, por eso se bajó a 8.
@@ -290,96 +291,87 @@ export default function Empresas() {
         )}
       </div>
 
-      <div className={l.tablaCaja}>
-        <div className={l.tablaScroll} ref={listaRef}>
-          <table className={`${l.tabla} ${styles.table}`}>
-            <thead>
-              <tr>
-                <th style={{ width: "34%" }}>Empresa</th>
-                <th style={{ width: "28%" }}>Contacto</th>
-                <th style={{ width: "13%" }}>Tipo</th>
-                <th style={{ width: "13%" }}>Estado</th>
-                <th style={{ width: "8rem" }}></th>
-                <th style={{ width: "2.5rem" }}></th>
-              </tr>
-            </thead>
-            <tbody>
-              {isLoading ? (
-                Array.from({ length: 6 }).map((_, i) => <EmpresaRowSkeleton key={i} />)
-              ) : empresasPagina.length === 0 ? (
-                <tr>
-                  <td colSpan={6} style={{ padding: 0, height: "auto" }}>
-                    <EstadoVacio
-                      borde={false}
-                      icon={FiInbox}
-                      message="No se encontraron empresas que coincidan con los criterios de búsqueda."
-                    />
-                  </td>
-                </tr>
-              ) : (
-                empresasPagina.map((e, idx) => {
-                  const tipo = getTipoPersona(e.tipopersonaid);
-                  return (
-                    <tr
-                      key={e.socioid || `${e.cuit}-${idx}`}
-                      data-fila
-                      className={`${l.filaClickeable} ${styles.clickableRow}`}
-                      onClick={() => navigate(`/admin/empresas/${e.socioid}`)}
-                    >
-                      <td>
-                        <div className={styles.empresaCell}>
-                          <div className={styles.avatar}>{getIniciales(e.denominacion)}</div>
-                          <div className={styles.empresaInfo}>
-                            <span className={styles.denominacion}>{e.denominacion || "-"}</span>
-                            <span className={styles.cuit}>CUIT {e.cuit || "-"}</span>
-                          </div>
-                        </div>
-                      </td>
-                      <td>
-                        <div className={styles.contactoCell}>
-                          <span className={styles.contactoLinea}>
-                            <FiMail className={styles.contactoIcon} />
-                            <span className={styles.contactoTexto}>{e.email || "-"}</span>
-                          </span>
-                          <span className={styles.contactoLinea}>
-                            <FiPhone className={styles.contactoIcon} />
-                            <span className={styles.contactoTexto}>{e.telefono || "-"}</span>
-                          </span>
-                        </div>
-                      </td>
-                      <td>
-                        <span className={`${styles.tipoBadge} ${styles[`tipo-${tipo.tono}`]}`}>
-                          {tipo.label}
-                        </span>
-                      </td>
-                      <td>
-                        <EstadoBadge e={e} cadenasWeb={cadenasWeb} />
-                      </td>
-                      <td style={{ textAlign: "right" }}>
-                        <button
-                          type="button"
-                          className={l.accionFila}
-                          title="Ver la actividad de la empresa"
-                          aria-label="Ver la actividad de la empresa"
-                          onClick={(ev) => {
-                            ev.stopPropagation();
-                            setEmpresaActividad(e);
-                          }}
-                        >
-                          <FiActivity aria-hidden="true" /> <span className={l.textoAccion}>Actividad</span>
-                        </button>
-                      </td>
-                      <td style={{ textAlign: "center" }}>
-                        <FiChevronRight className={styles.rowChevron} />
-                      </td>
-                    </tr>
-                  );
-                })
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <Tabla
+        ref={listaRef}
+        tablaClassName={styles.table}
+        columnas={[
+          { titulo: "Empresa", ancho: "34%" },
+          { titulo: "Contacto", ancho: "28%" },
+          { titulo: "Tipo", ancho: "13%" },
+          { titulo: "Estado", ancho: "13%" },
+          { ancho: "8rem" },
+          { ancho: "2.5rem" },
+        ]}
+        cargando={isLoading}
+        filasCargando={6}
+        renderCargando={(i) => <EmpresaRowSkeleton key={i} />}
+        mostrarVacio={empresasPagina.length === 0}
+        vacio={
+          <EstadoVacio
+            borde={false}
+            icon={FiInbox}
+            message="No se encontraron empresas que coincidan con los criterios de búsqueda."
+          />
+        }
+      >
+        {empresasPagina.map((e, idx) => {
+          const tipo = getTipoPersona(e.tipopersonaid);
+          return (
+            <FilaTabla
+              key={e.socioid || `${e.cuit}-${idx}`}
+              data-fila
+              className={styles.clickableRow}
+              onClick={() => navigate(`/admin/empresas/${e.socioid}`)}
+            >
+              <td>
+                <div className={styles.empresaCell}>
+                  <div className={styles.avatar}>{getIniciales(e.denominacion)}</div>
+                  <div className={styles.empresaInfo}>
+                    <span className={styles.denominacion}>{e.denominacion || "-"}</span>
+                    <span className={styles.cuit}>CUIT {e.cuit || "-"}</span>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div className={styles.contactoCell}>
+                  <span className={styles.contactoLinea}>
+                    <FiMail className={styles.contactoIcon} />
+                    <span className={styles.contactoTexto}>{e.email || "-"}</span>
+                  </span>
+                  <span className={styles.contactoLinea}>
+                    <FiPhone className={styles.contactoIcon} />
+                    <span className={styles.contactoTexto}>{e.telefono || "-"}</span>
+                  </span>
+                </div>
+              </td>
+              <td>
+                <span className={`${styles.tipoBadge} ${styles[`tipo-${tipo.tono}`]}`}>
+                  {tipo.label}
+                </span>
+              </td>
+              <td>
+                <EstadoBadge e={e} cadenasWeb={cadenasWeb} />
+              </td>
+              <td style={{ textAlign: "right" }}>
+                <AccionFila
+                        icono={<FiActivity />}
+                  title="Ver la actividad de la empresa"
+                  aria-label="Ver la actividad de la empresa"
+                  onClick={(ev) => {
+                    ev.stopPropagation();
+                    setEmpresaActividad(e);
+                  }}
+                      >
+                        Actividad
+                      </AccionFila>
+              </td>
+              <td style={{ textAlign: "center" }}>
+                <FiChevronRight className={styles.rowChevron} />
+              </td>
+            </FilaTabla>
+          );
+        })}
+      </Tabla>
 
       {!isLoading && empresas.length > 0 && (
         <Paginacion

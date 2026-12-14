@@ -24,6 +24,7 @@ import l from "../../../components/features/admin/ListadoAdmin/ListadoAdmin.modu
 import { Badge } from "../../../components/ui/Badge/Badge";
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
+import { Tabla, AccionFila } from "../../../components/ui/Tabla/Tabla";
 
 const ELEMENTOS_POR_PAGINA = 8;
 
@@ -255,100 +256,88 @@ export default function Usuarios() {
         )}
       </div>
 
-      <div className={l.tablaCaja}>
-        <div className={l.tablaScroll} ref={listaRef}>
-          <table className={`${l.tabla} ${styles.table}`}>
-            <thead>
-              <tr>
-                <th style={{ width: "40%" }}>Usuario</th>
-                <th style={{ width: "15%" }}>Tipo</th>
-                <th style={{ width: "19%" }}>Estado</th>
-                <th style={{ width: "11%" }}>Alta</th>
-                <th style={{ width: "15%" }}></th>
-              </tr>
-            </thead>
-            <tbody>
-              {isLoading ? (
-                Array.from({ length: 6 }).map((_, i) => <UsuarioRowSkeleton key={i} />)
-              ) : isError || usuariosPagina.length === 0 ? (
-                <tr>
-                  <td colSpan={5} style={{ padding: 0, height: "auto" }}>
-                    <EstadoVacio
-                      borde={false}
-                      icon={FiInbox}
-                      tono={isError ? "error" : undefined}
-                      message={
-                        isError
-                          ? "No se pudo cargar el listado de usuarios. Intentá más tarde."
-                          : "No se encontraron usuarios que coincidan con los criterios de búsqueda."
-                      }
-                    />
-                  </td>
-                </tr>
-              ) : (
-                usuariosPagina.map((u, idx) => {
-                  const estadoUsuario = getEstado(u);
-                  const esAdmin = esAdministradorActivo(u);
-                  const bloqueadoPorAdmin = esUsuarioBloqueadoPorAdmin(u);
-                  const esUsuarioActual =
-                    !!emailActual &&
-                    String(u.email || "").toLowerCase() === emailActual.toLowerCase();
-                  return (
-                    <tr key={leerId(u) ?? `${u.email}-${idx}`} data-fila>
-                      <td>
-                        <div className={styles.usuarioCell}>
-                          <div className={styles.avatar}>{getIniciales(u.email)}</div>
-                          <div className={styles.usuarioInfo}>
-                            <span className={styles.email} title={u.email}>
-                              {u.email || "-"}
-                            </span>
-                            <span className={styles.usuarioId}>
-                              ID {leerId(u) ?? "-"}
-                              {esUsuarioActual && " · Vos"}
-                            </span>
-                          </div>
-                        </div>
-                      </td>
-                      <td>
-                        <Badge tono={esAdmin ? "acento" : "neutro"} tamano="md">
-                          {esAdmin ? "Administrador" : "Usuario"}
-                        </Badge>
-                      </td>
-                      <td>
-                        <Badge tono={estadoUsuario.tono} tamano="md">
-                          {estadoUsuario.label}
-                        </Badge>
-                      </td>
-                      <td className={styles.fecha}>{formatearFecha(u.fchalta)}</td>
-                      <td className={styles.accionCell}>
-                        {bloqueadoPorAdmin ? (
-                          <button
-                            type="button"
-                            className={`${l.accionFila} ${styles.accionDesbloquear}`}
-                            onClick={() => setAccionPendiente({ usuario: u, accion: "desbloquear" })}
-                          >
-                            <FiUnlock /> Desbloquear
-                          </button>
-                        ) : (
-                          <button
-                            type="button"
-                            className={`${l.accionFila} ${styles.accionBloquear}`}
-                            onClick={() => setAccionPendiente({ usuario: u, accion: "bloquear" })}
-                            disabled={esUsuarioActual}
-                            title={esUsuarioActual ? "No podés bloquear tu propia cuenta" : undefined}
-                          >
-                            <FiLock /> Bloquear
-                          </button>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <Tabla
+        ref={listaRef}
+        tablaClassName={styles.table}
+        columnas={[
+          { titulo: "Usuario", ancho: "40%" },
+          { titulo: "Tipo", ancho: "15%" },
+          { titulo: "Estado", ancho: "19%" },
+          { titulo: "Alta", ancho: "11%" },
+          { ancho: "15%" },
+        ]}
+        cargando={isLoading}
+        filasCargando={6}
+        renderCargando={(i) => <UsuarioRowSkeleton key={i} />}
+        mostrarVacio={isError || usuariosPagina.length === 0}
+        vacio={
+          <EstadoVacio
+            borde={false}
+            icon={FiInbox}
+            tono={isError ? "error" : undefined}
+            message={
+              isError
+                ? "No se pudo cargar el listado de usuarios. Intentá más tarde."
+                : "No se encontraron usuarios que coincidan con los criterios de búsqueda."
+            }
+          />
+        }
+      >
+        {usuariosPagina.map((u, idx) => {
+          const estadoUsuario = getEstado(u);
+          const esAdmin = esAdministradorActivo(u);
+          const bloqueadoPorAdmin = esUsuarioBloqueadoPorAdmin(u);
+          const esUsuarioActual =
+            !!emailActual &&
+            String(u.email || "").toLowerCase() === emailActual.toLowerCase();
+          return (
+            <tr key={leerId(u) ?? `${u.email}-${idx}`} data-fila>
+              <td>
+                <div className={styles.usuarioCell}>
+                  <div className={styles.avatar}>{getIniciales(u.email)}</div>
+                  <div className={styles.usuarioInfo}>
+                    <span className={styles.email} title={u.email}>
+                      {u.email || "-"}
+                    </span>
+                    <span className={styles.usuarioId}>
+                      ID {leerId(u) ?? "-"}
+                      {esUsuarioActual && " · Vos"}
+                    </span>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <Badge tono={esAdmin ? "acento" : "neutro"} tamano="md">
+                  {esAdmin ? "Administrador" : "Usuario"}
+                </Badge>
+              </td>
+              <td>
+                <Badge tono={estadoUsuario.tono} tamano="md">
+                  {estadoUsuario.label}
+                </Badge>
+              </td>
+              <td className={styles.fecha}>{formatearFecha(u.fchalta)}</td>
+              <td className={styles.accionCell}>
+                {bloqueadoPorAdmin ? (
+                  <AccionFila tono="exito" icono={<FiUnlock />} onClick={() => setAccionPendiente({ usuario: u, accion: "desbloquear" })}>
+                    Desbloquear
+                  </AccionFila>
+                ) : (
+                  <AccionFila
+                    tono="error"
+                    icono={<FiLock />}
+                    onClick={() => setAccionPendiente({ usuario: u, accion: "bloquear" })}
+                    disabled={esUsuarioActual}
+                    title={esUsuarioActual ? "No podés bloquear tu propia cuenta" : undefined}
+                  >
+                    Bloquear
+                  </AccionFila>
+                )}
+              </td>
+            </tr>
+          );
+        })}
+      </Tabla>
 
       {!isLoading && usuarios.length > 0 && (
         <Paginacion

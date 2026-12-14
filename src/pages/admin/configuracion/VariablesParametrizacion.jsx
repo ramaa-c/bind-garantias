@@ -7,6 +7,7 @@ import styles from "./VariablesParametrizacion.module.css";
 import l from "../../../components/features/admin/ListadoAdmin/ListadoAdmin.module.css";
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
+import { Tabla, AccionFila } from "../../../components/ui/Tabla/Tabla";
 
 const RowSkeleton = () => (
   <tr>
@@ -84,49 +85,35 @@ export default function VariablesParametrizacion() {
         )}
       </div>
 
-      <div className={l.tablaCaja}>
-        <div className={l.tablaScroll}>
-          <table className={`${l.tabla} ${styles.table}`}>
-            <thead>
-              <tr>
-                <th>Variable</th>
-                <th style={{ width: "9rem" }}>Valor</th>
-                <th style={{ width: "8rem" }}></th>
-              </tr>
-            </thead>
-            <tbody>
-              {isLoading ? (
-                Array.from({ length: 4 }).map((_, i) => <RowSkeleton key={i} />)
-              ) : listaFiltrada.length === 0 ? (
-                <tr>
-                  <td colSpan={3} style={{ padding: 0, height: "auto" }}>
-                    <EstadoVacio borde={false} icon={FiInbox} message="Todavía no hay variables cargadas." />
-                  </td>
-                </tr>
-              ) : (
-                listaFiltrada.map((item) => (
-                  <tr key={item.variablesparametrizacionid}>
-                    <td>{item.variable || "-"}</td>
-                    <td>
-                      <span className={styles.valorTag}>{item.valor}</span>
-                    </td>
-                    <td style={{ textAlign: "right" }}>
-                      <button
-                        type="button"
-                        className={l.accionFila}
-                        onClick={() => handleEditar(item)}
-                        title="Editar valor"
-                      >
-                        <FiEdit2 size={13} aria-hidden="true" /> Editar
-                      </button>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <Tabla
+        tablaClassName={styles.table}
+        columnas={[
+          { titulo: "Variable" },
+          { titulo: "Valor", ancho: "9rem" },
+          { ancho: "8rem" },
+        ]}
+        cargando={isLoading}
+        filasCargando={4}
+        renderCargando={(i) => <RowSkeleton key={i} />}
+        mostrarVacio={listaFiltrada.length === 0}
+        vacio={
+          <EstadoVacio borde={false} icon={FiInbox} message="Todavía no hay variables cargadas." />
+        }
+      >
+        {listaFiltrada.map((item) => (
+          <tr key={item.variablesparametrizacionid}>
+            <td>{item.variable || "-"}</td>
+            <td>
+              <span className={styles.valorTag}>{item.valor}</span>
+            </td>
+            <td style={{ textAlign: "right" }}>
+              <AccionFila icono={<FiEdit2 />} onClick={() => handleEditar(item)} title="Editar valor">
+                    Editar
+                  </AccionFila>
+            </td>
+          </tr>
+        ))}
+      </Tabla>
 
       <VariableParametrizacionModal
         key={`${itemEditar?.variable ?? "nueva"}-${modalAbierto ? "open" : "closed"}`}

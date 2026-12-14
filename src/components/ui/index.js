@@ -24,6 +24,8 @@ export * from './ProcesamientoModal/ProcesamientoModal';
 export * from './SelectFechaSimple/SelectFechaSimple';
 export * from './SelectSimple/SelectSimple';
 export * from './Switch/Switch';
+export * from './ListaFilas/ListaFilas';
+export * from './Tabla/Tabla';
 export * from './Tarjeta/Tarjeta';
 export * from './BuscadorCuit/BuscadorCuit'
 

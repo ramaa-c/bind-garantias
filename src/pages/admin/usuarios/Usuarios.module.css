@@ -77,34 +77,6 @@
   text-align: right;
 }
 
-button.accionBloquear,
-button.accionBloquear svg {
-  color: #ff7b72;
-}
-
-button.accionBloquear {
-  border-color: rgba(248, 81, 73, 0.3);
-}
-
-button.accionBloquear:not(:disabled):hover {
-  background: rgba(248, 81, 73, 0.12);
-  border-color: rgba(248, 81, 73, 0.55);
-}
-
-button.accionDesbloquear,
-button.accionDesbloquear svg {
-  color: #3ddc84;
-}
-
-button.accionDesbloquear {
-  border-color: rgba(76, 175, 80, 0.3);
-}
-
-button.accionDesbloquear:hover {
-  background: rgba(76, 175, 80, 0.12);
-  border-color: rgba(76, 175, 80, 0.55);
-}
-
 @media (max-width: 768px) {
   table.table,
   table.table tbody {

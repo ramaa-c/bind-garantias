@@ -26,9 +26,9 @@
   align-items: center;
   gap: 0.7rem 0.75rem;
   padding: 0.85rem;
-  border-radius: 0.875rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.02);
+  border-radius: var(--radio-tarjeta);
+  border: 1px solid var(--color-borde);
+  background: var(--tabla-fondo);
 }
 
 .cabecera {
@@ -56,11 +56,11 @@
 @media (min-width: 64rem) {
   .tabla {
     gap: 0;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 0.9rem;
+    border: 1px solid var(--tabla-borde);
+    border-radius: var(--radio-tarjeta);
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.02);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+    background: var(--tabla-fondo);
+    box-shadow: var(--tabla-sombra);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
@@ -72,10 +72,10 @@
     min-height: 4rem;
     padding: 0.55rem 1.1rem;
     border: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid var(--tabla-separador);
     border-radius: 0;
     background: none;
-    transition: background 0.15s ease;
+    transition: background-color var(--dur-rapida) ease;
   }
 
   .fila:last-child {
@@ -83,19 +83,19 @@
   }
 
   .fila:not(.cabecera):hover {
-    background: rgba(76, 101, 230, 0.05);
+    background: rgba(var(--color-acento-rgb), 0.05);
   }
 
   .cabecera {
     display: grid;
-    min-height: 2.4rem;
+    min-height: 2.25rem;
     padding-top: 0;
     padding-bottom: 0;
-    background: #141922;
-    border-bottom-color: rgba(255, 255, 255, 0.07);
-    color: #7d8590;
-    font-size: 0.65rem;
-    font-weight: 700;
+    background: var(--tabla-cabecera);
+    border-bottom-color: var(--color-borde);
+    color: var(--color-texto-suave);
+    font-size: var(--texto-2xs);
+    font-weight: var(--peso-fuerte);
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
@@ -237,12 +237,13 @@
   gap: 0.4rem;
   height: 2rem;
   padding: 0 0.65rem;
-  border-radius: 0.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.02);
-  color: #c9d1d9;
-  font-size: 0.75rem;
-  font-weight: 600;
+  border-radius: var(--radio-md);
+  border: 1px solid var(--color-borde-fuerte);
+  background: rgba(var(--overlay-rgb), 0.02);
+  color: var(--color-texto-secundario);
+  font-family: inherit;
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-semi);
   white-space: nowrap;
   cursor: pointer;
   transition:
@@ -252,14 +253,14 @@
 }
 
 .accion svg {
-  color: var(--color-azul-bind-300, #8a9fff);
+  color: var(--color-acento-texto);
   flex-shrink: 0;
 }
 
 .accion:hover:not(:disabled) {
-  border-color: rgba(76, 101, 230, 0.5);
-  background: rgba(76, 101, 230, 0.1);
-  color: #ffffff;
+  border-color: rgba(var(--color-acento-rgb), 0.5);
+  background: rgba(var(--color-acento-rgb), 0.1);
+  color: var(--color-texto);
 }
 
 .accion:disabled {
