@@ -256,7 +256,7 @@ export default function Paso7Exito({
             ? onNuevaSolicitud && (
                 <Button
                   type="button"
-                  variant="primary"
+                  variant="primario"
                   onClick={onNuevaSolicitud}
                   className={styles.botonPrincipal}
                   iconRight={<FiRefreshCw size={15} />}
@@ -267,7 +267,7 @@ export default function Paso7Exito({
             : accionPrincipal && (
                 <Button
                   type="button"
-                  variant="primary"
+                  variant="primario"
                   onClick={accionPrincipal.onClick}
                   className={styles.botonPrincipal}
                   iconRight={<FiArrowRight size={15} />}

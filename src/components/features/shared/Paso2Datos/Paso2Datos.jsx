@@ -230,7 +230,7 @@ export default function Paso2Datos({ onContinuar, isSubmitting, pedirTelefono = 
               : "Todo listo. Vamos a crear tu legajo."}
         </span>
         <Button
-          variant="primary"
+          variant="primario"
           iconRight={!isSubmitting ? <FiChevronRight /> : null}
           onClick={handleAvanzarClick}
           className={styles.continueBtn}

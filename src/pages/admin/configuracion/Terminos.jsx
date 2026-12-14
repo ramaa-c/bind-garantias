@@ -225,8 +225,8 @@ export default function Terminos() {
         variant="blue"
         confirmText="Publicar"
         cancelText="Cancelar"
-        confirmVariant="blue"
-        cancelVariant="outlineBlue"
+        confirmVariant="primario"
+        cancelVariant="secundario"
         isLoading={isPublicando}
       />
     </div>

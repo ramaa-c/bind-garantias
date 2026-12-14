@@ -65,11 +65,11 @@ export default function VinculacionModal({
       hideCloseButton
       footer={
         <div className={styles.acciones}>
-          <Button variant="outline" onClick={onClose} className={styles.boton}>
+          <Button variant="secundario" onClick={onClose} className={styles.boton}>
             Volver a revisar
           </Button>
           <Button
-            variant="primary"
+            variant="primario"
             onClick={onConfirm}
             disabled={!confirmado}
             className={styles.boton}

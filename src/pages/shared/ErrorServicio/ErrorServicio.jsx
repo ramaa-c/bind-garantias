@@ -43,7 +43,7 @@ const ErrorServicio = ({ onReintentar, reintentando = false }) => {
             </Button>
           )}
           {isAuthenticated && (
-            <Button variant="outline" onClick={handleCerrarSesion}>
+            <Button variant="secundario" onClick={handleCerrarSesion}>
               <FiLogOut size={16} />
               Cerrar sesión
             </Button>

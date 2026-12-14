@@ -120,7 +120,7 @@ export function VincularUsuarioSection({ socioIdActivo, cuit, compacto = false }
         </div>
         <Button
           type="button"
-          variant={isAdmin ? "blue" : "primary"}
+          variant="primario"
           size="sm"
           onClick={handleVincularUsuario}
           disabled={loadingVinculacion}

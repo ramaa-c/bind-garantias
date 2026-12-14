@@ -1339,10 +1339,10 @@ export function SocioAccionistaModal({ isOpen, onClose, onSuccess, socio, socioI
                   onClick={() => setPestana("documentacion")}
                 />
               )}
-              <Button type="button" variant={isAdmin ? "outlineBlue" : "outline"} onClick={handleCerrar} disabled={validando}>
+              <Button type="button" variant="secundario" onClick={handleCerrar} disabled={validando}>
                 Cancelar
               </Button>
-              <Button type="submit" form={ACCIONISTA_FORM_ID} variant={isAdmin ? "blue" : "primary"} isLoading={validando} disabled={validando}>
+              <Button type="submit" form={ACCIONISTA_FORM_ID} variant="primario" isLoading={validando} disabled={validando}>
                 {socio ? "Guardar cambios" : "Agregar accionista"}
               </Button>
             </>

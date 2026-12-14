@@ -213,7 +213,7 @@ export const UsuariosRelacionadosModal = ({ isOpen, onClose, activeItem }) => {
       maxWidth="640px"
       variant="blue"
       footer={
-        <Button variant="adminNeutro" onClick={onClose}>
+        <Button variant="neutro" onClick={onClose}>
           Cerrar
         </Button>
       }
@@ -246,7 +246,7 @@ export const UsuariosRelacionadosModal = ({ isOpen, onClose, activeItem }) => {
               />
             </div>
             <Button
-              variant="blue"
+              variant="primario"
               onClick={handleVincular}
               isLoading={isVinculando}
               disabled={!searchEmail.trim()}

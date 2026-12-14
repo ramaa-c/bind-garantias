@@ -664,7 +664,7 @@ export const AltaDatosEmpresa = () => {
                   <div className={styles.modalActions}>
                     <Button
                       type="button"
-                      variant="primary"
+                      variant="primario"
                       onClick={cerrarSesionAltaBloqueada}
                       className={styles.modalBoton}
                     >
@@ -771,7 +771,7 @@ export const AltaDatosEmpresa = () => {
               </a>
             )}
             <Button
-              variant="primary"
+              variant="primario"
               onClick={entendidoSocioExistente}
               className={styles.modalBoton}
             >

@@ -145,7 +145,7 @@ const RecuperarClave = () => {
             />
 
             <div className={styles.formActions}>
-              <Button type="submit" variant="primary" isLoading={isPending}>
+              <Button type="submit" variant="primario" isLoading={isPending}>
                 {isPending ? "Enviando..." : "Recuperar contraseña"}
               </Button>
             </div>

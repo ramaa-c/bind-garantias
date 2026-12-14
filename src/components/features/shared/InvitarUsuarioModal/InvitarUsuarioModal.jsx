@@ -69,10 +69,10 @@ export function InvitarUsuarioModal({ isOpen, onClose, onInvitar, entraComoAdmin
       preventClose={enviando}
       footer={
         <div className={styles.modalAcciones}>
-          <Button type="button" variant="outline" size="md" onClick={cerrar} disabled={enviando}>
+          <Button type="button" variant="secundario" size="md" onClick={cerrar} disabled={enviando}>
             Cancelar
           </Button>
-          <Button type="submit" form="form-invitar-usuario" variant="primary" size="md" isLoading={enviando}>
+          <Button type="submit" form="form-invitar-usuario" variant="primario" size="md" isLoading={enviando}>
             <FiMail /> Enviar invitación
           </Button>
         </div>

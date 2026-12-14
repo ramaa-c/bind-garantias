@@ -64,15 +64,15 @@ export const ProcesamientoModal = ({
           <div className={styles.footerAcciones}>
             {isSystemError && onRetry ? (
               <>
-                <Button variant="outline" onClick={onClose} className={styles.footerBtn}>
+                <Button variant="secundario" onClick={onClose} className={styles.footerBtn}>
                   Continuar igual
                 </Button>
-                <Button variant="primary" onClick={onRetry} className={styles.footerBtn}>
+                <Button variant="primario" onClick={onRetry} className={styles.footerBtn}>
                   Reintentar
                 </Button>
               </>
             ) : (
-              <Button variant="primary" onClick={onClose} className={styles.footerBtn}>
+              <Button variant="primario" onClick={onClose} className={styles.footerBtn}>
                 Continuar
               </Button>
             )}

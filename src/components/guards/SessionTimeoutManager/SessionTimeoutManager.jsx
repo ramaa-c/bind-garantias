@@ -267,8 +267,8 @@ export const SessionTimeoutManager = () => {
       // segura) debe quedar destacado, y "Cerrar sesión" como el outline
       // neutro de siempre.
       tone="warning"
-      confirmVariant={esAdmin ? "blue" : "primary"}
-      cancelVariant={esAdmin ? "outlineBlue" : "outline"}
+      confirmVariant={esAdmin ? "primario" : "primario"}
+      cancelVariant={esAdmin ? "secundario" : "secundario"}
       titulo="¿Seguís ahí?"
       mensaje={
         <SessionExpiryNotice

@@ -60,7 +60,7 @@ export default function PosicionConsolidada() {
             <span>Visualizar vencidos</span>
           </label>
 
-          <Button variant="primary" size="md" onClick={handleBuscar} disabled={isLoadingContra || isLoadingLimites}>
+          <Button variant="primario" size="md" onClick={handleBuscar} disabled={isLoadingContra || isLoadingLimites}>
             {isLoadingContra || isLoadingLimites ? <Spinner size={20} color="white" /> : "Buscar"}
           </Button>
         </div>

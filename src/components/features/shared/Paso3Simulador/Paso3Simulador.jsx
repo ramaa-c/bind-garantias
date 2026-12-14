@@ -283,7 +283,7 @@ export default function Paso3Simulador({
         )}
 
         <Button
-          variant="primary"
+          variant="primario"
           onClick={handleEnviar}
           isLoading={isSubmitting}
           disabled={isSubmitting || !solicitudLista}
@@ -303,7 +303,7 @@ export default function Paso3Simulador({
           <strong>{montoTexto}</strong>
         </div>
         <Button
-          variant="primary"
+          variant="primario"
           onClick={handleEnviar}
           isLoading={isSubmitting}
           disabled={isSubmitting || !solicitudLista}

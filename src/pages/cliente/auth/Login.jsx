@@ -191,7 +191,7 @@ export const OtpPhase = ({
       {/* Acción principal */}
       <Button
         type="submit"
-        variant="primary"
+        variant="primario"
         disabled={value?.length !== 6}
         isLoading={isPending}
       >
@@ -204,7 +204,7 @@ export const OtpPhase = ({
 
       <Button
         type="button"
-        variant="ghost"
+        variant="neutro"
         onClick={onFallback}
         disabled={isPending}
         className={styles.ghostBtn}
@@ -225,7 +225,7 @@ const EmailForCodePhase = ({ control, isPending, onFallback }) => (
       autoComplete="username"
       disabled={isPending}
     />
-    <Button type="submit" variant="primary" isLoading={isPending}>
+    <Button type="submit" variant="primario" isLoading={isPending}>
       {isPending ? "ENVIANDO CÓDIGO..." : "ENVIAR CÓDIGO"}
     </Button>
     <div className={styles.divider}>
@@ -233,7 +233,7 @@ const EmailForCodePhase = ({ control, isPending, onFallback }) => (
     </div>
     <Button
       type="button"
-      variant="ghost"
+      variant="neutro"
       onClick={onFallback}
       disabled={isPending}
       className={styles.ghostBtn}
@@ -267,7 +267,7 @@ const CredentialsPhase = ({
       autoComplete="current-password"
       disabled={isPending}
     />
-    <Button type="submit" variant="primary" isLoading={isPending}>
+    <Button type="submit" variant="primario" isLoading={isPending}>
       {isPending ? "INGRESANDO..." : "INGRESAR"}
     </Button>
     <div
@@ -302,7 +302,7 @@ const CredentialsPhase = ({
 
     <Button
       type="button"
-      variant="outline"
+      variant="secundario"
       onClick={onLoginWithCode}
       disabled={isPending}
       style={{ width: "100%" }}

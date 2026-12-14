@@ -255,15 +255,15 @@ export const DetalleSolicitudModal = ({
           </span>
           {revision ? (
             <div className={styles.footerAcciones}>
-              <Button variant="danger" onClick={revision.onRechazar} disabled={revision.decidiendo}>
+              <Button variant="peligro" onClick={revision.onRechazar} disabled={revision.decidiendo}>
                 Rechazar
               </Button>
-              <Button variant="success" onClick={revision.onConfirmar} disabled={revision.decidiendo}>
+              <Button variant="primario" onClick={revision.onConfirmar} disabled={revision.decidiendo}>
                 Confirmar solicitud
               </Button>
             </div>
           ) : (
-            <Button variant="primary" className={styles.btnClose} onClick={onClose}>
+            <Button variant="primario" className={styles.btnClose} onClick={onClose}>
               Cerrar
             </Button>
           )}

@@ -106,7 +106,7 @@ export default function Paso6Bolsa({ avanzarConBolsa, avanzarSinBolsa, isSubmitt
           <div className={styles.actionWrapper}>
             <Button
               type="button"
-              variant="primary"
+              variant="primario"
               size="md"
               onClick={avanzarConBolsa}
               isLoading={isSubmitting}
@@ -125,7 +125,7 @@ export default function Paso6Bolsa({ avanzarConBolsa, avanzarSinBolsa, isSubmitt
         <div className={styles.altButtonWrapper}>
           <Button 
             type="button" 
-            variant="outline" 
+            variant="secundario" 
             onClick={avanzarSinBolsa}
             disabled={isSubmitting}
           >

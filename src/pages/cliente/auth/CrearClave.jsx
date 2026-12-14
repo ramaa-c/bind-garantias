@@ -521,7 +521,7 @@ const CrearClave = () => {
                     </div>
 
                     <Button
-                      variant="primary"
+                      variant="primario"
                       onClick={handleSolicitarNuevoEnlace}
                       style={{ marginTop: "1.5rem", width: "100%" }}
                       isLoading={solicitandoNuevo}
@@ -544,7 +544,7 @@ const CrearClave = () => {
                     </p>
 
                     <Button
-                      variant="primary"
+                      variant="primario"
                       onClick={() => navigate(`${baseAcceso}/login`, { replace: true })}
                       style={{ marginTop: "1.5rem", width: "100%" }}
                     >
@@ -563,7 +563,7 @@ const CrearClave = () => {
                     </p>
 
                     <Button
-                      variant="primary"
+                      variant="primario"
                       onClick={() => navigate(`${baseAcceso}/login`, { replace: true })}
                       style={{ marginTop: "1.5rem", width: "100%" }}
                     >
@@ -611,7 +611,7 @@ const CrearClave = () => {
                     </div>
 
                     <Button
-                      variant="primary"
+                      variant="primario"
                       onClick={handleSolicitarNuevoEnlace}
                       style={{ marginTop: "1.5rem", width: "100%" }}
                       isLoading={solicitandoNuevo}
@@ -692,7 +692,7 @@ const CrearClave = () => {
                     >
                       <Button
                         type="submit"
-                        variant="primary"
+                        variant="primario"
                         disabled={!isValid || guardandoClave || reactivando}
                         style={{ width: "100%" }}
                       >
@@ -705,7 +705,7 @@ const CrearClave = () => {
                           </div>
                           <Button
                             type="button"
-                            variant="outline"
+                            variant="secundario"
                             onClick={handleIngresarConCodigo}
                             disabled={reactivando || guardandoClave}
                             style={{ width: "100%" }}

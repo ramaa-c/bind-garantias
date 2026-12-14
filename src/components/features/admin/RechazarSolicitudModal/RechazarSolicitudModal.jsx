@@ -33,10 +33,10 @@ export function RechazarSolicitudModal({ isOpen, onClose, onConfirm, solicitud, 
       preventClose={isLoading}
       footer={
         <>
-          <Button variant="adminNeutro" onClick={onClose} disabled={isLoading}>
+          <Button variant="neutro" onClick={onClose} disabled={isLoading}>
             Cancelar
           </Button>
-          <Button variant="adminPeligro" onClick={handleConfirmar} isLoading={isLoading} disabled={!motivo.trim()}>
+          <Button variant="peligro" onClick={handleConfirmar} isLoading={isLoading} disabled={!motivo.trim()}>
             Rechazar solicitud
           </Button>
         </>

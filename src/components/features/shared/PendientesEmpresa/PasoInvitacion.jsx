@@ -120,7 +120,7 @@ export function PasoInvitacion({ nombreEmpresa, invitacion, entraComoAdmin, onIn
           <div className={styles.pasoAcciones}>
             <Button
               type="button"
-              variant="ghost"
+              variant="neutro"
               size="sm"
               className={styles.botonNeutro}
               onClick={reenviar}
@@ -130,7 +130,7 @@ export function PasoInvitacion({ nombreEmpresa, invitacion, entraComoAdmin, onIn
             </Button>
             <Button
               type="button"
-              variant="ghost"
+              variant="neutro"
               size="sm"
               className={styles.botonNeutro}
               onClick={() => setOtroMail(true)}
@@ -210,7 +210,7 @@ export function PasoInvitacion({ nombreEmpresa, invitacion, entraComoAdmin, onIn
               <div className={styles.pasoAcciones}>
                 <Button
                   type="button"
-                  variant="ghost"
+                  variant="neutro"
                   size="sm"
                   className={styles.botonNeutro}
                   onClick={() => setConfirmandoReemplazo(false)}
@@ -218,7 +218,7 @@ export function PasoInvitacion({ nombreEmpresa, invitacion, entraComoAdmin, onIn
                 >
                   Volver
                 </Button>
-                <Button type="submit" variant="primary" size="sm" isLoading={enviando}>
+                <Button type="submit" variant="primario" size="sm" isLoading={enviando}>
                   Sí, reemplazar
                 </Button>
               </div>
@@ -227,7 +227,7 @@ export function PasoInvitacion({ nombreEmpresa, invitacion, entraComoAdmin, onIn
             <div className={styles.pasoAcciones}>
               <Button
                 type="button"
-                variant="ghost"
+                variant="neutro"
                 size="sm"
                 className={styles.botonNeutro}
                 onClick={cancelarOtroMail}
@@ -235,12 +235,12 @@ export function PasoInvitacion({ nombreEmpresa, invitacion, entraComoAdmin, onIn
               >
                 Cancelar
               </Button>
-              <Button type="submit" variant="primary" size="sm" isLoading={enviando}>
+              <Button type="submit" variant="primario" size="sm" isLoading={enviando}>
                 Reemplazar invitación
               </Button>
             </div>
           ) : (
-            <Button type="submit" variant="primary" size="sm" className={styles.pasoEnviar} isLoading={enviando}>
+            <Button type="submit" variant="primario" size="sm" className={styles.pasoEnviar} isLoading={enviando}>
               <FiMail aria-hidden="true" /> Enviar mail de bienvenida
             </Button>
           )}

@@ -295,7 +295,7 @@ export const CuentaUsuarioModal = ({ isOpen, onClose }) => {
       maxWidth="780px"
       variant="blue"
       footer={
-        <Button variant="adminNeutro" onClick={onClose}>
+        <Button variant="neutro" onClick={onClose}>
           Cerrar
         </Button>
       }
@@ -388,7 +388,7 @@ export const CuentaUsuarioModal = ({ isOpen, onClose }) => {
               <div className={styles.sectionActions}>
                 <Button
                   type="submit"
-                  variant="adminSuave"
+                  variant="suave"
                   size="sm"
                   isLoading={actualizarUsuarioMutation.isPending}
                   disabled={!usernameIsDirty}
@@ -439,7 +439,7 @@ export const CuentaUsuarioModal = ({ isOpen, onClose }) => {
                   {primeraClaveEnviada ? (
                     <Button
                       type="button"
-                      variant="adminNeutro"
+                      variant="neutro"
                       size="sm"
                       onClick={onSolicitarPrimeraClave}
                       isLoading={solicitarPrimeraClaveMutation.isPending}
@@ -454,7 +454,7 @@ export const CuentaUsuarioModal = ({ isOpen, onClose }) => {
                   ) : (
                     <Button
                       type="button"
-                      variant="blue"
+                      variant="primario"
                       size="sm"
                       onClick={onSolicitarPrimeraClave}
                       isLoading={solicitarPrimeraClaveMutation.isPending}
@@ -524,7 +524,7 @@ export const CuentaUsuarioModal = ({ isOpen, onClose }) => {
               <div className={styles.sectionActions}>
                 <Button
                   type="submit"
-                  variant="adminSuave"
+                  variant="suave"
                   size="sm"
                   isLoading={cambiarPasswordMutation.isPending}
                   disabled={!isPasswordValid}

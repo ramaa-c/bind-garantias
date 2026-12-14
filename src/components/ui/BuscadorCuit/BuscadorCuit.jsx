@@ -20,7 +20,7 @@ export const BuscadorCuit = forwardRef(({
   const boton = (
     <Button
       type="button"
-      variant="primary"
+      variant="primario"
       onClick={onValidar}
       disabled={!esValido || disabled}
       isLoading={isLoading}

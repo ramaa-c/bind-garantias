@@ -107,14 +107,14 @@ export const TipoRelacionSocioModal = ({
       footer={
         <>
           <Button
-            variant="adminNeutro"
+            variant="neutro"
             onClick={onClose}
             disabled={isGuardando}
           >
             Cancelar
           </Button>
           <Button
-            variant="blue"
+            variant="primario"
             onClick={handleGuardar}
             isLoading={isGuardando}
             disabled={isGuardando || !puedeGuardar}

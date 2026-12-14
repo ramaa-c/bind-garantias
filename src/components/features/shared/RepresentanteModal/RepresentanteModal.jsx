@@ -1217,10 +1217,10 @@ export function RepresentanteModal({
                   onClick={() => setPestana("documentacion")}
                 />
               )}
-              <Button type="button" variant={isAdmin ? "outlineBlue" : "outline"} onClick={handleCerrar} disabled={validando}>
+              <Button type="button" variant="secundario" onClick={handleCerrar} disabled={validando}>
                 Cancelar
               </Button>
-              <Button type="submit" form={REPRESENTANTE_FORM_ID} variant={isAdmin ? "blue" : "primary"} isLoading={validando} disabled={validando}>
+              <Button type="submit" form={REPRESENTANTE_FORM_ID} variant="primario" isLoading={validando} disabled={validando}>
                 {representante || representanteInicial ? "Guardar cambios" : `Agregar ${etiquetaRol.toLowerCase()}`}
               </Button>
             </>

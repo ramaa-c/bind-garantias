@@ -160,7 +160,7 @@ export default function CdasGlobales() {
               : `${cdasFiltrados.length} de ${todosCdasList.length} criterios`}
           </span>
         )}
-        <Button type="button" variant="blue" size="md" onClick={() => navigate("/admin/cdas/nuevo")} className={l.accionPrincipal}>
+        <Button type="button" variant="primario" size="md" onClick={() => navigate("/admin/cdas/nuevo")} className={l.accionPrincipal}>
           <FiPlus /> Nuevo CDA
         </Button>
       </div>

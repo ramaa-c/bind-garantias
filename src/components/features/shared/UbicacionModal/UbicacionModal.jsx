@@ -262,13 +262,13 @@ export default function UbicacionModal({
               : "Piso y depto. son opcionales."}
           </span>
           <div className={styles.footerAcciones}>
-            <Button type="button" variant="outline" onClick={onClose} className={styles.footerBtn}>
+            <Button type="button" variant="secundario" onClick={onClose} className={styles.footerBtn}>
               Cancelar
             </Button>
             <Button
               type="submit"
               form="ubicacion-form"
-              variant="primary"
+              variant="primario"
               disabled={guardarDeshabilitado}
               className={styles.footerBtn}
             >

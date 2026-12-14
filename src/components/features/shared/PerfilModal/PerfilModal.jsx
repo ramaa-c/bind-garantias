@@ -683,7 +683,7 @@ export const PerfilModal = ({ isOpen, onClose }) => {
                 </div>
                 <Button
                   type="submit"
-                  variant="primary"
+                  variant="primario"
                   isLoading={actualizarUsuarioMutation.isPending}
                   disabled={!usernameIsDirty}
                 >
@@ -747,7 +747,7 @@ export const PerfilModal = ({ isOpen, onClose }) => {
               <div className={styles.passwordAcciones}>
                 <Button
                   type="submit"
-                  variant="primary"
+                  variant="primario"
                   isLoading={cambiarPasswordMutation.isPending}
                   disabled={!isPasswordValid}
                 >
@@ -759,7 +759,7 @@ export const PerfilModal = ({ isOpen, onClose }) => {
       </section>
 
       <div className={styles.modalFoot}>
-        <Button variant="outline" onClick={onClose}>
+        <Button variant="secundario" onClick={onClose}>
           Cerrar
         </Button>
       </div>

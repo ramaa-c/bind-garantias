@@ -61,10 +61,10 @@ export default function FacturacionModal({ isOpen, onClose, onGuardar }) {
         </div>
 
         <div className={styles.footer}>
-          <Button type="button" variant="outline" onClick={onClose}>
+          <Button type="button" variant="secundario" onClick={onClose}>
             Cancelar
           </Button>
-          <Button type="submit" variant="primary" disabled={!dirtyFields?.emailfacturacion}>
+          <Button type="submit" variant="primario" disabled={!dirtyFields?.emailfacturacion}>
             Guardar
           </Button>
         </div>

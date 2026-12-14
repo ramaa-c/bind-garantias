@@ -289,7 +289,7 @@ export default function AceptarTerminos() {
           </div>
 
           <Button
-            variant="primary"
+            variant="primario"
             disabled={
               !aceptado || !lecturaCompleta || isConfirmando || isGenerandoPdf
             }

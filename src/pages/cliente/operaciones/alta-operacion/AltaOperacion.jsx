@@ -966,7 +966,7 @@ export const AltaOperacion = () => {
                 Comunicate con el equipo de soporte para más información.
                 {bloqueoAcceso.motivo ? ` (${bloqueoAcceso.motivo})` : ""}
               </Alert>
-              <Button variant="primary" disabled className={styles.bloqueoBoton}>
+              <Button variant="primario" disabled className={styles.bloqueoBoton}>
                 Continuar
               </Button>
             </div>

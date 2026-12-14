@@ -285,7 +285,7 @@ export const DocumentosEmpresaModal = ({
           <div className={styles.modalFooter}>
             <Button
               type="button"
-              variant="primary"
+              variant="primario"
               onClick={handleGuardarYCerrar}
               isLoading={isSaving}
               disabled={isSaving}

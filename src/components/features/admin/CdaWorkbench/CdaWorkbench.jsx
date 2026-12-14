@@ -1180,7 +1180,7 @@ export function CdaWorkbench({
                   <div>
                     <Button
                       type="button"
-                      variant="outlineBlue"
+                      variant="secundario"
                       size="md"
                       onClick={handleTestExpression}
                       isLoading={isTesting}
@@ -1261,7 +1261,7 @@ export function CdaWorkbench({
                 {onEliminar && (
                   <Button
                     type="button"
-                    variant="danger"
+                    variant="peligro"
                     size="sm"
                     onClick={onEliminar}
                     disabled={isGuardando || isEliminando}
@@ -1271,7 +1271,7 @@ export function CdaWorkbench({
                 )}
                 <Button
                   type="submit"
-                  variant="blue"
+                  variant="primario"
                   size="md"
                   isLoading={isGuardando}
                   disabled={isEliminando}
@@ -1307,8 +1307,8 @@ export function CdaWorkbench({
         variant="blue"
         confirmText={esEdicion ? "GUARDAR CAMBIOS" : "CREAR CRITERIO"}
         cancelText="Cancelar"
-        confirmVariant="blue"
-        cancelVariant="outlineBlue"
+        confirmVariant="primario"
+        cancelVariant="secundario"
         isLoading={isGuardando}
       />
     </div>

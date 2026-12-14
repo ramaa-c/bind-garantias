@@ -362,11 +362,11 @@ export const ActividadSocioModal = ({ isOpen, onClose, cuit, denominacion }) => 
             </span>
           )}
           {visibles < actividadFiltrada.length || hayMasRegistros ? (
-            <Button variant="adminSuave" onClick={handleCargarMas} isLoading={cargandoMas} disabled={cargandoMas}>
+            <Button variant="suave" onClick={handleCargarMas} isLoading={cargandoMas} disabled={cargandoMas}>
               Cargar más
             </Button>
           ) : (
-            <Button variant="adminNeutro" onClick={handleClose}>
+            <Button variant="neutro" onClick={handleClose}>
               Cerrar
             </Button>
           )}

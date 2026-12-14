@@ -789,7 +789,7 @@ export default function Dashboard() {
         }
       >
         {cargaDemorada && (
-          <Button variant="adminSuave" onClick={reintentarCarga}>
+          <Button variant="suave" onClick={reintentarCarga}>
             <FiRefreshCw aria-hidden="true" /> Reintentar
           </Button>
         )}
@@ -1125,7 +1125,7 @@ export default function Dashboard() {
                       {isRestricted ? (
                         <Button
                           onClick={() => setSolicitudCda(item)}
-                          variant="outlineBlue"
+                          variant="secundario"
                           size="sm"
                         >
                           <FiList /> CRITERIOS
@@ -1135,7 +1135,7 @@ export default function Dashboard() {
                           {isAprobada && (
                             <Button
                               onClick={() => handleReintentarMigracion(item)}
-                              variant="outlineBlue"
+                              variant="secundario"
                               size="sm"
                               title={
                                 faltaContactoSinMigrar
@@ -1152,7 +1152,7 @@ export default function Dashboard() {
 
                           <Button
                             onClick={() => setSolicitudDetalle(item)}
-                            variant="outlineBlue"
+                            variant="secundario"
                             size="sm"
                             title={isPendiente ? "Revisar el legajo y decidir la solicitud" : "Ver el detalle de la solicitud"}
                           >
@@ -1195,7 +1195,7 @@ export default function Dashboard() {
         maxWidth="480px"
         variant="blue"
         footer={
-          <Button variant="blue" onClick={() => setFiltrosAbiertos(false)}>
+          <Button variant="primario" onClick={() => setFiltrosAbiertos(false)}>
             Ver {filtradas.length} solicitudes
           </Button>
         }
@@ -1258,7 +1258,7 @@ export default function Dashboard() {
         maxWidth="640px"
         variant="blue"
         footer={
-          <Button variant="adminNeutro" onClick={() => setIsChainModalOpen(false)}>
+          <Button variant="neutro" onClick={() => setIsChainModalOpen(false)}>
             Cancelar
           </Button>
         }

@@ -346,7 +346,7 @@ export default function UsuariosEmpresa() {
           </div>
         </div>
         {puedeInvitar && (
-          <Button type="button" variant="primary" size="sm" onClick={() => setInvitarAbierto(true)}>
+          <Button type="button" variant="primario" size="sm" onClick={() => setInvitarAbierto(true)}>
             <FiUserPlus /> Invitar usuario
           </Button>
         )}

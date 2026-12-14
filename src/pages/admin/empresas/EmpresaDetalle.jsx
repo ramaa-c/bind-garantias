@@ -555,14 +555,14 @@ function DatosTab({ socio }) {
           {hayCambios ? "Hay cambios sin guardar" : "Sin cambios"}
         </span>
         <Button
-          variant="adminNeutro"
+          variant="neutro"
           onClick={handleRevertir}
           disabled={!hayCambios || actualizarMutation.isPending}
         >
           <FiRotateCcw aria-hidden="true" /> Revertir cambios
         </Button>
         <Button
-          variant="blue"
+          variant="primario"
           onClick={handleGuardar}
           isLoading={actualizarMutation.isPending}
           disabled={!hayCambios}
@@ -580,8 +580,8 @@ function DatosTab({ socio }) {
         variant="blue"
         confirmText="Guardar"
         cancelText="Cancelar"
-        confirmVariant="blue"
-        cancelVariant="outlineBlue"
+        confirmVariant="primario"
+        cancelVariant="secundario"
         isLoading={actualizarMutation.isPending}
       />
     </div>
@@ -756,7 +756,7 @@ function EjecutarCriteriosAlta({ socio }) {
         variant="admin"
         className={styles.ejecutarAltaSelect}
       />
-      <Button type="button" variant="blue" size="md" onClick={ejecutar} disabled={!cadena || ejecutando}>
+      <Button type="button" variant="primario" size="md" onClick={ejecutar} disabled={!cadena || ejecutando}>
         <FiRefreshCw className={ejecutando ? styles.spinning : ""} />
         {ejecutando ? "Ejecutando…" : "Ejecutar criterios de alta"}
       </Button>
@@ -1098,7 +1098,7 @@ function CdasTercerosSection({ socio, cadenaValorId, descripcionPorCda, reglaGlo
             />
           )}
           <Button
-            variant="outlineBlue"
+            variant="secundario"
             size="sm"
             onClick={() => setConfirmReejecutarTodosOpen(true)}
             isLoading={reejecutandoTodos}
@@ -1243,8 +1243,8 @@ function CdasTercerosSection({ socio, cadenaValorId, descripcionPorCda, reglaGlo
         variant="blue"
         confirmText="Reejecutar todos"
         cancelText="Cancelar"
-        confirmVariant="blue"
-        cancelVariant="outlineBlue"
+        confirmVariant="primario"
+        cancelVariant="secundario"
         isLoading={reejecutandoTodos}
       />
     </section>
@@ -1440,7 +1440,7 @@ function CdasLineasSection({ socio, descripcionPorCda, reglaGlobalPorCda }) {
             />
           )}
           <Button
-            variant="outlineBlue"
+            variant="secundario"
             size="sm"
             onClick={() => setConfirmReejecutarTodasOpen(true)}
             isLoading={reejecutandoTodas}
@@ -1598,8 +1598,8 @@ function CdasLineasSection({ socio, descripcionPorCda, reglaGlobalPorCda }) {
         variant="blue"
         confirmText="Reejecutar todas"
         cancelText="Cancelar"
-        confirmVariant="blue"
-        cancelVariant="outlineBlue"
+        confirmVariant="primario"
+        cancelVariant="secundario"
         isLoading={reejecutandoTodas}
       />
     </section>
@@ -2185,8 +2185,8 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
         tone="danger"
         confirmText="Reejecutar grupo"
         cancelText="Cancelar"
-        confirmVariant="blue"
-        cancelVariant="outlineBlue"
+        confirmVariant="primario"
+        cancelVariant="secundario"
         isLoading={isReejecutandoGrupo}
       />
 
@@ -2216,7 +2216,7 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
             ) : null}
             <EstadoBadge label={`Resultado: ${estadoLabelAlta}`} titulo={explicacionResultadoAlta} />
             <Button
-              variant="outlineBlue"
+              variant="secundario"
               size="sm"
               onClick={() => setConfirmReejecutarGrupoOpen(true)}
               isLoading={isReejecutandoGrupo}
@@ -2335,11 +2335,11 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
             <span className={styles.forzarPieAyuda}>
               {resultadoPrueba ? "" : "Se habilita al probar la expresión"}
             </span>
-            <Button variant="adminNeutro" onClick={cerrarForzarExpresion} disabled={isReejecutando}>
+            <Button variant="neutro" onClick={cerrarForzarExpresion} disabled={isReejecutando}>
               Cancelar
             </Button>
             <Button
-              variant="adminAdvertencia"
+              variant="advertencia"
               onClick={() => setConfirmForzarOpen(true)}
               disabled={!expresionForzada.trim() || !resultadoPrueba || isReejecutando}
             >
@@ -2408,7 +2408,7 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
                   </span>
                   <Button
                     type="button"
-                    variant="adminSuave"
+                    variant="suave"
                     size="sm"
                     onClick={handleProbarExpresion}
                     isLoading={isProbando}
@@ -2481,8 +2481,8 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
         tone="warning"
         confirmText="Forzar y reejecutar"
         cancelText="Cancelar"
-        confirmVariant="blue"
-        cancelVariant="outlineBlue"
+        confirmVariant="primario"
+        cancelVariant="secundario"
         isLoading={isReejecutando && cdaEnCurso === forzarItem?.cdaid}
       />
     </div>
@@ -2518,7 +2518,7 @@ function VerExpresionModal({ item, onClose, descripcion, reglaGlobal }) {
       variant="blue"
       maxWidth="580px"
       footer={
-        <Button variant="adminNeutro" onClick={onClose}>
+        <Button variant="neutro" onClick={onClose}>
           Cerrar
         </Button>
       }
@@ -2719,7 +2719,7 @@ function HistorialCdaModal({ isOpen, onClose, socio }) {
               {cantidadForzados > 0 && ` · ${cantidadForzados} ${cantidadForzados === 1 ? "forzada" : "forzadas"}`}
             </span>
           )}
-          <Button variant="adminNeutro" onClick={onClose}>
+          <Button variant="neutro" onClick={onClose}>
             Cerrar
           </Button>
         </>
@@ -3004,7 +3004,7 @@ export default function EmpresaDetalle() {
           <div className={styles.heroActions}>
             <Button
               type="button"
-              variant="outlineBlue"
+              variant="secundario"
               size="sm"
               onClick={() => setNotificarOpen(true)}
             >
@@ -3086,7 +3086,7 @@ export default function EmpresaDetalle() {
         {activeTab === "documentacion" && archivosBackend.length > 0 && (
           <Button
             type="button"
-            variant="outlineBlue"
+            variant="secundario"
             size="sm"
             onClick={handleDownloadLegajoCompleto}
             isLoading={faseDe("zip-legajo") === "cargando"}

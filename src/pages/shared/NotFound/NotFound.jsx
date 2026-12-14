@@ -40,7 +40,7 @@ const NotFound = () => {
         <div className={styles.actions}>
           <Button
             type="button"
-            variant="primary"
+            variant="primario"
             onClick={handleGoHome}
             icon={<FiHome size={20} />}
           >

@@ -271,11 +271,11 @@ export function PestanaCadena({ verificando, resumenTercero, esMobile }) {
               "Sin cambios"
             )}
           </span>
-          <Button variant="adminNeutro" onClick={restablecer} disabled={isUpdating || cambios.length === 0}>
+          <Button variant="neutro" onClick={restablecer} disabled={isUpdating || cambios.length === 0}>
             <FiRotateCcw aria-hidden="true" /> Restablecer
           </Button>
           <Button
-            variant="blue"
+            variant="primario"
             onClick={() => setConfirmacionAbierta(true)}
             isLoading={isUpdating}
             disabled={isUpdating || cambios.length === 0}
@@ -294,8 +294,8 @@ export function PestanaCadena({ verificando, resumenTercero, esMobile }) {
         variant="blue"
         confirmText="Guardar"
         cancelText="Cancelar"
-        confirmVariant="blue"
-        cancelVariant="outlineBlue"
+        confirmVariant="primario"
+        cancelVariant="secundario"
         isLoading={isUpdating}
       />
       <ConfirmacionModal
@@ -313,8 +313,8 @@ export function PestanaCadena({ verificando, resumenTercero, esMobile }) {
         tone="warning"
         confirmText="Descartar y cambiar"
         cancelText="Seguir editando"
-        confirmVariant="blue"
-        cancelVariant="outlineBlue"
+        confirmVariant="primario"
+        cancelVariant="secundario"
         maxWidth="30rem"
       />
     </div>

@@ -311,22 +311,22 @@ export function CertificadoPymeAdmin({ socioId, cuit }) {
           real del panel, no al del viewport. */}
       <div className={styles.footer}>
         <div className={styles.footerGroup}>
-          <Button variant="outlineBlue" size="sm" onClick={handleReverificar} isLoading={reverificando}>
+          <Button variant="secundario" size="sm" onClick={handleReverificar} isLoading={reverificando}>
             <FiRefreshCw size={12} /> Reverificar (CASFOG/LUFE)
           </Button>
         </div>
         <div className={styles.footerGroup}>
           {tieneCertificado ? (
             <>
-              <Button variant="outlineBlue" size="sm" onClick={abrirEdicion}>
+              <Button variant="secundario" size="sm" onClick={abrirEdicion}>
                 <FiEdit2 size={12} /> Editar
               </Button>
-              <Button variant="danger" size="sm" onClick={() => setConfirmEliminarOpen(true)}>
+              <Button variant="peligro" size="sm" onClick={() => setConfirmEliminarOpen(true)}>
                 <FiTrash2 size={12} /> Eliminar
               </Button>
             </>
           ) : (
-            <Button variant="outlineBlue" size="sm" onClick={abrirAlta}>
+            <Button variant="secundario" size="sm" onClick={abrirAlta}>
               <FiPlus size={12} /> Cargar a mano
             </Button>
           )}
@@ -345,13 +345,13 @@ export function CertificadoPymeAdmin({ socioId, cuit }) {
         footer={
           <>
             <span className={styles.pieAyuda}>Los campos con * son obligatorios</span>
-            <Button type="button" variant="adminNeutro" onClick={() => setModalAbierto(false)} disabled={guardando}>
+            <Button type="button" variant="neutro" onClick={() => setModalAbierto(false)} disabled={guardando}>
               Cancelar
             </Button>
             <Button
               type="submit"
               form="form-certificado-pyme"
-              variant="blue"
+              variant="primario"
               isLoading={guardando}
               disabled={!String(form.numero ?? "").trim() || !form.sector}
               title={!String(form.numero ?? "").trim() || !form.sector ? "Completá los campos obligatorios" : undefined}

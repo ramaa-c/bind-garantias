@@ -188,7 +188,7 @@ export default function Paso4Socios({
         <div className={styles.actionFooterBorder}>
           <Button
             type="button"
-            variant="outline"
+            variant="secundario"
             onClick={handleOpenAddSocio}
             disabled={totalGuardado >= 100 || isLoading}
             className={styles.secundaryBtn}
@@ -197,7 +197,7 @@ export default function Paso4Socios({
           </Button>
           <Button
             type="button"
-            variant="primary"
+            variant="primario"
             size="md"
             onClick={handleContinuarClick}
             disabled={totalGuardado !== 100 || !todosCompletos || isLoading}

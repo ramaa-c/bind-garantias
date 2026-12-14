@@ -233,10 +233,10 @@ export function BolsaModal({ isOpen, onClose, onSuccess, agenteBolsa, socioIdAct
                 onClick={() => setPestana("documentacion")}
               />
             )}
-            <Button type="button" variant={isAdmin ? "outlineBlue" : "outline"} onClick={onClose}>
+            <Button type="button" variant="secundario" onClick={onClose}>
               Cancelar
             </Button>
-            <Button type="submit" form="bolsa-form" variant={isAdmin ? "blue" : "primary"} disabled={cargandoAgentes}>
+            <Button type="submit" form="bolsa-form" variant="primario" disabled={cargandoAgentes}>
               {agenteBolsa ? "Guardar cambios" : "Vincular agente"}
             </Button>
           </>

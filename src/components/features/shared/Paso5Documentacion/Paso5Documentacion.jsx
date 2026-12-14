@@ -622,7 +622,7 @@ export default function Paso5Documentacion({
       {/* FOOTER ──────────────────────────────────────────────────────────────── */}
       <div className={styles.footer}>
         <Button
-          variant="primary"
+          variant="primario"
           size="md"
           onClick={handleAvanzarClick}
           className={styles.continueBtn}

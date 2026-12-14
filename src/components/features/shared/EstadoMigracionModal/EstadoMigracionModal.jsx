@@ -229,11 +229,11 @@ export function EstadoMigracionModal({ isOpen, onClose }) {
       footer={
         !cargando && (
           <>
-            <Button variant="outline" onClick={onClose}>
+            <Button variant="secundario" onClick={onClose}>
               Cerrar
             </Button>
             {mostrarCtas && accionPrincipal && (
-              <Button variant="primary" onClick={accionPrincipal} iconRight={<FiArrowRight size={14} />}>
+              <Button variant="primario" onClick={accionPrincipal} iconRight={<FiArrowRight size={14} />}>
                 Completar lo que falta
               </Button>
             )}

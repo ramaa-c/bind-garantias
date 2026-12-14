@@ -84,11 +84,11 @@ export const TipoDocumentoArchivoModal = ({ isOpen, onClose, itemEditar, idsActi
       preventClose={isGuardando}
       footer={
         <>
-          <Button variant="adminNeutro" onClick={onClose} disabled={isGuardando}>
+          <Button variant="neutro" onClick={onClose} disabled={isGuardando}>
             Cancelar
           </Button>
           <Button
-            variant="blue"
+            variant="primario"
             onClick={handleGuardar}
             isLoading={isGuardando}
             disabled={isGuardando || !puedeGuardar}

@@ -306,11 +306,11 @@ export const ActivarCadenaModal = ({ isOpen, onClose, activeList, onSuccess }) =
         enFormulario ? (
           <>
             <span className={f.pieAyuda}>Los campos con * son obligatorios</span>
-            <Button variant="adminNeutro" onClick={() => setStep("select")} disabled={crearMutation.isPending}>
+            <Button variant="neutro" onClick={() => setStep("select")} disabled={crearMutation.isPending}>
               <FiArrowLeft aria-hidden="true" /> Volver
             </Button>
             <Button
-              variant="blue"
+              variant="primario"
               onClick={handleSave}
               isLoading={crearMutation.isPending}
               disabled={!!errorPendiente}
@@ -320,7 +320,7 @@ export const ActivarCadenaModal = ({ isOpen, onClose, activeList, onSuccess }) =
             </Button>
           </>
         ) : (
-          <Button variant="adminNeutro" onClick={onClose}>
+          <Button variant="neutro" onClick={onClose}>
             Cancelar
           </Button>
         )
@@ -530,8 +530,8 @@ export const ActivarCadenaModal = ({ isOpen, onClose, activeList, onSuccess }) =
         variant="blue"
         confirmText="Activar"
         cancelText="Cancelar"
-        confirmVariant="blue"
-        cancelVariant="outlineBlue"
+        confirmVariant="primario"
+        cancelVariant="secundario"
         isLoading={crearMutation.isPending}
       />
     </Modal>

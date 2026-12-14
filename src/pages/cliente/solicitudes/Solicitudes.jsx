@@ -577,7 +577,7 @@ export default function Solicitudes() {
         </div>
 
         <Button
-          variant="primary"
+          variant="primario"
           size="sm"
           onClick={() =>
             handleNuevaOperacion(`${basePath}/alta-operacion`, "draft_alta_operacion")
@@ -775,7 +775,7 @@ export default function Solicitudes() {
 
       <div className={styles.nuevaOpMovil} data-cta-fijo>
         <Button
-          variant="primary"
+          variant="primario"
           size="md"
           onClick={() => handleNuevaOperacion(`${basePath}/alta-operacion`, "draft_alta_operacion")}
           className={styles.nuevaOpMovilBoton}
@@ -825,7 +825,7 @@ export default function Solicitudes() {
         }
         icono={decisionRevision?.accion === "rechazar" ? <FiXCircle /> : <FiUserCheck />}
         confirmText={decisionRevision?.accion === "rechazar" ? "Sí, rechazar" : "Sí, confirmar"}
-        confirmVariant={decisionRevision?.accion === "rechazar" ? "danger" : "success"}
+        confirmVariant={decisionRevision?.accion === "rechazar" ? "peligro" : "primario"}
         cancelText="Volver"
       />
 

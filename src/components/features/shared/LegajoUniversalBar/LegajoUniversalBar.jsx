@@ -601,7 +601,7 @@ export function LegajoUniversalBar({
                 : "El legajo está completo pero todavía no se migró a SGR+."}
             </span>
             <Button
-              variant="blue"
+              variant="primario"
               size="sm"
               isLoading={isMigrating}
               onClick={() => setConfirmMigrarOpen(true)}
@@ -796,7 +796,7 @@ export function LegajoUniversalBar({
               // otra: se lleva directo ahí en vez de abrir el detalle.
               <Button
                 type="button"
-                variant="primary"
+                variant="primario"
                 size="sm"
                 onClick={(e) => {
                   e.stopPropagation();
@@ -810,7 +810,7 @@ export function LegajoUniversalBar({
             ) : !esVistaGenerica ? (
               <Button
                 type="button"
-                variant="outline"
+                variant="secundario"
                 size="sm"
                 className={`${styles.ctaBtn} ${styles.ctaTono}`}
                 iconRight={<FiChevronRight size={14} />}
@@ -821,7 +821,7 @@ export function LegajoUniversalBar({
               hayLineaActiva && legajoDesbloqueadoPorLinea ? (
                 <Button
                   type="button"
-                  variant="primary"
+                  variant="primario"
                   size="sm"
                   onClick={(e) => {
                     e.stopPropagation();
@@ -836,7 +836,7 @@ export function LegajoUniversalBar({
             ) : (
               <Button
                 type="button"
-                variant="primary"
+                variant="primario"
                 size="sm"
                 onClick={(e) => {
                   e.stopPropagation();

@@ -290,7 +290,7 @@ export const CriteriosAceptacionModal = ({ isOpen, onClose, solicitud }) => {
           )}
           {puedeReevaluar && !isLoading && grupoMovilActivo?.items.length > 0 && (
             <Button
-              variant="adminSuave"
+              variant="suave"
               className={styles.soloMovil}
               onClick={reevaluarGrupo}
               isLoading={reevaluandoGrupo}
@@ -299,7 +299,7 @@ export const CriteriosAceptacionModal = ({ isOpen, onClose, solicitud }) => {
               Reevaluar todos
             </Button>
           )}
-          <Button variant="adminNeutro" onClick={onClose}>
+          <Button variant="neutro" onClick={onClose}>
             Cerrar
           </Button>
         </>

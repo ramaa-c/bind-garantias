@@ -217,7 +217,7 @@ export function Catalogo({
           {titulo}
           {!cargando && !error && <span className={styles.contador}>{items.length}</span>}
         </h2>
-        <Button type="button" variant="adminSuave" size="sm" onClick={onNuevo}>
+        <Button type="button" variant="suave" size="sm" onClick={onNuevo}>
           <FiPlus aria-hidden="true" /> {textoNuevo}
         </Button>
       </div>

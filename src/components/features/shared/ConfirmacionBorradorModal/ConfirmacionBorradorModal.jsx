@@ -22,10 +22,10 @@ export default function ConfirmacionBorradorModal({ isOpen, onClose, onConfirm, 
         </div>
 
         <div className={styles.footer}>
-          <Button type="button" variant="outline" onClick={onConfirm}>
+          <Button type="button" variant="secundario" onClick={onConfirm}>
             Empezar nueva
           </Button>
-          <Button type="button" variant="primary" onClick={onContinueBorrador}>
+          <Button type="button" variant="primario" onClick={onContinueBorrador}>
             Continuar borrador
           </Button>
         </div>

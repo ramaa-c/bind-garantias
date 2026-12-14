@@ -76,10 +76,10 @@ export const CdaConfigModal = ({ isOpen, onClose, activeItem }) => {
       footer={
         <>
           <span className={styles.ayuda}>Solo lectura. Los cambios se hacen en CDAs por cadena.</span>
-          <Button variant="adminNeutro" onClick={onClose}>
+          <Button variant="neutro" onClick={onClose}>
             Cerrar
           </Button>
-          <Button variant="blue" onClick={irAEditar}>
+          <Button variant="primario" onClick={irAEditar}>
             <FiEdit2 aria-hidden="true" /> Editar CDAs
           </Button>
         </>

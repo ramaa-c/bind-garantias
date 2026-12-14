@@ -32,7 +32,7 @@ export function MigracionExitosaModal({ isOpen, onClose, adminMode = false }) {
         <h2 className={styles.title}>{titulo}</h2>
         <p className={styles.mensaje}>{mensaje}</p>
 
-        <Button variant="primary" onClick={onClose} className={styles.btnAceptar}>
+        <Button variant="primario" onClick={onClose} className={styles.btnAceptar}>
           {adminMode ? "Aceptar" : "Ver mis solicitudes"}
         </Button>
       </div>

@@ -977,11 +977,11 @@ export function DocumentosLegajo({
         </div>
 
         <div className={styles.fbFooter}>
-          <Button variant="outline" onClick={cancelarFechaBalanceModal} disabled={confirmandoFechaBalance}>
+          <Button variant="secundario" onClick={cancelarFechaBalanceModal} disabled={confirmandoFechaBalance}>
             Cancelar
           </Button>
           <Button
-            variant="primary"
+            variant="primario"
             onClick={confirmarFechaBalanceModal}
             disabled={confirmandoFechaBalance}
             isLoading={confirmandoFechaBalance}

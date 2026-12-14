@@ -18,7 +18,7 @@ export const SinResultados = ({
       {title && <h4 className={styles.title}>{title}</h4>}
       <p className={styles.text}>{message}</p>
       {actionLabel && onAction && (
-        <Button onClick={onAction} className={styles.actionButton} variant="outline">
+        <Button onClick={onAction} className={styles.actionButton} variant="secundario">
           {actionLabel}
         </Button>
       )}

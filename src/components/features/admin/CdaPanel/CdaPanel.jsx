@@ -496,7 +496,7 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
         </p>
         <Button
           type="button"
-          variant="outlineBlue"
+          variant="secundario"
           size="sm"
           onClick={() => {
             if (isErrorTodos) refetchTodos();
@@ -513,7 +513,7 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
     <>
       <Button
         type="button"
-        variant={enModal ? "adminNeutro" : "outlineBlue"}
+        variant={enModal ? "neutro" : "secundario"}
         size={enModal ? "md" : "sm"}
         onClick={handleReset}
       >
@@ -522,7 +522,7 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
       </Button>
       <Button
         type="button"
-        variant="blue"
+        variant="primario"
         size={enModal ? "md" : "sm"}
         onClick={handleSaveVinculacion}
         disabled={!hasChanges()}
@@ -920,8 +920,8 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
         variant="blue"
         confirmText="Vincular"
         cancelText="Cancelar"
-        confirmVariant="blue"
-        cancelVariant="outlineBlue"
+        confirmVariant="primario"
+        cancelVariant="secundario"
         isLoading={isSaving}
       />
     </div>

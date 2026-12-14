@@ -170,11 +170,11 @@ export default function RequisitosLegajo() {
       </span>
       {!tercero.soloLectura && (
         <>
-          <Button variant="adminNeutro" onClick={restablecer} disabled={guardando || cambios.length === 0}>
+          <Button variant="neutro" onClick={restablecer} disabled={guardando || cambios.length === 0}>
             <FiRotateCcw aria-hidden="true" /> Restablecer
           </Button>
           <Button
-            variant="blue"
+            variant="primario"
             onClick={() => setConfirmacionAbierta(true)}
             isLoading={guardando}
             disabled={guardando || cambios.length === 0}
@@ -255,8 +255,8 @@ export default function RequisitosLegajo() {
         variant="blue"
         confirmText="Guardar"
         cancelText="Cancelar"
-        confirmVariant="blue"
-        cancelVariant="outlineBlue"
+        confirmVariant="primario"
+        cancelVariant="secundario"
         isLoading={guardando}
       />
 

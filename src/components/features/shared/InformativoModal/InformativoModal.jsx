@@ -34,7 +34,7 @@ export default function InformativoModal({
         {description && <p className={styles.description}>{description}</p>}
 
         <div className={styles.footer}>
-          <Button variant="primary" onClick={onClose} className={styles.button}>
+          <Button variant="primario" onClick={onClose} className={styles.button}>
             {buttonText}
           </Button>
         </div>

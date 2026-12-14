@@ -56,11 +56,6 @@ export function ConfirmacionModal({
 
   const bloqueado = isLoading || isConfirmando;
 
-  const resolvedConfirmVariant =
-    confirmVariant || (isDanger ? "danger" : variant === "blue" ? "blue" : "primary");
-  const resolvedCancelVariant =
-    cancelVariant || (variant === "blue" ? "outlineBlue" : "outline");
-
   useEffect(() => {
     if (!isOpen) return;
     const id = requestAnimationFrame(() => {
@@ -84,32 +79,18 @@ export function ConfirmacionModal({
     }
   };
 
+  const esAdmin = variant === "blue";
+  const varianteConfirmar =
+    confirmVariant || (isDanger ? "peligro" : isWarning ? "advertencia" : "primario");
+  const varianteCancelar = cancelVariant || (esAdmin ? "neutro" : "secundario");
+
   const botones = (
     <>
-      <Button variant={resolvedCancelVariant} onClick={onClose} disabled={bloqueado}>
+      <Button variant={varianteCancelar} onClick={onClose} disabled={bloqueado}>
         {cancelText}
       </Button>
       <Button
-        variant={resolvedConfirmVariant}
-        onClick={handleConfirmClick}
-        disabled={bloqueado}
-        isLoading={bloqueado}
-      >
-        {confirmText}
-      </Button>
-    </>
-  );
-
-  // Admin (variant="blue") usa el mismo esquema que cliente con los tonos
-  // y botones de admin.
-  const esAdmin = variant === "blue";
-  const botonesAdmin = (
-    <>
-      <Button variant="adminNeutro" onClick={onClose} disabled={bloqueado}>
-        {cancelText}
-      </Button>
-      <Button
-        variant={isDanger ? "adminPeligro" : isWarning ? "adminAdvertencia" : "blue"}
+        variant={varianteConfirmar}
         onClick={handleConfirmClick}
         disabled={bloqueado}
         isLoading={bloqueado}
@@ -152,7 +133,7 @@ export function ConfirmacionModal({
           </div>
         )}
 
-        <div className={styles.cAcciones}>{esAdmin ? botonesAdmin : botones}</div>
+        <div className={styles.cAcciones}>{botones}</div>
       </div>
     </Modal>
   );

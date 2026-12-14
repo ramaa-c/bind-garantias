@@ -111,7 +111,7 @@ export function TerceroCdaEstado({ terceroId, socioIdActivo }) {
           <span className={styles.socioDetailVal}>Sin ejecuciones registradas todavía.</span>
         )}
         <Button
-          variant="outlineBlue"
+          variant="secundario"
           size="sm"
           onClick={handleReejecutar}
           isLoading={ejecutando}

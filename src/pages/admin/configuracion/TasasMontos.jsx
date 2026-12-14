@@ -378,8 +378,8 @@ export default function TasasMontos() {
         variant="blue"
         confirmText="Guardar"
         cancelText="Cancelar"
-        confirmVariant="blue"
-        cancelVariant="outlineBlue"
+        confirmVariant="primario"
+        cancelVariant="secundario"
       />
     </div>
   );

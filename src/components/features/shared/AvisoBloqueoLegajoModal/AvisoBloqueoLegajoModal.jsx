@@ -35,7 +35,7 @@ export function AvisoBloqueoLegajoModal({ isOpen, onClose, motivos = [] }) {
         </ul>
 
         <div className={styles.footer}>
-          <Button variant="primary" onClick={onClose}>
+          <Button variant="primario" onClick={onClose}>
             Entendido
           </Button>
         </div>

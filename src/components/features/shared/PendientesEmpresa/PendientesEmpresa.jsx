@@ -509,7 +509,7 @@ export const PendientesEmpresa = () => {
                   <p>{item.descripcion}</p>
                   {item.accion && (
                     <Button
-                      variant={accionesSecundarias ? "ghost" : item.accion.secundaria ? "outline" : "primary"}
+                      variant={accionesSecundarias ? "neutro" : item.accion.secundaria ? "secundario" : "primario"}
                       size="sm"
                       className={`${styles.itemAccion} ${accionesSecundarias ? styles.botonNeutro : ""}`}
                       disabled={item.accion.disabled}

@@ -123,7 +123,7 @@ const ProductosVinculadosModal = ({ isOpen, onClose, tipolimiteid }) => {
       variant="blue"
       maxWidth="540px"
       footer={
-        <Button type="button" variant="adminNeutro" onClick={onClose}>
+        <Button type="button" variant="neutro" onClick={onClose}>
           Cerrar
         </Button>
       }
@@ -664,7 +664,7 @@ export default function LineasCadena() {
         <div className={styles.actionsTop}>
           <Button
             type="button"
-            variant="blue"
+            variant="primario"
             size="md"
             onClick={handleOpenCreateModal}
             disabled={!selectedCadenaId || isCadenaInactiva}
@@ -732,7 +732,7 @@ export default function LineasCadena() {
             </span>
             <Button
               type="button"
-              variant="adminNeutro"
+              variant="neutro"
               onClick={() => setIsLineaModalOpen(false)}
               disabled={crearMutation.isPending || actualizarMutation.isPending}
             >
@@ -741,7 +741,7 @@ export default function LineasCadena() {
             <Button
               type="submit"
               form="form-linea-credito"
-              variant="blue"
+              variant="primario"
               isLoading={crearMutation.isPending || actualizarMutation.isPending}
               disabled={
                 crearMutation.isPending ||

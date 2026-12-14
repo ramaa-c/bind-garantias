@@ -549,12 +549,12 @@ export const SolicitudPanel = ({
               <span className={styles.pieEspacio}>
                 {avisoAceptar && <span className={styles.pieAviso}>{avisoAceptar}</span>}
               </span>
-              <Button type="button" variant="danger" size="md" onClick={onRechazar} disabled={decidiendo}>
+              <Button type="button" variant="peligro" size="md" onClick={onRechazar} disabled={decidiendo}>
                 <FiX /> Rechazar
               </Button>
               <Button
                 type="button"
-                variant="success"
+                variant="primario"
                 size="md"
                 onClick={onAceptar}
                 disabled={decidiendo || !puedeAceptar}
@@ -570,7 +570,7 @@ export const SolicitudPanel = ({
               </span>
               <Button
                 type="button"
-                variant="outlineBlue"
+                variant="secundario"
                 size="md"
                 onClick={onMigrar}
                 disabled={migrando || !!avisoMigrar}
@@ -588,7 +588,7 @@ export const SolicitudPanel = ({
                   </span>
                 )}
               </span>
-              <Button type="button" variant="outlineBlue" size="md" onClick={onClose}>
+              <Button type="button" variant="secundario" size="md" onClick={onClose}>
                 Cerrar
               </Button>
             </>

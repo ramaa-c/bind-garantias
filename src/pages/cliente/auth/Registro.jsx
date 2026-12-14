@@ -185,7 +185,7 @@ const Registro = () => {
               <div className={styles.formActions}>
                 <Button
                   type="submit"
-                  variant="primary"
+                  variant="primario"
                   isLoading={isFormDisabled}
                   style={{ width: "100%" }}
                 >

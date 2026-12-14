@@ -4,24 +4,27 @@ import styles from "./Button.module.css";
 export const Button = ({
   children,
   onClick,
-  variant = "primary",
+  variant = "primario",
   size = "md",
   className = "",
   type = "button",
   disabled = false,
+  icono,
   iconRight,
   isLoading,
   ...props
 }) => {
   const btnRef = useRef(null);
 
-  const claseBoton = `
-    ${styles[variant] || styles.primary} 
-    ${styles[`size-${size}`] || ""} 
-    ${iconRight ? styles.hasIconRight : ""} 
-    ${isLoading ? styles.loading : ""}
-    ${className}
-  `.trim();
+  const claseBoton = [
+    styles[variant] || styles.primario,
+    styles[`size-${size}`],
+    iconRight ? styles.hasIconRight : "",
+    isLoading ? styles.loading : "",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   const handleClick = (e) => {
     if (disabled || isLoading) return;
@@ -31,12 +34,12 @@ export const Button = ({
 
     const ripple = document.createElement("span");
     const rect = btn.getBoundingClientRect();
-    const size = Math.max(rect.width, rect.height) * 2;
-    const x = e.clientX - rect.left - size / 2;
-    const y = e.clientY - rect.top - size / 2;
+    const tamano = Math.max(rect.width, rect.height) * 2;
+    const x = e.clientX - rect.left - tamano / 2;
+    const y = e.clientY - rect.top - tamano / 2;
 
     ripple.className = styles.ripple;
-    ripple.style.cssText = `width:${size}px;height:${size}px;left:${x}px;top:${y}px`;
+    ripple.style.cssText = `width:${tamano}px;height:${tamano}px;left:${x}px;top:${y}px`;
     btn.appendChild(ripple);
     ripple.addEventListener("animationend", () => ripple.remove());
 
@@ -45,10 +48,9 @@ export const Button = ({
 
   const renderContent = () => {
     if (isLoading && typeof children === "string" && children.endsWith("...")) {
-      const textWithoutDots = children.slice(0, -3);
       return (
         <>
-          {textWithoutDots}
+          {children.slice(0, -3)}
           <span className={styles.dots}>
             <span className={styles.dot}>.</span>
             <span className={styles.dot}>.</span>
@@ -79,16 +81,18 @@ export const Button = ({
       disabled={disabled || isLoading}
       {...props}
     >
-      {isLoading && !String(children).endsWith("...") && (
+      {isLoading && !String(children).endsWith("...") ? (
         <span className={styles.spinnerWrap}>
           <span className={styles.spinner} />
         </span>
-      )}
-      {isLoading ? (
-        <span className={styles.loadingText}>{renderContent()}</span>
       ) : (
-        renderContent()
+        icono && (
+          <span className={styles.iconContainer} aria-hidden="true">
+            {icono}
+          </span>
+        )
       )}
+      {isLoading ? <span className={styles.loadingText}>{renderContent()}</span> : renderContent()}
     </button>
   );
 };

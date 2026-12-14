@@ -198,7 +198,7 @@ export default function ContactoModal({ isOpen, onClose, onGuardar, textoCancela
       <div className={styles.footer}>
         <Button
           type="button"
-          variant="outline"
+          variant="secundario"
           onClick={handleClose}
           disabled={enviandoSms}
           className={styles.footerBtn}
@@ -207,7 +207,7 @@ export default function ContactoModal({ isOpen, onClose, onGuardar, textoCancela
         </Button>
         <Button
           type="button"
-          variant="primary"
+          variant="primario"
           onClick={handleSolicitarSms}
           disabled={enviandoSms || celLocal.length < 10}
           isLoading={enviandoSms}
@@ -224,7 +224,7 @@ export default function ContactoModal({ isOpen, onClose, onGuardar, textoCancela
       <div className={styles.footer}>
         <Button
           type="button"
-          variant="outline"
+          variant="secundario"
           onClick={() => setFase("ingresar")}
           disabled={procesando}
           className={styles.footerBtn}
@@ -233,7 +233,7 @@ export default function ContactoModal({ isOpen, onClose, onGuardar, textoCancela
         </Button>
         <Button
           type="button"
-          variant="primary"
+          variant="primario"
           onClick={handleVerificarSms}
           disabled={codigoSms.length !== longitudCodigo || procesando}
           className={styles.footerBtn}

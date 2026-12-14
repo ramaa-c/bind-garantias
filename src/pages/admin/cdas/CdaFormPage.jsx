@@ -414,7 +414,7 @@ export default function CdaFormPage() {
         tone="danger"
         confirmText="Eliminar"
         cancelText="Cancelar"
-        cancelVariant="outlineBlue"
+        cancelVariant="secundario"
         isLoading={isEliminando}
       />
 
@@ -427,8 +427,8 @@ export default function CdaFormPage() {
         variant="blue"
         confirmText="Ir ahora"
         cancelText="Más tarde"
-        confirmVariant="blue"
-        cancelVariant="outlineBlue"
+        confirmVariant="primario"
+        cancelVariant="secundario"
       />
     </>
   );

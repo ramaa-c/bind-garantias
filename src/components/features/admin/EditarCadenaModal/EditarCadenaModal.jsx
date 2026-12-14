@@ -291,11 +291,11 @@ export const EditarCadenaModal = ({ isOpen, onClose, activeItem, onSuccess }) =>
                   ? "No hay cambios para guardar."
                   : "Los campos con * son obligatorios"}
           </span>
-          <Button variant="adminNeutro" onClick={onClose} disabled={actualizarMutation.isPending}>
+          <Button variant="neutro" onClick={onClose} disabled={actualizarMutation.isPending}>
             Cancelar
           </Button>
           <Button
-            variant="blue"
+            variant="primario"
             onClick={handleSave}
             isLoading={actualizarMutation.isPending}
             disabled={sinCambios || !!errorPendiente}
@@ -478,8 +478,8 @@ export const EditarCadenaModal = ({ isOpen, onClose, activeItem, onSuccess }) =>
         variant="blue"
         confirmText="Guardar"
         cancelText="Cancelar"
-        confirmVariant="blue"
-        cancelVariant="outlineBlue"
+        confirmVariant="primario"
+        cancelVariant="secundario"
         isLoading={actualizarMutation.isPending}
       />
     </Modal>

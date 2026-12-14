@@ -210,7 +210,7 @@ export const RequisitosConfigModal = ({ isOpen, onClose, activeItem }) => {
       footer={
         <>
           <Button
-            variant="adminNeutro"
+            variant="neutro"
             onClick={handleReset}
             disabled={isUpdating || sinCambios}
             title={sinCambios ? "No hay cambios para restablecer" : undefined}
@@ -219,7 +219,7 @@ export const RequisitosConfigModal = ({ isOpen, onClose, activeItem }) => {
             Restablecer
           </Button>
           <Button
-            variant="blue"
+            variant="primario"
             onClick={handleSave}
             isLoading={isUpdating}
             disabled={isUpdating || sinCambios}
@@ -314,8 +314,8 @@ export const RequisitosConfigModal = ({ isOpen, onClose, activeItem }) => {
         variant="blue"
         confirmText="Guardar"
         cancelText="Cancelar"
-        confirmVariant="blue"
-        cancelVariant="outlineBlue"
+        confirmVariant="primario"
+        cancelVariant="secundario"
         isLoading={isUpdating}
       />
     </Modal>

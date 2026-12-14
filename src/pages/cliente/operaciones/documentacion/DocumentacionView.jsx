@@ -126,7 +126,7 @@ export default function DocumentacionView() {
           <div className={styles.lufeAction}>
             <Button
               type="button"
-              variant="primary"
+              variant="primario"
               size="sm"
               className={styles.submitBtn}
               onClick={() => setShowConfirmModal(true)}

@@ -204,12 +204,12 @@ const ConfigModalInner = ({
         <span className={styles.ayudaCampo}>Es el nombre con el que se identifica el producto dentro de esta línea.</span>
       </div>
       <PieModal ayuda="Los campos con * son obligatorios">
-        <Button type="button" variant="adminNeutro" onClick={onClose} disabled={guardandoProducto}>
+        <Button type="button" variant="neutro" onClick={onClose} disabled={guardandoProducto}>
           Cancelar
         </Button>
         <Button
           type="submit"
-          variant="blue"
+          variant="primario"
           isLoading={guardandoProducto}
           disabled={guardandoProducto || faltanObligatorios}
           title={faltanObligatorios ? "Completá los campos obligatorios" : undefined}
@@ -273,7 +273,7 @@ export default function LineasProducto() {
         <div className={styles.headerActions}>
           <Button
             type="button"
-            variant="blue"
+            variant="primario"
             size="md"
             onClick={() => handleOpenConfigModal(null)}
             disabled={!selectedTipoLimiteId}

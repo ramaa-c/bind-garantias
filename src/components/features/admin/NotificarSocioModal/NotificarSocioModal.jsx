@@ -192,11 +192,11 @@ export function NotificarSocioModal({
       preventClose={enviando}
       footer={
         <>
-          <Button variant="adminNeutro" onClick={onClose} disabled={enviando}>
+          <Button variant="neutro" onClick={onClose} disabled={enviando}>
             Cancelar
           </Button>
           <Button
-            variant="blue"
+            variant="primario"
             onClick={handleEnviar}
             isLoading={enviando}
             disabled={estaVacio || emailsSeleccionados.length === 0}
