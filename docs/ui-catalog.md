@@ -323,3 +323,20 @@ Componentes de dominio que usan las dos apps. Los que muestran algo distinto en 
 | `SocioTaskCard`, `DocumentosEmpresaModal` | piezas de los pasos 4 y 5 |
 | `InvitarUsuarioModal` | invitar a un usuario a la empresa |
 | `ConfirmacionBorradorModal`, `InformativoModal`, `AvisoBloqueoLegajoModal` | avisos propios del cliente |
+
+## 8. Pendientes de la migración
+
+Componentes duplicados o con API fuera de las reglas. Se resuelven de a uno, y cuando un archivo de la lista de legado se migra, se aprovecha para resolver los de este archivo.
+
+| # | Qué | Dónde | Hacia |
+|---|---|---|---|
+| 1 | Pestañas armadas a mano | `DocumentosEmpresaModal`, `SociosLegajo`, `DocumentosLegajo` (`.subTab`), selector Editor/Vista previa de `Terminos` | `Pestanas` |
+| 2 | Spinners con `@keyframes` propios | `CriteriosAceptacionModal`, `ModoOffline`, `EmpresaDetalle`, `ErrorServicio` | `Spinner` |
+| 3 | Paneles inferiores con portal y fondo propios | `PendientesEmpresa`, `VendorSidebar` | `Drawer` (falta una prop de lado) |
+| 4 | Tooltip a mano | `CdaWorkbench` | `InfoTooltip` |
+| 5 | Estados vacíos a mano (revisar: algunos son textos de un desplegable) | `CadenaSelectCard`, `ElegirEmpresa`, `VendorSidebar`, `DetalleSolicitudModal` | `EstadoVacio` |
+| 6 | Detección del admin por la URL | 8 archivos de `DocumentosLegajo/components/` y `RepresentanteModal` (lista `legadoDeteccionAdminPorUrl` de ESLint) | estilos por el tema; comportamiento por `adminMode` |
+| 7 | Prop `admin` para estilos | `CargaArchivos` | el tema (`.admin-theme` ya alcanza a los portales) |
+| 8 | `variant="warning"` (nombre de color, en inglés) | `InformativoModal` | `tono="advertencia"` |
+
+**Valores sueltos (lista de legado de Stylelint).** Orden de migración: `CdaWorkbench`, `CdaPanel`, `Dashboard`, `LineasProductos`, `EmpresaDetalle` y `DocumentosLegajo` (este último junto con el punto 6). Después siguen `Sidebar`, `ModoOffline`, `PendientesEmpresa` y `Terminos`. El resto se migra cuando se toca cada archivo por otro motivo.
