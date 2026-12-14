@@ -143,7 +143,6 @@
         "src/pages/admin/configuracion/Terminos.module.css",
         "src/pages/admin/configuracion/VariablesParametrizacion.module.css",
         "src/pages/admin/configuracion/requisitosLegajo/RequisitosLegajo.module.css",
-        "src/pages/admin/dashboard/Dashboard.module.css",
         "src/pages/admin/empresas/EmpresaDetalle.module.css",
         "src/pages/admin/empresas/Empresas.module.css",
         "src/pages/admin/lineas/LineasProductos.module.css",
