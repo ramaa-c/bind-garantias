@@ -20,3 +20,13 @@ export const obtenerVarianteAvatarEmpresa = (nombre = "") => {
   const code = nombre.charCodeAt(0) || 0;
   return VARIANTES_AVATAR[code % VARIANTES_AVATAR.length];
 };
+
+const CANTIDAD_CATEGORIAS = 16;
+
+export const colorCategoria = (clave = "") => {
+  let hash = 0;
+  for (let i = 0; i < clave.length; i++) {
+    hash = clave.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  return `var(--categoria-${(Math.abs(hash) % CANTIDAD_CATEGORIAS) + 1})`;
+};

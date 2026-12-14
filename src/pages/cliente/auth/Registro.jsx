@@ -15,7 +15,7 @@ import {
 } from "../../../utils/usuarioUtils";
 import { useChannel } from "../../../context/useChannel";
 import { useThemeStore } from "../../../store/useThemeStore";
-import styles from "./Login.module.css";
+import styles from "../../shared/auth/Login.module.css";
 import logoBind from "../../../assets/images/bind-g-logo.svg";
 import logoBindBlack from "../../../assets/images/bind-g-logo-black.svg";
 
@@ -60,7 +60,7 @@ const Registro = () => {
   }, [emailValue, clearErrors]);
 
   const getCSharpIsoDate = () => {
-    const date = new Date();
+    const date = new Date();
     return date.toISOString().split(".")[0];
   };
 

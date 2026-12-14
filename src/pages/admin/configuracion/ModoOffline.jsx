@@ -295,7 +295,6 @@ export default function ModoOffline() {
               <Switch
                 checked={offline}
                 onChange={() => setConfirmOpen(true)}
-                variant="admin"
                 size="lg"
                 disabled={accionesPausadas}
               />
@@ -337,7 +336,6 @@ export default function ModoOffline() {
                       <Switch
                         checked={activa}
                         onChange={() => handleToggleIntegracion(campo)}
-                        variant="admin"
                         disabled={accionesPausadas}
                       />
                     </div>

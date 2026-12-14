@@ -5,7 +5,6 @@ export const Switch = ({
   checked = false,
   onChange,
   disabled = false,
-  variant = "admin",
   size = "md",
   label,
   id,
@@ -23,7 +22,7 @@ export const Switch = ({
         role="switch"
         aria-checked={checked}
         disabled={disabled}
-        className={`${styles.track} ${styles[variant] || styles.admin} ${styles[size] || styles.md} ${checked ? styles.checked : ""}`}
+        className={`${styles.track} ${styles[size] || styles.md} ${checked ? styles.checked : ""}`}
         onClick={handleToggle}
       >
         <span className={styles.thumb} />

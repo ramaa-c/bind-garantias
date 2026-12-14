@@ -14,7 +14,7 @@ import {
   esUrlNoAdmitida,
   avisarUrlNoAdmitida,
 } from "../../../utils/usuarioUtils";
-import styles from "./Login.module.css";
+import styles from "../../shared/auth/Login.module.css";
 import logoBind from "../../../assets/images/bind-g-logo.svg";
 import logoBindBlack from "../../../assets/images/bind-g-logo-black.svg";
 
@@ -263,7 +263,7 @@ const ConfirmarCorreo = () => {
             >
               <HiClock
                 size={18}
-                style={{ color: "var(--color-amarillo-bind, #f5f400)" }}
+                style={{ color: "var(--color-acento)" }}
               />{" "}
               {origen === "recuperar"
                 ? "El enlace expira en 30 minutos."

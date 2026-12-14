@@ -28,7 +28,7 @@ import {
   esDemasiadosIntentos,
   avisarDemasiadosIntentos,
 } from "../../../utils/usuarioUtils";
-import styles from "../../cliente/auth/Login.module.css";
+import styles from "../../shared/auth/Login.module.css";
 import logoBind from "../../../assets/images/bind-g-logo.svg";
 
 const emailSchema = z.object({
@@ -571,7 +571,7 @@ const LoginAdmin = () => {
               {fase === "validacion_otp" && (
                 <>
                   Ingresá el código de 6 dígitos que enviamos a{" "}
-                  <strong style={{ color: "var(--white, #fffefe)" }}>
+                  <strong style={{ color: "var(--color-texto)" }}>
                     {getValues("email") || sessionStorage.getItem("pendingOtpEmail")}
                   </strong>
                   .{" "}

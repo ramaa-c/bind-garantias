@@ -17,7 +17,7 @@ import {
   esUrlNoAdmitida,
   avisarUrlNoAdmitida,
 } from "../../../utils/usuarioUtils";
-import styles from "./Login.module.css";
+import styles from "../../shared/auth/Login.module.css";
 import logoBind from "../../../assets/images/bind-g-logo.svg";
 import logoBindBlack from "../../../assets/images/bind-g-logo-black.svg";
 

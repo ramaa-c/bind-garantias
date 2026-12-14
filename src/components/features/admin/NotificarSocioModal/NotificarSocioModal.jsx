@@ -235,7 +235,6 @@ export function NotificarSocioModal({
                   <Switch
                     checked={emailsSeleccionados.includes(d.email)}
                     onChange={() => toggleDestinatario(d.email)}
-                    variant="admin"
                     disabled={enviando}
                   />
                 </div>

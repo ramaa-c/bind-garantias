@@ -296,7 +296,6 @@ export const UsuariosRelacionadosModal = ({ isOpen, onClose, activeItem }) => {
                   <Switch
                     checked={activa}
                     onChange={() => handleToggleStatus(relation)}
-                    variant="admin"
                     disabled={updateMutation.isPending}
                   />
                 </li>

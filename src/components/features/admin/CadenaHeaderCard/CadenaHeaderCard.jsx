@@ -2,6 +2,7 @@ import React from "react";
 import { FiTag } from "react-icons/fi";
 import styles from "./CadenaHeaderCard.module.css";
 import { Tarjeta } from "../../../ui/Tarjeta/Tarjeta";
+import { colorCategoria } from "../../../../utils/empresaAvatar";
 
 export const CadenaHeaderCard = ({
   denominacion,
@@ -32,24 +33,7 @@ export const CadenaHeaderCard = ({
       .join("");
   };
 
-  const getAvatarColor = (name) => {
-    if (!name) return "var(--color-azul-bind, #4c65e6)";
-    const colors = [
-      "#4c65e6",
-      "#e64c65",
-      "#10b981",
-      "#f59e0b",
-      "#8b5cf6",
-      "#ec4899",
-      "#06b6d4",
-      "#84cc16",
-    ];
-    let hash = 0;
-    for (let i = 0; i < name.length; i++) {
-      hash = name.charCodeAt(i) + ((hash << 5) - hash);
-    }
-    return colors[Math.abs(hash) % colors.length];
-  };
+  const getAvatarColor = (name) => (name ? colorCategoria(name) : "var(--color-acento)");
 
   if (compacta) {
     return (

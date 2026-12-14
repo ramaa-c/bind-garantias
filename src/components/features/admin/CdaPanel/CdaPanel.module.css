@@ -389,7 +389,7 @@
    overflow (reportado el 2026-09-23). El radio inferior reemplaza al
    recorte que antes hacía el overflow:hidden del contenedor. */
 .mainFooter {
-  margin: 1.5rem calc(-1 * var(--panel-pad, 1.5rem)) calc(-1 * var(--panel-pad, 1.5rem)) calc(-1 * var(--panel-pad, 1.5rem));
+  margin: var(--esp-6) calc(-1 * var(--esp-6)) calc(-1 * var(--esp-6)) calc(-1 * var(--esp-6));
   padding: 1rem 1.5rem;
   border-radius: 0 0 0.65rem 0.65rem;
   border-top: 1px solid rgba(43, 113, 200, 0.12);

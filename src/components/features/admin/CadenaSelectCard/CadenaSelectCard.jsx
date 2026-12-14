@@ -3,6 +3,7 @@ import { FiChevronDown, FiTag } from "react-icons/fi";
 import styles from "./CadenaSelectCard.module.css";
 import { CadenaHeaderCard } from "../CadenaHeaderCard/CadenaHeaderCard";
 import { CampoBusqueda } from "../../../ui/CampoBusqueda/CampoBusqueda";
+import { colorCategoria } from "../../../../utils/empresaAvatar";
 
 export const CadenaSelectCard = ({
   options = [],
@@ -58,40 +59,7 @@ export const CadenaSelectCard = ({
       .join("");
   };
 
-  const colorMap = React.useMemo(() => {
-    const colors = [
-      "#4c65e6",
-      "#e64c65",
-      "#10b981",
-      "#f59e0b",
-      "#8b5cf6",
-      "#ec4899",
-      "#06b6d4",
-      "#84cc16",
-      "#f43f5e",
-      "#14b8a6",
-      "#a855f7",
-      "#eab308",
-      "#3b82f6",
-      "#ef4444",
-      "#22c55e",
-      "#f97316",
-    ];
-    const map = new Map();
-    let idx = 0;
-    options.forEach((opt) => {
-      const name = opt.denominacion || "Unknown";
-      if (!map.has(name)) {
-        map.set(name, colors[idx % colors.length]);
-        idx++;
-      }
-    });
-    return map;
-  }, [options]);
-
-  const getAvatarColor = (name) => {
-    return colorMap.get(name || "Unknown") || "#4c65e6";
-  };
+  const getAvatarColor = (name) => colorCategoria(name || "");
 
   return (
     <div className={`${styles.container} ${compacta ? styles.compacta : ""}`} ref={dropdownRef}>
@@ -180,7 +148,7 @@ export const CadenaSelectCard = ({
                       <span className={styles.optionName}>
                         {c.denominacion || "Cadena sin nombre"}
                         {!c.activaOperativa && (
-                          <span style={{ color: "var(--red, #ef4444)", fontSize: "0.75rem", marginLeft: "0.5rem", fontWeight: "bold" }}>
+                          <span style={{ color: "var(--color-error)", fontSize: "var(--texto-xs)", marginLeft: "var(--esp-2)", fontWeight: "var(--peso-fuerte)" }}>
                             (INACTIVA)
                           </span>
                         )}

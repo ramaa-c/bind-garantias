@@ -43,13 +43,13 @@ const INTEGRACION_PREFIXES = {
 };
 
 const INTEGRACION_COLORS = {
-  ARCA: { bg: "rgba(88, 166, 255, 0.12)", color: "#58a6ff", border: "rgba(88, 166, 255, 0.35)" },
-  NOSIS: { bg: "rgba(179, 136, 255, 0.12)", color: "#b388ff", border: "rgba(179, 136, 255, 0.35)" },
-  LUFE: { bg: "rgba(221, 155, 32, 0.12)", color: "#dd9b20", border: "rgba(221, 155, 32, 0.35)" },
-  CASFOG: { bg: "rgba(255, 121, 198, 0.12)", color: "#ff79c6", border: "rgba(255, 121, 198, 0.35)" },
-  SGRPLUS: { bg: "rgba(56, 161, 105, 0.12)", color: "#38a169", border: "rgba(56, 161, 105, 0.35)" },
+  ARCA: { bg: "rgba(var(--integracion-arca-rgb), 0.12)", color: "var(--integracion-arca)", border: "rgba(var(--integracion-arca-rgb), 0.35)" },
+  NOSIS: { bg: "rgba(var(--integracion-nosis-rgb), 0.12)", color: "var(--integracion-nosis)", border: "rgba(var(--integracion-nosis-rgb), 0.35)" },
+  LUFE: { bg: "rgba(var(--integracion-lufe-rgb), 0.12)", color: "var(--integracion-lufe)", border: "rgba(var(--integracion-lufe-rgb), 0.35)" },
+  CASFOG: { bg: "rgba(var(--integracion-casfog-rgb), 0.12)", color: "var(--integracion-casfog)", border: "rgba(var(--integracion-casfog-rgb), 0.35)" },
+  SGRPLUS: { bg: "rgba(var(--integracion-sgrplus-rgb), 0.12)", color: "var(--integracion-sgrplus)", border: "rgba(var(--integracion-sgrplus-rgb), 0.35)" },
 };
-const INTEGRACION_COLOR_DEFAULT = { bg: "rgba(139, 148, 158, 0.12)", color: "#8b949e", border: "rgba(139, 148, 158, 0.3)" };
+const INTEGRACION_COLOR_DEFAULT = { bg: "rgba(var(--integracion-otra-rgb), 0.12)", color: "var(--integracion-otra)", border: "rgba(var(--integracion-otra-rgb), 0.3)" };
 
 const detectarIntegracion = (expr) => {
   const e = (expr || "").toLowerCase();

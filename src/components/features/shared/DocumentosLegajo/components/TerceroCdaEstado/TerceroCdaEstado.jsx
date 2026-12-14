@@ -102,7 +102,7 @@ export function TerceroCdaEstado({ terceroId, socioIdActivo }) {
         {tieneHistorial ? (
           <>
             <Badge forma="tag" tono={tonoBadge}>{hayRechazo ? "Rechazado" : estaAprobado ? "Aprobado" : "Pendiente"}</Badge>
-            <span className={styles.socioDetailVal} style={{ fontSize: "0.75rem", color: "#8b949e" }}>
+            <span className={styles.socioDetailVal} style={{ fontSize: "var(--texto-xs)", color: "var(--color-texto-suave)" }}>
               Última corrida: {formatearMomentoControl(ultimaFila?.momentocontrol)}
             </span>
           </>

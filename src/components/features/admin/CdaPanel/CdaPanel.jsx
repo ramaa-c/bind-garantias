@@ -494,7 +494,7 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
   if (isErrorTodos || isErrorGrupo) {
     return (
       <div style={{ flex: 1, minHeight: "18rem", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "2rem" }}>
-        <p style={{ color: "#ea4a5a", marginBottom: "1rem" }}>
+        <p style={{ color: "var(--color-error)", marginBottom: "var(--esp-4)" }}>
           Ocurrió un error de red al traer los CDAs. No se muestra el listado para evitar vincular algo que ya podría estar vinculado.
         </p>
         <Button
@@ -550,7 +550,7 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
           />
         )}
         {!enPagina && (
-        <p style={{ fontSize: "0.825rem", color: "#8b949e", lineHeight: "1.4" }}>
+        <p style={{ fontSize: "var(--texto-sm)", color: "var(--color-texto-suave)", lineHeight: "1.4" }}>
           {description ||
             (isReadOnly
               ? "CDAs activos para esta cadena y pantalla. La regla se define en Criterios de Aceptación."
@@ -667,7 +667,7 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
                     <h4 className={styles.pillGroupTitle}>Insertar CDAs Activos</h4>
                     <div className={styles.pillsList}>
                       {checkedIds.length === 0 ? (
-                        <span style={{ fontSize: "0.75rem", color: "#8b949e" }}>
+                        <span style={{ fontSize: "var(--texto-xs)", color: "var(--color-texto-suave)" }}>
                           Activá criterios en la lista de la derecha para ver sus botones de inserción rápida.
                         </span>
                       ) : (
@@ -779,7 +779,7 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
         <div className={`${styles.cdasSection} ${isReadOnly ? styles.readOnly : ""}`}>
           <div className={styles.cdasList}>
             {cdasEnPantalla.length === 0 ? (
-              <div style={{ padding: "2rem", textAlign: "center", color: "#8b949e", border: "1px dashed #30363d", borderRadius: "0.5rem" }}>
+              <div style={{ padding: "var(--esp-8)", textAlign: "center", color: "var(--color-texto-suave)", border: "1px dashed var(--color-borde-fuerte)", borderRadius: "var(--radio-md)" }}>
                 {allCdasListSinAcotar.length === 0
                   ? "No hay CDAs creados en el sistema."
                   : mostrarTodosLosCdas
@@ -787,7 +787,7 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
                     : 'Sin CDAs vinculados a esta pantalla. Probá "Ver todos" arriba, o creá uno en Criterios de Aceptación Globales.'}
               </div>
             ) : cdasVisibles.length === 0 ? (
-              <div style={{ padding: "2rem", textAlign: "center", color: "#8b949e", border: "1px dashed #30363d", borderRadius: "0.5rem" }}>
+              <div style={{ padding: "var(--esp-8)", textAlign: "center", color: "var(--color-texto-suave)", border: "1px dashed var(--color-borde-fuerte)", borderRadius: "var(--radio-md)" }}>
                 No se encontraron CDAs que coincidan con la búsqueda.
               </div>
             ) : (

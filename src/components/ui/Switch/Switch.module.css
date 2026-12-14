@@ -72,14 +72,9 @@
   transform: translate(2.0625rem, -50%);
 }
 
-.track.admin.checked {
-  background: var(--color-azul-bind, #4c65e6);
-  border-color: var(--color-azul-bind, #4c65e6);
-}
-
-.track.client.checked {
-  background: var(--yellow, #f5f400);
-  border-color: var(--color-amarillo-bind);
+.track.checked {
+  background: var(--color-acento);
+  border-color: var(--color-acento);
 }
 
 .label {

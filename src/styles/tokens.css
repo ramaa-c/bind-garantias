@@ -63,6 +63,36 @@
   --color-info: #58a6ff;
   --color-info-rgb: 88, 166, 255;
 
+  --categoria-1: #4c65e6;
+  --categoria-2: #e64c65;
+  --categoria-3: #10b981;
+  --categoria-4: #f59e0b;
+  --categoria-5: #8b5cf6;
+  --categoria-6: #ec4899;
+  --categoria-7: #06b6d4;
+  --categoria-8: #84cc16;
+  --categoria-9: #f43f5e;
+  --categoria-10: #14b8a6;
+  --categoria-11: #a855f7;
+  --categoria-12: #eab308;
+  --categoria-13: #3b82f6;
+  --categoria-14: #ef4444;
+  --categoria-15: #22c55e;
+  --categoria-16: #f97316;
+
+  --integracion-arca: #58a6ff;
+  --integracion-arca-rgb: 88, 166, 255;
+  --integracion-nosis: #b388ff;
+  --integracion-nosis-rgb: 179, 136, 255;
+  --integracion-lufe: #dd9b20;
+  --integracion-lufe-rgb: 221, 155, 32;
+  --integracion-casfog: #ff79c6;
+  --integracion-casfog-rgb: 255, 121, 198;
+  --integracion-sgrplus: #38a169;
+  --integracion-sgrplus-rgb: 56, 161, 105;
+  --integracion-otra: #8b949e;
+  --integracion-otra-rgb: 139, 148, 158;
+
   --color-acento: var(--color-amarillo-bind);
   --color-acento-rgb: 245, 244, 0;
   --color-sobre-acento: var(--on-amarillo-bind);

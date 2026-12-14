@@ -304,7 +304,7 @@ export const CuentaUsuarioModal = ({ isOpen, onClose }) => {
     >
       {isLoadingUsuario ? (
         <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.85rem", padding: "0.9rem 1rem", border: "1px solid rgba(255, 255, 255, 0.06)", borderRadius: "0.75rem" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.85rem", padding: "0.9rem 1rem", border: "1px solid var(--vidrio-borde)", borderRadius: "var(--radio-lg)" }}>
             <Skeleton width="2.6rem" height="2.6rem" radius="50%" />
             <div style={{ flex: 1 }}>
               <Skeleton width="55%" height="0.9rem" />
