@@ -29,7 +29,7 @@ import { useEmpresasDelUsuario } from "../../../../hooks/useEmpresasDelUsuario";
 import { useAsistenciaInterna, ASISTENCIA_ACTIVA } from "../../../../hooks/useAsistenciaInterna";
 import { useFinAsistencia } from "../../../../hooks/useFinAsistencia";
 import { PerfilModal } from "../../../features/shared/PerfilModal/PerfilModal";
-import { ConfirmacionModal } from "../../../features/shared/ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../ui/ConfirmacionModal/ConfirmacionModal";
 import { useChannel } from "../../../../context/useChannel";
 import { rutaInicioEmpresa } from "../../../../hooks/useRutaInicio";
 import { useAccesoDashboardCliente } from "../../../../hooks/useAccesoDashboardCliente";

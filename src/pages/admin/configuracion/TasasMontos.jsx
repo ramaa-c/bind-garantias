@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { FiSave, FiRefreshCw, FiPercent, FiDollarSign, FiInfo } from "react-icons/fi";
 import { toast } from "sonner";
-import { ConfirmacionModal } from "../../../components/features/shared/ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../components/ui/ConfirmacionModal/ConfirmacionModal";
 import styles from "./TasasMontos.module.css";
 import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
 import { Tarjeta } from "../../../components/ui/Tarjeta/Tarjeta";
@@ -367,4 +367,4 @@ export default function TasasMontos() {
       />
     </div>
   );
-}
+}

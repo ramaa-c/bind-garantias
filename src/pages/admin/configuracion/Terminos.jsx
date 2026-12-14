@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { FiSave, FiEye, FiEdit3, FiFileText, FiClock, FiAlertTriangle } from "react-icons/fi";
 import { toast } from "sonner";
 import { parseTerminos } from "../../../constants/terminosCondiciones";
-import { ConfirmacionModal } from "../../../components/features/shared/ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../components/ui/ConfirmacionModal/ConfirmacionModal";
 import { Skeleton } from "../../../components/ui/Skeleton/Skeleton";
 import { useObtenerTerminosVigentes, usePublicarTerminos } from "../../../hooks/useTerminos";
 import { useUsuarioWebIdActual } from "../../../hooks/useUsuario";

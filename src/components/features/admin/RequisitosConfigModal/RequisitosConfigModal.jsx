@@ -11,7 +11,7 @@ import {
   esRelacionVisible,
 } from "../../../../utils/relacionesTercerosUtils";
 import { FiSave, FiHelpCircle, FiRotateCcw, FiList } from "react-icons/fi";
-import { ConfirmacionModal } from "../../shared/ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../ui/ConfirmacionModal/ConfirmacionModal";
 import styles from "./RequisitosConfigModal.module.css";
 import { DOCUMENTOS_REQUISITOS } from "../../../../constants/documentosRequisitos";
 import { mensajeNegocio } from "../../../../utils/mensajesError";

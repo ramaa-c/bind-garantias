@@ -234,7 +234,7 @@ export function EstadoMigracionModal({ isOpen, onClose }) {
               Cerrar
             </Button>
             {mostrarCtas && accionPrincipal && (
-              <Button variant="primario" onClick={accionPrincipal} iconRight={<FiArrowRight size={14} />}>
+              <Button variant="primario" onClick={accionPrincipal} iconRight={<FiArrowRight tamano={14} />}>
                 Completar lo que falta
               </Button>
             )}

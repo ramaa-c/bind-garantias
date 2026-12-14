@@ -11,7 +11,7 @@ import { resolverGrupoCda } from "../../../../utils/grupoCdaUtils";
 import { Button } from "../../../ui/Button/Button";
 import { Skeleton } from "../../../ui/Skeleton/Skeleton";
 import { CadenaHeaderCard } from "../CadenaHeaderCard/CadenaHeaderCard";
-import { ConfirmacionModal } from "../../shared/ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../ui/ConfirmacionModal/ConfirmacionModal";
 import styles from "./CdaPanel.module.css";
 import { mensajeNegocio } from "../../../../utils/mensajesError";
 import { Badge } from "../../../ui/Badge/Badge";
@@ -500,7 +500,7 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
         <Button
           type="button"
           variant="secundario"
-          size="sm"
+          tamano="sm"
           onClick={() => {
             if (isErrorTodos) refetchTodos();
             if (isErrorGrupo) refetchGrupo();
@@ -517,7 +517,7 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
       <Button
         type="button"
         variant={enModal ? "neutro" : "secundario"}
-        size={enModal ? "md" : "sm"}
+        tamano={enModal ? "md" : "sm"}
         onClick={handleReset}
       >
         <FiRotateCcw aria-hidden="true" />
@@ -526,7 +526,7 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
       <Button
         type="button"
         variant="primario"
-        size={enModal ? "md" : "sm"}
+        tamano={enModal ? "md" : "sm"}
         onClick={handleSaveVinculacion}
         disabled={!hasChanges()}
         isLoading={isSaving}

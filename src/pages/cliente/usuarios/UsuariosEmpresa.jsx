@@ -14,7 +14,7 @@ import {
   FiBriefcase,
 } from "react-icons/fi";
 import { Button, Skeleton, SelectSimple } from "../../../components/ui";
-import { ConfirmacionModal } from "../../../components/features/shared/ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../components/ui/ConfirmacionModal/ConfirmacionModal";
 import { useEmpresaActiva } from "../../../hooks/useEmpresaActiva";
 import { useChannel } from "../../../context/useChannel";
 import { useAuthStore } from "../../../store/useAuthStore";
@@ -347,7 +347,7 @@ export default function UsuariosEmpresa() {
           </div>
         </div>
         {puedeInvitar && (
-          <Button type="button" variant="primario" size="sm" onClick={() => setInvitarAbierto(true)}>
+          <Button type="button" variant="primario" tamano="sm" onClick={() => setInvitarAbierto(true)}>
             <FiUserPlus /> Invitar usuario
           </Button>
         )}

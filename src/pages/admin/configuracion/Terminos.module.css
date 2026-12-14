@@ -354,18 +354,6 @@
   min-height: 0;
 }
 
-.previewNotice {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.8125rem;
-  color: #8b949e;
-  background: rgba(63, 185, 80, 0.05);
-  border: 1px solid rgba(63, 185, 80, 0.2);
-  padding: 0.625rem 1rem;
-  border-radius: 0.375rem;
-}
-
 .previewContent {
   display: flex;
   flex-direction: column;

@@ -287,7 +287,7 @@ export default function LineasProducto() {
           <Button
             type="button"
             variant="primario"
-            size="md"
+            tamano="md"
             onClick={() => handleOpenConfigModal(null)}
             disabled={!selectedTipoLimiteId}
           >

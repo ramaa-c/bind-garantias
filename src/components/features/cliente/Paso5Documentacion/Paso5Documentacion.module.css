@@ -51,8 +51,6 @@
   flex: 1;
 }
 
-
-
 @media (min-width: 48rem) {
   .grid {
     display: grid;
@@ -65,10 +63,6 @@
     padding-right: 0;
   }
 
-  .borderLeft {
-    border-left: 1px solid rgba(var(--overlay-rgb), 0.05);
-    padding-left: 3.5rem;
-  }
 }
 
 /* SECCIÓN */
@@ -213,9 +207,6 @@
 .compactRowSuccess:hover {
   border-color: rgba(76, 175, 80, 0.3);
 }
-
-
-
 
 .rowInfo {
   flex: 1;

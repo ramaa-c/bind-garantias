@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect } from "react";
 import styles from "./InputOtp.module.css";
 
-export const InputOTP = ({
+export const InputOtp = ({
   value = "",
   onChange,
   error,
@@ -126,4 +126,4 @@ export const InputOTP = ({
   );
 };
 
-export default InputOTP;
+export default InputOtp;

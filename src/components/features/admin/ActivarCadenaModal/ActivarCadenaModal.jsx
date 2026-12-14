@@ -16,7 +16,7 @@ import { CadenaHeaderCard } from "../CadenaHeaderCard/CadenaHeaderCard";
 import { SeccionCadena, PasosActivacion, CargaLogoCadena } from "../FormularioCadena/FormularioCadena";
 import f from "../FormularioCadena/FormularioCadena.module.css";
 import { obtenerInicialesEmpresa } from "../../../../utils/empresaAvatar";
-import { ConfirmacionModal } from "../../shared/ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../ui/ConfirmacionModal/ConfirmacionModal";
 import {
   requisitosService,
   DEFAULT_PHYSICAL_CONFIG,

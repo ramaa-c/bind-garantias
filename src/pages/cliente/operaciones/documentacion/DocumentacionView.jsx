@@ -10,7 +10,7 @@ import {
   LegajoUniversalBar,
 } from "../../../../components/features";
 import { ESTRUCTURA_LEGAJO } from "../../../../components/features/shared/DocumentosLegajo/DocumentosLegajo.constants";
-import { ConfirmacionModal } from "../../../../components/features/shared/ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../../components/ui/ConfirmacionModal/ConfirmacionModal";
 import { useNavigationStore } from "../../../../store/useNavigationStore";
 import { useEmpresaActiva } from "../../../../hooks/useEmpresaActiva";
 import { useRequisitos } from "../../../../hooks/useRequisitos";
@@ -127,7 +127,7 @@ export default function DocumentacionView() {
             <Button
               type="button"
               variant="primario"
-              size="sm"
+              tamano="sm"
               className={styles.submitBtn}
               onClick={() => setShowConfirmModal(true)}
               disabled={sincronizando || bloqueado}

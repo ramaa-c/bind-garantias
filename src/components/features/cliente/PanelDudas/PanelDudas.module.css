@@ -5,33 +5,6 @@
   animation: fadeIn 0.4s ease-out;
 }
 
-.panelTitle {
-  color: var(--white, #fff);
-  font-size: 0.75rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  margin: 0 0 1.5rem 0;
-  padding: 0 0.5rem;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  opacity: 0.5;
-}
-
-.panelTitle::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(var(--overlay-rgb), 0.1), transparent);
-}
-
-.faqList {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
 :global(.duda-item) {
   padding: 1.25rem 1rem;
   border-radius: 1rem;
@@ -70,14 +43,6 @@
   font-size: 0.75rem;
   flex-shrink: 0;
   margin-top: 0.1rem;
-}
-
-.respuesta {
-  color: rgba(var(--overlay-rgb), 0.5);
-  font-size: 0.875rem;
-  line-height: 1.6;
-  margin: 0.75rem 0 0 2.125rem;
-  font-weight: 400;
 }
 
 @keyframes fadeIn {

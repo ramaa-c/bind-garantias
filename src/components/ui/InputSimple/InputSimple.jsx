@@ -150,7 +150,7 @@ const InputSimpleField = forwardRef(function InputSimpleField(
               <FaCheck size={12} />
             </span>
           )}
-          {ayuda && <InfoTooltip texto={ayuda} size="sm" />}
+          {ayuda && <InfoTooltip texto={ayuda} tamano="sm" />}
           {isPasswordType && (
             <button
               type="button"

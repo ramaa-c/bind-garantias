@@ -3,7 +3,7 @@ import { FiAlertCircle, FiBriefcase, FiCheck, FiInbox, FiLink, FiRotateCcw, FiUs
 import { toast } from "sonner";
 import { Button, Skeleton } from "../../../../components/ui";
 import { CadenaSelectCard } from "../../../../components/features/admin/CadenaSelectCard/CadenaSelectCard";
-import { ConfirmacionModal } from "../../../../components/features/shared/ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../../components/ui/ConfirmacionModal/ConfirmacionModal";
 import { useRelationMetadata } from "../../../../hooks/useTipoRelacionSocio";
 import { useDocumentMetadata } from "../../../../hooks/useTipoDocumentoArchivo";
 import { useObtenerTodasWebConEstado } from "../../../../hooks/useCadenaValor";

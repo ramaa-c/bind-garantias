@@ -14,12 +14,6 @@
   z-index: 10;
 }
 
-.logoImg {
-  max-height: 70px;
-  width: auto;
-  object-fit: contain;
-}
-
 /* --- Layout Split --- */
 .layoutSplit {
   display: grid;

@@ -667,7 +667,7 @@ export default function LineasCadena() {
           <Button
             type="button"
             variant="primario"
-            size="md"
+            tamano="md"
             onClick={handleOpenCreateModal}
             disabled={!selectedCadenaId || isCadenaInactiva}
             title={isCadenaInactiva ? "No podés operar nuevas líneas en una cadena inactiva" : "Nueva línea"}

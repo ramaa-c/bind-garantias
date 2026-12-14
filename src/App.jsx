@@ -18,7 +18,7 @@ import SessionTimeoutManager from "./components/guards/SessionTimeoutManager/Ses
 import AdminLayout from "./components/layout/Admin/AdminLayout/AdminLayout";
 import TenantLayout from "./components/layout/TenantLayout/TenantLayout";
 import LoadingScreen from "./components/ui/LoadingScreen/LoadingScreen";
-import "./components/ui/CustomScroll/Scroll.module.css";
+import "./styles/scroll.css";
 import "./App.css";
 
 const Login = lazy(() => import("./pages/cliente/auth/Login"));

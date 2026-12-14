@@ -101,39 +101,6 @@
   object-fit: contain;
 }
 
-/* ── Contexto de la pantalla (solo escritorio) ── */
-.contexto {
-  display: none;
-  align-items: center;
-  gap: 0.45rem;
-  min-width: 0;
-}
-
-.contextoMeta {
-  min-width: 0;
-  max-width: 18rem;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  font-weight: 500;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.contextoSeparador {
-  flex-shrink: 0;
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  opacity: 0.7;
-}
-
-.contextoTitulo {
-  color: var(--white);
-  font-size: 0.85rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
 /* ── Menú de usuario (solo escritorio; en mobile vive en el sidebar) ── */
 .userMenuContainer {
   display: none;
@@ -494,10 +461,6 @@
   .menuButton,
   .logoContainer {
     display: none;
-  }
-
-  .contexto {
-    display: flex;
   }
 
   .userMenuContainer {

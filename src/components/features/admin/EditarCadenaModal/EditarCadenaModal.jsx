@@ -10,7 +10,7 @@ import { Modal, Button, InputSimple, SelectSimple, MontoEnPalabras } from "../..
 import { CadenaHeaderCard } from "../CadenaHeaderCard/CadenaHeaderCard";
 import { SeccionCadena, CargaLogoCadena } from "../FormularioCadena/FormularioCadena";
 import f from "../FormularioCadena/FormularioCadena.module.css";
-import { ConfirmacionModal } from "../../shared/ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../ui/ConfirmacionModal/ConfirmacionModal";
 import { FORMATOS_ARCHIVO, validarTipoArchivo } from "../../../../utils/fileUtils";
 import { mensajeNegocio } from "../../../../utils/mensajesError";
 

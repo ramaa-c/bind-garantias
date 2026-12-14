@@ -37,7 +37,7 @@ import {
   Skeleton,
   Spinner,
 } from "../../../ui";
-import { ConfirmacionModal } from "../ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../ui/ConfirmacionModal/ConfirmacionModal";
 import { useEmpresaActiva } from "../../../../hooks/useEmpresaActiva";
 import { socioArchivoService } from "../../../../services/socioArchivoService";
 import { useDiasMargenVencimientoBalance } from "../../../../hooks/useValorOperativo";
@@ -1049,7 +1049,7 @@ export function DocumentosLegajo({
         <InfoTooltip
           label="¿Qué significa 'en total'?"
           texto="Incluye todos los documentos cargados por esta empresa, no solo los que pide esta cadena — la documentación se comparte entre todas las cadenas por las que opera."
-          size="sm"
+          tamano="sm"
         />
       </div>
       <button

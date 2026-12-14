@@ -5,7 +5,7 @@ import { useAuthStore } from "../../../store/useAuthStore";
 import { useChannel } from "../../../context/useChannel";
 import { useAdminRestrictions } from "../../../hooks/useAdminRestrictions";
 import { useSessionTimeout } from "../../../hooks/useSessionTimeout";
-import { ConfirmacionModal } from "../../features/shared/ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../ui/ConfirmacionModal/ConfirmacionModal";
 import { SessionExpiryNotice } from "./SessionExpiryNotice";
 import { borrarTokenApi, obtenerCadenaIngreso, obtenerDatosTokenApi, CLAVE_STORAGE_TOKEN } from "../../../api/tokenApi";
 import {

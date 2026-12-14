@@ -10,7 +10,7 @@ import { InputSimple } from "../../../ui/InputSimple/InputSimple";
 import { SelectSimple } from "../../../ui/SelectSimple/SelectSimple";
 import { ReglaAsistente } from "../ReglaAsistente/ReglaAsistente";
 import { OPERADORES_POR_TIPO, tieneValoresSugeridos } from "../../../../utils/reglaAsistente";
-import { ConfirmacionModal } from "../../shared/ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../ui/ConfirmacionModal/ConfirmacionModal";
 import { FiAlertCircle, FiCheck, FiChevronDown, FiChevronUp, FiArrowLeft, FiTrash2, FiX, FiInfo } from "react-icons/fi";
 import styles from "./CdaWorkbench.module.css";
 import { Badge } from "../../../ui/Badge/Badge";
@@ -1174,7 +1174,7 @@ export function CdaWorkbench({
                     <Button
                       type="button"
                       variant="secundario"
-                      size="md"
+                      tamano="md"
                       onClick={handleTestExpression}
                       isLoading={isTesting}
                       disabled={isGuardando || !reglaActual || !testCuit.trim()}
@@ -1247,7 +1247,7 @@ export function CdaWorkbench({
                   <Button
                     type="button"
                     variant="peligro"
-                    size="sm"
+                    tamano="sm"
                     onClick={onEliminar}
                     disabled={isGuardando || isEliminando}
                   >
@@ -1257,7 +1257,7 @@ export function CdaWorkbench({
                 <Button
                   type="submit"
                   variant="primario"
-                  size="md"
+                  tamano="md"
                   isLoading={isGuardando}
                   disabled={isEliminando}
                 >

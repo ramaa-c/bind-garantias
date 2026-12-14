@@ -71,26 +71,6 @@
   font-weight: 600;
 }
 
-.editLink {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  flex-shrink: 0;
-  background: transparent;
-  border: 1px solid var(--border);
-  border-radius: 0.7rem;
-  cursor: pointer;
-  color: var(--text-muted);
-  transition: all 0.2s;
-}
-
-.editLink:hover {
-  color: var(--white);
-  border-color: var(--border-hover);
-}
-
 .lockedBadge {
   display: flex;
   align-items: center;
@@ -222,10 +202,6 @@
   background: color-mix(in srgb, var(--success-green) 4%, var(--bg-elevado));
 }
 
-.rowError {
-  border-color: color-mix(in srgb, var(--error-red) 40%, var(--border));
-}
-
 .taskIcon {
   position: relative;
   display: flex;
@@ -263,11 +239,6 @@
    animación corre justo en ese momento). */
 .iconSuccess svg {
   animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-
-.iconError {
-  background: color-mix(in srgb, var(--error-red) 12%, transparent);
-  color: var(--error-red);
 }
 
 .taskInfo {
@@ -336,10 +307,6 @@
   color: var(--text-muted);
 }
 
-.taskActionError {
-  color: var(--error-red);
-}
-
 /* ── FOOTER ──────────────────────────────────────────────────────────────── */
 
 .footer {
@@ -387,7 +354,6 @@
   .container {
     gap: 1.75rem;
   }
-
 
   .taskRow {
     padding: 1rem 1.25rem;

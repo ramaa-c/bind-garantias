@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 
 import { FiUsers as FiUsersIcon, FiRefreshCw } from "react-icons/fi";
 import { SociosLegajo, LegajoUniversalBar } from "../../../../components/features";
-import { ConfirmacionModal } from "../../../../components/features/shared/ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../../components/ui/ConfirmacionModal/ConfirmacionModal";
 import { AvisoBloqueoLegajoModal } from "../../../../components/features/cliente/AvisoBloqueoLegajoModal/AvisoBloqueoLegajoModal";
 import { Button, InfoTooltip } from "../../../../components/ui";
 import { HelpDrawer } from "../../../../components/layout/Client/HelpDrawer/HelpDrawer";
@@ -140,7 +140,7 @@ export default function SociosView() {
             <Button
               type="button"
               variant="primario"
-              size="sm"
+              tamano="sm"
               className={styles.submitBtn}
               onClick={() => setShowConfirmModal(true)}
               disabled={sincronizando || bloqueado}

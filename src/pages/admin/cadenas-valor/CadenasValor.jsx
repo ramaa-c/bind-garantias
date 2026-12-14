@@ -306,7 +306,7 @@ export default function CadenasValor() {
               : `${filteredCadenas.length} de ${activeList.length} cadenas`}
           </span>
         )}
-        <Button type="button" variant="primario" size="md" onClick={handleOpenActivarModal} className={l.accionPrincipal} aria-label="Activar cadena">
+        <Button type="button" variant="primario" tamano="md" onClick={handleOpenActivarModal} className={l.accionPrincipal} aria-label="Activar cadena">
           <FiPlus /> <span className={styles.textoBoton}>Activar cadena</span>
         </Button>
       </div>

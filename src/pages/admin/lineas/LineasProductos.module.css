@@ -67,62 +67,6 @@
   }
 }
 
-.selectorCard {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 0.75rem;
-  padding: 0.875rem 1.25rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  flex: 1;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-}
-
-@media (min-width: 768px) {
-  .selectorCard {
-    max-width: 350px;
-    flex: 0 0 350px;
-  }
-}
-
-.selectGroup {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.selectLabel {
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: #8b949e;
-  margin-bottom: 0.35rem;
-  display: block;
-}
-
-.chainHeaderCardWrapper {
-  flex: 1;
-}
-
-.selectBox {
-  background: #0d1117;
-  border: 1px solid #30363d;
-  color: #ffffff;
-  padding: 0.75rem 1rem;
-  border-radius: 0.5rem;
-  font-size: 0.95rem;
-  outline: none;
-  cursor: pointer;
-  transition: border-color 0.2s;
-  width: 100%;
-}
-
-.selectBox:focus {
-  border-color: var(--color-azul-bind, #4c65e6);
-}
-
 .cardGrid {
   display: grid;
   grid-template-columns: 1fr;
@@ -214,16 +158,6 @@
   gap: 1rem;
 }
 
-.detailsGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
-}
-
-.fullWidthItem {
-  grid-column: 1 / -1;
-}
-
 .detailItem {
   display: flex;
   flex-direction: column;
@@ -241,12 +175,6 @@
   font-size: 0.95rem;
   font-weight: 600;
   color: #c9d1d9;
-}
-
-.detailValueHighlight {
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--yellow, #f5f400);
 }
 
 /* Bloque Línea/Contrato de LineaCard: reemplaza la vieja grilla de 6 datos
@@ -329,153 +257,6 @@
   max-width: 100%;
 }
 
-/* Products Section inside card */
-.productosSection {
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  padding-top: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.productosHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.productosTitle {
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.btnAsociar {
-  background: none;
-  border: 1px solid var(--color-azul-bind-400);
-  color: var(--color-azul-bind-400);
-  padding: 0.3rem 0.6rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  border-radius: 0.25rem;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  transition: all 0.2s;
-}
-
-.btnAsociar:hover {
-  background: var(--color-azul-bind-bg);
-  color: #ffffff;
-  border-color: #ffffff;
-}
-
-.noProducts {
-  font-size: 0.775rem;
-  color: #8b949e;
-  font-style: italic;
-}
-
-/* Checkbox Redesign */
-.checkboxGroup {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  padding: 1.25rem;
-  border-radius: 0.75rem;
-}
-
-@media (min-width: 768px) {
-  .checkboxGroup {
-    flex-direction: row;
-  }
-}
-
-.checkboxWrapper {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  flex: 1;
-  cursor: pointer;
-}
-
-.checkboxText {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.checkboxText strong {
-  color: #ffffff;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.checkboxText small {
-  color: #8b949e;
-  font-size: 0.75rem;
-}
-
-.formCheckbox {
-  appearance: none;
-  width: 1.25rem;
-  height: 1.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 0.25rem;
-  background: rgba(255, 255, 255, 0.05);
-  cursor: pointer;
-  position: relative;
-  transition: all 0.2s;
-  flex-shrink: 0;
-  margin-top: 0.1rem;
-}
-
-.formCheckbox:checked {
-  background: var(--color-azul-bind, #4c65e6);
-  border-color: var(--color-azul-bind, #4c65e6);
-}
-
-.formCheckbox:checked::after {
-  content: '';
-  position: absolute;
-  top: 45%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(45deg);
-  width: 0.3rem;
-  height: 0.6rem;
-  border-right: 2px solid #ffffff;
-  border-bottom: 2px solid #ffffff;
-}
-
-.btnRemoveProd {
-  background: none;
-  border: none;
-  color: #8b949e;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  transition: color 0.2s;
-}
-
-.btnRemoveProd:hover {
-  color: #ef4444;
-}
-
-/* Card Actions Footer */
-.cardActions {
-  padding: 0.75rem 1.25rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  background: rgba(0, 0, 0, 0.15);
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.5rem;
-}
-
 .iconBtnAction {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -497,20 +278,6 @@
   background: rgba(107, 130, 255, 0.15);
   border-color: var(--color-azul-bind-400);
   color: var(--color-azul-bind-400);
-}
-
-.btnDelete:hover {
-  background: rgba(239, 68, 68, 0.15);
-  border-color: #ef4444;
-  color: #ef4444;
-}
-
-.cardToggles {
-  display: flex;
-  gap: 1.25rem;
-  padding: 0.75rem 1.25rem;
-  background: rgba(0, 0, 0, 0.1);
-  border-top: 1px solid rgba(255, 255, 255, 0.04);
 }
 
 .cardTogglesBottom {
@@ -590,19 +357,6 @@
 .cardToggleCheckbox:checked::after {
   transform: translate(-50%, -50%) rotate(45deg) scale(1);
   opacity: 1;
-}
-
-/* Forms and Modals */
-.formGrid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.7rem;
-}
-
-@media (min-width: 576px) {
-  .formGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 .formGroup {
@@ -823,143 +577,6 @@
   font-size: 0.7rem;
   color: #8b949e;
   font-variant-numeric: tabular-nums;
-}
-
-/* Reemplaza la vieja tarjeta con borde/ícono/subtítulo por sección: en un
-   modal con muchos campos esas cards duplicaban borde+padding en cada grupo
-   y empujaban el alto total. Un divisor liviano alcanza para separar
-   "Línea" de "Contrato" sin gastar tanto espacio vertical. */
-.formSectionDivider {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding-bottom: 0.2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #8b949e;
-}
-
-.formSectionDivider svg {
-  flex-shrink: 0;
-  color: var(--color-azul-bind-400, #6b82ff);
-}
-
-.formHint {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  margin: -0.3rem 0 0 0;
-  padding: 0.4rem 0.75rem;
-  border-radius: 0.5rem;
-  background: rgba(255, 255, 255, 0.025);
-  font-size: 0.75rem;
-  color: #8b949e;
-  line-height: 1.45;
-}
-
-.formHint strong {
-  color: #c9d1d9;
-  font-weight: 600;
-}
-
-/* Todo el texto (incluido el <strong>) va en un único span: si quedaran
-   sueltos como hijos directos de .formHint, el flex los trata como items
-   separados y el texto se corta en columnas en vez de fluir como una
-   oración. */
-.formHintText {
-  flex: 1;
-  min-width: 0;
-}
-
-.formHint svg {
-  flex-shrink: 0;
-  margin-top: 0.15rem;
-  color: var(--color-azul-bind-400, #6b82ff);
-}
-
-.formInput, .formSelect {
-  background: #0d1117;
-  border: 1px solid #30363d;
-  color: #c9d1d9;
-  padding: 0.625rem 0.75rem;
-  border-radius: 0.5rem;
-  font-size: 0.875rem;
-  outline: none;
-  transition: border-color 0.2s;
-  width: 100%;
-}
-
-.formInput:focus {
-  border-color: var(--yellow, #f5f400);
-}
-
-.formSelect:focus {
-  border-color: var(--color-azul-bind, #4c65e6);
-}
-
-/* Old checkbox styles removed cleanly */
-
-.modalFooter {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.75rem;
-  margin-top: 0.85rem;
-}
-
-/* Products selector modal styles */
-.modalList {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  max-height: 300px;
-  overflow-y: auto;
-  padding-right: 0.5rem;
-}
-
-.modalList::-webkit-scrollbar {
-  width: 6px;
-}
-.modalList::-webkit-scrollbar-thumb {
-  background: var(--scrollbar-thumb);
-  border-radius: 3px;
-}
-
-.selectableItem {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid #30363d;
-  border-radius: 0.5rem;
-  padding: 0.75rem 1rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.selectableItem:hover {
-  background: rgba(76, 101, 230, 0.08);
-  border-color: var(--color-azul-bind-400);
-}
-
-.selectableItemActive {
-  background: rgba(76, 101, 230, 0.12);
-  border-color: var(--color-azul-bind-500);
-}
-
-.productName {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #ffffff;
-}
-
-.productDesc {
-  font-size: 0.75rem;
-  color: #8b949e;
 }
 
 .formProducto {

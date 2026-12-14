@@ -26,7 +26,7 @@ import { useValidarDomicilioRequerido } from "../../../../../../hooks/useValidar
 import { parseAddress, armarDireccion } from "../../../../../../utils/direccionParser";
 import { obtenerDatosEmpresaPorCuit } from "../../../../../../utils/datosEmpresaPorCuit";
 import { SugerenciasTerceros } from "../TerceroCard/SugerenciasTerceros";
-import { ConfirmacionModal } from "../../../ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../../../ui/ConfirmacionModal/ConfirmacionModal";
 import { DibujoDniDorso, DibujoDniFrente } from "../DocumentacionTercero/DibujosDni";
 import { useDocumentosEnModal, useIrASeccionDocumentos, MODO_PESTANAS, MODO_SOLO_DNI } from "../DocumentacionTercero/useDocumentosEnModal";
 import { archivoDeTercero, cuentaDocumentos, descripcionArchivoTercero, requerimientoDe, REQUERIMIENTO_OBLIGATORIO } from "../../../../../../utils/documentacionTerceros";

@@ -13,14 +13,13 @@ const PETALOS = [
 ];
 
 export function Spinner({
-  size = 48,
-  tamano,
+  tamano = 48,
   center = false,
   color,
   className = "",
   style
 }) {
-  if (tamano) {
+  if (typeof tamano === "string") {
     return (
       <span
         className={[styles.aro, styles[`aro_${tamano}`], className].filter(Boolean).join(" ")}
@@ -37,7 +36,7 @@ export function Spinner({
       <svg
         viewBox="0 0 48 68"
         className={styles.svg}
-        style={{ width: size, height: size, color: color || "var(--color-acento)" }}
+        style={{ width: tamano, height: tamano, color: color || "var(--color-acento)" }}
         aria-hidden="true"
       >
         {PETALOS.map((puntos) => (

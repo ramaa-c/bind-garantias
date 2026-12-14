@@ -42,7 +42,7 @@ const NotFound = () => {
             type="button"
             variant="primario"
             onClick={handleGoHome}
-            icon={<FiHome size={20} />}
+            icon={<FiHome tamano={20} />}
           >
             VOLVER AL INICIO
           </Button>

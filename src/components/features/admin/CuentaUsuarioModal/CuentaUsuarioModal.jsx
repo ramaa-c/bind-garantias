@@ -382,7 +382,7 @@ export const CuentaUsuarioModal = ({ isOpen, onClose }) => {
                 <Button
                   type="submit"
                   variant="suave"
-                  size="sm"
+                  tamano="sm"
                   isLoading={actualizarUsuarioMutation.isPending}
                   disabled={!usernameIsDirty}
                 >
@@ -433,7 +433,7 @@ export const CuentaUsuarioModal = ({ isOpen, onClose }) => {
                     <Button
                       type="button"
                       variant="neutro"
-                      size="sm"
+                      tamano="sm"
                       onClick={onSolicitarPrimeraClave}
                       isLoading={solicitarPrimeraClaveMutation.isPending}
                       disabled={segundosReenvio > 0 || solicitarPrimeraClaveMutation.isPending}
@@ -448,7 +448,7 @@ export const CuentaUsuarioModal = ({ isOpen, onClose }) => {
                     <Button
                       type="button"
                       variant="primario"
-                      size="sm"
+                      tamano="sm"
                       onClick={onSolicitarPrimeraClave}
                       isLoading={solicitarPrimeraClaveMutation.isPending}
                       disabled={solicitarPrimeraClaveMutation.isPending}
@@ -518,7 +518,7 @@ export const CuentaUsuarioModal = ({ isOpen, onClose }) => {
                 <Button
                   type="submit"
                   variant="suave"
-                  size="sm"
+                  tamano="sm"
                   isLoading={cambiarPasswordMutation.isPending}
                   disabled={!isPasswordValid}
                 >

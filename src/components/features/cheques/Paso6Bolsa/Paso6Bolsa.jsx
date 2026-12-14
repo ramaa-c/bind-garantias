@@ -108,7 +108,7 @@ export default function Paso6Bolsa({ avanzarConBolsa, avanzarSinBolsa, isSubmitt
             <Button
               type="button"
               variant="primario"
-              size="md"
+              tamano="md"
               onClick={avanzarConBolsa}
               isLoading={isSubmitting}
               disabled={isSubmitting}

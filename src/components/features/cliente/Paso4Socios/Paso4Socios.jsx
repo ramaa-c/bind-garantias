@@ -13,7 +13,7 @@ import {
 } from "../../../ui";
 import { SocioTaskCard } from "../SocioTaskCard/SocioTaskCard";
 import { SocioAccionistaModal } from "../../shared/DocumentosLegajo/components/SocioAccionistaModal/SocioAccionistaModal";
-import { ConfirmacionModal } from "../../shared/ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../ui/ConfirmacionModal/ConfirmacionModal";
 import styles from "./Paso4Socios.module.css";
 
 const isAccionistaCompleto = (socio, archivosBackend = []) => {
@@ -198,7 +198,7 @@ export default function Paso4Socios({
           <Button
             type="button"
             variant="primario"
-            size="md"
+            tamano="md"
             onClick={handleContinuarClick}
             disabled={totalGuardado !== 100 || !todosCompletos || isLoading}
             className={styles.continueBtn}

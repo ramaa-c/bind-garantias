@@ -195,11 +195,6 @@
   font-weight: 700;
 }
 
-.avatarTodas {
-  background: rgba(76, 101, 230, 0.2);
-  color: var(--azul, #8a9fff);
-}
-
 /* ── Modo acotado (panel del vendor): sin contenedor propio, flota dentro
    del bloque y siempre ocupa lo mismo (buscador + 3 + "Ver todas"). ── */
 .acotado {

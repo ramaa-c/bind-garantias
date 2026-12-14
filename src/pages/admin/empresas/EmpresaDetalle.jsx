@@ -111,7 +111,7 @@ import {
   Modal,
   Skeleton,
 } from "../../../components/ui";
-import { ConfirmacionModal } from "../../../components/features/shared/ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../components/ui/ConfirmacionModal/ConfirmacionModal";
 import { NotificarSocioModal } from "../../../components/features/admin/NotificarSocioModal/NotificarSocioModal";
 import { DocumentosLegajo } from "../../../components/features/shared/DocumentosLegajo/DocumentosLegajo";
 import { useEstructuraLegajo } from "../../../hooks/useEstructuraLegajo";
@@ -734,7 +734,7 @@ function EjecutarCriteriosAlta({ socio }) {
         compact
         className={styles.ejecutarAltaSelect}
       />
-      <Button type="button" variant="primario" size="md" onClick={ejecutar} disabled={!cadena || ejecutando}>
+      <Button type="button" variant="primario" tamano="md" onClick={ejecutar} disabled={!cadena || ejecutando}>
         <FiRefreshCw className={ejecutando ? styles.spinning : ""} />
         {ejecutando ? "Ejecutando…" : "Ejecutar criterios de alta"}
       </Button>
@@ -1075,7 +1075,7 @@ function CdasTercerosSection({ socio, cadenaValorId, descripcionPorCda, reglaGlo
           )}
           <Button
             variant="secundario"
-            size="sm"
+            tamano="sm"
             onClick={() => setConfirmReejecutarTodosOpen(true)}
             isLoading={reejecutandoTodos}
             disabled={ocupado || !cadena || personas.length === 0}
@@ -1414,7 +1414,7 @@ function CdasLineasSection({ socio, descripcionPorCda, reglaGlobalPorCda }) {
           )}
           <Button
             variant="secundario"
-            size="sm"
+            tamano="sm"
             onClick={() => setConfirmReejecutarTodasOpen(true)}
             isLoading={reejecutandoTodas}
             disabled={ocupado || lineasConCadena.length === 0}
@@ -2180,7 +2180,7 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
             <EstadoBadge label={`Resultado: ${estadoLabelAlta}`} titulo={explicacionResultadoAlta} />
             <Button
               variant="secundario"
-              size="sm"
+              tamano="sm"
               onClick={() => setConfirmReejecutarGrupoOpen(true)}
               isLoading={isReejecutandoGrupo}
               disabled={isReejecutandoGrupo || !hayCadenaDetectada}
@@ -2370,7 +2370,7 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
                   <Button
                     type="button"
                     variant="suave"
-                    size="sm"
+                    tamano="sm"
                     onClick={handleProbarExpresion}
                     isLoading={isProbando}
                     disabled={!expresionForzada.trim() || isProbando}
@@ -2957,7 +2957,7 @@ export default function EmpresaDetalle() {
             <Button
               type="button"
               variant="secundario"
-              size="sm"
+              tamano="sm"
               onClick={() => setNotificarOpen(true)}
             >
               <FiBell size={13} /> Notificar
@@ -3038,7 +3038,7 @@ export default function EmpresaDetalle() {
           <Button
             type="button"
             variant="secundario"
-            size="sm"
+            tamano="sm"
             onClick={handleDownloadLegajoCompleto}
             isLoading={faseDe("zip-legajo") === "cargando"}
             disabled={faseDe("zip-legajo") !== null}

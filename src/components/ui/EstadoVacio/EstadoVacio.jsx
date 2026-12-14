@@ -27,7 +27,7 @@ export const EstadoVacio = ({
       {title && <p className={styles.titulo}>{title}</p>}
       {message && <p className={styles.mensaje}>{message}</p>}
       {actionLabel && onAction && (
-        <Button variant="secundario" size="sm" onClick={onAction} className={styles.accion}>
+        <Button variant="secundario" tamano="sm" onClick={onAction} className={styles.accion}>
           {actionLabel}
         </Button>
       )}

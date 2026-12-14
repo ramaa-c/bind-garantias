@@ -11,7 +11,7 @@ import { useRegistrarModalLegajo } from "../../../../../../hooks/useRegistrarMod
 import { tercerosService } from "../../../../../../services/tercerosService";
 import { RELACION_AGENTE_BOLSA_ID } from "../../../../../../constants/tiposRelacionSocio";
 import { mensajeNegocio } from "../../../../../../utils/mensajesError";
-import { ConfirmacionModal } from "../../../ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../../../ui/ConfirmacionModal/ConfirmacionModal";
 import {
   useDocumentosEnModal,
   useIrASeccionDocumentos,

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { FiCheck, FiAlertTriangle } from "react-icons/fi";
-import { Modal } from "../../../ui/Modal/Modal";
-import { Button } from "../../../ui/Button/Button";
+import { Modal } from "../Modal/Modal";
+import { Button } from "../Button/Button";
 import styles from "./ConfirmacionModal.module.css";
 
 export function ConfirmacionModal({

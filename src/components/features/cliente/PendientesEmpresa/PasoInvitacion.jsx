@@ -121,7 +121,7 @@ export function PasoInvitacion({ nombreEmpresa, invitacion, entraComoAdmin, onIn
             <Button
               type="button"
               variant="neutro"
-              size="sm"
+              tamano="sm"
               className={styles.botonNeutro}
               onClick={reenviar}
               isLoading={reenviando}
@@ -131,7 +131,7 @@ export function PasoInvitacion({ nombreEmpresa, invitacion, entraComoAdmin, onIn
             <Button
               type="button"
               variant="neutro"
-              size="sm"
+              tamano="sm"
               className={styles.botonNeutro}
               onClick={() => setOtroMail(true)}
               disabled={reenviando}
@@ -211,14 +211,14 @@ export function PasoInvitacion({ nombreEmpresa, invitacion, entraComoAdmin, onIn
                 <Button
                   type="button"
                   variant="neutro"
-                  size="sm"
+                  tamano="sm"
                   className={styles.botonNeutro}
                   onClick={() => setConfirmandoReemplazo(false)}
                   disabled={enviando}
                 >
                   Volver
                 </Button>
-                <Button type="submit" variant="primario" size="sm" isLoading={enviando}>
+                <Button type="submit" variant="primario" tamano="sm" isLoading={enviando}>
                   Sí, reemplazar
                 </Button>
               </div>
@@ -228,19 +228,19 @@ export function PasoInvitacion({ nombreEmpresa, invitacion, entraComoAdmin, onIn
               <Button
                 type="button"
                 variant="neutro"
-                size="sm"
+                tamano="sm"
                 className={styles.botonNeutro}
                 onClick={cancelarOtroMail}
                 disabled={enviando}
               >
                 Cancelar
               </Button>
-              <Button type="submit" variant="primario" size="sm" isLoading={enviando}>
+              <Button type="submit" variant="primario" tamano="sm" isLoading={enviando}>
                 Reemplazar invitación
               </Button>
             </div>
           ) : (
-            <Button type="submit" variant="primario" size="sm" className={styles.pasoEnviar} isLoading={enviando}>
+            <Button type="submit" variant="primario" tamano="sm" className={styles.pasoEnviar} isLoading={enviando}>
               <FiMail aria-hidden="true" /> Enviar mail de bienvenida
             </Button>
           )}

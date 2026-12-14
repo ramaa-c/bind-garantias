@@ -9,7 +9,7 @@ import { cdaService } from "../../../services/cdaService";
 import { esCdaActivo, esCdaActivoEstricto, getCdaId, getCdaProp } from "../../../utils/cdaUtils";
 import { resolverGrupoCda } from "../../../utils/grupoCdaUtils";
 import { TODAS_PANTALLAS_CDA_GLOBAL } from "../../../utils/pantallasCda";
-import { ConfirmacionModal } from "../../../components/features/shared/ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../components/ui/ConfirmacionModal/ConfirmacionModal";
 import { CdaWorkbench, ToggleOptionRow } from "../../../components/features/admin/CdaWorkbench/CdaWorkbench";
 import { FiAlertCircle } from "react-icons/fi";
 import { useBloqueoAdminRestringido } from "../../../hooks/useBloqueoAdminRestringido";

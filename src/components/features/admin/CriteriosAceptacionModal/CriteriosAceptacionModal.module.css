@@ -160,9 +160,6 @@
   padding: 0.55rem 0.6rem 0.55rem 0.85rem;
 }
 
-
-
-
 .filaTextos {
   flex: 1;
   min-width: 0;
@@ -435,8 +432,7 @@
     padding: 0;
   }
 
-  .punto,
-  .chevronBtn {
+    .chevronBtn {
     display: none;
   }
 

@@ -129,7 +129,6 @@
   gap: 0.4rem;
 }
 
-.chipOperador,
 .chipEjemplo {
   display: inline-flex;
   align-items: center;
@@ -146,34 +145,24 @@
   transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
 }
 
-.chipOperador code,
 .chipEjemplo code {
   font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
   font-weight: 700;
   color: #aab4ff;
 }
 
-.chipOperador:hover:not(:disabled),
 .chipEjemplo:hover:not(:disabled) {
   border-color: #7c8cff;
   background: rgba(124, 140, 255, 0.16);
 }
 
-.chipOperador:active:not(:disabled),
 .chipEjemplo:active:not(:disabled) {
   transform: scale(0.97);
 }
 
-.chipOperador:disabled,
 .chipEjemplo:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-}
-
-.chipActivo {
-  border-color: #7c8cff;
-  background: rgba(124, 140, 255, 0.22);
-  color: #ffffff;
 }
 
 .resumen,

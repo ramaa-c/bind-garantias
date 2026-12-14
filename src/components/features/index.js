@@ -19,7 +19,6 @@ export { default as FacturacionModal } from "./shared/FacturacionModal/Facturaci
 export { default as ConfirmacionBorradorModal } from "./cliente/ConfirmacionBorradorModal/ConfirmacionBorradorModal";
 export { default as PerfilModal } from "./shared/PerfilModal/PerfilModal";
 export * from "./shared/DocumentosLegajo/DocumentosLegajo";
-export * from "./shared/ConfirmacionModal/ConfirmacionModal";
 export * from "./shared/SociosLegajo/SociosLegajo";
 
 

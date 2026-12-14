@@ -32,7 +32,7 @@ import {
 import { tercerosService } from "../../../../services/tercerosService";
 import { socioArchivoService } from "../../../../services/socioArchivoService";
 import styles from "./SociosLegajo.module.css";
-import { ConfirmacionModal } from "../ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../ui/ConfirmacionModal/ConfirmacionModal";
 import { PerfilModal } from "../PerfilModal/PerfilModal";
 import FacturacionModal from "../FacturacionModal/FacturacionModal";
 import { AccionistasSection } from "../DocumentosLegajo/components/AccionistasSection/AccionistasSection";

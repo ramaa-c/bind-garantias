@@ -511,7 +511,7 @@ export const PendientesEmpresa = () => {
                   {item.accion && (
                     <Button
                       variant={accionesSecundarias ? "neutro" : item.accion.secundaria ? "secundario" : "primario"}
-                      size="sm"
+                      tamano="sm"
                       className={`${styles.itemAccion} ${accionesSecundarias ? styles.botonNeutro : ""}`}
                       disabled={item.accion.disabled}
                       onClick={cerrarYEjecutar(item.accion.onClick)}

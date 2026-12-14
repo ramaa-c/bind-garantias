@@ -409,7 +409,6 @@
   --tono: var(--text-muted);
 }
 
-.textoLargo,
 .soloAncho {
   display: none;
 }
@@ -439,55 +438,6 @@
 .link:focus-visible {
   outline: 2px solid var(--color-amarillo-bind);
   outline-offset: 2px;
-}
-
-/* ── Modal "¿Para qué empresa?" ── */
-.elegirModal {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.elegirLista {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  max-height: 22rem;
-  overflow-y: auto;
-}
-
-.elegirOpcion {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  width: 100%;
-  padding: 0.55rem 0.6rem;
-  border: 1px solid transparent;
-  border-radius: 0.8rem;
-  background: none;
-  color: inherit;
-  font-family: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.elegirOpcion:hover {
-  background: rgba(var(--overlay-rgb), 0.05);
-  border-color: rgba(var(--overlay-rgb), 0.08);
-}
-
-.elegirOpcion:focus-visible {
-  outline: 2px solid var(--color-amarillo-bind);
-  outline-offset: -2px;
-}
-
-.sinCoincidencias {
-  padding: 0.75rem 0.6rem;
-  color: var(--text-muted);
-  font-size: 0.85rem;
 }
 
 /* ── Tablet+: filas en una sola línea ── */
@@ -538,14 +488,6 @@
 
   .monto {
     font-size: 1.15rem;
-  }
-
-  .textoLargo {
-    display: inline;
-  }
-
-  .textoCorto {
-    display: none;
   }
 
   .soloAncho {

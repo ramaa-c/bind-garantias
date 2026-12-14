@@ -13,7 +13,7 @@ import {
 } from "react-icons/fi";
 import { Paginacion, SelectSimple, Skeleton } from "../../../../components/ui";
 import { DetalleSolicitudModal } from "../../../../components/features";
-import { ConfirmacionModal } from "../../../../components/features/shared/ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../../components/ui/ConfirmacionModal/ConfirmacionModal";
 import { useAuthStore } from "../../../../store/useAuthStore";
 import { useChannel } from "../../../../context/useChannel";
 import { useRutaInicio } from "../../../../hooks/useRutaInicio";

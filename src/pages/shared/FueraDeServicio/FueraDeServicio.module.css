@@ -62,11 +62,6 @@
   max-width: 25rem;
 }
 
-.hint {
-  font-size: 0.8rem;
-  color: var(--text-muted, #6b7280);
-}
-
 @keyframes fadeIn {
   from {
     opacity: 0;

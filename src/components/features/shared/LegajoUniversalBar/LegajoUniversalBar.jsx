@@ -16,7 +16,7 @@ import { Button } from "../../../ui/Button/Button";
 import { Skeleton } from "../../../ui/Skeleton/Skeleton";
 import { MigracionExitosaModal } from "../MigracionExitosaModal/MigracionExitosaModal";
 import { EstadoMigracionModal } from "../EstadoMigracionModal/EstadoMigracionModal";
-import { ConfirmacionModal } from "../ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../ui/ConfirmacionModal/ConfirmacionModal";
 import styles from "./LegajoUniversalBar.module.css";
 import { Badge } from "../../../ui/Badge/Badge";
 
@@ -603,7 +603,7 @@ export function LegajoUniversalBar({
             </span>
             <Button
               variant="primario"
-              size="sm"
+              tamano="sm"
               isLoading={isMigrating}
               onClick={() => setConfirmMigrarOpen(true)}
             >
@@ -797,13 +797,13 @@ export function LegajoUniversalBar({
               <Button
                 type="button"
                 variant="primario"
-                size="sm"
+                tamano="sm"
                 onClick={(e) => {
                   e.stopPropagation();
                   navigate(`${basePath}${context === "legajo" ? "/documentacion" : "/legajo"}`);
                 }}
                 className={styles.ctaBtn}
-                iconRight={<FiArrowRight size={14} />}
+                iconRight={<FiArrowRight tamano={14} />}
               >
                 {context === "legajo" ? "Ir a Documentación" : "Ir a Legajo"}
               </Button>
@@ -811,9 +811,9 @@ export function LegajoUniversalBar({
               <Button
                 type="button"
                 variant="secundario"
-                size="sm"
+                tamano="sm"
                 className={`${styles.ctaBtn} ${styles.ctaTono}`}
-                iconRight={<FiChevronRight size={14} />}
+                iconRight={<FiChevronRight tamano={14} />}
               >
                 Ver qué falta
               </Button>
@@ -822,13 +822,13 @@ export function LegajoUniversalBar({
                 <Button
                   type="button"
                   variant="primario"
-                  size="sm"
+                  tamano="sm"
                   onClick={(e) => {
                     e.stopPropagation();
                     navigate(`${basePath}/legajo`);
                   }}
                   className={styles.ctaBtn}
-                  iconRight={<FiArrowRight size={14} />}
+                  iconRight={<FiArrowRight tamano={14} />}
                 >
                   Completar Legajo
                 </Button>
@@ -837,7 +837,7 @@ export function LegajoUniversalBar({
               <Button
                 type="button"
                 variant="primario"
-                size="sm"
+                tamano="sm"
                 onClick={(e) => {
                   e.stopPropagation();
                   if (faltanLegajo) {

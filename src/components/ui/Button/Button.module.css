@@ -172,13 +172,13 @@
   box-shadow: 0 0 0 3px rgba(var(--color-advertencia-rgb), 0.35);
 }
 
-.size-sm {
+.tamano-sm {
   min-height: var(--alto-boton-sm);
   padding: 0 var(--esp-4);
   font-size: var(--texto-sm);
 }
 
-.size-lg {
+.tamano-lg {
   min-height: 3.25rem;
   padding: 0 var(--esp-8);
   font-size: var(--texto-base);

@@ -621,7 +621,7 @@ export default function Paso5Documentacion({
       <div className={styles.footer}>
         <Button
           variant="primario"
-          size="md"
+          tamano="md"
           onClick={handleAvanzarClick}
           className={styles.continueBtn}
           isLoading={isSubmitting}

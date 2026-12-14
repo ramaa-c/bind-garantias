@@ -5,7 +5,7 @@ export const Button = ({
   children,
   onClick,
   variant = "primario",
-  size = "md",
+  tamano = "md",
   className = "",
   type = "button",
   disabled = false,
@@ -18,7 +18,7 @@ export const Button = ({
 
   const claseBoton = [
     styles[variant] || styles.primario,
-    styles[`size-${size}`],
+    styles[`tamano-${tamano}`],
     iconRight ? styles.hasIconRight : "",
     isLoading ? styles.loading : "",
     className,

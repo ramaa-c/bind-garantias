@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { Button } from "../../../components/ui";
 import { TipoRelacionSocioModal } from "../../../components/features/admin/TipoRelacionSocioModal/TipoRelacionSocioModal";
 import { TipoDocumentoArchivoModal } from "../../../components/features/admin/TipoDocumentoArchivoModal/TipoDocumentoArchivoModal";
-import { ConfirmacionModal } from "../../../components/features/shared/ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../components/ui/ConfirmacionModal/ConfirmacionModal";
 import { useTiposRelacionSocioActivos } from "../../../hooks/useTipoRelacionSocio";
 import { useTiposDocumentoArchivoActivos } from "../../../hooks/useTipoDocumentoArchivo";
 import { useDocumentosPorRelacion, useGuardarDocumentosDeRelacion } from "../../../hooks/useDocumentosPorRelacion";

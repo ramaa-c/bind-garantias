@@ -51,12 +51,6 @@
   max-width: 25rem;
 }
 
-.actions {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-}
-
 @keyframes fadeIn {
   from {
     opacity: 0;

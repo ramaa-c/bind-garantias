@@ -1115,7 +1115,7 @@ export default function Dashboard() {
                         <Button
                           onClick={() => setSolicitudCda(item)}
                           variant="secundario"
-                          size="sm"
+                          tamano="sm"
                         >
                           <FiList /> CRITERIOS
                         </Button>
@@ -1125,7 +1125,7 @@ export default function Dashboard() {
                             <Button
                               onClick={() => handleReintentarMigracion(item)}
                               variant="secundario"
-                              size="sm"
+                              tamano="sm"
                               title={
                                 faltaContactoSinMigrar
                                   ? `La empresa todavía no tiene ${item.faltantesContacto.join(" ni ")}`
@@ -1142,7 +1142,7 @@ export default function Dashboard() {
                           <Button
                             onClick={() => setSolicitudDetalle(item)}
                             variant="secundario"
-                            size="sm"
+                            tamano="sm"
                             title={isPendiente ? "Revisar el legajo y decidir la solicitud" : "Ver el detalle de la solicitud"}
                           >
                             <FiEye /> REVISAR

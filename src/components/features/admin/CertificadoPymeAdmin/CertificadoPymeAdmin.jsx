@@ -11,7 +11,7 @@ import { InputSimple } from "../../../ui/InputSimple/InputSimple";
 import { SelectFechaSimple } from "../../../ui/SelectFechaSimple/SelectFechaSimple";
 import { SelectSimple } from "../../../ui/SelectSimple/SelectSimple";
 import { Modal } from "../../../ui/Modal/Modal";
-import { ConfirmacionModal } from "../../shared/ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../ui/ConfirmacionModal/ConfirmacionModal";
 import styles from "./CertificadoPymeAdmin.module.css";
 import { Badge } from "../../../ui/Badge/Badge";
 import { Tarjeta } from "../../../ui/Tarjeta/Tarjeta";
@@ -317,22 +317,22 @@ export function CertificadoPymeAdmin({ socioId, cuit }) {
           real del panel, no al del viewport. */}
       <div className={styles.footer}>
         <div className={styles.footerGroup}>
-          <Button variant="secundario" size="sm" onClick={handleReverificar} isLoading={reverificando}>
+          <Button variant="secundario" tamano="sm" onClick={handleReverificar} isLoading={reverificando}>
             <FiRefreshCw size={12} /> Reverificar (CASFOG/LUFE)
           </Button>
         </div>
         <div className={styles.footerGroup}>
           {tieneCertificado ? (
             <>
-              <Button variant="secundario" size="sm" onClick={abrirEdicion}>
+              <Button variant="secundario" tamano="sm" onClick={abrirEdicion}>
                 <FiEdit2 size={12} /> Editar
               </Button>
-              <Button variant="peligro" size="sm" onClick={() => setConfirmEliminarOpen(true)}>
+              <Button variant="peligro" tamano="sm" onClick={() => setConfirmEliminarOpen(true)}>
                 <FiTrash2 size={12} /> Eliminar
               </Button>
             </>
           ) : (
-            <Button variant="secundario" size="sm" onClick={abrirAlta}>
+            <Button variant="secundario" tamano="sm" onClick={abrirAlta}>
               <FiPlus size={12} /> Cargar a mano
             </Button>
           )}

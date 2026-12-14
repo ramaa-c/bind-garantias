@@ -22,7 +22,7 @@ import {
 import { FilaSolicitudHistorial } from "../../../components/features/solicitudes/FilaSolicitudHistorial/FilaSolicitudHistorial";
 import ConfirmacionBorradorModal from "../../../components/features/cliente/ConfirmacionBorradorModal/ConfirmacionBorradorModal";
 import InformativoModal from "../../../components/features/cliente/InformativoModal/InformativoModal";
-import { ConfirmacionModal } from "../../../components/features/shared/ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../components/ui/ConfirmacionModal/ConfirmacionModal";
 import { useObtenerLimitesSocio, useObtenerSolicitudesEnProceso } from "../../../hooks/useSolicitudes";
 import { useActualizarLimiteSocio } from "../../../hooks/useLinea";
 import { useVerificarHabilitacionNuevaOperacion } from "../../../hooks/useVerificarHabilitacionSolicitudes";
@@ -581,7 +581,7 @@ export default function Solicitudes() {
 
         <Button
           variant="primario"
-          size="sm"
+          tamano="sm"
           onClick={() =>
             handleNuevaOperacion(`${basePath}/alta-operacion`, "draft_alta_operacion")
           }
@@ -774,7 +774,7 @@ export default function Solicitudes() {
       <div className={styles.nuevaOpMovil} data-cta-fijo>
         <Button
           variant="primario"
-          size="md"
+          tamano="md"
           onClick={() => handleNuevaOperacion(`${basePath}/alta-operacion`, "draft_alta_operacion")}
           className={styles.nuevaOpMovilBoton}
         >

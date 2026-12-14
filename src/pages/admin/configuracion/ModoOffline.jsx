@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FiPower, FiClock, FiCpu, FiUser, FiRefreshCw, FiAlertTriangle, FiWifiOff } from "react-icons/fi";
 import { toast } from "sonner";
 import { Skeleton, Switch } from "../../../components/ui";
-import { ConfirmacionModal } from "../../../components/features/shared/ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../components/ui/ConfirmacionModal/ConfirmacionModal";
 import { useAuthStore } from "../../../store/useAuthStore";
 import { useObtenerStatusPlataforma, useActualizarStatusPlataforma } from "../../../hooks/useStatusPlataforma";
 import { useObtenerUsuarioPorId } from "../../../hooks/useUsuario";
@@ -295,7 +295,7 @@ export default function ModoOffline() {
               <Switch
                 checked={offline}
                 onChange={() => setConfirmOpen(true)}
-                size="lg"
+                tamano="lg"
                 disabled={accionesPausadas}
               />
             </div>

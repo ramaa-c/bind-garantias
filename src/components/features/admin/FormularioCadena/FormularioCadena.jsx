@@ -47,11 +47,11 @@ export function CargaLogoCadena({ logoSrc, onElegir, onQuitar }) {
         <span>JPG o PNG con fondo transparente, hasta 500 KB.</span>
       </span>
       {logoSrc ? (
-        <Button type="button" variant="neutro" size="sm" onClick={onQuitar}>
+        <Button type="button" variant="neutro" tamano="sm" onClick={onQuitar}>
           Quitar
         </Button>
       ) : (
-        <Button type="button" variant="suave" size="sm" onClick={onElegir}>
+        <Button type="button" variant="suave" tamano="sm" onClick={onElegir}>
           Elegir imagen
         </Button>
       )}

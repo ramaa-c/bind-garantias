@@ -60,8 +60,8 @@ export default function PosicionConsolidada() {
             <span>Visualizar vencidos</span>
           </label>
 
-          <Button variant="primario" size="md" onClick={handleBuscar} disabled={isLoadingContra || isLoadingLimites}>
-            {isLoadingContra || isLoadingLimites ? <Spinner size={20} color="white" /> : "Buscar"}
+          <Button variant="primario" tamano="md" onClick={handleBuscar} disabled={isLoadingContra || isLoadingLimites}>
+            {isLoadingContra || isLoadingLimites ? <Spinner tamano={20} color="white" /> : "Buscar"}
           </Button>
         </div>
       </header>
@@ -122,7 +122,7 @@ export default function PosicionConsolidada() {
                 {isLoadingContra ? (
                   <tr>
                     <td colSpan="3" style={{ textAlign: "center", padding: "1rem" }}>
-                      <div style={{ display: "flex", justifyContent: "center" }}><Spinner size={32} /></div>
+                      <div style={{ display: "flex", justifyContent: "center" }}><Spinner tamano={32} /></div>
                     </td>
                   </tr>
                 ) : contragarantias.length > 0 ? (
@@ -174,7 +174,7 @@ export default function PosicionConsolidada() {
                 {isLoadingLimites ? (
                   <tr>
                     <td colSpan="6" style={{ textAlign: "center", padding: "1rem" }}>
-                      <div style={{ display: "flex", justifyContent: "center" }}><Spinner size={32} /></div>
+                      <div style={{ display: "flex", justifyContent: "center" }}><Spinner tamano={32} /></div>
                     </td>
                   </tr>
                 ) : limites.length > 0 ? (

@@ -5,7 +5,7 @@ import { FiInbox, FiLock, FiUnlock } from "react-icons/fi";
 import { Paginacion } from "../../../components/ui/Paginacion/Paginacion";
 import { Skeleton } from "../../../components/ui/Skeleton/Skeleton";
 import { FiltroDesplegable } from "../../../components/ui";
-import { ConfirmacionModal } from "../../../components/features/shared/ConfirmacionModal/ConfirmacionModal";
+import { ConfirmacionModal } from "../../../components/ui/ConfirmacionModal/ConfirmacionModal";
 import {
   useListarUsuarios,
   useBloquearUsuario,

@@ -151,7 +151,7 @@ export default function AceptarTerminos() {
   if (isLoadingTerminos) {
     return (
       <div className={styles.page}>
-        <Spinner size={40} />
+        <Spinner tamano={40} />
       </div>
     );
   }

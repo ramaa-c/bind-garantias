@@ -111,7 +111,7 @@ export function TerceroCdaEstado({ terceroId, socioIdActivo }) {
         )}
         <Button
           variant="secundario"
-          size="sm"
+          tamano="sm"
           onClick={handleReejecutar}
           isLoading={ejecutando}
           disabled={ejecutando || !cadenaValorId}

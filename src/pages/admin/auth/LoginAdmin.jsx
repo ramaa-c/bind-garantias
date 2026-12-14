@@ -6,7 +6,7 @@ import * as z from "zod";
 import { toast } from "sonner";
 import { InputSimple } from "../../../components/ui/InputSimple/InputSimple";
 import { Button } from "../../../components/ui/Button/Button";
-import { InputOTP } from "../../../components/ui/InputOtp/InputOtp";
+import { InputOtp } from "../../../components/ui/InputOtp/InputOtp";
 import { useLogin, useLoginByCode, useSolicitarCodigoLogin } from "../../../hooks/useUsuario";
 import { useAuthStore } from "../../../store/useAuthStore";
 import { usuarioService } from "../../../services/usuarioService";
@@ -108,7 +108,7 @@ export const OtpPhase = ({
 
   return (
     <div className={styles.phaseContainer}>
-      <InputOTP
+      <InputOtp
         value={value}
         onChange={onChange}
         error={displayError}

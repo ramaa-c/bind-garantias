@@ -121,7 +121,7 @@ export function VincularUsuarioSection({ socioIdActivo, cuit, compacto = false }
         <Button
           type="button"
           variant="primario"
-          size="sm"
+          tamano="sm"
           onClick={handleVincularUsuario}
           disabled={loadingVinculacion}
         >

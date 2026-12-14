@@ -9,7 +9,7 @@ const MARGIN = 8;
 // solo al pasar el mouse): un tooltip nativo por :hover no sirve en mobile,
 // donde no hay hover - acá se abre/cierra con click, funciona igual en
 // touch y en desktop.
-export const InfoTooltip = ({ texto, label = "Más información", placement = "bottom", size = "md" }) => {
+export const InfoTooltip = ({ texto, label = "Más información", placement = "bottom", tamano = "md" }) => {
   const [open, setOpen] = useState(false);
   // Coordenadas ya calculadas y "clampeadas" para la burbuja, en position:fixed.
   const [coords, setCoords] = useState(null);
@@ -87,7 +87,7 @@ export const InfoTooltip = ({ texto, label = "Más información", placement = "b
     <div className={styles.wrapper} ref={wrapperRef}>
       <button
         type="button"
-        className={`${styles.trigger} ${size === "sm" ? styles.triggerSm : ""}`}
+        className={`${styles.trigger} ${tamano === "sm" ? styles.triggerSm : ""}`}
         onClick={() => (open ? cerrarTooltip() : setOpen(true))}
         aria-expanded={open}
         aria-label={label}

@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import { Modal } from "../../../ui/Modal/Modal";
 import { Button } from "../../../ui/Button/Button";
 import { InputSimple } from "../../../ui/InputSimple/InputSimple";
-import { InputOTP } from "../../../ui/InputOtp/InputOtp";
+import { InputOtp } from "../../../ui/InputOtp/InputOtp";
 import styles from "./ContactoModal.module.css";
 import { useValidarNumero } from "../../../../hooks/useSms";
 import { mensajeDeApi } from "../../../../utils/mensajesError";
@@ -332,7 +332,7 @@ export default function ContactoModal({ isOpen, onClose, onGuardar, textoCancela
               )}
             </p>
             <div className={styles.formSection}>
-              <InputOTP
+              <InputOtp
                 value={codigoSms}
                 onChange={(val) => {
                   setErrorCodigo(null);

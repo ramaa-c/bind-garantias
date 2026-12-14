@@ -56,11 +56,6 @@
   border-radius: 50%;
 }
 
-:global(.rdp-day_button:hover:not([disabled]):not(.rdp-selected)) {
-  background-color: rgba(var(--overlay-rgb), 0.07) !important;
-  color: var(--white, #fff) !important;
-}
-
 :global(.rdp-today:not(.rdp-selected)) {
   color: var(--color-acento-texto);
   font-weight: 700;
