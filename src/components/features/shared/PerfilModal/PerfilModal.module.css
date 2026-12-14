@@ -4,8 +4,8 @@
    padding-right extra. */
 
 .hero {
-  margin: -1.5rem -1.5rem 1.25rem;
-  padding: 1.5rem 3.75rem 0 1.5rem;
+  margin: calc(-1 * var(--modal-relleno-y)) calc(-1 * var(--modal-relleno-x)) 1.25rem;
+  padding: var(--modal-relleno-y) 3.75rem 0 var(--modal-relleno-x);
   /* Amarillo de marca (no azul): coincide con el borde/acento del Modal. */
   background: linear-gradient(160deg, rgba(245, 244, 0, 0.09), transparent 70%);
   border-bottom: 1px solid rgba(var(--overlay-rgb), 0.08);
@@ -160,8 +160,8 @@
 }
 
 .modalFoot {
-  margin: 1rem -1.5rem -1.5rem -1.5rem;
-  padding: 0.85rem 1.5rem;
+  margin: 1rem calc(-1 * var(--modal-relleno-x)) calc(-1 * var(--modal-relleno-y));
+  padding: 0.85rem var(--modal-relleno-x);
   border-top: 1px solid rgba(var(--overlay-rgb), 0.07);
   display: flex;
   justify-content: flex-end;

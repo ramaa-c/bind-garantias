@@ -129,8 +129,8 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 0.625rem;
-  margin: 0.25rem -1.25rem 0;
-  padding: 1rem 1.25rem 0;
+  margin: 0.25rem calc(-1 * var(--modal-relleno-x)) 0;
+  padding: 1rem var(--modal-relleno-x) 0;
   border-top: 1px solid rgba(var(--overlay-rgb), 0.06);
 }
 
@@ -138,13 +138,6 @@
    ancho disponible; desde 36rem vuelven a su ancho natural a la derecha. */
 .cAcciones > * {
   flex: 1 1 auto;
-}
-
-@media (max-width: 47.99rem) {
-  .cAcciones {
-    margin-inline: -1rem;
-    padding-inline: 1rem;
-  }
 }
 
 @media (min-width: 36rem) {

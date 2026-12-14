@@ -232,6 +232,7 @@ Los campos se integran con react-hook-form a través de `control` y `name`, o se
 **Modal.** Diálogo.
 - Props: `isOpen`, `onClose`, `title`, `subtitle`, `icono`, `tono`, `maxWidth`, `preventClose`, `hideCloseButton`, `headerActions`, `headerExtra`, `allowOverflow`.
 - `footer` lleva las acciones y queda fuera del área con scroll.
+- El cuerpo expone su padding en `--modal-relleno-x` y `--modal-relleno-y` (cambian en celular). El contenido que llega hasta los bordes (cabecera o pie propios) sangra con `calc(-1 * var(--modal-relleno-x))`, nunca con un valor fijo.
 
 ```jsx
 <Modal isOpen={abierto} onClose={cerrar} title="Editar cadena" footer={<Button onClick={guardar}>Guardar</Button>}>…</Modal>

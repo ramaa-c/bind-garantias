@@ -1223,8 +1223,8 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--esp-2);
-  margin: var(--esp-1) calc(-1 * var(--esp-6)) 0;
-  padding: var(--esp-4) var(--esp-6) 0;
+  margin: var(--esp-1) calc(-1 * var(--modal-relleno-x)) 0;
+  padding: var(--esp-4) var(--modal-relleno-x) 0;
   border-top: 1px solid rgba(var(--overlay-rgb), 0.06);
 }
 
