@@ -40,10 +40,23 @@ const TONO_POR_TEXTO = [
   ["revisi", "advertencia"],
 ];
 
+const TONO_POR_TEXTO_DOMINIO = {
+  empresa: [
+    [/rechaz|baja|inactiv|suspend/, "error"],
+    [/pendient|proceso|revisi/, "advertencia"],
+    [/activ|aprob|complet/, "exito"],
+  ],
+};
+
 export const tonoDeEstado = (dominio, id, texto) => {
   const porId = TONO_POR_ID[dominio]?.[Number(id)];
   if (porId) return porId;
   const t = String(texto || "").toLowerCase();
+  const reglasDominio = TONO_POR_TEXTO_DOMINIO[dominio];
+  if (reglasDominio) {
+    const regla = reglasDominio.find(([patron]) => patron.test(t));
+    return regla ? regla[1] : "neutro";
+  }
   const coincidencia = TONO_POR_TEXTO.find(([clave]) => t.includes(clave));
   return coincidencia ? coincidencia[1] : "neutro";
 };

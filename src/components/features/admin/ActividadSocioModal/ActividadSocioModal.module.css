@@ -153,11 +153,7 @@
   position: absolute;
   left: -0.95rem;
   top: 0.95rem;
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
   box-shadow: 0 0 0 3px var(--bg-surface);
-  background: var(--tono);
 }
 
 .itemMain {

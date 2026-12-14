@@ -18,6 +18,7 @@ import { useObtenerUsuarioPorId } from "../../../../hooks/useUsuario";
 import styles from "./ActividadSocioModal.module.css";
 import { Badge } from "../../../ui/Badge/Badge";
 import { EstadoVacio } from "../../../ui/EstadoVacio/EstadoVacio";
+import { PuntoEstado } from "../../../ui/PuntoEstado/PuntoEstado";
 
 const ELEMENTOS_POR_TANDA = 12;
 
@@ -147,7 +148,7 @@ const ActividadItem = ({ item }) => {
 
   return (
     <li className={styles.item}>
-      <span className={styles.itemPunto} data-tono={TONO_VERBO[meta.tono]} aria-hidden="true" />
+      <PuntoEstado tono={TONO_VERBO[meta.tono]} className={styles.itemPunto} />
       <button
         type="button"
         className={styles.itemMain}

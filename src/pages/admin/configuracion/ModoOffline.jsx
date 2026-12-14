@@ -269,7 +269,7 @@ export default function ModoOffline() {
               </div>
               <div className={styles.statusInfo}>
                 <span className={styles.statusLabel}>
-                  <span className={styles.pulseDot} />
+                  <PuntoEstado tono={offline ? "error" : "exito"} vivo className={styles.pulso} />
                   Estado actual
                 </span>
                 <h2>{offline ? "Offline — Fuera de servicio" : "Online — Operando normalmente"}</h2>

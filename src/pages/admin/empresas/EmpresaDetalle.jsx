@@ -131,6 +131,7 @@ import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
 import { Tarjeta } from "../../../components/ui/Tarjeta/Tarjeta";
 import { Aviso } from "../../../components/ui/Aviso/Aviso";
 import { BotonIcono, BotonCerrar } from "../../../components/ui/BotonIcono/BotonIcono";
+import { tonoDeEstado } from "../../../utils/tonoDeEstado";
 
 const getTipoPersonaLabel = (tipoPersonaId) => {
   const id = Number(tipoPersonaId);
@@ -162,14 +163,6 @@ const ESTADO_LABEL_EFECTIVO = {
   aprobado: "Aprobado",
   rechazado: "Rechazado",
   pendiente: "Pendiente",
-};
-
-const getEstadoTono = (label) => {
-  const texto = String(label || "").toLowerCase();
-  if (/rechaz|baja|inactiv|suspend/.test(texto)) return "error";
-  if (/pendient|proceso|revisi/.test(texto)) return "advertencia";
-  if (/activ|aprob|complet/.test(texto)) return "exito";
-  return "neutro";
 };
 
 const FECHA_MIN = new Date(1950, 0, 1);
@@ -822,7 +815,7 @@ function EncabezadoPlegable({ abierta, onToggle, icono, titulo, detalle }) {
 }
 
 function EstadoBadge({ label, titulo, tono: tonoForzado, className = "" }) {
-  const tono = tonoForzado || getEstadoTono(label);
+  const tono = tonoForzado || tonoDeEstado("empresa", null, label);
   return (
     <Badge tono={tono} tamano="md" punto title={titulo} className={className}>
       {label}
@@ -1467,7 +1460,7 @@ function CdasLineasSection({ socio, descripcionPorCda, reglaGlobalPorCda }) {
                     titulo={linea.nombre}
                     etiquetas={
                       <Badge
-                        tono={getEstadoTono(linea.estadoTexto)}
+                        tono={tonoDeEstado("empresa", null, linea.estadoTexto)}
                         title={
                           linea.rechazoAutomatico
                             ? "La solicitud se rechazó automáticamente al darla de alta. Reejecutar los CDAs no cambia su estado."
@@ -2212,7 +2205,7 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
                   cdasActivosIdsGrupo.includes(Number(cdasIndividualesOrdenados[index - 1].cdaid)));
               const esInicioDeDesvinculados =
                 hayGrupoVigente && !estaVinculado && (index === 0 || anteriorVinculado);
-              const puedeForzar = getEstadoTono(estadoLabel) !== "exito";
+              const puedeForzar = tonoDeEstado("empresa", null, estadoLabel) !== "exito";
               const fueForzado = !!item.valorparticularexpresion;
               const motivo = !estaVinculado
                 ? "Este CDA ya no está vinculado a esta cadena: no pesa en el resultado combinado actual."
@@ -2583,7 +2576,8 @@ function HistorialCdaModal({ isOpen, onClose, socio }) {
     const estadoLabel =
       resolverLabel(estadosExecuteCda?.opciones, item.estadoexecutecdaid) || "Desconocido";
     const estadoId = Number(item.estadoexecutecdaid);
-    const tono = estadoId === 3 ? "exito" : estadoId === 2 ? "error" : getEstadoTono(estadoLabel);
+    const tonoCda = tonoDeEstado("cda", estadoId);
+    const tono = tonoCda !== "neutro" ? tonoCda : tonoDeEstado("empresa", null, estadoLabel);
     const descripcion =
       descripcionPorCda.get(Number(item.cdaid)) || item.expresion || `CDA #${item.cdaid}`;
     return { estadoLabel, tono, descripcion };
@@ -2918,7 +2912,7 @@ export default function EmpresaDetalle() {
     estadosSocio?.opciones,
     socio.socioestadoid,
   );
-  const estadoTono = getEstadoTono(estadoSocioLabel);
+  const estadoTono = tonoDeEstado("empresa", null, estadoSocioLabel);
   const legajoCompleto = totalRequisitos > 0 && requisitosCompletados === totalRequisitos;
   // Única fuente de verdad: el propio MarcaVinculacion del Socio ("1" = ya
   // migró), que LegajoUniversalBar escribe recién después de confirmar la
