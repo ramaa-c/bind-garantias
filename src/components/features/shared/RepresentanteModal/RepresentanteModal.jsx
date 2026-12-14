@@ -6,8 +6,8 @@ import { obtenerInicialesEmpresa } from "../../../../utils/empresaAvatar";
 import { toast } from "sonner";
 import { Button } from "../../../ui/Button/Button";
 import { Modal } from "../../../ui/Modal/Modal";
-import { SelectSocio } from "../../../ui/SelectSocio/SelectSocio";
-import { InputSocioMasked } from "../../../ui/InputSocioMasked/InputSocioMasked";
+import { SelectSimple } from "../../../ui/SelectSimple/SelectSimple";
+import { InputSimple } from "../../../ui/InputSimple/InputSimple";
 import { BuscadorCuit } from "../../../ui/BuscadorCuit/BuscadorCuit";
 import { ProcesamientoModal } from "../../../ui/ProcesamientoModal/ProcesamientoModal";
 import { Spinner } from "../../../ui/Spinner/Spinner";
@@ -1193,7 +1193,7 @@ export function RepresentanteModal({
         // El paso de búsqueda es una sola columna: con los 800px del
         // formulario quedaba mucho aire a los lados.
         maxWidth={!afipValidado && !representante && !representanteInicial ? "34rem" : "800px"}
-        variant={isAdmin ? "blue" : "default"}
+        acento={!isAdmin}
         footerClassName={isAdmin ? styles.modalFooterAdmin : ""}
         headerExtra={
           conPestanas && (afipValidado || representante || representanteInicial) ? (
@@ -1285,7 +1285,7 @@ export function RepresentanteModal({
                     <span className={styles.summaryStatus}>
                       {enriqueciendoAuto ? (
                         <>
-                          <Spinner size={10} style={{ display: "inline-block", verticalAlign: "middle" }} />
+                          <Spinner tamano="sm" />
                           Completando datos...
                         </>
                       ) : cargaManual ? (
@@ -1327,12 +1327,12 @@ export function RepresentanteModal({
                   control={control}
                   rules={{ required: "El nombre es obligatorio" }}
                   render={({ field, fieldState }) => (
-                    <InputSocioMasked
+                    <InputSimple
                       value={field.value}
                       onChange={(val) => setValue("nombre", val, { shouldDirty: true, shouldValidate: true })}
                       onBlur={field.onBlur}
                       label="Nombre Completo"
-                      icon={<FiUser />}
+                      iconoInicio={<FiUser />}
                       error={fieldState.error?.message}
                     />
                   )}
@@ -1356,7 +1356,7 @@ export function RepresentanteModal({
                     },
                   }}
                   render={({ field, fieldState }) => (
-                    <InputSocioMasked
+                    <InputSimple
                       value={field.value}
                       // Sin shouldValidate acá (a diferencia del resto de los
                       // campos de este modal): con el patrón de email, "true"
@@ -1368,9 +1368,9 @@ export function RepresentanteModal({
                       onChange={(val) => setValue("email", val, { shouldDirty: true })}
                       onBlur={field.onBlur}
                       label="Correo Electrónico"
-                      icon={<FiMail />}
+                      iconoInicio={<FiMail />}
                       error={fieldState.error?.message}
-                      tooltip="Email personal del representante. Se utilizará para el envío y firma digital de contratos y documentos legales. No usar casillas genéricas (ej. administración@...)."
+                      ayuda="Email personal del representante. Se utilizará para el envío y firma digital de contratos y documentos legales. No usar casillas genéricas (ej. administración@...)."
                     />
                   )}
                 />
@@ -1380,13 +1380,14 @@ export function RepresentanteModal({
                   control={control}
                   rules={{ required: "El teléfono es obligatorio" }}
                   render={({ field, fieldState }) => (
-                    <InputSocioMasked
+                    <InputSimple
+                      unmask
                       value={field.value}
                       onChange={(val) => setValue("telefono", val, { shouldDirty: true, shouldValidate: true })}
                       onBlur={field.onBlur}
                       label="Celular / Teléfono (Sin 0 ni 15)"
                       mask={[{ mask: "00 0000-0000" }, { mask: "000 000-0000" }]}
-                      icon={<FiPhone />}
+                      iconoInicio={<FiPhone />}
                       error={fieldState.error?.message}
                     />
                   )}
@@ -1407,12 +1408,12 @@ export function RepresentanteModal({
                   name="calle"
                   control={control}
                   render={({ field, fieldState }) => (
-                    <InputSocioMasked
+                    <InputSimple
                       value={field.value}
                       onChange={(val) => setValue("calle", val, { shouldDirty: true, shouldValidate: true })}
                       onBlur={field.onBlur}
                       label="Calle / Avenida"
-                      icon={<FiMapPin />}
+                      iconoInicio={<FiMapPin />}
                       error={fieldState.error?.message}
                     />
                   )}
@@ -1424,7 +1425,7 @@ export function RepresentanteModal({
                   name="numero"
                   control={control}
                   render={({ field, fieldState }) => (
-                    <InputSocioMasked
+                    <InputSimple
                       value={field.value}
                       onChange={(val) => setValue("numero", val, { shouldDirty: true, shouldValidate: true })}
                       onBlur={field.onBlur}
@@ -1439,7 +1440,7 @@ export function RepresentanteModal({
                   name="piso"
                   control={control}
                   render={({ field, fieldState }) => (
-                    <InputSocioMasked
+                    <InputSimple
                       value={field.value}
                       onChange={(val) => setValue("piso", val, { shouldDirty: true, shouldValidate: true })}
                       onBlur={field.onBlur}
@@ -1453,7 +1454,7 @@ export function RepresentanteModal({
                   name="departamento"
                   control={control}
                   render={({ field, fieldState }) => (
-                    <InputSocioMasked
+                    <InputSimple
                       value={field.value}
                       onChange={(val) => setValue("departamento", val, { shouldDirty: true, shouldValidate: true })}
                       onBlur={field.onBlur}
@@ -1469,11 +1470,12 @@ export function RepresentanteModal({
                   name="provinciaid"
                   control={control}
                   render={({ fieldState }) => (
-                    <SelectSocio
+                    <SelectSimple
+                      isSearchable
                       control={control}
                       name="provinciaid"
                       label={cargandoProvincias ? "Cargando provincias..." : "Provincia"}
-                      icon={<FiMapPin />}
+                      iconoInicio={<FiMapPin />}
                       options={opcionesProvincias}
                       error={fieldState.error?.message}
                     />
@@ -1484,11 +1486,12 @@ export function RepresentanteModal({
                   name="ciudadid"
                   control={control}
                   render={({ fieldState }) => (
-                    <SelectSocio
+                    <SelectSimple
+                      isSearchable
                       control={control}
                       name="ciudadid"
                       label={cargandoCiudades ? "Cargando..." : "Ciudad"}
-                      icon={<FiMap />}
+                      iconoInicio={<FiMap />}
                       options={opcionesCiudades}
                       isLoading={cargandoCiudades}
                       error={fieldState.error?.message}
@@ -1500,7 +1503,7 @@ export function RepresentanteModal({
                   name="codpos"
                   control={control}
                   render={({ field, fieldState }) => (
-                    <InputSocioMasked
+                    <InputSimple
                       value={field.value}
                       onChange={(val) => setValue("codpos", val, { shouldDirty: true, shouldValidate: true })}
                       onBlur={field.onBlur}
@@ -1541,7 +1544,6 @@ export function RepresentanteModal({
         isOpen={showConfirm}
         onClose={() => setShowConfirm(false)}
         onConfirm={onConfirmSave}
-        variant={isAdmin ? "blue" : "default"}
         {...(conPestanas && documentos.faltantes.length > 0
           ? propsConfirmacionSinDocumentacion({
               faltantes: documentos.faltantes,

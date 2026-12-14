@@ -1,6 +1,6 @@
 import React, { forwardRef } from "react";
 import { FiCreditCard } from "react-icons/fi";
-import { InputSocioMasked } from "../../ui/InputSocioMasked/InputSocioMasked";
+import { InputSimple } from "../../ui/InputSimple/InputSimple";
 import { Button } from "../../ui/Button/Button";
 import styles from "./BuscadorCuit.module.css";
 
@@ -33,17 +33,18 @@ export const BuscadorCuit = forwardRef(({
   return (
     <div className={`${styles.container} ${inline ? styles.containerInline : ""}`}>
       <div className={styles.inputWrapper}>
-        <InputSocioMasked
+        <InputSimple
+          unmask
           ref={ref}
           label={label}
           type="text"
           mask="00-00000000-0"
-          icon={<FiCreditCard />}
+          iconoInicio={<FiCreditCard />}
           esValido={esValido}
           error={error}
           disabled={isLoading || disabled}
-          size={inline ? "lg" : undefined}
-          endAdornment={inline ? boton : undefined}
+          tamano={inline ? "lg" : undefined}
+          adornoFinal={inline ? boton : undefined}
           value={value}
           onChange={(val) => {
             // Aseguramos que siempre viaje el valor limpio (solo números) de 11 dígitos

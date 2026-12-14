@@ -26,7 +26,7 @@ export const Modal = ({
   footerClassName = "",
   maxWidth = "600px",
   className = "",
-  variant = "default",
+  acento = false,
   allowOverflow = false,
   // Mientras hay una acción en curso (ej. guardando/eliminando) no debería
   // poder cerrarse haciendo click afuera, con ESC o con la X: solo los
@@ -38,10 +38,8 @@ export const Modal = ({
   // el botón flotante quedaría visible pero inerte bajo preventClose, lo
   // cual confunde más que no tener botón.
   hideCloseButton = false,
-  // Solo variant="blue" (admin): ícono del encabezado, su tono y acciones
-  // extra junto a la X (ej. botón de ayuda).
   icono,
-  tono = "azul",
+  tono = "acento",
   headerActions,
   // Contenido extra de la cabecera, entre el título y la X (ej. las
   // pestañas Datos | Documentación de las modales de terceros). En
@@ -74,7 +72,7 @@ export const Modal = ({
   return createPortal(
     <div className={styles.overlay} onMouseDown={handleClose}>
       <div
-        className={`${styles.modalBox} ${variant === "blue" ? styles.blueVariant : ""} ${variant === "confirm" ? styles.confirmVariant : ""} ${allowOverflow ? styles.allowOverflow : ""} ${className}`}
+        className={`${styles.modalBox} ${acento ? styles.conAcento : ""} ${allowOverflow ? styles.allowOverflow : ""} ${className}`}
         style={{ maxWidth }}
         onMouseDown={(e) => e.stopPropagation()}
         role="dialog"
@@ -85,7 +83,7 @@ export const Modal = ({
         {title || subtitle ? (
           <div className={styles.header}>
             {icono && (
-              <span className={`${styles.headerIcono} ${styles[`tono-${tono}`] || ""}`} aria-hidden="true">
+              <span className={styles.headerIcono} data-tono={tono} aria-hidden="true">
                 {icono}
               </span>
             )}

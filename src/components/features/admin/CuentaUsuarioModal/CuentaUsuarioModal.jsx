@@ -293,7 +293,6 @@ export const CuentaUsuarioModal = ({ isOpen, onClose }) => {
       subtitle="Tu nombre de usuario y tu contraseña de acceso."
       icono={<FiUser />}
       maxWidth="780px"
-      variant="blue"
       footer={
         <Button variant="neutro" onClick={onClose}>
           Cerrar

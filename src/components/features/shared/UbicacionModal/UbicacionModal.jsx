@@ -3,8 +3,8 @@ import { FiMapPin, FiMap, FiLock, FiHome } from "react-icons/fi";
 import { useFormContext } from "react-hook-form";
 import { Modal } from "../../../ui/Modal/Modal";
 import { Button } from "../../../ui/Button/Button";
-import { InputSocioMasked } from "../../../ui/InputSocioMasked/InputSocioMasked";
-import { SelectSocio } from "../../../ui/SelectSocio/SelectSocio";
+import { InputSimple } from "../../../ui/InputSimple/InputSimple";
+import { SelectSimple } from "../../../ui/SelectSimple/SelectSimple";
 import styles from "./UbicacionModal.module.css";
 import { useProvincias, useCiudades, usePartidos } from "../../../../hooks/useCatalogos";
 import { useSincronizarCatalogoPorTexto } from "../../../../hooks/useSincronizarCatalogoPorTexto";
@@ -249,6 +249,7 @@ export default function UbicacionModal({
 
   return (
     <Modal
+      acento
       isOpen={isOpen}
       onClose={onClose}
       maxWidth="45rem"
@@ -295,11 +296,11 @@ export default function UbicacionModal({
 
         <div className={styles.formSection}>
           <p className={styles.seccion}>Dirección</p>
-          <InputSocioMasked
+          <InputSimple
             name="calle"
             control={control}
             label="Calle / Avenida"
-            icon={<FiMapPin />}
+            iconoInicio={<FiMapPin />}
             error={getError("calle")}
             esValido={getEsValido("calle")}
           />
@@ -308,7 +309,7 @@ export default function UbicacionModal({
             {/* "Sin número" va adentro del propio campo (endAdornment) y no
                 debajo: ahí abajo vive el mensaje de error del campo y se
                 pisaban. */}
-            <InputSocioMasked
+            <InputSimple
               name="numero"
               control={control}
               label="Número"
@@ -316,7 +317,7 @@ export default function UbicacionModal({
               error={getError("numero")}
               esValido={getEsValido("numero")}
               disabled={sinNumero}
-              endAdornment={
+              adornoFinal={
                 <label className={styles.sinNumero}>
                   <input
                     type="checkbox"
@@ -329,7 +330,7 @@ export default function UbicacionModal({
               }
             />
 
-            <InputSocioMasked
+            <InputSimple
               name="piso"
               control={control}
               label="Piso"
@@ -337,7 +338,7 @@ export default function UbicacionModal({
               esValido={getEsValido("piso")}
             />
 
-            <InputSocioMasked
+            <InputSimple
               name="departamento"
               control={control}
               label="Depto / Oficina"
@@ -348,22 +349,24 @@ export default function UbicacionModal({
 
           <p className={styles.seccion}>Localidad</p>
           <div className={styles.inputRow}>
-            <SelectSocio
+            <SelectSimple
+              isSearchable
               name="provincia"
               control={control}
               label={cargandoProvincias ? "Cargando..." : "Provincia"}
-              icon={<FiMap />}
+              iconoInicio={<FiMap />}
               options={opcionesProvincias}
               disabled={cargandoProvincias}
               error={getError("provincia")}
               esValido={getEsValido("provincia")}
             />
 
-            <SelectSocio
+            <SelectSimple
+              isSearchable
               name="localidadid"
               control={control}
               label={cargandoPartidos ? "Cargando..." : "Localidad"}
-              icon={<FiLock />}
+              iconoInicio={<FiLock />}
               options={opcionesLocalidades}
               isLoading={cargandoPartidos}
               disabled
@@ -373,18 +376,19 @@ export default function UbicacionModal({
           </div>
 
           <div className={styles.inputRow}>
-            <SelectSocio
+            <SelectSimple
+              isSearchable
               name="ciudadid"
               control={control}
               label={cargandoCiudades ? "Cargando..." : "Ciudad"}
-              icon={<FiHome />}
+              iconoInicio={<FiHome />}
               options={opcionesCiudades}
               isLoading={cargandoCiudades}
               error={getError("ciudadid")}
               esValido={getEsValido("ciudadid")}
             />
 
-            <InputSocioMasked
+            <InputSimple
               name="codpos"
               control={control}
               label="Código postal"

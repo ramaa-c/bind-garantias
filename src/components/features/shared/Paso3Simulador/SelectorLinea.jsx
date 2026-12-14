@@ -1,6 +1,7 @@
 import React, { useState } from "react";
-import { FiCreditCard, FiSearch } from "react-icons/fi";
+import { FiCreditCard } from "react-icons/fi";
 import styles from "./Paso3Simulador.module.css";
+import { CampoBusqueda } from "../../../ui/CampoBusqueda/CampoBusqueda";
 
 // A partir de cuántas líneas se pasa de tarjetas a lista con buscador: con
 // más de 4 las tarjetas ocupan demasiado alto (sobre todo en Rango 2 y en
@@ -90,17 +91,15 @@ export default function SelectorLinea({
 
   return (
     <div className={styles.lineasLista}>
-      <div className={styles.lineasBuscador}>
-        <FiSearch aria-hidden="true" />
-        <input
-          type="search"
-          value={busqueda}
-          onChange={(e) => setBusqueda(e.target.value)}
-          placeholder="Buscar entre tus líneas"
-          aria-label="Buscar línea"
-          disabled={disabled}
-        />
-      </div>
+      <CampoBusqueda
+        className={styles.lineasBuscador}
+        value={busqueda}
+        onChange={(e) => setBusqueda(e.target.value)}
+        placeholder="Buscar entre tus líneas"
+        aria-label="Buscar línea"
+        disabled={disabled}
+        onLimpiar={() => setBusqueda("")}
+      />
       <div
         role="radiogroup"
         aria-labelledby={labelledBy}

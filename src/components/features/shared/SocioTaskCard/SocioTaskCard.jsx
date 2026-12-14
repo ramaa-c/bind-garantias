@@ -1,19 +1,12 @@
 import React from "react";
 import { FiCheckCircle, FiAlertCircle, FiEdit2, FiTrash2 } from "react-icons/fi";
 import styles from "./SocioTaskCard.module.css";
+import { PuntoEstado } from "../../../ui/PuntoEstado/PuntoEstado";
+import { Badge } from "../../../ui/Badge/Badge";
 
 export const SocioTaskCard = ({ socio, index, isCompleto, intentoAvanzar, onEdit, onDelete }) => {
-  const dotClass = isCompleto
-    ? styles.dotGreen
-    : intentoAvanzar
-    ? styles.dotRed
-    : styles.dotYellow;
+  const tonoPunto = isCompleto ? "exito" : intentoAvanzar ? "error" : "advertencia";
 
-  const badgeClass = isCompleto
-    ? styles.badgeDone
-    : intentoAvanzar
-    ? styles.badgeError
-    : styles.badgeWarn;
 
   const rowClass = isCompleto
     ? styles.rowSuccess
@@ -34,7 +27,7 @@ export const SocioTaskCard = ({ socio, index, isCompleto, intentoAvanzar, onEdit
       className={`${styles.row} ${rowClass}`}
       onClick={() => onEdit(index)}
     >
-      <span className={`${styles.dot} ${dotClass}`} />
+      <PuntoEstado tono={tonoPunto} />
 
       <div className={styles.info}>
         <strong className={styles.nombre}>{socio.nombre}</strong>
@@ -43,9 +36,9 @@ export const SocioTaskCard = ({ socio, index, isCompleto, intentoAvanzar, onEdit
 
       <span className={styles.participacion}>{socio.participacion}%</span>
 
-      <span className={`${styles.badge} ${badgeClass}`}>
+      <Badge tono={tonoPunto} className={styles.badge}>
         {isCompleto ? "Completo" : "Pendiente"}
-      </span>
+      </Badge>
 
       <button
         type="button"

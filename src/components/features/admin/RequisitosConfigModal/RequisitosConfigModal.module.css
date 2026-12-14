@@ -214,23 +214,9 @@
 
 .puntoObligatorio,
 .puntoOpcional,
-.puntoOculto {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-}
 
-.puntoObligatorio {
-  background: var(--color-azul-bind-300);
-}
 
-.puntoOpcional {
-  background: #e3b341;
-}
 
-.puntoOculto {
-  background: #484f58;
-}
 
 .helpButton {
   display: grid;

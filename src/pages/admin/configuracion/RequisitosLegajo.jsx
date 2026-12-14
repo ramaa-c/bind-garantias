@@ -252,11 +252,8 @@ export default function RequisitosLegajo() {
         onConfirm={guardar}
         titulo="Guardar documentos"
         mensaje={`Los cambios se aplican a todos los legajos en todas las cadenas de valor: a partir de ahora se le van a pedir estos documentos a cada ${relacionesConCambios.map(nombreRelacion).join(", ")}. ¿Querés guardarlos?`}
-        variant="blue"
         confirmText="Guardar"
         cancelText="Cancelar"
-        confirmVariant="primario"
-        cancelVariant="secundario"
         isLoading={guardando}
       />
 

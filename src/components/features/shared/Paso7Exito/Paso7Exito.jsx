@@ -18,6 +18,7 @@ import { useCatalogoMonedas } from "../../../../hooks/useCatalogos";
 import { MONEDA_DOLAR, MONEDA_PESOS } from "../../../../utils/monedaUtils";
 import { ESTADO_TEXTO_POR_CONFIRMAR } from "../../../../utils/estadoLimiteSocio";
 import styles from "./Paso7Exito.module.css";
+import { Badge } from "../../../ui/Badge/Badge";
 
 const MONEDAS_CON_NOMBRE_VISIBLE = [MONEDA_PESOS, MONEDA_DOLAR];
 
@@ -131,13 +132,11 @@ export default function Paso7Exito({
           </span>
           <div className={styles.headTexto}>
             <div className={styles.chips}>
-              <span
-                className={`${styles.chip} ${rechazada ? styles.chipRechazada : styles.chipOk}`}
-              >
+              <Badge tono={rechazada ? "error" : porConfirmar ? "info" : "exito"} tamano="md">
                 {rechazada ? "No aprobada" : porConfirmar ? ESTADO_TEXTO_POR_CONFIRMAR : "Pre-aprobada"}
-              </span>
+              </Badge>
               {!!resumen?.id && (
-                <span className={styles.chip}>Solicitud N° {resumen.id}</span>
+                <Badge tamano="md">Solicitud N° {resumen.id}</Badge>
               )}
             </div>
             <h1 id="exito-titulo" className={styles.titulo}>

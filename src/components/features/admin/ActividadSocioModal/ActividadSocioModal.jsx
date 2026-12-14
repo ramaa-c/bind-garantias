@@ -9,14 +9,14 @@ import {
   FiUser,
   FiChevronDown,
   FiChevronRight,
-  FiSearch,
   FiX,
 } from "react-icons/fi";
-import { Modal, SelectSimple, SelectFechaSimple, Button } from "../../../ui";
+import { Modal, SelectSimple, SelectFechaSimple, Button, CampoBusqueda } from "../../../ui";
 import { Skeleton } from "../../../ui/Skeleton/Skeleton";
 import { useActividadSocio } from "../../../../hooks/useSocios";
 import { useObtenerUsuarioPorId } from "../../../../hooks/useUsuario";
 import styles from "./ActividadSocioModal.module.css";
+import { Badge } from "../../../ui/Badge/Badge";
 
 const ELEMENTOS_POR_TANDA = 12;
 
@@ -130,6 +130,8 @@ const etiquetaDia = (iso) => {
   return `${dia.charAt(0).toUpperCase()}${dia.slice(1)} · ${corta}${anio}`;
 };
 
+const TONO_VERBO = { get: "neutro", post: "exito", put: "acento", delete: "error" };
+
 const tonoDe = (item) => (VERBOS[parseActividad(item.descripcion).verbo] || VERBOS.get).tono;
 
 const ActividadItem = ({ item }) => {
@@ -144,7 +146,7 @@ const ActividadItem = ({ item }) => {
 
   return (
     <li className={styles.item}>
-      <span className={`${styles.itemPunto} ${styles[`tono-${meta.tono}`]}`} aria-hidden="true" />
+      <span className={styles.itemPunto} data-tono={TONO_VERBO[meta.tono]} aria-hidden="true" />
       <button
         type="button"
         className={styles.itemMain}
@@ -155,10 +157,9 @@ const ActividadItem = ({ item }) => {
           {formatearHora(item.momento)}
         </span>
         <span className={styles.itemTipo}>
-          <span className={`${styles.verboPill} ${styles[`tono-${meta.tono}`]}`}>
-            <meta.Icon size={11} aria-hidden="true" />
+          <Badge tono={TONO_VERBO[meta.tono]} tamano="md" icono={<meta.Icon />}>
             {meta.label}
-          </span>
+          </Badge>
         </span>
         <span className={styles.itemLabel}>{label}</span>
         {!!usuarioWebId && (
@@ -350,7 +351,6 @@ export const ActividadSocioModal = ({ isOpen, onClose, cuit, denominacion }) => 
       subtitle={denominacion ? `${denominacion} · CUIT ${cuit}` : `CUIT ${cuit}`}
       icono={<FiActivity />}
       maxWidth="820px"
-      variant="blue"
       footer={
         <>
           {!isLoading && actividad.length > 0 && (
@@ -375,17 +375,14 @@ export const ActividadSocioModal = ({ isOpen, onClose, cuit, denominacion }) => 
     >
       <div className={styles.filterBar}>
         <div className={styles.filterControlsRow}>
-          <div className={styles.searchBox}>
-            <FiSearch className={styles.searchIcon} />
-            <input
-              type="text"
-              placeholder="Buscar en el log"
-              value={busqueda}
-              onChange={(e) => handleBusqueda(e.target.value)}
-              className={styles.searchInput}
-              aria-label="Buscar en el log"
-            />
-          </div>
+          <CampoBusqueda
+            className={styles.searchBox}
+            placeholder="Buscar en el log"
+            value={busqueda}
+            onChange={(e) => handleBusqueda(e.target.value)}
+            aria-label="Buscar en el log"
+            onLimpiar={() => handleBusqueda("")}
+          />
           <div className={styles.filterFieldsRow}>
             <SelectFechaSimple
               label="Desde"
@@ -393,7 +390,6 @@ export const ActividadSocioModal = ({ isOpen, onClose, cuit, denominacion }) => 
               onChange={handleFechaDesde}
               disableFuture
               maxDate={fechaHastaDate}
-              variant="admin"
               compact
               hideErrorSpace
               className={styles.filterField}
@@ -404,7 +400,6 @@ export const ActividadSocioModal = ({ isOpen, onClose, cuit, denominacion }) => 
               onChange={handleFechaHasta}
               disableFuture
               minDate={fechaDesdeDate}
-              variant="admin"
               compact
               hideErrorSpace
               className={styles.filterField}
@@ -417,7 +412,6 @@ export const ActividadSocioModal = ({ isOpen, onClose, cuit, denominacion }) => 
               isSearchable={false}
               hideErrorSpace
               compact
-              variant="admin"
               className={styles.filterField}
             />
           </div>

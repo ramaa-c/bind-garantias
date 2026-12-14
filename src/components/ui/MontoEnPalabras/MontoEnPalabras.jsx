@@ -11,7 +11,7 @@ import styles from "./MontoEnPalabras.module.css";
 // era un chip siempre visible que con montos grandes o se truncaba a la
 // mitad (perdiendo el propósito de poder verificar el número a simple
 // vista) o envolvía a varias líneas empujando el alto de la modal entera.
-// Mismo mecanismo de Portal + position:fixed que ya usa SelectFecha para
+// Mismo mecanismo de Portal + position:fixed que ya usa SelectFechaSimple para
 // su calendario, así el popover no queda cortado por el overflow:auto del
 // body de la modal ni deforma el layout de alrededor. No reemplaza ninguna
 // validación: si el valor no se puede convertir (vacío, cero, fuera de
@@ -38,7 +38,7 @@ export const MontoEnPalabras = ({ value }) => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Igual criterio que SelectFecha: mide el popover ya montado, decide
+  // Igual criterio que SelectFechaSimple: mide el popover ya montado, decide
   // arriba/abajo según qué lado tiene más espacio y clampea contra los
   // bordes del viewport - nunca queda cortado ni fuera de pantalla. El
   // ancho se fija al del trigger (pedido explícito: que se ajuste al

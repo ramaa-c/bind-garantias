@@ -56,38 +56,19 @@
   font-size: 1.1rem;
 }
 
-/* ── Admin (azul) ─────────────────────────────────────────── */
-.admin.pageButton:hover:not(:disabled) {
-  border-color: var(--color-azul-bind, #4c65e6);
-  color: var(--white);
+.pageButton:hover:not(:disabled) {
+  border-color: var(--color-acento);
+  color: var(--color-texto);
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(76, 101, 230, 0.25);
+  box-shadow: 0 4px 14px rgba(var(--color-acento-rgb), 0.2);
 }
 
-.admin.pageButtonActive {
-  background: var(--color-azul-bind, #4c65e6);
-  border-color: var(--color-azul-bind, #4c65e6);
-  color: var(--white);
+.pageButtonActive {
+  background: var(--color-acento);
+  border-color: var(--color-acento);
+  color: var(--color-sobre-acento);
 }
 
-.admin.pageButtonActive:hover:not(:disabled) {
-  box-shadow: 0 4px 14px rgba(76, 101, 230, 0.35);
-}
-
-/* ── Client (amarillo) ────────────────────────────────────── */
-.client.pageButton:hover:not(:disabled) {
-  border-color: var(--color-amarillo-bind);
-  color: var(--white);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(245, 244, 0, 0.15);
-}
-
-.client.pageButtonActive {
-  background: var(--yellow, #f5f400);
-  border-color: var(--color-amarillo-bind);
-  color: #000000;
-}
-
-.client.pageButtonActive:hover:not(:disabled) {
-  box-shadow: 0 4px 14px rgba(245, 244, 0, 0.3);
+.pageButtonActive:hover:not(:disabled) {
+  box-shadow: 0 4px 14px rgba(var(--color-acento-rgb), 0.3);
 }

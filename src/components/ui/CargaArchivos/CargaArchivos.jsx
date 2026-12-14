@@ -14,6 +14,7 @@ import {
 } from 'react-icons/fi';
 import { Spinner } from "../Spinner/Spinner";
 import { TAMANIO_MAXIMO_ARCHIVO_MB } from "../../../utils/fileUtils";
+import { Badge } from "../Badge/Badge";
 
 // Mismo corte que el resto de la app (< 48rem = mobile): ahí la zona grande
 // no entra cómoda y todo pasa a la fila compacta. Coarse pointer cubre
@@ -119,7 +120,7 @@ const BotonAccion = ({ icon: Icono, label, onClick, variante, isLoading, isDone 
     title={label}
     disabled={isLoading || isDone}
   >
-    {isLoading ? <Spinner size={14} /> : isDone ? <FiCheck aria-hidden="true" /> : <Icono aria-hidden="true" />}
+    {isLoading ? <Spinner tamano="sm" /> : isDone ? <FiCheck aria-hidden="true" /> : <Icono aria-hidden="true" />}
   </button>
 );
 
@@ -224,7 +225,7 @@ export const CargaArchivos = ({
           {esFila ? (
             izquierdaFila
           ) : (
-            <span className={styles.tile} aria-hidden="true"><Spinner size={20} /></span>
+            <span className={styles.tile} aria-hidden="true"><Spinner tamano="md" /></span>
           )}
           <span className={styles.textos}>
             <strong className={styles.titulo}>{esFila ? title : "Subiendo archivo..."}</strong>
@@ -302,14 +303,14 @@ export const CargaArchivos = ({
             {(!esFila || esLufe) && (
               <span className={styles.chips}>
                 {!esFila && (
-                  <span className={styles.chipCargado}>
-                    <FiCheck aria-hidden="true" /> Cargado
-                  </span>
+                  <Badge tono="exito" icono={<FiCheck strokeWidth={3} />}>
+                    Cargado
+                  </Badge>
                 )}
                 {esLufe && (
-                  <span className={styles.lufeBadge}>
-                    <FiShield aria-hidden="true" /> Obtenido vía LUFE
-                  </span>
+                  <Badge tono="info" icono={<FiShield />}>
+                    Obtenido vía LUFE
+                  </Badge>
                 )}
               </span>
             )}

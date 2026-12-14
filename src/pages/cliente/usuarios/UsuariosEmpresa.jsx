@@ -27,6 +27,7 @@ import {
 } from "../../../hooks/useUsuariosEmpresa";
 import { InvitarUsuarioModal } from "../../../components/features/shared/InvitarUsuarioModal/InvitarUsuarioModal";
 import styles from "./UsuariosEmpresa.module.css";
+import { Badge } from "../../../components/ui/Badge/Badge";
 
 
 const formatearFecha = (iso) => {
@@ -48,10 +49,10 @@ const ETIQUETA_ROL = {
   [ROL_VENDOR]: "Vendor",
 };
 
-const CLASE_PILL_ROL = {
-  [ROL_ADMIN]: styles.pillAdmin,
-  [ROL_USUARIO]: styles.pillUsuario,
-  [ROL_VENDOR]: styles.pillVendor,
+const TONO_ROL = {
+  [ROL_ADMIN]: "acento",
+  [ROL_USUARIO]: "neutro",
+  [ROL_VENDOR]: "info",
 };
 
 const OPCIONES_ROL = [
@@ -185,9 +186,9 @@ export default function UsuariosEmpresa() {
             {usuario.nombre || usuario.email}
           </span>
           <span className={styles.etiquetas}>
-            <span className={`${styles.pill} ${styles.pillInvitacion}`}>
-              <FiClock aria-hidden="true" /> Pendiente
-            </span>
+            <Badge tono="advertencia" icono={<FiClock />}>
+              Pendiente
+            </Badge>
           </span>
         </span>
         <span className={styles.meta}>
@@ -227,12 +228,12 @@ export default function UsuariosEmpresa() {
               {usuario.email}
             </span>
             <span className={styles.etiquetas}>
-              {usuario.esVos && <span className={`${styles.pill} ${styles.pillVos}`}>Vos</span>}
-              <span className={`${styles.pill} ${CLASE_PILL_ROL[usuario.rol]}`}>
+              {usuario.esVos && <Badge>Vos</Badge>}
+              <Badge tono={TONO_ROL[usuario.rol]}>
                 {usuario.rol === ROL_ADMIN && <FiShield aria-hidden="true" />}
                 {usuario.rol === ROL_VENDOR && <FiBriefcase aria-hidden="true" />}
                 {ETIQUETA_ROL[usuario.rol]}
-              </span>
+              </Badge>
             </span>
           </span>
           <span className={styles.meta}>
@@ -250,7 +251,6 @@ export default function UsuariosEmpresa() {
                 value={usuario.rol}
                 onChange={(valor) => valor && valor !== usuario.rol && alternarRol(usuario)}
                 disabled={esUltimoAdmin || cambiandoRol === usuario.id}
-                variant="client"
                 compact
                 hideErrorSpace
                 className={styles.selectRol}
@@ -415,7 +415,7 @@ export default function UsuariosEmpresa() {
         onClose={() => !quitando && setAQuitar(null)}
         onConfirm={confirmarQuitar}
         isLoading={quitando}
-        tone="danger"
+        tono="peligro"
         icono={<FiUserX />}
         titulo={aQuitar?.esVos ? "¿Dejar la empresa?" : "¿Quitarle el acceso?"}
         mensaje={

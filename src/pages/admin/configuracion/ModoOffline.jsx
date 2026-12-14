@@ -17,6 +17,7 @@ import {
   formatearMomento,
 } from "../../../utils/statusPlataforma";
 import styles from "./ModoOffline.module.css";
+import { PuntoEstado } from "../../../components/ui/PuntoEstado/PuntoEstado";
 
 const NombreUsuario = ({ usuarioid }) => {
   const { data } = useObtenerUsuarioPorId(usuarioid);
@@ -330,7 +331,7 @@ export default function ModoOffline() {
                   return (
                     <div key={campo} className={styles.integracionRow}>
                       <div className={styles.integracionInfo}>
-                        <span className={`${styles.dot} ${activa ? styles.dotOn : styles.dotOff}`} />
+                        <PuntoEstado tono={activa ? "exito" : "error"} vivo />
                         <div className={styles.integracionTexto}>
                           <span className={styles.integracionNombre}>{nombre}</span>
                           <span className={styles.integracionDescripcion}>{descripcion}</span>
@@ -372,7 +373,7 @@ export default function ModoOffline() {
                   );
                   return (
                     <div key={item.statusplataformaid} className={styles.historialItem}>
-                      <span className={`${styles.dot} ${esNegativo ? styles.dotOff : styles.dotOn}`} />
+                      <PuntoEstado tono={esNegativo ? "error" : "exito"} vivo />
                       <div className={styles.historialInfo}>
                         <span className={styles.historialEstado}>{item.cambios.join(", ")}</span>
                         <span className={styles.historialMeta}>
@@ -398,8 +399,7 @@ export default function ModoOffline() {
             ? "Los usuarios van a poder volver a acceder normalmente a la plataforma cliente. ¿Confirmás?"
             : "Vas a bloquear el acceso de todos los usuarios a la plataforma cliente. Van a ver la pantalla de mantenimiento hasta que lo desactives. ¿Confirmás?"
         }
-        variant="blue"
-        tone={offline ? "neutral" : "danger"}
+        tono={offline ? "acento" : "peligro"}
         confirmText={offline ? "Volver a online" : "Activar offline"}
         cancelText="Cancelar"
         isLoading={isPending}

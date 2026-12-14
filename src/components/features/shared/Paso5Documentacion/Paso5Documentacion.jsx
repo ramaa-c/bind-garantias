@@ -21,7 +21,7 @@ import {
   FiMail,
 } from "react-icons/fi";
 import { toast } from "sonner";
-import { Button, InputSocioMasked } from "../../../ui";
+import { Button, InputSimple } from "../../../ui";
 import {
   DocumentosEmpresaModal,
   RepresentanteLegalModal,
@@ -37,6 +37,7 @@ import styles from "./Paso5Documentacion.module.css";
 import { useCadenaActiva } from "../../../../hooks/useCadenaActiva";
 import { useTituloDocumento } from "../../../../hooks/useTipoDocumentoArchivo";
 import { soloArchivosEmpresa } from "../../../../utils/documentacionTerceros";
+import { PuntoEstado } from "../../../ui/PuntoEstado/PuntoEstado";
 
 
 const DOC_ITEMS = [
@@ -559,7 +560,7 @@ export default function Paso5Documentacion({
                     key={rep?.id || index}
                     className={`${styles.compactRow} ${styles.compactRowSuccess}`}
                   >
-                    <span className={`${styles.statusDot} ${styles.dotGreen}`} />
+                    <PuntoEstado tono="exito" />
                     <div className={styles.rowInfo}>
                       <strong className={styles.rowName}>{rep.nombre}</strong>
                       <span className={styles.rowSub}>
@@ -606,15 +607,15 @@ export default function Paso5Documentacion({
               </span>
             )}
           </div>
-          <InputSocioMasked
+          <InputSimple
             control={control}
             name="emailFacturacion"
             label="Dirección de correo electrónico"
-            icon={<FiMail />}
+            iconoInicio={<FiMail />}
             type="email"
             error={errorEmailFacturacion}
             esValido={isEmailFacturacionValido}
-            tooltip="Email a donde se enviarán todos los comprobantes, facturas contables y liquidaciones de la empresa."
+            ayuda="Email a donde se enviarán todos los comprobantes, facturas contables y liquidaciones de la empresa."
           />
         </section>
       </div>

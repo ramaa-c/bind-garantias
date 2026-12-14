@@ -72,7 +72,6 @@ export const CdaConfigModal = ({ isOpen, onClose, activeItem }) => {
         .join(" · ")}
       icono={<FiShield />}
       maxWidth="860px"
-      variant="blue"
       footer={
         <>
           <span className={styles.ayuda}>Solo lectura. Los cambios se hacen en CDAs por cadena.</span>

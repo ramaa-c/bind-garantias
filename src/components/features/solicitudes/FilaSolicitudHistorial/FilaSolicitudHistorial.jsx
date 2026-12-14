@@ -1,26 +1,28 @@
 import React from "react";
 import { FiChevronRight, FiCheck, FiX, FiSlash } from "react-icons/fi";
+import { tonoDeEstado } from "../../../../utils/tonoDeEstado";
+import { Badge } from "../../../ui/Badge/Badge";
+import { PuntoEstado } from "../../../ui/PuntoEstado/PuntoEstado";
 import styles from "./FilaSolicitudHistorial.module.css";
 
-const tonoDesde = (estado) => {
-  const e = String(estado || "").toLowerCase();
-  if (e.includes("aprob")) return { tono: "aprobada", Icono: FiCheck };
-  if (e.includes("rechaz")) return { tono: "rechazada", Icono: FiX };
-  return { tono: "cancelada", Icono: FiSlash };
+const ICONO_POR_TONO = {
+  exito: FiCheck,
+  error: FiX,
 };
 
 export const FilaSolicitudHistorial = ({ solicitud, onVerDetalle }) => {
-  const { tono, Icono } = tonoDesde(solicitud.estado);
+  const tono = tonoDeEstado("solicitud", solicitud.tipoLimiteEstadoId, solicitud.estado);
+  const Icono = ICONO_POR_TONO[tono] || FiSlash;
   const verDetalle = () => onVerDetalle?.(solicitud);
 
   return (
     <button
       type="button"
-      className={`${styles.fila} ${styles[`tono_${tono}`]}`}
+      className={styles.fila}
       onClick={verDetalle}
       aria-label={`Ver detalle de la solicitud N° ${solicitud.id}`}
     >
-      <span className={styles.punto} aria-hidden="true" />
+      <PuntoEstado tono={tono} vivo />
 
       <span className={styles.info}>
         <span className={styles.tipo}>
@@ -38,10 +40,9 @@ export const FilaSolicitudHistorial = ({ solicitud, onVerDetalle }) => {
         <span className={styles.monto}>
           <span className={styles.moneda}>{solicitud.moneda || "$"}</span> {solicitud.monto}
         </span>
-        <span className={styles.pill}>
-          <Icono aria-hidden="true" />
+        <Badge tono={tono} icono={<Icono />} className={styles.pill}>
           {solicitud.estado}
-        </span>
+        </Badge>
       </span>
 
       <FiChevronRight className={styles.chevron} aria-hidden="true" />

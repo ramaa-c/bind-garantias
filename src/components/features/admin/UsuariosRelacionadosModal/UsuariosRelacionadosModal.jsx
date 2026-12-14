@@ -211,7 +211,6 @@ export const UsuariosRelacionadosModal = ({ isOpen, onClose, activeItem }) => {
       subtitle="Usuarios autorizados a interactuar con esta cadena de valor en la plataforma web."
       icono={<FiUsers />}
       maxWidth="640px"
-      variant="blue"
       footer={
         <Button variant="neutro" onClick={onClose}>
           Cerrar

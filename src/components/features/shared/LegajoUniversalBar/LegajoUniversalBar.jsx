@@ -18,6 +18,7 @@ import { MigracionExitosaModal } from "../MigracionExitosaModal/MigracionExitosa
 import { EstadoMigracionModal } from "../EstadoMigracionModal/EstadoMigracionModal";
 import { ConfirmacionModal } from "../ConfirmacionModal/ConfirmacionModal";
 import styles from "./LegajoUniversalBar.module.css";
+import { Badge } from "../../../ui/Badge/Badge";
 
 // adminMode/socioIdActivo/tipoPersonaId/nombreEmpresa/cadenaId: mismos
 // overrides opcionales que ya acepta useValidacionLegajo, para poder montar
@@ -626,7 +627,6 @@ export function LegajoUniversalBar({
           mensaje="Se van a guardar los cambios de esta empresa y sincronizarlos con el sistema core (SGR+). ¿Confirmás?"
           confirmText="Guardar y migrar"
           cancelText="Cancelar"
-          variant="blue"
         />
       </>
     );
@@ -859,10 +859,9 @@ export function LegajoUniversalBar({
             // 2026-08-12). isMigrating/migradoEnBackend se siguen calculando
             // arriba para la lógica de reintento, solo dejaron de
             // mostrarse acá.
-            <span className={`${styles.statusChip} ${styles.statusChipSuccess}`}>
-              <FiCheckCircle size={13} />
+            <Badge tono="exito" tamano="md" icono={<FiCheckCircle />}>
               Datos completos
-            </span>
+            </Badge>
           )}
         </div>
         )}

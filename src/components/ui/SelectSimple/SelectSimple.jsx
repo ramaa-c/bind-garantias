@@ -1,184 +1,208 @@
 import React, { useState } from "react";
 import { Controller } from "react-hook-form";
 import ReactSelect from "react-select";
+import CreatableSelect from "react-select/creatable";
 import inputStyles from "../InputSimple/InputSimple.module.css";
+import { Spinner } from "../Spinner/Spinner";
 import { useMenuFlotante } from "./useMenuFlotante";
+
+const ALTO_INTERNO = "calc(var(--alto-control) - 2px)";
+
+const estilosSelect = {
+  control: (base, state) => ({
+    ...base,
+    backgroundColor: "transparent",
+    border: "none",
+    boxShadow: "none",
+    minHeight: ALTO_INTERNO,
+    height: ALTO_INTERNO,
+    cursor: state.isDisabled ? "not-allowed" : "pointer",
+  }),
+  valueContainer: (base) => ({
+    ...base,
+    padding: "calc(var(--alto-control) * 0.3) 0 0",
+    flexWrap: "nowrap",
+  }),
+  indicatorsContainer: (base) => ({
+    ...base,
+    height: ALTO_INTERNO,
+    alignItems: "center",
+  }),
+  singleValue: (base, state) => ({
+    ...base,
+    margin: 0,
+    color: state.isDisabled ? "var(--color-texto-suave)" : "var(--color-texto)",
+    fontWeight: 500,
+    fontSize: "var(--texto-control)",
+    fontFamily: "var(--fuente)",
+    letterSpacing: "0.01em",
+    maxWidth: "100%",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+  }),
+  placeholder: (base) => ({
+    ...base,
+    margin: 0,
+    color: "var(--color-texto-suave)",
+    fontSize: "var(--texto-control)",
+    fontFamily: "var(--fuente)",
+    maxWidth: "100%",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+  }),
+  input: (base) => ({
+    ...base,
+    margin: 0,
+    padding: 0,
+    color: "var(--color-texto)",
+    fontSize: "var(--texto-control)",
+  }),
+  indicatorSeparator: () => ({ display: "none" }),
+  loadingIndicator: () => ({ display: "none" }),
+  dropdownIndicator: (base, state) => ({
+    ...base,
+    padding: "0 0.75rem",
+    color: state.isFocused ? "var(--color-acento-texto)" : "var(--color-texto-suave)",
+    "&:hover": { color: "var(--color-acento-texto)" },
+  }),
+  menu: (base) => ({
+    ...base,
+    marginTop: "0.375rem",
+    padding: "0.375rem",
+    backgroundColor: "var(--color-superficie)",
+    border: "1px solid var(--color-borde-fuerte)",
+    borderRadius: "var(--radio-lg)",
+    boxShadow: "var(--sombra-2)",
+    overflow: "hidden",
+    zIndex: 99999,
+  }),
+  menuList: (base) => ({
+    ...base,
+    padding: 0,
+  }),
+  menuPortal: (base) => ({
+    ...base,
+    zIndex: 99999,
+  }),
+  option: (base, state) => ({
+    ...base,
+    padding: "0.6rem 0.75rem",
+    borderRadius: "var(--radio-md)",
+    fontSize: "var(--texto-control)",
+    fontWeight: state.isSelected ? 700 : 500,
+    cursor: "pointer",
+    backgroundColor: state.isSelected
+      ? "var(--color-acento)"
+      : state.isFocused
+        ? "rgba(var(--color-acento-rgb), 0.12)"
+        : "transparent",
+    color: state.isSelected
+      ? "var(--color-sobre-acento)"
+      : state.isFocused
+        ? "var(--color-acento-texto)"
+        : "var(--color-texto)",
+    "&:active": {
+      backgroundColor: "var(--color-acento)",
+      color: "var(--color-sobre-acento)",
+    },
+  }),
+};
 
 export const SelectSimple = ({
   name,
   control,
   label,
-  options,
+  options = [],
   placeholder = "Seleccione...",
   disabled = false,
   isSearchable = false,
+  isCreatable = false,
+  isLoading = false,
+  esValido = false,
+  iconoInicio,
   error,
   hideErrorSpace = false,
   value: manualValue,
   onChange: manualOnChange,
   onBlur: manualOnBlur,
-  variant,
+  onMenuOpen,
+  onMenuClose,
   compact = false,
   className = "",
+  ...props
 }) => {
   const [isFocused, setIsFocused] = useState(false);
-  const propsMenuFlotante = useMenuFlotante();
-
-  // We determine if we are in admin mode to apply the blue focus theme
-  const isAdmin = variant === "admin" || (variant !== "client" && typeof window !== "undefined" && window.location.pathname.includes("/admin"));
-
-  const focusColor = isAdmin ? "var(--color-azul-bind, #4c65e6)" : "var(--yellow, #f4f500)";
-  const bgSelected = isAdmin ? "var(--color-azul-bind, #4c65e6)" : "var(--yellow, #f4f500)";
-  const textSelected = isAdmin ? "var(--white)" : "#000";
-  const bgOptionFocused = isAdmin ? "rgba(76, 101, 230, 0.15)" : "rgba(244, 245, 0, 0.1)";
-  const textOptionFocused = isAdmin ? "var(--color-azul-bind-300, #8a9fff)" : "var(--yellow, #f4f500)";
-
-  const customSelectStyles = {
-    control: (base, state) => ({
-      ...base,
-      backgroundColor: "transparent",
-      border: "none",
-      boxShadow: "none",
-      minHeight: compact ? "2.35rem" : "3.2rem",
-      height: compact ? "2.35rem" : "3.2rem", // Fijo, no solo mínimo: sin esto react-select puede quedar más alto que InputSimple/SelectFechaSimple según el contenido interno.
-      cursor: state.isDisabled ? "not-allowed" : "pointer",
-    }),
-    // El paddingTop (espacio para el label flotante) va acá y no en `control`:
-    // si estuviera en `control` empujaba hacia abajo TODOS sus hijos por
-    // igual, incluida la flecha del indicatorsContainer, descentrándola
-    // verticalmente. Así solo se corre el texto del valor.
-    valueContainer: (base) => ({
-      ...base,
-      padding: compact ? "0.5rem 0.75rem 0" : "0.85rem 1rem 0",
-      flexWrap: "nowrap",
-    }),
-    indicatorsContainer: (base) => ({
-      ...base,
-      height: compact ? "2.35rem" : "3.2rem",
-      alignItems: "center",
-    }),
-    singleValue: (base) => ({
-      ...base,
-      color: "var(--white, #fff)",
-      fontWeight: "500",
-      fontSize: compact ? "0.825rem" : "1rem",
-      letterSpacing: "0.01em",
-      fontFamily: "var(--font-principal, inherit)",
-      maxWidth: "100%",
-      overflow: "hidden",
-      textOverflow: "ellipsis",
-      whiteSpace: "nowrap",
-    }),
-    placeholder: (base) => ({
-      ...base,
-      color: "var(--text-dim)",
-      fontSize: compact ? "0.825rem" : "1rem",
-      fontFamily: "var(--font-principal, inherit)",
-      maxWidth: "100%",
-      overflow: "hidden",
-      textOverflow: "ellipsis",
-      whiteSpace: "nowrap",
-    }),
-    input: (base) => ({
-      ...base,
-      color: "var(--white, #fff)",
-    }),
-    indicatorSeparator: () => ({
-      display: "none",
-    }),
-    dropdownIndicator: (base) => ({
-      ...base,
-      color: isFocused ? focusColor : "#8b949e",
-      padding: compact ? "6px 8px" : "8px 12px",
-      "&:hover": {
-        color: focusColor,
-      },
-    }),
-    menu: (base) => ({
-      ...base,
-      backgroundColor: "var(--bg-surface)",
-      border: "1px solid var(--border-hover)",
-      borderRadius: "0.5rem",
-      zIndex: 99999,
-      padding: "0.5rem 0",
-      boxShadow: "0 10px 25px rgba(0,0,0,0.5)",
-    }),
-    menuPortal: (base) => ({
-      ...base,
-      zIndex: 99999,
-    }),
-    option: (base, state) => ({
-      ...base,
-      backgroundColor: state.isSelected
-        ? bgSelected
-        : state.isFocused
-          ? bgOptionFocused
-          : "transparent",
-      color: state.isSelected
-        ? textSelected
-        : state.isFocused
-          ? textOptionFocused
-          : "var(--white, #fff)",
-      cursor: "pointer",
-      fontWeight: state.isSelected ? "bold" : "500",
-      padding: "0.6rem 1rem",
-      transition: "all 0.1s ease",
-      "&:active": {
-        backgroundColor: bgSelected,
-        color: textSelected,
-      },
-    }),
-  };
+  const propsMenuFlotante = useMenuFlotante({ onMenuOpen, onMenuClose });
 
   const renderSelect = (val, onCh, onBl, ref) => {
-    const matchedOption = options ? options.find((c) => String(c.value) === String(val)) : null;
-    const hasValue = val !== undefined && val !== null && (String(val).length > 0 || !!matchedOption);
-    const hasError = !!error;
+    let opcionElegida = options.find((c) => String(c.value) === String(val)) || null;
+    if (!opcionElegida && isCreatable && val) {
+      opcionElegida = { label: val, value: val };
+    }
+    const hasValue = !!opcionElegida;
+    const mensajeError = typeof error === "string" ? error : error?.message;
+    const hasError = !!mensajeError;
 
     let statusClass = inputStyles.statusDefault;
     if (hasError) {
       statusClass = inputStyles.statusError;
     } else if (isFocused) {
       statusClass = inputStyles.statusFocus;
+    } else if (esValido && hasValue) {
+      statusClass = inputStyles.statusSuccess;
     }
+
+    const icono = isLoading ? <Spinner tamano="sm" /> : iconoInicio;
 
     const containerClasses = [
       inputStyles.group,
       statusClass,
       hasValue || isFocused ? inputStyles.hasValue : "",
-      isAdmin ? inputStyles.adminVariant : "",
+      icono ? inputStyles.conIcono : "",
       hideErrorSpace ? inputStyles.noErrorSpace : "",
       compact ? inputStyles.compact : "",
       className,
     ].filter(Boolean).join(" ");
 
+    const Componente = isCreatable ? CreatableSelect : ReactSelect;
+
     return (
       <div className={containerClasses}>
         <div className={inputStyles.inputWrapper}>
-          <ReactSelect
-            ref={ref}
-            options={options}
-            styles={customSelectStyles}
-            isDisabled={disabled}
-            isSearchable={isSearchable}
-            placeholder={isFocused ? placeholder : ""}
-            value={options.find((c) => String(c.value) === String(val)) || null}
-            onChange={(selectedOption) => {
-              if (onCh) onCh(selectedOption ? selectedOption.value : "");
-            }}
-            onFocus={() => setIsFocused(true)}
-            onBlur={() => {
-              setIsFocused(false);
-              if (onBl) onBl();
-            }}
-            aria-label={label}
-            {...propsMenuFlotante}
-          />
-          <label className={inputStyles.label}>
-            {label}
-          </label>
+          {icono && (
+            <span className={inputStyles.iconoInicio} aria-hidden="true">
+              {icono}
+            </span>
+          )}
+          <div className={inputStyles.selectCampo}>
+            <Componente
+              ref={ref}
+              options={options}
+              styles={estilosSelect}
+              isDisabled={disabled || isLoading}
+              isLoading={isLoading}
+              isSearchable={isSearchable || isCreatable}
+              placeholder={isFocused ? placeholder : ""}
+              value={opcionElegida}
+              onChange={(opcion) => {
+                if (onCh) onCh(opcion ? opcion.value : "");
+              }}
+              onFocus={() => setIsFocused(true)}
+              onBlur={() => {
+                setIsFocused(false);
+                if (onBl) onBl();
+              }}
+              aria-label={label}
+              formatCreateLabel={(texto) => `Crear "${texto}"`}
+              {...propsMenuFlotante}
+              {...props}
+            />
+          </div>
+          <label className={inputStyles.label}>{label}</label>
         </div>
-        {hasError && !hideErrorSpace && <span className={inputStyles.errorMsg}>{error}</span>}
+        {hasError && !hideErrorSpace && <span className={inputStyles.errorMsg}>{mensajeError}</span>}
       </div>
     );
   };

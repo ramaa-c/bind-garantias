@@ -21,7 +21,7 @@ export default function InformativoModal({
   maxWidth = "28rem",
 }) {
   return (
-    <Modal isOpen={isOpen} onClose={onClose} maxWidth={maxWidth} variant="confirm">
+    <Modal acento isOpen={isOpen} onClose={onClose} maxWidth={maxWidth} variant="confirm">
       <div className={`${styles.container} ${TONOS[variant] || styles.info}`}>
         {icon && (
           <span className={styles.iconWrapper} aria-hidden="true">

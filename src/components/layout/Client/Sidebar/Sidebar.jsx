@@ -544,7 +544,7 @@ export default function Sidebar({ isOpen, onClose }) {
         onConfirm={confirmNavigation}
         titulo="Cambios sin guardar"
         mensaje="Tenés archivos o información que todavía no guardaste en el legajo. Si salís ahora, se pierden."
-        tone="warning"
+        tono="advertencia"
         icono={<FiEdit3 />}
         confirmText="Descartar y salir"
         cancelText="Conservar cambios"

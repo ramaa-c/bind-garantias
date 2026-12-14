@@ -250,25 +250,20 @@ export const SessionTimeoutManager = () => {
     return () => window.removeEventListener("storage", handleAuthStorage);
   }, [navigate, location.pathname, modoPorHost, isRestricted, cadenas]);
 
-  const esAdmin =
-    location.pathname.startsWith("/admin") || location.pathname === "/login";
-
   return (
     <ConfirmacionModal
       isOpen={isAuthenticated && showWarning}
       onClose={handleTimeout}
       onConfirm={seguirConectado}
       preventClose
-      variant={esAdmin ? "blue" : "default"}
-      // tone="warning" (ámbar) en vez de "danger" (rojo) - todavía no es una
+      // tono="advertencia" (ámbar) en vez de "peligro" (rojo) - todavía no es una
       // situación crítica, es un aviso preventivo; el rojo queda reservado
       // para acciones destructivas reales. Los botones se pisan explícito
       // abajo para no invertir la jerarquía: "Seguir conectado" (la opción
       // segura) debe quedar destacado, y "Cerrar sesión" como el outline
       // neutro de siempre.
-      tone="warning"
-      confirmVariant={esAdmin ? "primario" : "primario"}
-      cancelVariant={esAdmin ? "secundario" : "secundario"}
+      tono="advertencia"
+      confirmVariant="primario"
       titulo="¿Seguís ahí?"
       mensaje={
         <SessionExpiryNotice

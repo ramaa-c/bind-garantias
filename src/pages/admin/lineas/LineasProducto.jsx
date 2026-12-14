@@ -333,7 +333,6 @@ export default function LineasProducto() {
         title={activeProducto ? "Editar producto" : "Nuevo producto vinculado"}
         icono={<FiLink />}
         maxWidth="540px"
-        variant="blue"
       >
         <ConfigModalInner
           activeProducto={activeProducto}

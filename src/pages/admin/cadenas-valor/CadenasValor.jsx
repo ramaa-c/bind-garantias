@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { FiSearch, FiPlus, FiEdit2, FiList, FiUsers, FiShield } from "react-icons/fi";
+import { FiPlus, FiEdit2, FiList, FiUsers, FiShield } from "react-icons/fi";
 import styles from "./CadenasValor.module.css";
 import l from "../../../components/features/admin/ListadoAdmin/ListadoAdmin.module.css";
 import { useObtenerTodasWebConEstado, useActualizarCadenaValor } from "../../../hooks/useCadenaValor";
@@ -19,6 +19,7 @@ import { toast } from "sonner";
 import { useBloqueoAdminRestringido } from "../../../hooks/useBloqueoAdminRestringido";
 import { mensajeNegocio } from "../../../utils/mensajesError";
 import { obtenerInicialesEmpresa, obtenerVarianteAvatarEmpresa } from "../../../utils/empresaAvatar";
+import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 
 // Mismo criterio que Empresas.jsx/CdasGlobales.jsx: con el alto de fila
 // blindado a una sola línea (table-layout:fixed + truncado, ver
@@ -309,16 +310,14 @@ export default function CadenasValor() {
       </div>
 
       <div className={l.filtros}>
-        <div className={l.buscador}>
-          <FiSearch aria-hidden="true" />
-          <input
-            type="text"
-            placeholder="Buscar por denominación o referencia"
-            value={searchTerm}
-            onChange={(e) => handleBusqueda(e.target.value)}
-            aria-label="Buscar por denominación o referencia"
-          />
-        </div>
+        <CampoBusqueda
+          className={l.buscador}
+          placeholder="Buscar por denominación o referencia"
+          value={searchTerm}
+          onChange={(e) => handleBusqueda(e.target.value)}
+          aria-label="Buscar por denominación o referencia"
+          onLimpiar={() => handleBusqueda("")}
+        />
         <div className={l.segmentado} role="radiogroup" aria-label="Estado">
           {ESTADOS_FILTRO.map(({ value, label }) => (
             <button
@@ -425,7 +424,7 @@ export default function CadenasValor() {
                   }
                 >
                   {isUpdating ? (
-                    <Spinner size={16} />
+                    <Spinner tamano="sm" />
                   ) : (
                     <Switch
                       checked={!isInactive}
@@ -454,7 +453,6 @@ export default function CadenasValor() {
           hasMoreData={paginaActual < totalPaginas}
           isLoading={isLoadingActive}
           knownEndPage={totalPaginas}
-          variant="admin"
           totalItems={filteredCadenas.length}
           pageSize={ELEMENTOS_POR_PAGINA}
           itemLabel="cadenas"

@@ -69,29 +69,11 @@
 }
 
 .badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  white-space: nowrap;
   flex-shrink: 0;
   margin-top: 0.1rem;
 }
 
-.badgeOk {
-  background: rgba(56, 161, 105, 0.12);
-  color: #38a169;
-  border: 1px solid rgba(56, 161, 105, 0.3);
-}
 
-.badgeFalta {
-  background: rgba(248, 81, 73, 0.1);
-  color: #ff7b72;
-  border: 1px solid rgba(248, 81, 73, 0.3);
-}
 
 /* Tarjeta destacada de ancho completo: la vigencia es el dato que más
    importa acá (condiciona si el socio puede migrar), por eso va aparte en
@@ -125,33 +107,11 @@
 }
 
 .vigenciaPill {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  white-space: nowrap;
   flex-shrink: 0;
 }
 
-.vigenciaPill-ok {
-  background: rgba(56, 161, 105, 0.12);
-  color: #38a169;
-  border: 1px solid rgba(56, 161, 105, 0.3);
-}
 
-.vigenciaPill-porVencer {
-  background: rgba(255, 179, 0, 0.12);
-  color: #ffb300;
-  border: 1px solid rgba(255, 179, 0, 0.3);
-}
 
-.vigenciaPill-vencido {
-  background: rgba(248, 81, 73, 0.1);
-  color: #ff7b72;
-  border: 1px solid rgba(248, 81, 73, 0.3);
-}
 
 .factsGrid {
   display: grid;

@@ -195,41 +195,6 @@
   position: relative;
   flex: 1;
   min-width: 0;
-  display: flex;
-  align-items: center;
-}
-
-.buscadorIcono {
-  position: absolute;
-  left: 0.85rem;
-  color: var(--text-muted);
-  pointer-events: none;
-}
-
-.buscador:focus-within .buscadorIcono {
-  color: var(--color-amarillo-bind);
-}
-
-.buscadorInput {
-  width: 100%;
-  height: 2.5rem;
-  padding: 0 0.85rem 0 2.4rem;
-  border-radius: 0.7rem;
-  border: 1px solid rgba(var(--overlay-rgb), 0.1);
-  background: rgba(var(--overlay-rgb), 0.035);
-  color: var(--white);
-  font-family: inherit;
-  font-size: 0.85rem;
-}
-
-.buscadorInput::placeholder {
-  color: var(--text-muted);
-}
-
-.buscadorInput:focus {
-  outline: none;
-  border-color: var(--color-amarillo-bind);
-  box-shadow: 0 0 0 3px rgba(244, 245, 0, 0.15);
 }
 
 .filtroOrden {

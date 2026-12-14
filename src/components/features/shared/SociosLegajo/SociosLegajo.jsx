@@ -60,6 +60,8 @@ import {
 } from "../../../../utils/relacionesTercerosUtils";
 import { ESTRUCTURA_SOCIOS } from "./SociosLegajo.constants";
 import { soloDigitos } from "../DocumentosLegajo/components/TerceroCard/terceroCardUtils";
+import { Badge } from "../../../ui/Badge/Badge";
+import { PuntoEstado } from "../../../ui/PuntoEstado/PuntoEstado";
 
 const ID_POR_CLAVE_BASE = Object.fromEntries(
   RELACIONES_TERCEROS_BASE.map((r) => [r.clave, r.tipoRelacionSocioId]),
@@ -626,16 +628,16 @@ export function SociosLegajo({
             <span className={styles.tabTitle} title={tituloTab(doc)}>{tituloTab(doc)}</span>
             {!isPerfil &&
               (esObligatorio ? (
-                <span className={`${styles.reqBadge} ${completitudPorTab[doc.key] ? styles.reqBadgeComplete : styles.reqBadgeMandatory}`}>
-                  Obligatorio
-                </span>
+                <Badge forma="tag" tono={completitudPorTab[doc.key] ? "exito" : "acento"}>Obligatorio</Badge>
               ) : (
-                <span className={`${styles.reqBadge} ${styles.reqBadgeOptional}`}>Opcional</span>
+                <Badge forma="tag">Opcional</Badge>
               ))}
           </div>
-          <span
-            className={`${styles.statusDot} ${isPerfil ? styles.dotGreen : loadingSocios ? styles.dotLoading : completitudPorTab[doc.key] ? styles.dotGreen : esObligatorio ? styles.dotYellow : styles.dotGray}`}
-          />
+          {!isPerfil && loadingSocios ? (
+            <PuntoEstado cargando />
+          ) : (
+            <PuntoEstado tono={isPerfil || completitudPorTab[doc.key] ? "exito" : esObligatorio ? "acento" : "neutro"} />
+          )}
           <FiChevronDown
             className={styles.mobileChevron}
             style={{
@@ -742,7 +744,7 @@ export function SociosLegajo({
                           {tipoPersonaLabel && <> · {tipoPersonaLabel}</>}
                         </span>
                         {estadoSocioLabel && (
-                          <span className={styles.perfilEstadoBadge}>{estadoSocioLabel}</span>
+                          <Badge tono="exito">{estadoSocioLabel}</Badge>
                         )}
                         <ul className={styles.perfilContacto}>
                           <li className={styles.perfilContactoItem}>
@@ -941,8 +943,7 @@ export function SociosLegajo({
             ? `¿Está seguro de que desea desvincular al Agente de Bolsa ${deleteTarget?.nombre}?`
             : `¿Está seguro de que desea eliminar a ${deleteTarget?.nombre} del legajo?`
         }
-        tone="danger"
-        variant={adminMode ? "blue" : "default"}
+        tono="peligro"
         icono={<FiUserMinus />}
         detalle={
           deleteTarget?.nombre

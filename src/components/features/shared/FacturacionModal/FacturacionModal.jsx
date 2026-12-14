@@ -3,7 +3,7 @@ import { FiMail } from "react-icons/fi";
 import { useFormContext } from "react-hook-form";
 import { Modal } from "../../../ui/Modal/Modal";
 import { Button } from "../../../ui/Button/Button";
-import { InputSocioMasked } from "../../../ui/InputSocioMasked/InputSocioMasked";
+import { InputSimple } from "../../../ui/InputSimple/InputSimple";
 import styles from "./FacturacionModal.module.css";
 
 export default function FacturacionModal({ isOpen, onClose, onGuardar }) {
@@ -32,7 +32,7 @@ export default function FacturacionModal({ isOpen, onClose, onGuardar }) {
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} maxWidth="30rem" variant="confirm">
+    <Modal acento isOpen={isOpen} onClose={onClose} maxWidth="30rem" variant="confirm">
       <form className={styles.body} onSubmit={handleGuardar} noValidate>
         <div className={styles.head}>
           <span className={styles.tile} aria-hidden="true">
@@ -47,12 +47,12 @@ export default function FacturacionModal({ isOpen, onClose, onGuardar }) {
         </div>
 
         <div className={styles.formSection}>
-          <InputSocioMasked
+          <InputSimple
             name="emailfacturacion"
             control={control}
             type="email"
             label="Email"
-            icon={<FiMail />}
+            iconoInicio={<FiMail />}
             error={(intentoGuardar || emailValue) ? errors?.emailfacturacion?.message : null}
             esValido={!errors?.emailfacturacion && emailValue.length > 0}
             autoComplete="email"

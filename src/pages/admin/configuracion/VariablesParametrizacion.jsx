@@ -1,10 +1,11 @@
 import React, { useState } from "react";
-import { FiPlus, FiEdit2, FiSearch, FiInbox } from "react-icons/fi";
+import { FiPlus, FiEdit2, FiInbox } from "react-icons/fi";
 import { Button, InfoTooltip, Skeleton } from "../../../components/ui";
 import { VariableParametrizacionModal } from "../../../components/features/admin/VariableParametrizacionModal/VariableParametrizacionModal";
 import { useVariablesParametrizacion } from "../../../hooks/useVariablesParametrizacion";
 import styles from "./VariablesParametrizacion.module.css";
 import l from "../../../components/features/admin/ListadoAdmin/ListadoAdmin.module.css";
+import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 
 const RowSkeleton = () => (
   <tr>
@@ -57,7 +58,6 @@ export default function VariablesParametrizacion() {
         )}
         <div className={`${styles.actionsTop} ${l.accionPrincipal}`}>
           <InfoTooltip
-            variant="admin"
             label="¿Cómo funciona esto?"
             texto="Dar de alta una variable nueva acá no alcanza para que tenga efecto: el código todavía tiene que leerla explícitamente en algún lugar de la plataforma."
           />
@@ -68,16 +68,14 @@ export default function VariablesParametrizacion() {
       </div>
 
       <div className={l.filtros}>
-        <div className={l.buscador}>
-          <FiSearch aria-hidden="true" />
-          <input
-            type="text"
-            placeholder="Buscar por nombre de variable"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            aria-label="Buscar por nombre de variable"
-          />
-        </div>
+        <CampoBusqueda
+          className={l.buscador}
+          placeholder="Buscar por nombre de variable"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          aria-label="Buscar por nombre de variable"
+          onLimpiar={() => setSearchTerm("")}
+        />
         {searchTerm && (
           <button type="button" className={l.limpiar} onClick={() => setSearchTerm("")}>
             Limpiar

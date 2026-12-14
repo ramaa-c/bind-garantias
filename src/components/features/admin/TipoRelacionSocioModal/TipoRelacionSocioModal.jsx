@@ -102,7 +102,6 @@ export const TipoRelacionSocioModal = ({
       }
       icono={<FiUsers />}
       maxWidth="520px"
-      variant="blue"
       preventClose={isGuardando}
       footer={
         <>
@@ -144,7 +143,6 @@ export const TipoRelacionSocioModal = ({
             isSearchable
             disabled={isLoadingCatalogo}
             placeholder={isLoadingCatalogo ? "Cargando catálogo..." : "Seleccioná un vínculo..."}
-            variant="admin"
           />
         )}
 
@@ -153,7 +151,6 @@ export const TipoRelacionSocioModal = ({
           value={descripcion}
           onChange={setDescripcion}
           maxLength={LARGO_MAXIMO_DESCRIPCION}
-          variant="admin"
         />
       </div>
     </Modal>

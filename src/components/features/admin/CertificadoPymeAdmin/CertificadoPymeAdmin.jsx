@@ -13,6 +13,9 @@ import { SelectSimple } from "../../../ui/SelectSimple/SelectSimple";
 import { Modal } from "../../../ui/Modal/Modal";
 import { ConfirmacionModal } from "../../shared/ConfirmacionModal/ConfirmacionModal";
 import styles from "./CertificadoPymeAdmin.module.css";
+import { Badge } from "../../../ui/Badge/Badge";
+
+const TONO_VIGENCIA = { ok: "exito", porVencer: "advertencia", vencido: "error" };
 
 const FORM_INICIAL = { fchDesde: "", fchHasta: "", numero: "", observaciones: "", sector: "", tamanio: "0" };
 
@@ -246,9 +249,14 @@ export function CertificadoPymeAdmin({ socioId, cuit }) {
               habilitado.
             </p>
           </div>
-          <span className={`${styles.badge} ${tieneCertificado ? styles.badgeOk : styles.badgeFalta}`}>
-            {isLoading ? "Verificando..." : tieneCertificado ? <><FiCheckCircle size={13} /> Habilitado</> : <><FiXCircle size={13} /> No habilitado</>}
-          </span>
+          <Badge
+            tono={isLoading ? "neutro" : tieneCertificado ? "exito" : "error"}
+            tamano="md"
+            icono={isLoading ? null : tieneCertificado ? <FiCheckCircle /> : <FiXCircle />}
+            className={styles.badge}
+          >
+            {isLoading ? "Verificando..." : tieneCertificado ? "Habilitado" : "No habilitado"}
+          </Badge>
         </section>
 
         {!isLoading && tieneCertificado && (
@@ -261,11 +269,11 @@ export function CertificadoPymeAdmin({ socioId, cuit }) {
                 </span>
               </div>
               {vigencia && (
-                <span className={`${styles.vigenciaPill} ${styles[`vigenciaPill-${vigencia.tono}`]}`}>
+                <Badge tono={TONO_VIGENCIA[vigencia.tono]} tamano="md" className={styles.vigenciaPill}>
                   {vigencia.tono === "vencido"
                     ? `Venció hace ${Math.abs(vigencia.diasRestantes)} días`
                     : `Vence en ${vigencia.diasRestantes} días`}
-                </span>
+                </Badge>
               )}
             </section>
 
@@ -339,7 +347,6 @@ export function CertificadoPymeAdmin({ socioId, cuit }) {
         title={certificadoEditando ? "Editar Certificado PyME" : "Cargar Certificado PyME"}
         subtitle="Carga manual, sin depender de CASFOG/LUFE."
         icono={<FiAward />}
-        variant="blue"
         maxWidth="540px"
         preventClose={guardando}
         footer={
@@ -366,7 +373,6 @@ export function CertificadoPymeAdmin({ socioId, cuit }) {
             label="Número de certificado *"
             value={form.numero}
             onChange={(val) => setForm((f) => ({ ...f, numero: val }))}
-            variant="admin"
             hideErrorSpace
             aria-required="true"
           />
@@ -378,7 +384,6 @@ export function CertificadoPymeAdmin({ socioId, cuit }) {
               options={opcionesSector}
               isSearchable={false}
               hideErrorSpace
-              variant="admin"
             />
             <SelectSimple
               label="Tamaño"
@@ -387,7 +392,6 @@ export function CertificadoPymeAdmin({ socioId, cuit }) {
               options={opcionesTamanio}
               isSearchable={false}
               hideErrorSpace
-              variant="admin"
             />
           </div>
           <div className={styles.formRow}>
@@ -395,7 +399,6 @@ export function CertificadoPymeAdmin({ socioId, cuit }) {
               label="Vigente desde"
               value={form.fchDesde}
               onChange={(val) => setForm((f) => ({ ...f, fchDesde: val }))}
-              variant="admin"
               hideErrorSpace
               disableFuture
             />
@@ -403,7 +406,6 @@ export function CertificadoPymeAdmin({ socioId, cuit }) {
               label="Vigente hasta"
               value={form.fchHasta}
               onChange={(val) => setForm((f) => ({ ...f, fchHasta: val }))}
-              variant="admin"
               hideErrorSpace
             />
           </div>
@@ -411,7 +413,6 @@ export function CertificadoPymeAdmin({ socioId, cuit }) {
             label="Observaciones"
             value={form.observaciones}
             onChange={(val) => setForm((f) => ({ ...f, observaciones: val }))}
-            variant="admin"
             hideErrorSpace
           />
         </form>
@@ -435,8 +436,7 @@ export function CertificadoPymeAdmin({ socioId, cuit }) {
         }
         confirmText="Eliminar"
         cancelText="Cancelar"
-        variant="blue"
-        tone="danger"
+        tono="peligro"
         isLoading={eliminando}
       />
     </div>

@@ -23,7 +23,7 @@ export const BotonIcono = ({
       disabled={isLoading || isDone}
     >
       {isLoading ? (
-        <Spinner size={16} />
+        <Spinner tamano="sm" />
       ) : isDone ? (
         <FiCheck size={18} />
       ) : (

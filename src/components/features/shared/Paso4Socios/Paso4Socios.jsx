@@ -233,7 +233,7 @@ export default function Paso4Socios({
         titulo="Eliminar del legajo"
         mensaje={`¿Está seguro de que desea desvincular a ${deleteTargetIndex !== null ? socios[deleteTargetIndex]?.nombre : ""
           } de la operación?`}
-        tone="danger"
+        tono="peligro"
         icono={<FiUserMinus />}
         confirmText="Eliminar"
         isLoading={eliminandoSocio}

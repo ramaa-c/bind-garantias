@@ -5,11 +5,6 @@
   flex-shrink: 0;
 }
 
-/* Tintado con el color de marca (amarillo cliente / azul admin) en vez de
-   gris neutro: así se lee como "info sobre la acción de al lado" y no se
-   pierde contra el fondo oscuro - el gris anterior tenía muy poco
-   contraste y pasaba desapercibido. El tamaño real del botón (1.75rem) ya
-   cumple el mínimo táctil recomendado para mobile. */
 .trigger {
   display: inline-flex;
   align-items: center;
@@ -18,9 +13,9 @@
   height: 1.75rem;
   flex-shrink: 0;
   border-radius: 50%;
-  background: var(--badge-amarillo-bg);
-  border: 1px solid var(--badge-amarillo-border);
-  color: var(--badge-amarillo-text);
+  background: rgba(var(--color-acento-rgb), 0.12);
+  border: 1px solid rgba(var(--color-acento-rgb), 0.35);
+  color: var(--color-acento-texto);
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
@@ -32,24 +27,8 @@
 }
 
 .trigger:focus-visible {
-  outline: 2px solid rgba(244, 245, 0, 0.6);
+  outline: 2px solid rgba(var(--color-acento-rgb), 0.6);
   outline-offset: 2px;
-}
-
-.triggerAdmin {
-  background: rgba(76, 101, 230, 0.12);
-  border-color: rgba(76, 101, 230, 0.4);
-  color: var(--color-azul-bind-300, #8a9fff);
-}
-
-.triggerAdmin:hover,
-.triggerAdmin[aria-expanded="true"] {
-  background: rgba(76, 101, 230, 0.22);
-  border-color: rgba(76, 101, 230, 0.65);
-}
-
-.triggerAdmin:focus-visible {
-  outline-color: rgba(76, 101, 230, 0.6);
 }
 
 /* Versión discreta: para cuando el ícono acompaña un dato de texto suelto

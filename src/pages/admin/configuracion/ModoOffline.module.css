@@ -628,22 +628,8 @@
 
 /* ── Indicador de estado (dot) compartido ─────────────────── */
 
-.dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
 
-.dotOn {
-  background: #3fb950;
-  box-shadow: 0 0 6px rgba(63, 185, 80, 0.6);
-}
 
-.dotOff {
-  background: var(--error-red, #ef4444);
-  box-shadow: 0 0 6px rgba(239, 68, 68, 0.6);
-}
 
 @media (max-width: 768px) {
   .statusHero {

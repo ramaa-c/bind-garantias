@@ -62,47 +62,11 @@
   color: #b4c0ff;
 }
 
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  border: 1px solid transparent;
-}
 
-.pillDot {
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background: currentColor;
-}
 
-.pill_pendiente {
-  background: rgba(245, 166, 35, 0.12);
-  color: #f5a623;
-  border-color: rgba(245, 166, 35, 0.3);
-}
 
-.pill_ok {
-  background: rgba(61, 220, 132, 0.1);
-  color: var(--success-green, #3ddc84);
-  border-color: rgba(61, 220, 132, 0.25);
-}
 
-.pill_error {
-  background: rgba(239, 68, 68, 0.08);
-  color: #ff7b72;
-  border-color: rgba(239, 68, 68, 0.22);
-}
 
-.pill_neutro {
-  background: rgba(var(--overlay-rgb), 0.05);
-  color: var(--text-muted);
-  border-color: rgba(var(--overlay-rgb), 0.12);
-}
 
 .cerrar {
   display: flex;
@@ -357,45 +321,25 @@
   color: var(--text-muted);
 }
 
-.tono_ok .pasoEstado,
-.tono_ok .criterioIcono {
-  background: rgba(61, 220, 132, 0.12);
-  border-color: rgba(61, 220, 132, 0.25);
-  color: var(--success-green, #3ddc84);
+.paso:not([data-tono="neutro"]) .pasoEstado,
+.criterio:not([data-tono="neutro"]) .criterioIcono {
+  background: color-mix(in srgb, var(--tono) 12%, transparent);
+  border-color: color-mix(in srgb, var(--tono) 26%, transparent);
+  color: var(--tono);
 }
 
-.tono_ok .pasoIcono {
-  color: var(--success-green, #3ddc84);
+.paso:not([data-tono="neutro"]) .pasoIcono {
+  color: var(--tono);
 }
 
-.tono_error {
-  border-color: rgba(239, 68, 68, 0.2);
-  background: rgba(239, 68, 68, 0.04);
+.paso[data-tono="error"],
+.criterio[data-tono="error"] {
+  border-color: color-mix(in srgb, var(--tono) 20%, transparent);
+  background: color-mix(in srgb, var(--tono) 4%, transparent);
 }
 
-.tono_error .pasoEstado,
-.tono_error .criterioIcono {
-  background: rgba(239, 68, 68, 0.12);
-  border-color: rgba(239, 68, 68, 0.25);
-  color: #ff7b72;
-}
-
-.tono_error .pasoIcono {
-  color: #ff7b72;
-}
-
-.tono_pendiente .pasoEstado,
-.tono_pendiente .criterioIcono {
-  background: rgba(245, 166, 35, 0.12);
-  border-color: rgba(245, 166, 35, 0.28);
-  color: #f5a623;
-}
-
-.tono_pendiente .pasoIcono {
-  color: #f5a623;
-}
-
-.tono_neutro {
+.paso[data-tono="neutro"],
+.criterio[data-tono="neutro"] {
   opacity: 0.75;
 }
 

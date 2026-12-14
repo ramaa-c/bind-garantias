@@ -1,9 +1,11 @@
 import React, { useState } from "react";
-import { FiChevronLeft, FiChevronRight, FiEdit2, FiInbox, FiInfo, FiPlus, FiSearch } from "react-icons/fi";
+import { FiChevronLeft, FiChevronRight, FiEdit2, FiInbox, FiInfo, FiPlus } from "react-icons/fi";
 import { Button, Skeleton } from "../../../../components/ui";
 import { TripleRequisito } from "./ControlesRequisito";
 import { NO_SE_PIDE, OBLIGATORIO, OPCIONAL } from "./requisitosLegajoUtils";
 import styles from "./RequisitosLegajo.module.css";
+import { PuntoEstado } from "../../../../components/ui/PuntoEstado/PuntoEstado";
+import { CampoBusqueda } from "../../../../components/ui/CampoBusqueda/CampoBusqueda";
 
 const valorComun = (valores) =>
   valores.length > 0 && valores.every((v) => v === valores[0]) ? valores[0] : null;
@@ -17,13 +19,13 @@ export function Conteo({ obligatorios, opcionales, vacio = "No se pide nada" }) 
     <span className={styles.conteo}>
       {obligatorios > 0 && (
         <span>
-          <i className={styles.puntoObligatorio} aria-hidden="true" />
+          <PuntoEstado tono="acento" />
           {obligatorios} obligatorio{obligatorios === 1 ? "" : "s"}
         </span>
       )}
       {opcionales > 0 && (
         <span>
-          <i className={styles.puntoOpcional} aria-hidden="true" />
+          <PuntoEstado tono="advertencia" />
           {opcionales} opcional{opcionales === 1 ? "" : "es"}
         </span>
       )}
@@ -221,16 +223,14 @@ export function Catalogo({
           <FiPlus aria-hidden="true" /> {textoNuevo}
         </Button>
       </div>
-      <label className={styles.buscador}>
-        <FiSearch aria-hidden="true" />
-        <input
-          type="text"
-          placeholder={placeholder}
-          value={busqueda}
-          onChange={(e) => setBusqueda(e.target.value)}
-          aria-label={placeholder}
-        />
-      </label>
+      <CampoBusqueda
+        className={styles.buscador}
+        placeholder={placeholder}
+        value={busqueda}
+        onChange={(e) => setBusqueda(e.target.value)}
+        aria-label={placeholder}
+        onLimpiar={() => setBusqueda("")}
+      />
       <div className={styles.items}>{renderLista()}</div>
       <p className={styles.nota}>
         <FiInfo aria-hidden="true" />

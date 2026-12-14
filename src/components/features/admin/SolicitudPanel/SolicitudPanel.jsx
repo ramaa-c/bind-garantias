@@ -36,12 +36,11 @@ import {
 import {
   ESTADO_PENDIENTE,
   ESTADO_APROBADA,
-  ESTADO_RECHAZADA,
-  ESTADO_CANCELADA,
-  ESTADO_VENCIDA,
   esPorConfirmar,
   quitarPrefijoRechazoAutomatico,
 } from "../../../../utils/estadoLimiteSocio";
+import { tonoDeEstado } from "../../../../utils/tonoDeEstado";
+import { Badge } from "../../../ui/Badge/Badge";
 import styles from "./SolicitudPanel.module.css";
 
 const PESTANAS = [
@@ -59,10 +58,8 @@ const PASOS_SGR = [
 ];
 
 const estadoEjecucion = (fila) => {
-  const estadoId = Number(fila?.estadoexecutecdaid ?? fila?.EstadoExecuteCdaID ?? 0);
-  if (estadoId === 3) return "ok";
-  if (estadoId === 2) return "error";
-  return "pendiente";
+  const tono = tonoDeEstado("cda", fila?.estadoexecutecdaid ?? fila?.EstadoExecuteCdaID);
+  return tono === "neutro" ? "advertencia" : tono;
 };
 
 const formatearFechaHora = (iso) => {
@@ -76,22 +73,15 @@ const formatearFechaHora = (iso) => {
   }).format(fecha);
 };
 
-const tonoEstado = (estadoId) => {
-  if (estadoId === ESTADO_APROBADA) return "ok";
-  if (estadoId === ESTADO_RECHAZADA) return "error";
-  if (estadoId === ESTADO_CANCELADA || estadoId === ESTADO_VENCIDA) return "neutro";
-  return "pendiente";
-};
-
 const IconoTono = ({ tono }) => {
-  if (tono === "ok") return <FiCheck />;
+  if (tono === "exito") return <FiCheck />;
   if (tono === "error") return <FiX />;
-  if (tono === "pendiente") return <FiClock />;
+  if (tono === "advertencia") return <FiClock />;
   return <FiMinus />;
 };
 
 const PasoAvance = ({ icono, titulo, detalle, tono }) => (
-  <li className={`${styles.paso} ${styles[`tono_${tono}`]}`}>
+  <li className={styles.paso} data-tono={tono}>
     <span className={styles.pasoIcono} aria-hidden="true">
       {icono}
     </span>
@@ -171,7 +161,7 @@ export const SolicitudPanel = ({
   const historial = useMemo(() => normalizarHistorialLinea(historialRaw), [historialRaw]);
   const ultimas = useMemo(() => ultimaEjecucionPorCda(historial), [historial]);
   const historialOrdenado = useMemo(() => ordenarEjecucionesCda(historial), [historial]);
-  const superados = ultimas.filter((f) => estadoEjecucion(f) === "ok").length;
+  const superados = ultimas.filter((f) => estadoEjecucion(f) === "exito").length;
   const noSuperados = ultimas.filter((f) => estadoEjecucion(f) === "error").length;
 
   useEffect(() => {
@@ -204,8 +194,8 @@ export const SolicitudPanel = ({
       : noSuperados > 0
         ? "error"
         : superados === ultimas.length
-          ? "ok"
-          : "pendiente";
+          ? "exito"
+          : "advertencia";
 
   const detalleCriterios = cargandoHistorial
     ? "Consultando evaluaciones…"
@@ -232,7 +222,7 @@ export const SolicitudPanel = ({
         ? textoConfiguracion
         : null;
 
-  const tonoLegajo = legajoCompleto && !faltaContacto ? "ok" : cargandoLegajo ? "neutro" : "pendiente";
+  const tonoLegajo = legajoCompleto && !faltaContacto ? "exito" : cargandoLegajo ? "neutro" : "advertencia";
 
   const detalleRequisitos = solicitud.legajoMigrado
     ? "Legajo completo"
@@ -268,7 +258,7 @@ export const SolicitudPanel = ({
             icono={<FiFileText />}
             titulo="Solicitud cargada"
             detalle={`Creada el ${formatearFechaHora(solicitud.creadoISO)}`}
-            tono="ok"
+            tono="exito"
           />
           <PasoAvance
             icono={<FiShield />}
@@ -286,7 +276,7 @@ export const SolicitudPanel = ({
             icono={<FiUserCheck />}
             titulo="Decisión del administrador"
             detalle={decisionDetalle}
-            tono={tonoEstado(estadoId)}
+            tono={tonoDeEstado("solicitud", estadoId)}
           />
           <PasoAvance
             icono={<FiRefreshCw />}
@@ -298,7 +288,7 @@ export const SolicitudPanel = ({
                   ? `Requiere ${faltantesContacto.join(" y ")} de la empresa`
                   : "Se migra al aceptar la solicitud"
             }
-            tono={solicitud.legajoMigrado ? "ok" : "pendiente"}
+            tono={solicitud.legajoMigrado ? "exito" : "advertencia"}
           />
           <PasoAvance
             icono={<FiServer />}
@@ -399,7 +389,7 @@ export const SolicitudPanel = ({
               const tono = estadoEjecucion(fila);
               const resultado = fila.valorresultado ?? fila.ValorResultado;
               return (
-                <li key={`${cdaId}-${fila.socioexecutecdaid ?? i}`} className={`${styles.criterio} ${styles[`tono_${tono}`]}`}>
+                <li key={`${cdaId}-${fila.socioexecutecdaid ?? i}`} className={styles.criterio} data-tono={tono}>
                   <span className={styles.criterioIcono} aria-hidden="true">
                     <IconoTono tono={tono} />
                   </span>
@@ -464,7 +454,7 @@ export const SolicitudPanel = ({
     </section>
   );
 
-  const tonoCabecera = tonoEstado(estadoId);
+  const tonoCabecera = tonoDeEstado("solicitud", estadoId);
 
   return createPortal(
     <div className={styles.capa}>
@@ -479,10 +469,9 @@ export const SolicitudPanel = ({
           <div className={styles.cabeceraFila}>
             <div className={styles.cabeceraMeta}>
               <span className={styles.numero}>Solicitud N°{solicitud.id}</span>
-              <span className={`${styles.pill} ${styles[`pill_${tonoCabecera}`]}`}>
-                <span className={styles.pillDot} />
+              <Badge tono={tonoCabecera} tamano="md" punto>
                 {solicitud.estado}
-              </span>
+              </Badge>
             </div>
             <button
               ref={botonCerrarRef}

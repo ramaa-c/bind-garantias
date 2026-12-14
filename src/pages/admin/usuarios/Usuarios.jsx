@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useState } from "react";
 import { useDebounce } from "use-debounce";
 import { toast } from "sonner";
-import { FiInbox, FiSearch, FiLock, FiUnlock } from "react-icons/fi";
+import { FiInbox, FiLock, FiUnlock } from "react-icons/fi";
 import { Paginacion } from "../../../components/ui/Paginacion/Paginacion";
 import { Skeleton } from "../../../components/ui/Skeleton/Skeleton";
 import { FiltroDesplegable } from "../../../components/ui";
@@ -21,17 +21,19 @@ import {
 } from "../../../utils/usuarioUtils";
 import styles from "./Usuarios.module.css";
 import l from "../../../components/features/admin/ListadoAdmin/ListadoAdmin.module.css";
+import { Badge } from "../../../components/ui/Badge/Badge";
+import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 
 const ELEMENTOS_POR_PAGINA = 8;
 
 const ESTADOS = {
-  [ESTADO_USUARIO.ACTIVO]: { label: "Activo", tono: "activo" },
-  [ESTADO_USUARIO.PENDIENTE_ACTIVACION]: { label: "Pendiente de activación", tono: "pendiente" },
-  [ESTADO_USUARIO.BLOQUEADO]: { label: "Bloqueado por intentos", tono: "intentos" },
-  [ESTADO_USUARIO.BLOQUEADO_ADMIN]: { label: "Bloqueado por admin", tono: "admin" },
+  [ESTADO_USUARIO.ACTIVO]: { label: "Activo", tono: "exito" },
+  [ESTADO_USUARIO.PENDIENTE_ACTIVACION]: { label: "Pendiente de activación", tono: "advertencia" },
+  [ESTADO_USUARIO.BLOQUEADO]: { label: "Bloqueado por intentos", tono: "error" },
+  [ESTADO_USUARIO.BLOQUEADO_ADMIN]: { label: "Bloqueado por admin", tono: "error" },
 };
 
-const ESTADO_DESCONOCIDO = { label: "Sin definir", tono: "indefinido" };
+const ESTADO_DESCONOCIDO = { label: "Sin definir", tono: "neutro" };
 
 const FILTROS_POR_DEFECTO = {
   tipo: "todos",
@@ -216,16 +218,14 @@ export default function Usuarios() {
       </div>
 
       <div className={l.filtros}>
-        <div className={l.buscador}>
-          <FiSearch aria-hidden="true" />
-          <input
-            type="text"
-            placeholder="Buscar por email"
-            value={busqueda}
-            onChange={(e) => conReinicioDePagina(setBusqueda)(e.target.value)}
-            aria-label="Buscar por email"
-          />
-        </div>
+        <CampoBusqueda
+          className={l.buscador}
+          placeholder="Buscar por email"
+          value={busqueda}
+          onChange={(e) => conReinicioDePagina(setBusqueda)(e.target.value)}
+          aria-label="Buscar por email"
+          onLimpiar={() => conReinicioDePagina(setBusqueda)("")}
+        />
         <FiltroDesplegable
           etiqueta="Tipo"
           valor={tipo}
@@ -307,14 +307,14 @@ export default function Usuarios() {
                         </div>
                       </td>
                       <td>
-                        <span className={`${styles.badge} ${esAdmin ? styles.tipoAdmin : styles.tipoUsuario}`}>
+                        <Badge tono={esAdmin ? "acento" : "neutro"} tamano="md">
                           {esAdmin ? "Administrador" : "Usuario"}
-                        </span>
+                        </Badge>
                       </td>
                       <td>
-                        <span className={`${styles.badge} ${styles[`estado-${estadoUsuario.tono}`]}`}>
+                        <Badge tono={estadoUsuario.tono} tamano="md">
                           {estadoUsuario.label}
-                        </span>
+                        </Badge>
                       </td>
                       <td className={styles.fecha}>{formatearFecha(u.fchalta)}</td>
                       <td className={styles.accionCell}>
@@ -354,7 +354,6 @@ export default function Usuarios() {
           hasMoreData={paginaActual < totalPaginas}
           isLoading={isFetching}
           knownEndPage={totalPaginas}
-          variant="admin"
           totalItems={usuarios.length}
           pageSize={filasPorPagina}
           itemLabel="usuarios"
@@ -366,8 +365,7 @@ export default function Usuarios() {
         onClose={() => setAccionPendiente(null)}
         onConfirm={handleConfirmarAccion}
         isLoading={bloquearMutation.isPending || desbloquearMutation.isPending}
-        variant="blue"
-        tone={esBloqueo ? "danger" : "warning"}
+        tono={esBloqueo ? "peligro" : "advertencia"}
         titulo={esBloqueo ? "Bloquear usuario" : "Desbloquear usuario"}
         mensaje={
           esBloqueo

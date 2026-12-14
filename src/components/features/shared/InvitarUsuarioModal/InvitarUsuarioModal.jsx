@@ -61,6 +61,7 @@ export function InvitarUsuarioModal({ isOpen, onClose, onInvitar, entraComoAdmin
 
   return (
     <Modal
+      acento
       isOpen={isOpen}
       onClose={cerrar}
       title="Invitar usuario"

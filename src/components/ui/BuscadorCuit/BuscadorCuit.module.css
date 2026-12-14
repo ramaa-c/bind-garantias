@@ -51,7 +51,7 @@
 }
 /* ── VARIANTE INLINE ─────────────────────────────────────────────────────────
    El botón vive dentro del borde del input (ver endAdornment en
-   InputSocioMasked) en vez de debajo: el campo sigue siendo lo principal y
+   InputSimple) en vez de debajo: el campo sigue siendo lo principal y
    la acción queda pegada a él, sin un bloque amarillo aparte. */
 .containerInline {
   align-items: stretch;

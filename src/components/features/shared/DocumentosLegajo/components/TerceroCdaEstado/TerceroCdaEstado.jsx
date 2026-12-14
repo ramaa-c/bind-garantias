@@ -16,6 +16,7 @@ import {
 import { Button } from "../../../../../ui/Button/Button";
 import { Spinner } from "../../../../../ui/Spinner/Spinner";
 import styles from "../../DocumentosLegajo.module.css";
+import { Badge } from "../../../../../ui/Badge/Badge";
 
 // Herramienta puntual para admin: muestra el resultado de la última corrida
 // de CDAs (pantalla PANTALLA_SOCIOS) para ESTE tercero puntual y permite
@@ -77,7 +78,7 @@ export function TerceroCdaEstado({ terceroId, socioIdActivo }) {
   if (isLoading) {
     return (
       <div className={`${styles.socioDetail} ${styles.terceroCdaWrapper}`}>
-        <Spinner size={14} />
+        <Spinner tamano="sm" />
       </div>
     );
   }
@@ -85,13 +86,13 @@ export function TerceroCdaEstado({ terceroId, socioIdActivo }) {
   const tieneHistorial = filas.length > 0;
   const hayRechazo = estadoActual === "rechazado";
   const estaAprobado = estadoActual === "aprobado";
-  const claseBadge = !tieneHistorial
-    ? styles.reqBadgeOptional
+  const tonoBadge = !tieneHistorial
+    ? "neutro"
     : hayRechazo
-      ? styles.reqBadgeRechazado
+      ? "error"
       : estaAprobado
-        ? styles.reqBadgeComplete
-        : styles.reqBadgeOptional;
+        ? "exito"
+        : "neutro";
 
   return (
     <div className={`${styles.socioDetail} ${styles.terceroCdaWrapper}`}>
@@ -100,9 +101,7 @@ export function TerceroCdaEstado({ terceroId, socioIdActivo }) {
         <span className={styles.socioDetailLabel}>Estado CDA (Composición/Representantes)</span>
         {tieneHistorial ? (
           <>
-            <span className={`${styles.reqBadge} ${claseBadge}`}>
-              {hayRechazo ? "Rechazado" : estaAprobado ? "Aprobado" : "Pendiente"}
-            </span>
+            <Badge forma="tag" tono={tonoBadge}>{hayRechazo ? "Rechazado" : estaAprobado ? "Aprobado" : "Pendiente"}</Badge>
             <span className={styles.socioDetailVal} style={{ fontSize: "0.75rem", color: "#8b949e" }}>
               Última corrida: {formatearMomentoControl(ultimaFila?.momentocontrol)}
             </span>

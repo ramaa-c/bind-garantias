@@ -145,38 +145,6 @@
 
 .buscador {
   position: relative;
-  padding: 0.6rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.buscadorIcono {
-  position: absolute;
-  top: 50%;
-  left: 1.35rem;
-  transform: translateY(-50%);
-  color: #8b949e;
-}
-
-.buscador input {
-  width: 100%;
-  height: 2.2rem;
-  padding: 0 0.75rem 0 2.1rem;
-  border-radius: 0.6rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(10, 12, 20, 0.5);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
-  color: #ffffff;
-  font-size: 0.88rem;
-  outline: none;
-}
-
-.buscador input:focus {
-  border-color: var(--color-azul-bind, #4c65e6);
-  box-shadow: 0 0 0 3px rgba(76, 101, 230, 0.18);
-}
-
-.buscador input::placeholder {
-  color: var(--text-muted);
 }
 
 .items {

@@ -278,7 +278,6 @@ export const EditarCadenaModal = ({ isOpen, onClose, activeItem, onSuccess }) =>
       subtitle={activeItem?.denominacion}
       icono={<FiEdit2 />}
       maxWidth="780px"
-      variant="blue"
       preventClose={actualizarMutation.isPending}
       footer={
         <>
@@ -475,11 +474,8 @@ export const EditarCadenaModal = ({ isOpen, onClose, activeItem, onSuccess }) =>
         onConfirm={confirmSave}
         titulo="Confirmar modificación"
         mensaje="¿Estás seguro de que deseas guardar los cambios realizados en esta cadena de valor?"
-        variant="blue"
         confirmText="Guardar"
         cancelText="Cancelar"
-        confirmVariant="primario"
-        cancelVariant="secundario"
         isLoading={actualizarMutation.isPending}
       />
     </Modal>

@@ -64,26 +64,6 @@
   font-size: 0.875rem;
 }
 
-.spinner,
-.spinnerChico {
-  display: block;
-  border-radius: 999px;
-  border: 2.5px solid currentColor;
-  border-right-color: transparent;
-  animation: girar 0.9s linear infinite;
-}
-
-.spinner {
-  width: 1.375rem;
-  height: 1.375rem;
-}
-
-.spinnerChico {
-  width: 0.875rem;
-  height: 0.875rem;
-  border-width: 2px;
-}
-
 /* ── PASOS ───────────────────────────────────────────────────────────────── */
 
 .listaPasos {
@@ -284,12 +264,6 @@
 
   .footerBtn {
     width: 100%;
-  }
-}
-
-@keyframes girar {
-  to {
-    transform: rotate(360deg);
   }
 }
 

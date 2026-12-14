@@ -13,6 +13,7 @@ import { useAdminRestrictions } from "../../../../hooks/useAdminRestrictions";
 import { RELACION_ACCIONISTA_ID } from "../../../../constants/tiposRelacionSocio";
 import { armarEstadoPorCda, formatearMomentoControl, ordenarEjecucionesCda } from "../../../../utils/executeCda";
 import styles from "./CriteriosAceptacionModal.module.css";
+import { PuntoEstado } from "../../../ui/PuntoEstado/PuntoEstado";
 
 const PANTALLA_EMPRESA = "PANTALLA_INGRESO_CUIT";
 const PANTALLA_ACCIONISTAS = "PANTALLA_SOCIOS";
@@ -214,7 +215,7 @@ export const CriteriosAceptacionModal = ({ isOpen, onClose, solicitud }) => {
     return (
       <div key={rowKey} className={styles.fila}>
         <div className={styles.filaCabecera}>
-          <span className={`${styles.punto} ${estado === true ? styles.puntoOk : estado === false ? styles.puntoMal : ""}`} />
+          <PuntoEstado tono={estado === true ? "exito" : estado === false ? "error" : "neutro"} />
           <button
             type="button"
             className={styles.filaTextos}
@@ -269,7 +270,6 @@ export const CriteriosAceptacionModal = ({ isOpen, onClose, solicitud }) => {
       subtitle={[solicitud?.id && `Solicitud N° ${solicitud.id}`, solicitud?.cliente].filter(Boolean).join(" · ")}
       icono={<FiShield />}
       maxWidth="700px"
-      variant="blue"
       headerActions={
         <button
           type="button"

@@ -38,24 +38,7 @@
   background: rgba(255, 82, 82, 0.04);
 }
 
-/* DOT */
-.dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
 
-.dotGreen {
-  background: var(--success-bright);
-  box-shadow: 0 0 5px rgba(76, 175, 80, 0.45);
-}
-.dotYellow {
-  background: var(--warning);
-}
-.dotRed {
-  background: var(--danger-bright);
-}
 
 /* INFO */
 .info {
@@ -94,29 +77,11 @@
 
 /* BADGE */
 .badge {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 0.22rem 0.6rem;
-  border-radius: 999px;
   flex-shrink: 0;
 }
 
-.badgeDone {
-  background: rgba(76, 175, 80, 0.1);
-  color: var(--success-bright);
-}
 
-.badgeWarn {
-  background: rgba(255, 193, 7, 0.1);
-  color: var(--warning);
-}
 
-.badgeError {
-  background: rgba(255, 82, 82, 0.1);
-  color: var(--danger-bright);
-}
 
 /* EDIT BTN */
 .editBtn {

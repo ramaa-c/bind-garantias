@@ -222,11 +222,8 @@ export default function Terminos() {
         onConfirm={confirmSave}
         titulo="Publicar nueva versión"
         mensaje={`¿Estás seguro de que deseas publicar una nueva versión de "${TITULO_TERMINOS}"? Esto requerirá que todos los usuarios vuelvan a aceptar los términos y condiciones en su próximo inicio de sesión.`}
-        variant="blue"
         confirmText="Publicar"
         cancelText="Cancelar"
-        confirmVariant="primario"
-        cancelVariant="secundario"
         isLoading={isPublicando}
       />
     </div>

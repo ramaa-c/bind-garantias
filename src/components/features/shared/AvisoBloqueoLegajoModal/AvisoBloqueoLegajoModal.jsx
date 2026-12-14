@@ -12,7 +12,7 @@ import styles from "./AvisoBloqueoLegajoModal.module.css";
 // LegajoUniversalBar, esto es solo para que no pase desapercibido.
 export function AvisoBloqueoLegajoModal({ isOpen, onClose, motivos = [] }) {
   return (
-    <Modal isOpen={isOpen} onClose={onClose} maxWidth="460px" variant="confirm">
+    <Modal acento isOpen={isOpen} onClose={onClose} maxWidth="460px" variant="confirm">
       <div className={styles.content}>
         <div className={styles.head}>
           <span className={styles.tile} aria-hidden="true">

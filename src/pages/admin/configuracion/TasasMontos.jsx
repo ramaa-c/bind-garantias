@@ -375,11 +375,8 @@ export default function TasasMontos() {
         onConfirm={confirmSave}
         titulo="Guardar tasas y límites"
         mensaje={`¿Estás seguro de que deseas actualizar las tasas y límites operativos para ${activeTab === 'lineas' ? 'Líneas de Crédito' : activeTab === 'cheques' ? 'Cheques Avalados' : activeTab === 'pagares' ? 'Pagarés Bursátiles' : 'Préstamos'}? Estos cambios impactarán en tiempo real.`}
-        variant="blue"
         confirmText="Guardar"
         cancelText="Cancelar"
-        confirmVariant="primario"
-        cancelVariant="secundario"
       />
     </div>
   );

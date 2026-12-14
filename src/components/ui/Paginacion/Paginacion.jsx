@@ -8,16 +8,10 @@ export const Paginacion = ({
   hasMoreData,
   isLoading,
   knownEndPage,
-  variant,
   totalItems,
   pageSize,
   itemLabel = "resultados",
 }) => {
-  const isAdmin =
-    variant === "admin" ||
-    (variant !== "client" && typeof window !== "undefined" && window.location.pathname.includes("/admin"));
-  const variantClass = isAdmin ? styles.admin : styles.client;
-
   const handlePrevious = () => {
     if (page > 1 && !isLoading) {
       onPageChange(page - 1);
@@ -53,7 +47,7 @@ export const Paginacion = ({
       <button type="button"
         key={p}
         onClick={() => handlePageClick(p)}
-        className={`${styles.pageButton} ${variantClass} ${p === page ? styles.pageButtonActive : ""}`}
+        className={`${styles.pageButton} ${p === page ? styles.pageButtonActive : ""}`}
         disabled={isLoading}
       >
         {p}
@@ -71,7 +65,7 @@ export const Paginacion = ({
   const to = showSummary ? Math.min(page * pageSize, totalItems) : null;
 
   return (
-    <div className={`${styles.container} ${variantClass} ${showSummary ? styles.withSummary : ""}`}>
+    <div className={`${styles.container} ${showSummary ? styles.withSummary : ""}`}>
       {showSummary && (
         <p className={styles.summary}>
           Mostrando <strong>{from}–{to}</strong> de <strong>{totalItems}</strong> {itemLabel}
@@ -79,7 +73,7 @@ export const Paginacion = ({
       )}
       <div className={styles.pagination}>
         <button type="button"
-          className={`${styles.pageButton} ${variantClass}`}
+          className={`${styles.pageButton}`}
           onClick={handlePrevious}
           disabled={page === 1 || isLoading}
         >
@@ -87,7 +81,7 @@ export const Paginacion = ({
         </button>
         {renderPageNumbers()}
         <button type="button"
-          className={`${styles.pageButton} ${variantClass}`}
+          className={`${styles.pageButton}`}
           onClick={handleNext}
           disabled={isNextDisabled}
         >

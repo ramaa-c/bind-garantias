@@ -32,7 +32,6 @@ import {
   FiZap,
   FiPlay,
   FiCode,
-  FiSearch,
   FiDollarSign,
 } from "react-icons/fi";
 import {
@@ -125,6 +124,9 @@ import {
 } from "../../../utils/usuarioUtils";
 import styles from "./EmpresaDetalle.module.css";
 import { mensajeNegocio } from "../../../utils/mensajesError";
+import { Badge } from "../../../components/ui/Badge/Badge";
+import { PuntoEstado } from "../../../components/ui/PuntoEstado/PuntoEstado";
+import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 
 const getTipoPersonaLabel = (tipoPersonaId) => {
   const id = Number(tipoPersonaId);
@@ -160,10 +162,10 @@ const ESTADO_LABEL_EFECTIVO = {
 
 const getEstadoTono = (label) => {
   const texto = String(label || "").toLowerCase();
-  if (/rechaz|baja|inactiv|suspend/.test(texto)) return "danger";
-  if (/pendient|proceso|revisi/.test(texto)) return "warning";
-  if (/activ|aprob|complet/.test(texto)) return "success";
-  return "neutral";
+  if (/rechaz|baja|inactiv|suspend/.test(texto)) return "error";
+  if (/pendient|proceso|revisi/.test(texto)) return "advertencia";
+  if (/activ|aprob|complet/.test(texto)) return "exito";
+  return "neutro";
 };
 
 const FECHA_MIN = new Date(1950, 0, 1);
@@ -271,14 +273,14 @@ function UsuariosVinculadosTab({ socioId }) {
                 </span>
                 <span className={styles.usuarioVinculadoMeta}>
                   {esUsuarioPendienteActivacion(u) && (
-                    <span className={`${styles.badge} ${styles["badge-warning"]}`}>
+                    <Badge tono="advertencia" tamano="md">
                       Pendiente de activación
-                    </span>
+                    </Badge>
                   )}
                   {esUsuarioBloqueado(u) && (
-                    <span className={`${styles.badge} ${styles["badge-warning"]}`}>
+                    <Badge tono="advertencia" tamano="md">
                       Bloqueado
-                    </span>
+                    </Badge>
                   )}
                   {u.momentoCreacion
                     ? new Date(u.momentoCreacion).toLocaleDateString("es-AR")
@@ -373,7 +375,6 @@ function DatosTab({ socio }) {
                   label="Denominación"
                   value={formState.denominacion}
                   onChange={setField("denominacion")}
-                  variant="admin"
                   hideErrorSpace
                   disabled
                   title="La razón social no se puede modificar."
@@ -384,7 +385,6 @@ function DatosTab({ socio }) {
                   label="Email"
                   value={formState.email}
                   onChange={setField("email")}
-                  variant="admin"
                   hideErrorSpace
                 />
               </div>
@@ -393,7 +393,6 @@ function DatosTab({ socio }) {
                   label="Email de facturación"
                   value={formState.emailfacturacion}
                   onChange={setField("emailfacturacion")}
-                  variant="admin"
                   hideErrorSpace
                 />
               </div>
@@ -402,21 +401,18 @@ function DatosTab({ socio }) {
                   label="Teléfono"
                   value={formState.telefono}
                   onChange={setField("telefono")}
-                  variant="admin"
                   hideErrorSpace
                 />
                 <InputSimple
                   label="Tel. alternativo"
                   value={formState.telefono2}
                   onChange={setField("telefono2")}
-                  variant="admin"
                   hideErrorSpace
                 />
                 <InputSimple
                   label="Tel. alternativo 2"
                   value={formState.telefono3}
                   onChange={setField("telefono3")}
-                  variant="admin"
                   hideErrorSpace
                 />
               </div>
@@ -436,7 +432,6 @@ function DatosTab({ socio }) {
                   label="Calle"
                   value={formState.calle}
                   onChange={setField("calle")}
-                  variant="admin"
                   hideErrorSpace
                 />
               </div>
@@ -445,14 +440,12 @@ function DatosTab({ socio }) {
                   label="Número"
                   value={formState.numero}
                   onChange={setField("numero")}
-                  variant="admin"
                   hideErrorSpace
                 />
                 <InputSimple
                   label="Piso"
                   value={formState.piso}
                   onChange={setField("piso")}
-                  variant="admin"
                   hideErrorSpace
                 />
               </div>
@@ -461,14 +454,12 @@ function DatosTab({ socio }) {
                   label="Departamento"
                   value={formState.departamento}
                   onChange={setField("departamento")}
-                  variant="admin"
                   hideErrorSpace
                 />
                 <InputSimple
                   label="Partido"
                   value={formState.partido}
                   onChange={setField("partido")}
-                  variant="admin"
                   hideErrorSpace
                 />
               </div>
@@ -477,7 +468,6 @@ function DatosTab({ socio }) {
                   label="Código postal"
                   value={formState.codpos}
                   onChange={setField("codpos")}
-                  variant="admin"
                   hideErrorSpace
                 />
               </div>
@@ -497,7 +487,6 @@ function DatosTab({ socio }) {
                 options={tamaniosEmpresa?.opciones || []}
                 value={formState.tamanioempresaid}
                 onChange={setField("tamanioempresaid")}
-                variant="admin"
                 hideErrorSpace
               />
               <SelectSimple
@@ -505,7 +494,6 @@ function DatosTab({ socio }) {
                 options={situacionesBcra?.opciones || []}
                 value={formState.situacionbcraid}
                 onChange={setField("situacionbcraid")}
-                variant="admin"
                 hideErrorSpace
               />
               <SelectSimple
@@ -513,7 +501,6 @@ function DatosTab({ socio }) {
                 options={canalesComercializacion?.opciones || []}
                 value={formState.tipocanalcomercializacionid}
                 onChange={setField("tipocanalcomercializacionid")}
-                variant="admin"
                 hideErrorSpace
               />
             </div>
@@ -532,7 +519,6 @@ function DatosTab({ socio }) {
                 value={formState.fechainicioactividades}
                 onChange={setField("fechainicioactividades")}
                 minDate={FECHA_MIN}
-                variant="admin"
                 placement="top"
                 hideErrorSpace
               />
@@ -541,7 +527,6 @@ function DatosTab({ socio }) {
                 value={formState.fechacierreejercicio}
                 onChange={setField("fechacierreejercicio")}
                 minDate={FECHA_MIN}
-                variant="admin"
                 placement="top"
                 hideErrorSpace
               />
@@ -577,11 +562,8 @@ function DatosTab({ socio }) {
         onConfirm={confirmarGuardar}
         titulo="Confirmar modificación"
         mensaje="¿Estás seguro de que deseas guardar los cambios en los datos de esta empresa?"
-        variant="blue"
         confirmText="Guardar"
         cancelText="Cancelar"
-        confirmVariant="primario"
-        cancelVariant="secundario"
         isLoading={actualizarMutation.isPending}
       />
     </div>
@@ -753,7 +735,6 @@ function EjecutarCriteriosAlta({ socio }) {
         placeholder="Elegí la cadena"
         hideErrorSpace
         compact
-        variant="admin"
         className={styles.ejecutarAltaSelect}
       />
       <Button type="button" variant="primario" size="md" onClick={ejecutar} disabled={!cadena || ejecutando}>
@@ -839,9 +820,9 @@ function EncabezadoPlegable({ abierta, onToggle, icono, titulo, detalle }) {
 function EstadoBadge({ label, titulo, tono: tonoForzado, className = "" }) {
   const tono = tonoForzado || getEstadoTono(label);
   return (
-    <span className={`${styles.badge} ${styles[`badge-${tono}`]} ${className}`} title={titulo}>
-      <span className={styles.badgeDot} /> {label}
-    </span>
+    <Badge tono={tono} tamano="md" punto title={titulo} className={className}>
+      {label}
+    </Badge>
   );
 }
 
@@ -1089,7 +1070,7 @@ function CdasTercerosSection({ socio, cadenaValorId, descripcionPorCda, reglaGlo
           {!cargando && personas.length > 0 && (
             <EstadoBadge
               label={cantidadNoAprobados === 0 ? "Todos aprobados" : `${cantidadNoAprobados} sin aprobar`}
-              tono={cantidadNoAprobados === 0 ? "success" : "danger"}
+              tono={cantidadNoAprobados === 0 ? "exito" : "error"}
               titulo={
                 cadena
                   ? "Evaluados con los CDAs activos de la cadena."
@@ -1186,9 +1167,9 @@ function CdasTercerosSection({ socio, cadenaValorId, descripcionPorCda, reglaGlo
                             titulo={descripcionPorCda.get(item.cdaid) || item.expresion || `CDA #${item.cdaid}`}
                             etiquetas={
                               !item.vinculado && (
-                                <span className={styles.cdaRowDesvinculadoPill} title={motivo}>
-                                  <FiX size={10} /> Desvinculado
-                                </span>
+                                <Badge forma="tag" icono={<FiX />} title={motivo} className={styles.cdaRowDesvinculadoPill}>
+                                  Desvinculado
+                                </Badge>
                               )
                             }
                             detalle={valor ? `Valor: ${valor}` : "Sin dato de la integración"}
@@ -1240,11 +1221,8 @@ function CdasTercerosSection({ socio, cadenaValorId, descripcionPorCda, reglaGlo
         onConfirm={handleReejecutarTodos}
         titulo="Reejecutar CDAs de todos los terceros"
         mensaje={`Se van a volver a evaluar los CDAs de las ${personas.length} personas relacionadas, una por una, con los criterios activos de la cadena. Cada evaluación vuelve a consultar las integraciones (Nosis, ARCA). ¿Confirmás que querés continuar?`}
-        variant="blue"
         confirmText="Reejecutar todos"
         cancelText="Cancelar"
-        confirmVariant="primario"
-        cancelVariant="secundario"
         isLoading={reejecutandoTodos}
       />
     </section>
@@ -1435,7 +1413,7 @@ function CdasLineasSection({ socio, descripcionPorCda, reglaGlobalPorCda }) {
           {!cargando && evaluadas.length > 0 && (
             <EstadoBadge
               label={cantidadNoAprobadas === 0 ? "Todas aprobadas" : `${cantidadNoAprobadas} sin aprobar`}
-              tono={cantidadNoAprobadas === 0 ? "success" : "danger"}
+              tono={cantidadNoAprobadas === 0 ? "exito" : "error"}
               titulo="Último resultado de cada línea, con los CDAs de alta de línea activos en su cadena."
             />
           )}
@@ -1486,8 +1464,8 @@ function CdasLineasSection({ socio, descripcionPorCda, reglaGlobalPorCda }) {
                   <FilaCda
                     titulo={linea.nombre}
                     etiquetas={
-                      <span
-                        className={`${styles.lineaEstadoPill} ${styles[`lineaEstadoPill-${getEstadoTono(linea.estadoTexto)}`]}`}
+                      <Badge
+                        tono={getEstadoTono(linea.estadoTexto)}
                         title={
                           linea.rechazoAutomatico
                             ? "La solicitud se rechazó automáticamente al darla de alta. Reejecutar los CDAs no cambia su estado."
@@ -1495,7 +1473,7 @@ function CdasLineasSection({ socio, descripcionPorCda, reglaGlobalPorCda }) {
                         }
                       >
                         {linea.rechazoAutomatico ? "Rechazo automático" : linea.estadoTexto}
-                      </span>
+                      </Badge>
                     }
                     detalle={
                       detalle.errorHistorial
@@ -1539,9 +1517,9 @@ function CdasLineasSection({ socio, descripcionPorCda, reglaGlobalPorCda }) {
                             titulo={descripcionPorCda.get(item.cdaid) || item.expresion || `CDA #${item.cdaid}`}
                             etiquetas={
                               !item.vinculado && (
-                                <span className={styles.cdaRowDesvinculadoPill} title={motivo}>
-                                  <FiX size={10} /> Desvinculado
-                                </span>
+                                <Badge forma="tag" icono={<FiX />} title={motivo} className={styles.cdaRowDesvinculadoPill}>
+                                  Desvinculado
+                                </Badge>
                               )
                             }
                             detalle={valor ? `Valor: ${valor}` : "Sin dato de la integración"}
@@ -1595,11 +1573,8 @@ function CdasLineasSection({ socio, descripcionPorCda, reglaGlobalPorCda }) {
         mensaje={`Se van a volver a evaluar los CDAs de ${
           lineasConCadena.length === 1 ? "la línea" : `las ${lineasConCadena.length} líneas`
         } de esta empresa, una por una, con los criterios activos de cada cadena. Cada evaluación vuelve a consultar las integraciones (Nosis, ARCA) y el estado de las solicitudes no cambia. ¿Confirmás que querés continuar?`}
-        variant="blue"
         confirmText="Reejecutar todas"
         cancelText="Cancelar"
-        confirmVariant="primario"
-        cancelVariant="secundario"
         isLoading={reejecutandoTodas}
       />
     </section>
@@ -1717,37 +1692,37 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
     switch (status) {
       case 202:
         return {
-          tono: "success",
+          tono: "exito",
           label: "202 · VERDADERO",
           descripcion: "La expresión se cumple: el CDA pasaría con este dato.",
         };
       case 406:
         return {
-          tono: "warning",
+          tono: "advertencia",
           label: "406 · FALSO",
           descripcion: "La expresión es válida, pero no se cumple para este socio.",
         };
       case 400:
         return {
-          tono: "danger",
+          tono: "error",
           label: "400 · CDA INEXISTENTE",
           descripcion: "El backend no encuentra un criterio para evaluar esta expresión.",
         };
       case 409:
         return {
-          tono: "danger",
+          tono: "error",
           label: "409 · DATO FALTANTE",
           descripcion: "Falta un dato necesario para evaluar la expresión.",
         };
       case 500:
         return {
-          tono: "danger",
+          tono: "error",
           label: "500 · EXPRESIÓN INVÁLIDA",
           descripcion: "Hay un error de sintaxis o formato en la expresión.",
         };
       default:
         return {
-          tono: "danger",
+          tono: "error",
           label: `${status} · ERROR`,
           descripcion: "Ocurrió un error inesperado al probar la expresión.",
         };
@@ -2181,12 +2156,10 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
             ¿Confirmás que querés continuar?
           </>
         }
-        variant="blue"
-        tone="danger"
+        tono="peligro"
         confirmText="Reejecutar grupo"
         cancelText="Cancelar"
         confirmVariant="primario"
-        cancelVariant="secundario"
         isLoading={isReejecutandoGrupo}
       />
 
@@ -2242,7 +2215,7 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
                   cdasActivosIdsGrupo.includes(Number(cdasIndividualesOrdenados[index - 1].cdaid)));
               const esInicioDeDesvinculados =
                 hayGrupoVigente && !estaVinculado && (index === 0 || anteriorVinculado);
-              const puedeForzar = getEstadoTono(estadoLabel) !== "success";
+              const puedeForzar = getEstadoTono(estadoLabel) !== "exito";
               const fueForzado = !!item.valorparticularexpresion;
               const motivo = !estaVinculado
                 ? "Este CDA ya no está vinculado a esta cadena: no pesa en el resultado combinado actual."
@@ -2262,17 +2235,20 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
                     etiquetas={
                       <>
                         {fueForzado && (
-                          <span
-                            className={styles.cdaRowForzadoPill}
+                          <Badge
+                            forma="tag"
+                            tono="advertencia"
+                            icono={<FiEdit3 />}
                             title="Este resultado se forzó con una expresión personalizada"
+                            className={styles.cdaRowForzadoPill}
                           >
-                            <FiEdit3 size={10} /> Forzado
-                          </span>
+                            Forzado
+                          </Badge>
                         )}
                         {!estaVinculado && (
-                          <span className={styles.cdaRowDesvinculadoPill} title={motivo}>
-                            <FiX size={10} /> Desvinculado
-                          </span>
+                          <Badge forma="tag" icono={<FiX />} title={motivo} className={styles.cdaRowDesvinculadoPill}>
+                            Desvinculado
+                          </Badge>
                         )}
                       </>
                     }
@@ -2327,7 +2303,6 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
         subtitle={forzarItem ? descripcionPorCda.get(Number(forzarItem.cdaid)) : ""}
         icono={<FiZap />}
         tono="advertencia"
-        variant="blue"
         maxWidth="620px"
         preventClose={isReejecutando}
         footer={
@@ -2385,7 +2360,6 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
                     setExpresionForzada(val);
                     setResultadoPrueba(null);
                   }}
-                  variant="admin"
                   rows={3}
                   hideErrorSpace
                 />
@@ -2420,11 +2394,11 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
                 </div>
 
                 {resultadoPrueba && (
-                  <div className={`${styles.testResultBox} ${styles[`testResult-${resultadoPrueba.tono}`] || ""}`}>
+                  <div className={styles.testResultBox} data-tono={resultadoPrueba.tono}>
                     <div className={styles.testResultHeader}>
-                      <span className={styles[`testBadge${resultadoPrueba.tono.charAt(0).toUpperCase()}${resultadoPrueba.tono.slice(1)}`]}>
+                      <Badge tono={resultadoPrueba.tono} tamano="md">
                         {resultadoPrueba.label}
-                      </span>
+                      </Badge>
                       <button
                         type="button"
                         className={styles.testResultCloseBtn}
@@ -2477,12 +2451,10 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
             ¿Confirmás que querés forzar esta evaluación?
           </>
         }
-        variant="blue"
-        tone="warning"
+        tono="advertencia"
         confirmText="Forzar y reejecutar"
         cancelText="Cancelar"
         confirmVariant="primario"
-        cancelVariant="secundario"
         isLoading={isReejecutando && cdaEnCurso === forzarItem?.cdaid}
       />
     </div>
@@ -2515,7 +2487,6 @@ function VerExpresionModal({ item, onClose, descripcion, reglaGlobal }) {
       title="Expresión evaluada"
       subtitle={descripcion}
       icono={<FiCode />}
-      variant="blue"
       maxWidth="580px"
       footer={
         <Button variant="neutro" onClick={onClose}>
@@ -2553,7 +2524,7 @@ function VerExpresionModal({ item, onClose, descripcion, reglaGlobal }) {
               <code className={styles.forzarReglaGlobal}>{valorResuelto || "Sin dato de la integración"}</code>
               <EstadoBadge
                 label={veredicto}
-                tono={estadoId === 3 ? "success" : estadoId === 2 ? "danger" : "neutral"}
+                tono={estadoId === 3 ? "exito" : estadoId === 2 ? "error" : "neutro"}
               />
             </div>
           </div>
@@ -2626,7 +2597,7 @@ function HistorialCdaModal({ isOpen, onClose, socio }) {
     const estadoLabel =
       resolverLabel(estadosExecuteCda?.opciones, item.estadoexecutecdaid) || "Desconocido";
     const estadoId = Number(item.estadoexecutecdaid);
-    const tono = estadoId === 3 ? "success" : estadoId === 2 ? "danger" : getEstadoTono(estadoLabel);
+    const tono = estadoId === 3 ? "exito" : estadoId === 2 ? "error" : getEstadoTono(estadoLabel);
     const descripcion =
       descripcionPorCda.get(Number(item.cdaid)) || item.expresion || `CDA #${item.cdaid}`;
     return { estadoLabel, tono, descripcion };
@@ -2634,8 +2605,8 @@ function HistorialCdaModal({ isOpen, onClose, socio }) {
 
   const coincide = (item) => {
     const { tono, descripcion } = datosDe(item);
-    if (filtro === "cumple" && tono !== "success") return false;
-    if (filtro === "noCumple" && tono !== "danger") return false;
+    if (filtro === "cumple" && tono !== "exito") return false;
+    if (filtro === "noCumple" && tono !== "error") return false;
     if (filtro === "forzados" && !item.valorparticularexpresion) return false;
     const q = busqueda.trim().toLowerCase();
     return !q || descripcion.toLowerCase().includes(q);
@@ -2655,7 +2626,7 @@ function HistorialCdaModal({ isOpen, onClose, socio }) {
     const { estadoLabel, tono, descripcion } = datosDe(item);
     return (
       <div key={item.socioexecutecdaid} className={styles.historialFila}>
-        <span className={`${styles.dot} ${styles[`dot-${tono}`]}`} />
+        <PuntoEstado tono={tono} />
         <span className={styles.historialFilaTexto}>
           <span className={styles.historialFilaNombre}>{descripcion}</span>
           <span className={styles.cdaHistorialMeta}>
@@ -2667,7 +2638,9 @@ function HistorialCdaModal({ isOpen, onClose, socio }) {
             <FiEdit3 size={11} /> Forzado con: {item.valorparticularexpresion}
           </span>
         )}
-        <span className={`${styles.historialEstado} ${styles[`historialEstado-${tono}`]}`}>{estadoLabel}</span>
+        <Badge tono={tono} tamano="md" className={styles.historialEstado}>
+          {estadoLabel}
+        </Badge>
       </div>
     );
   };
@@ -2679,14 +2652,16 @@ function HistorialCdaModal({ isOpen, onClose, socio }) {
     return (
       <div key={id} className={styles.historialCorrida}>
         <button type="button" className={styles.historialCorridaCabecera} onClick={() => alternar(id)} aria-expanded={abierta}>
-          <span className={`${styles.historialCorridaIcono} ${styles[`historialCorridaIcono-${tono}`]}`} aria-hidden="true">
-            {tono === "success" ? <FiCheckCircle /> : tono === "danger" ? <FiX /> : <FiClock />}
+          <span className={styles.historialCorridaIcono} data-tono={tono} aria-hidden="true">
+            {tono === "exito" ? <FiCheckCircle /> : tono === "error" ? <FiX /> : <FiClock />}
           </span>
           <span className={styles.historialFilaTexto}>
             <span className={styles.historialFilaNombre}>Evaluación del {formatearMomentoControl(grupo.momentocontrol)}</span>
             <span className={styles.cdaHistorialMeta}>
               Resultado general:{" "}
-              <strong className={styles[`historialTexto-${tono}`]}>{estadoLabel}</strong>
+              <strong className={styles.historialTexto} data-tono={tono}>
+                {estadoLabel}
+              </strong>
               {items.length > 0 && ` · ${items.length} ${items.length === 1 ? "criterio" : "criterios"}`}
             </span>
           </span>
@@ -2709,7 +2684,6 @@ function HistorialCdaModal({ isOpen, onClose, socio }) {
       title="Historial de criterios"
       subtitle={socio?.denominacion}
       icono={<FiClock />}
-      variant="blue"
       maxWidth="700px"
       footer={
         <>
@@ -2750,16 +2724,14 @@ function HistorialCdaModal({ isOpen, onClose, socio }) {
       ) : (
         <div className={styles.historialModalList}>
           <div className={styles.historialFiltros}>
-            <label className={styles.historialBuscador}>
-              <FiSearch aria-hidden="true" />
-              <input
-                type="search"
-                value={busqueda}
-                onChange={(e) => setBusqueda(e.target.value)}
-                placeholder="Buscar criterio"
-                aria-label="Buscar criterio"
-              />
-            </label>
+            <CampoBusqueda
+              className={styles.historialBuscador}
+              value={busqueda}
+              onChange={(e) => setBusqueda(e.target.value)}
+              placeholder="Buscar criterio"
+              aria-label="Buscar criterio"
+              onLimpiar={() => setBusqueda("")}
+            />
             <div className={styles.historialSegmento} role="group" aria-label="Filtrar por resultado">
               {[
                 ["todos", "Todos"],
@@ -3012,29 +2984,35 @@ export default function EmpresaDetalle() {
             </Button>
             <div className={styles.headerBadges}>
               {estaMigrado ? (
-              <span
-                className={`${styles.badge} ${styles["badge-success"]}`}
+              <Badge
+                tono="exito"
+                tamano="md"
+                icono={<FiCheckCircle />}
                 title="El legajo ya se migró al sistema core (SGR+)."
               >
-                <FiCheckCircle size={12} /> Migrado {Number(socio.legajo) > 0 ? `· Legajo #${socio.legajo}` : ""}
-              </span>
+                Migrado {Number(socio.legajo) > 0 ? `· Legajo #${socio.legajo}` : ""}
+              </Badge>
             ) : (
               estadoSocioLabel && (
-                <span
-                  className={`${styles.badge} ${styles[`badge-${estadoTono}`]}`}
+                <Badge
+                  tono={estadoTono}
+                  tamano="md"
+                  punto
                   title="Todavía no se migró a SGR+: falta que complete el legajo."
                 >
-                  <span className={styles.badgeDot} /> {estadoSocioLabel}
-                </span>
+                  {estadoSocioLabel}
+                </Badge>
               )
             )}
             {!estaMigrado && !isLoadingLegajo && totalRequisitos > 0 && (
-              <span
-                className={`${styles.badge} ${styles[`badge-${legajoCompleto ? "success" : "warning"}`]}`}
+              <Badge
+                tono={legajoCompleto ? "exito" : "advertencia"}
+                tamano="md"
+                punto
                 title="Documentación + terceros relacionados obligatorios, según los requisitos de su cadena."
               >
-                <span className={styles.badgeDot} /> Legajo {requisitosCompletados}/{totalRequisitos}
-              </span>
+                Legajo {requisitosCompletados}/{totalRequisitos}
+              </Badge>
             )}
             <span
               className={styles.selectorCadena}
@@ -3046,7 +3024,6 @@ export default function EmpresaDetalle() {
                 value={cadenaValorIdDetectada ? String(cadenaValorIdDetectada) : ""}
                 onChange={(valor) => valor && elegirCadena(valor)}
                 placeholder="Elegir cadena"
-                variant="admin"
                 compact
                 hideErrorSpace
               />

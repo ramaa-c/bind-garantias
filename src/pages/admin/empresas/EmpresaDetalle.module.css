@@ -138,17 +138,6 @@
   flex-shrink: 0;
 }
 
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  border-radius: 999px;
-  padding: 0.3rem 0.8rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
 .selectorCadena {
   display: inline-flex;
   align-items: center;
@@ -160,37 +149,6 @@
 .selectorCadena > :last-child {
   flex: 1;
   min-width: 0;
-}
-
-.badgeDot {
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.badge-neutral {
-  background: rgba(76, 101, 230, 0.12);
-  color: #8a9fff;
-  border: 1px solid rgba(76, 101, 230, 0.3);
-}
-
-.badge-success {
-  background: rgba(61, 220, 132, 0.12);
-  color: #3ddc84;
-  border: 1px solid rgba(61, 220, 132, 0.3);
-}
-
-.badge-warning {
-  background: rgba(255, 179, 0, 0.12);
-  color: #ffb300;
-  border: 1px solid rgba(255, 179, 0, 0.3);
-}
-
-.badge-danger {
-  background: rgba(255, 82, 82, 0.12);
-  color: #ff5252;
-  border: 1px solid rgba(255, 82, 82, 0.3);
 }
 
 /* ── TABS ────────────────────────────────────────────────── */
@@ -656,20 +614,7 @@
 /* Indicador compacto en la fila (el detalle completo — expresión base,
    forzada y quién la ejecutó — vive en VerExpresionModal). */
 .cdaRowForzadoPill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
   margin-left: 0.5rem;
-  padding: 0.1rem 0.45rem;
-  border-radius: 999px;
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  background: rgba(255, 179, 0, 0.12);
-  color: #ffb300;
-  border: 1px solid rgba(255, 179, 0, 0.3);
-  vertical-align: middle;
 }
 
 /* CDA que sigue en el historial de la corrida pero ya no está vinculado a
@@ -677,20 +622,7 @@
    una alerta (eso ya lo cubre el aviso de arriba si corresponde), es solo
    la aclaración de por qué no pesa en el resultado combinado. */
 .cdaRowDesvinculadoPill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
   margin-left: 0.5rem;
-  padding: 0.1rem 0.45rem;
-  border-radius: 999px;
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  vertical-align: middle;
 }
 
 .cdaRowForzadoCode {
@@ -851,19 +783,9 @@
   animation: testResultFadeIn 0.15s ease;
 }
 
-.testResult-success {
-  background: rgba(63, 185, 80, 0.06);
-  border-color: rgba(63, 185, 80, 0.3);
-}
-
-.testResult-danger {
-  background: rgba(248, 81, 73, 0.06);
-  border-color: rgba(248, 81, 73, 0.3);
-}
-
-.testResult-warning {
-  background: rgba(210, 153, 34, 0.06);
-  border-color: rgba(210, 153, 34, 0.3);
+.testResultBox:not([data-tono="neutro"]) {
+  background: color-mix(in srgb, var(--tono) 6%, transparent);
+  border-color: color-mix(in srgb, var(--tono) 30%, transparent);
 }
 
 @keyframes testResultFadeIn {
@@ -926,38 +848,6 @@
   word-break: break-all;
 }
 
-.testBadgeSuccess,
-.testBadgeWarning,
-.testBadgeDanger,
-.testBadgeNeutral {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.15rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 600;
-}
-
-.testBadgeSuccess {
-  background: rgba(63, 185, 80, 0.13);
-  color: #56d364;
-}
-
-.testBadgeWarning {
-  background: rgba(210, 153, 34, 0.15);
-  color: #e3b341;
-}
-
-.testBadgeDanger {
-  background: rgba(248, 81, 73, 0.13);
-  color: #ff7b72;
-}
-
-.testBadgeNeutral {
-  background: #1c2128;
-  color: #9aa4b0;
-}
-
 /* ── Historial de criterios ─────────────────────────────────────────────── */
 .historialModalList {
   display: flex;
@@ -974,30 +864,6 @@
 
 .historialBuscador {
   flex: 1 1 14rem;
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-height: 2.5rem;
-  padding: 0 0.75rem;
-  border-radius: 0.625rem;
-  background: #161b22;
-  border: 1px solid #30363d;
-  color: #7d8590;
-}
-
-.historialBuscador:focus-within {
-  border-color: var(--color-azul-bind);
-  box-shadow: 0 0 0 3px rgba(76, 101, 230, 0.18);
-}
-
-.historialBuscador input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: none;
-  background: transparent;
-  color: var(--white);
-  font-size: 0.85rem;
 }
 
 .historialSegmento {
@@ -1068,22 +934,15 @@
   color: #9aa4b0;
 }
 
-.historialCorridaIcono-success {
-  background: rgba(63, 185, 80, 0.14);
-  color: #56d364;
+.historialCorridaIcono[data-tono="exito"],
+.historialCorridaIcono[data-tono="error"] {
+  background: color-mix(in srgb, var(--tono) 14%, transparent);
+  color: var(--tono);
 }
 
-.historialCorridaIcono-danger {
-  background: rgba(248, 81, 73, 0.13);
-  color: #ff7b72;
-}
-
-.historialTexto-success {
-  color: #56d364;
-}
-
-.historialTexto-danger {
-  color: #ff7b72;
+.historialTexto[data-tono="exito"],
+.historialTexto[data-tono="error"] {
+  color: var(--tono);
 }
 
 .historialChevron {
@@ -1152,27 +1011,6 @@
 
 .historialEstado {
   flex-shrink: 0;
-  padding: 0.15rem 0.55rem;
-  border-radius: 999px;
-  background: #1c2128;
-  color: #9aa4b0;
-  font-size: 0.72rem;
-  font-weight: 600;
-}
-
-.historialEstado-success {
-  background: rgba(63, 185, 80, 0.13);
-  color: #56d364;
-}
-
-.historialEstado-danger {
-  background: rgba(248, 81, 73, 0.13);
-  color: #ff7b72;
-}
-
-.historialEstado-warning {
-  background: rgba(210, 153, 34, 0.15);
-  color: #e3b341;
 }
 
 .historialExpresion {
@@ -1225,29 +1063,6 @@
     flex-direction: column;
     align-items: stretch;
   }
-}
-
-.dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.dot-success {
-  background: #56d364;
-}
-
-.dot-warning {
-  background: #e3b341;
-}
-
-.dot-danger {
-  background: #ff7b72;
-}
-
-.dot-neutral {
-  background: #8a9fff;
 }
 
 /* Mismo umbral único que el resto del panel admin (1440px de ancho u
@@ -1532,39 +1347,6 @@
 .filaCdaTitulo .cdaRowForzadoPill,
 .filaCdaTitulo .cdaRowDesvinculadoPill {
   margin-left: 0;
-}
-
-.lineaEstadoPill {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.1rem 0.45rem;
-  border-radius: 999px;
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.lineaEstadoPill-success {
-  background: rgba(61, 220, 132, 0.1);
-  color: #3ddc84;
-  border-color: rgba(61, 220, 132, 0.25);
-}
-
-.lineaEstadoPill-warning {
-  background: rgba(255, 179, 0, 0.1);
-  color: #ffb300;
-  border-color: rgba(255, 179, 0, 0.25);
-}
-
-.lineaEstadoPill-danger {
-  background: rgba(255, 82, 82, 0.1);
-  color: #ff5252;
-  border-color: rgba(255, 82, 82, 0.25);
 }
 
 .filaCdaNombre {

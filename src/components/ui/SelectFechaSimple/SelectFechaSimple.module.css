@@ -32,17 +32,17 @@
 
 /* ── REACT-DAY-PICKER ────────────────────────────────────────────────────────── */
 :global(.rdp-root) {
-  --rdp-accent-color: var(--color-azul-bind, #4c65e6);
-  --rdp-accent-background-color: rgba(76, 101, 230, 0.1);
-  --rdp-today-color: var(--color-azul-bind, #4c65e6);
-  --rdp-selected-border: 2px solid var(--color-azul-bind, #4c65e6);
+  --rdp-accent-color: var(--color-acento);
+  --rdp-accent-background-color: rgba(var(--color-acento-rgb), 0.1);
+  --rdp-today-color: var(--color-acento);
+  --rdp-selected-border: 2px solid var(--color-acento);
   --rdp-day-height: 38px;
   --rdp-day-width: 38px;
   margin: 0;
   color: var(--white, #fff);
 }
 
-:global(.rdp-chevron) { fill: var(--color-azul-bind, #4c65e6) !important; }
+:global(.rdp-chevron) { fill: var(--color-acento) !important; }
 
 :global(.rdp-nav_button:hover) {
   background-color: rgba(var(--overlay-rgb), 0.05) !important;
@@ -50,8 +50,8 @@
 
 :global(.rdp-selected),
 :global(.rdp-selected .rdp-day_button) {
-  background-color: var(--color-azul-bind, #4c65e6) !important;
-  color: var(--white) !important;
+  background-color: var(--color-acento) !important;
+  color: var(--color-sobre-acento) !important;
   font-weight: 700;
   border-radius: 50%;
 }
@@ -62,7 +62,7 @@
 }
 
 :global(.rdp-today:not(.rdp-selected)) {
-  color: var(--color-azul-bind-300, #8a9fff);
+  color: var(--color-acento-texto);
   font-weight: 700;
 }
 
@@ -93,7 +93,7 @@
 :global(.rdp-dropdown:hover),
 :global(.rdp-dropdown:focus) {
   background-color: rgba(var(--overlay-rgb), 0.05);
-  border-color: var(--color-azul-bind, #4c65e6);
+  border-color: var(--color-acento);
 }
 
 :global(.rdp-dropdown option) {

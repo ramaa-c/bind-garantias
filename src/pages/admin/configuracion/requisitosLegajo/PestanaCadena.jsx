@@ -291,11 +291,8 @@ export function PestanaCadena({ verificando, resumenTercero, esMobile }) {
         onConfirm={confirmarGuardar}
         titulo="Guardar configuración"
         mensaje={`¿Guardar la parametrización de ${nombreCadena}? Hay ${cambios.length} cambio${cambios.length === 1 ? "" : "s"} (${detallePorTipo(cambios)}).`}
-        variant="blue"
         confirmText="Guardar"
         cancelText="Cancelar"
-        confirmVariant="primario"
-        cancelVariant="secundario"
         isLoading={isUpdating}
       />
       <ConfirmacionModal
@@ -309,12 +306,10 @@ export function PestanaCadena({ verificando, resumenTercero, esMobile }) {
         }}
         titulo="Cambiar de cadena"
         mensaje={`Tenés ${cambios.length} cambio${cambios.length === 1 ? "" : "s"} sin guardar en ${nombreCadena}. Si cambiás de cadena se descartan.`}
-        variant="blue"
-        tone="warning"
+        tono="advertencia"
         confirmText="Descartar y cambiar"
         cancelText="Seguir editando"
         confirmVariant="primario"
-        cancelVariant="secundario"
         maxWidth="30rem"
       />
     </div>

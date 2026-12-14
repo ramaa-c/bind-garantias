@@ -19,18 +19,8 @@ import {
 } from "react-icons/fi";
 import { EstadoSolicitudPasos } from "../EstadoSolicitudPasos/EstadoSolicitudPasos";
 import { ESTADO_TEXTO_POR_CONFIRMAR, esTextoPorConfirmar } from "../../../../utils/estadoLimiteSocio";
-
-const estadoConfig = {
-  Cancelada: { color: styles.badgeGrey, label: "Cancelada" },
-  Cancelado: { color: styles.badgeGrey, label: "Cancelado" },
-  Vencida: { color: styles.badgeGrey, label: "Vencida" },
-  Aprobada: { color: styles.badgeGreen, label: "Aprobada" },
-  Aprobado: { color: styles.badgeGreen, label: "Aprobado" },
-  Pendiente: { color: styles.badgeYellow, label: "Pendiente" },
-  [ESTADO_TEXTO_POR_CONFIRMAR]: { color: styles.badgeBlue, label: ESTADO_TEXTO_POR_CONFIRMAR },
-  Rechazada: { color: styles.badgeRed, label: "Rechazada" },
-  Rechazado: { color: styles.badgeRed, label: "Rechazado" },
-};
+import { tonoDeEstado } from "../../../../utils/tonoDeEstado";
+import { Badge } from "../../../ui/Badge/Badge";
 
 export const DetalleSolicitudModal = ({
   isOpen,
@@ -43,10 +33,7 @@ export const DetalleSolicitudModal = ({
   const estadoValue = solicitud?.estado || "";
   const tipoValue = solicitud?.tipo || "";
 
-  const estado = estadoConfig[estadoValue] || {
-    color: styles.badgeYellow,
-    label: estadoValue,
-  };
+  const tonoEstado = tonoDeEstado("solicitud", solicitud?.tipoLimiteEstadoId, estadoValue);
   // El motivo solo tiene sentido para un rechazo (decisión del admin) - una
   // solicitud Cancelada la cancela el propio socio, no hay "motivo" que
   // mostrarle a él mismo.
@@ -244,6 +231,7 @@ export const DetalleSolicitudModal = ({
 
   return (
     <Modal
+      acento
       isOpen={isOpen}
       onClose={onClose}
       title=""
@@ -280,9 +268,9 @@ export const DetalleSolicitudModal = ({
                 {solicitud.id ? `N° ${solicitud.id}` : "N/A"}
               </span>
             </div>
-            <span className={`${styles.estadoBadge} ${estado.color}`}>
-              {estado.label}
-            </span>
+            <Badge tono={tonoEstado} tamano="md">
+              {estadoValue}
+            </Badge>
           </div>
 
           <h2 className={styles.empresaNombre}>

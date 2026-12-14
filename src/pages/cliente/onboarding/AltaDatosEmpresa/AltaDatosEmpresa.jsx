@@ -756,6 +756,7 @@ export const AltaDatosEmpresa = () => {
       </div>
 
       <Modal
+        acento
         isOpen={socioExistenteModal.isOpen}
         onClose={cerrarSocioExistente}
         maxWidth="31.25rem"

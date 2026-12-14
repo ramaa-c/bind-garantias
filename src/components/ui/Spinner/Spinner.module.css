@@ -27,6 +27,33 @@
 .petalo:nth-child(7) polygon { animation-delay: 0.9s; }
 .petalo:nth-child(8) polygon { animation-delay: 1.05s; }
 
+.aro {
+  display: inline-block;
+  flex-shrink: 0;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: middle;
+  animation: girarAro 0.8s linear infinite;
+}
+
+.aro_sm {
+  width: 1rem;
+  height: 1rem;
+}
+
+.aro_md {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-width: 2.5px;
+}
+
+@keyframes girarAro {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @keyframes petaloFade {
   0% { opacity: 0.2; }
   50% { opacity: 1; }

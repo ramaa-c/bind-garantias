@@ -108,33 +108,6 @@
   flex-direction: column;
 }
 
-.searchBox {
-  padding: 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  background: rgba(0, 0, 0, 0.2);
-}
-
-.searchIcon {
-  color: #8b949e;
-  font-size: 1.2rem;
-}
-
-.searchInput {
-  flex: 1;
-  background: transparent;
-  border: none;
-  color: #ffffff;
-  font-size: 0.95rem;
-  outline: none;
-}
-
-.searchInput::placeholder {
-  color: var(--text-muted);
-}
-
 .optionsList {
   max-height: 350px;
   overflow-y: auto;

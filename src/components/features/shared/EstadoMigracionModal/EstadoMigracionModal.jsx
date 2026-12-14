@@ -221,6 +221,7 @@ export function EstadoMigracionModal({ isOpen, onClose }) {
 
   return (
     <Modal
+      acento
       isOpen={isOpen}
       onClose={onClose}
       title="Estado de tu legajo"

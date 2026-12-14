@@ -11,8 +11,10 @@ import { SelectSimple } from "../../../ui/SelectSimple/SelectSimple";
 import { ReglaAsistente } from "../ReglaAsistente/ReglaAsistente";
 import { OPERADORES_POR_TIPO, tieneValoresSugeridos } from "../../../../utils/reglaAsistente";
 import { ConfirmacionModal } from "../../shared/ConfirmacionModal/ConfirmacionModal";
-import { FiAlertCircle, FiCheck, FiChevronDown, FiChevronUp, FiArrowLeft, FiTrash2, FiX, FiInfo, FiSearch } from "react-icons/fi";
+import { FiAlertCircle, FiCheck, FiChevronDown, FiChevronUp, FiArrowLeft, FiTrash2, FiX, FiInfo } from "react-icons/fi";
 import styles from "./CdaWorkbench.module.css";
+import { Badge } from "../../../ui/Badge/Badge";
+import { CampoBusqueda } from "../../../ui/CampoBusqueda/CampoBusqueda";
 
 // Prefijos para cada integración según el formato esperado por el backend
 const INTEGRACION_PREFIXES = {
@@ -45,47 +47,47 @@ const FECHA_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 // para diferenciar con claridad "la expresión está mal escrita" (400/500) de
 // "la expresión es válida pero da falso" (406), y no perder esa distinción
 // bajo un genérico "ERROR".
-const getResultadoPrueba = (status, styles) => {
+const getResultadoPrueba = (status) => {
   switch (status) {
     case 202:
       return {
-        badgeClass: styles.badgeSuccess,
+        tono: "exito",
         label: "202 · VERDADERO",
         descripcion: "El criterio es válido y la condición se cumple para el CUIT ingresado.",
       };
     case 406:
       return {
-        badgeClass: styles.badgeWarning,
+        tono: "advertencia",
         label: "406 · FALSO",
         descripcion: "El criterio es válido, pero la condición no se cumple (da falso) para el CUIT ingresado.",
       };
     case 400:
       return {
-        badgeClass: styles.badgeDanger,
+        tono: "error",
         label: "400 · CDA INEXISTENTE",
         descripcion: "El backend no encuentra este criterio. Puede que la expresión no se haya guardado o esté mal referenciada.",
       };
     case 409:
       return {
-        badgeClass: styles.badgeDanger,
+        tono: "error",
         label: "409 · DATO FALTANTE",
         descripcion: "Falta un dato necesario para evaluar la expresión (revisá que el campo exista para este CUIT).",
       };
     case 500:
       return {
-        badgeClass: styles.badgeDanger,
+        tono: "error",
         label: "500 · EXPRESIÓN INVÁLIDA",
         descripcion: "La expresión tiene un error de sintaxis o formato. Esto no significa que dé falso: hay que corregir cómo está escrita.",
       };
     case "network":
       return {
-        badgeClass: styles.badgeDanger,
+        tono: "error",
         label: "SIN CONEXIÓN",
         descripcion: "No se pudo contactar al servidor para ejecutar la prueba.",
       };
     default:
       return {
-        badgeClass: styles.badgeDanger,
+        tono: "error",
         label: `${status} · ERROR`,
         descripcion: "Ocurrió un error inesperado al ejecutar la prueba.",
       };
@@ -871,7 +873,6 @@ export function CdaWorkbench({
               { value: "SGRPLUS", label: "SGR+" }
             ]}
             placeholder="Seleccioná una integración"
-            variant="admin"
             disabled={isGuardando}
             hideErrorSpace={true}
           />
@@ -895,27 +896,24 @@ export function CdaWorkbench({
           ) : (
             <div className={styles.jsonBuscadorWrap}>
               {currentJsonData && (
-                <div className={styles.jsonSearchRow}>
-                  <FiSearch className={styles.jsonSearchIcon} size={14} />
-                  <input
-                    type="text"
-                    placeholder="Buscar campo..."
-                    value={busquedaJson}
-                    onChange={(e) => {
-                      setBusquedaJson(e.target.value);
+                <CampoBusqueda
+                  className={styles.jsonSearchRow}
+                  placeholder="Buscar campo..."
+                  value={busquedaJson}
+                  onChange={(e) => {
+                    setBusquedaJson(e.target.value);
+                    setIndiceCoincidencia(0);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      irACoincidencia(e.shiftKey ? -1 : 1);
+                    } else if (e.key === "Escape") {
+                      setBusquedaJson("");
                       setIndiceCoincidencia(0);
-                    }}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") {
-                        e.preventDefault();
-                        irACoincidencia(e.shiftKey ? -1 : 1);
-                      } else if (e.key === "Escape") {
-                        setBusquedaJson("");
-                        setIndiceCoincidencia(0);
-                      }
-                    }}
-                    className={styles.jsonSearchInput}
-                  />
+                    }
+                  }}
+                >
                   {busquedaJson.trim() && (
                     <>
                       <span className={styles.jsonSearchCount}>
@@ -929,7 +927,7 @@ export function CdaWorkbench({
                       </button>
                     </>
                   )}
-                </div>
+                </CampoBusqueda>
               )}
               <div className={styles.jsonViewerContainer} ref={jsonContainerRef}>
               {currentJsonData ? (
@@ -975,7 +973,6 @@ export function CdaWorkbench({
                 value={descripcion}
                 onChange={setDescripcion}
                 disabled={isGuardando}
-                variant="admin"
                 error={errorDescripcion ? "Campo obligatorio" : undefined}
               />
             </div>
@@ -1034,7 +1031,6 @@ export function CdaWorkbench({
                       onChange={setSimbolocomparacion}
                       options={(operadoresPermitidosGuia || ["=", ">", "<", ">=", "<=", "<>"]).map((op) => ({ value: op, label: op }))}
                       disabled={isGuardando}
-                      variant="admin"
                       hideErrorSpace={true}
                     />
                   </div>
@@ -1045,7 +1041,6 @@ export function CdaWorkbench({
                       value={valorcomparacion}
                       onChange={setValorcomparacion}
                       disabled={isGuardando || comparaPorVacio}
-                      variant="admin"
                       hideErrorSpace={true}
                       error={errorValor ? true : undefined}
                     />
@@ -1107,7 +1102,6 @@ export function CdaWorkbench({
                       setUserEditedExpresionLog(true);
                     }}
                     disabled={isGuardando}
-                    variant="admin"
                     hideErrorSpace={true}
                   />
                   <p className={styles.helperText}>
@@ -1124,7 +1118,6 @@ export function CdaWorkbench({
                 value={mensajerechazo}
                 onChange={setMensajerechazo}
                 disabled={isGuardando}
-                variant="admin"
                 error={errorMensaje ? "Campo obligatorio" : undefined}
               />
             </div>
@@ -1173,7 +1166,6 @@ export function CdaWorkbench({
                       value={testCuit}
                       onChange={setTestCuit}
                       disabled={isTesting || isGuardando}
-                      variant="admin"
                       hideErrorSpace={true}
                     />
                   </div>
@@ -1193,13 +1185,13 @@ export function CdaWorkbench({
               </div>
 
               {testResult && (() => {
-                const resultado = getResultadoPrueba(testResult.status, styles);
+                const resultado = getResultadoPrueba(testResult.status);
                 return (
                   <div className={styles.testResultBox}>
                     <div className={styles.testResultHeader}>
                       <span>Resultado:</span>
                       <div className={styles.testResultHeaderRight}>
-                        <span className={resultado.badgeClass}>{resultado.label}</span>
+                        <Badge tono={resultado.tono}>{resultado.label}</Badge>
                         <button
                           type="button"
                           className={styles.testResultCloseBtn}
@@ -1304,11 +1296,8 @@ export function CdaWorkbench({
             )}
           </>
         }
-        variant="blue"
         confirmText={esEdicion ? "GUARDAR CAMBIOS" : "CREAR CRITERIO"}
         cancelText="Cancelar"
-        confirmVariant="primario"
-        cancelVariant="secundario"
         isLoading={isGuardando}
       />
     </div>

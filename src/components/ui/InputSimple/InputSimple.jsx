@@ -3,13 +3,9 @@ import { Controller } from "react-hook-form";
 import { IMaskInput } from "react-imask";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 import { FaCheck } from "react-icons/fa";
+import { InfoTooltip } from "../InfoTooltip/InfoTooltip";
 import styles from "./InputSimple.module.css";
 
-// Componente aparte, con identidad estable entre renders de InputSimple, que
-// recibe el ref vía forwardRef (la forma soportada por el compiler) en vez de
-// como parámetro de una función interna - eso último es lo que dispara
-// react-hooks/refs, porque el compiler no puede garantizar que una función
-// cualquiera no lea ref.current durante el render.
 const InputSimpleField = forwardRef(function InputSimpleField(
   {
     val,
@@ -18,7 +14,10 @@ const InputSimpleField = forwardRef(function InputSimpleField(
     error,
     esValido,
     className,
-    variant,
+    iconoInicio,
+    adornoFinal,
+    ayuda,
+    tamano,
     hideErrorSpace,
     sinIconos,
     type,
@@ -43,8 +42,6 @@ const InputSimpleField = forwardRef(function InputSimpleField(
   const errorMessage = error?.message || (typeof error === "string" ? error : null) || fieldError?.message;
   const hasValue = val !== undefined && val !== null && String(val).length > 0;
 
-  const isAdmin = variant === "admin" || (variant !== "client" && typeof window !== "undefined" && window.location.pathname.includes("/admin"));
-
   let statusClass = styles.statusDefault;
   if (hasError) {
     statusClass = styles.statusError;
@@ -54,23 +51,15 @@ const InputSimpleField = forwardRef(function InputSimpleField(
     statusClass = styles.statusFocus;
   }
 
-  // El padding-right grande (ver .sinIconos en InputSimple.module.css) solo
-  // hace falta cuando .actions va a mostrar algo de verdad (el tilde de
-  // válido, o el ojito de mostrar/ocultar contraseña) - si ninguno de los
-  // dos aplica, ese hueco reservado no cumple ningún propósito y le come
-  // espacio real al valor tipeado (reportado el 2026-09-22 en el CUIT de
-  // prueba de CdaWorkbench, pero "sinIconos" era opt-in por campo: pasaba
-  // en cualquier input de la app al que no se le hubiera puesto el flag a
-  // mano). Auto-detectado acá en vez de a mano por campo: no cambia nada en
-  // los inputs que SÍ muestran algo en .actions (siguen con el padding
-  // ancho), solo angosta los que de verdad no lo necesitan.
-  const sinAccionesVisibles = !esValido && !isPasswordType;
+  const sinAccionesVisibles = !esValido && !isPasswordType && !ayuda;
 
   const containerClasses = [
     styles.group,
     statusClass,
     hasValue || isFocused ? styles.hasValue : "",
-    isAdmin ? styles.adminVariant : "",
+    iconoInicio ? styles.conIcono : "",
+    adornoFinal ? styles.conAdorno : "",
+    tamano === "lg" ? styles.grande : "",
     hideErrorSpace ? styles.noErrorSpace : "",
     sinIconos || sinAccionesVisibles ? styles.sinIconos : "",
     className,
@@ -89,6 +78,11 @@ const InputSimpleField = forwardRef(function InputSimpleField(
   return (
     <div className={containerClasses}>
       <div className={`${styles.inputWrapper} ${type === "textarea" ? styles.textareaWrapper : ""}`}>
+        {iconoInicio && (
+          <span className={styles.iconoInicio} aria-hidden="true">
+            {iconoInicio}
+          </span>
+        )}
         {mask ? (
           <IMaskInput
             id={inputId}
@@ -96,16 +90,6 @@ const InputSimpleField = forwardRef(function InputSimpleField(
             className={styles.input}
             placeholder=" "
             autoComplete="off"
-            // react-imask reasigna maskRef.value en CADA render (no solo
-            // cuando "value" cambia de verdad), y esa reasignación pasa
-            // por el setter completo del mask, que con padFractionalZeros
-            // commitea el número parcial tipeado hasta ese momento (ej:
-            // tipear "50000" queda paddeado a "5,00" en el primer dígito y
-            // los siguientes se pierden). Si lo que llega en "val" es
-            // exactamente lo último que este mismo campo emitió por
-            // onAccept, no es un cambio externo real (precarga/reset):
-            // se omite el value para que react-imask no fuerce esa
-            // reasignación y no interrumpa el tipeo en curso.
             value={
               val !== undefined &&
               val !== null &&
@@ -166,6 +150,7 @@ const InputSimpleField = forwardRef(function InputSimpleField(
               <FaCheck size={12} />
             </span>
           )}
+          {ayuda && <InfoTooltip texto={ayuda} size="sm" />}
           {isPasswordType && (
             <button
               type="button"
@@ -178,6 +163,8 @@ const InputSimpleField = forwardRef(function InputSimpleField(
             </button>
           )}
         </div>
+
+        {adornoFinal && <div className={styles.adornoFinal}>{adornoFinal}</div>}
       </div>
 
       {hasError && <span className={styles.errorMsg}>{errorMessage}</span>}
@@ -198,7 +185,10 @@ export const InputSimple = forwardRef(({
   onChange: manualOnChange,
   onFocus: manualOnFocus,
   onBlur: manualOnBlur,
-  variant,
+  iconoInicio,
+  adornoFinal,
+  ayuda,
+  tamano,
   mask,
   hideErrorSpace = false,
   sinIconos = false,
@@ -224,7 +214,10 @@ export const InputSimple = forwardRef(({
             error={error}
             esValido={esValido}
             className={className}
-            variant={variant}
+            iconoInicio={iconoInicio}
+            adornoFinal={adornoFinal}
+            ayuda={ayuda}
+            tamano={tamano}
             hideErrorSpace={hideErrorSpace}
             sinIconos={sinIconos}
             type={type}
@@ -253,7 +246,10 @@ export const InputSimple = forwardRef(({
       error={error}
       esValido={esValido}
       className={className}
-      variant={variant}
+      iconoInicio={iconoInicio}
+            adornoFinal={adornoFinal}
+            ayuda={ayuda}
+            tamano={tamano}
       hideErrorSpace={hideErrorSpace}
       sinIconos={sinIconos}
       type={type}

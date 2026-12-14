@@ -15,6 +15,7 @@ import { ConfirmacionModal } from "../../shared/ConfirmacionModal/ConfirmacionMo
 import styles from "./RequisitosConfigModal.module.css";
 import { DOCUMENTOS_REQUISITOS } from "../../../../constants/documentosRequisitos";
 import { mensajeNegocio } from "../../../../utils/mensajesError";
+import { PuntoEstado } from "../../../ui/PuntoEstado/PuntoEstado";
 
 const DOCUMENT_METADATA = DOCUMENTOS_REQUISITOS;
 
@@ -194,7 +195,6 @@ export const RequisitosConfigModal = ({ isOpen, onClose, activeItem }) => {
       subtitle="Qué se le pide al cliente en el alta, según el tipo de persona."
       icono={<FiList />}
       maxWidth="860px"
-      variant="blue"
       preventClose={isUpdating}
       headerActions={
         <button
@@ -299,9 +299,9 @@ export const RequisitosConfigModal = ({ isOpen, onClose, activeItem }) => {
         </div>
 
         <div className={styles.resumen}>
-          <span><i className={styles.puntoObligatorio} />{cantidad(1)} obligatorios</span>
-          <span><i className={styles.puntoOpcional} />{cantidad(2)} opcionales</span>
-          <span><i className={styles.puntoOculto} />{cantidad(0)} ocultos</span>
+          <span><PuntoEstado tono="acento" />{cantidad(1)} obligatorios</span>
+          <span><PuntoEstado tono="advertencia" />{cantidad(2)} opcionales</span>
+          <span><PuntoEstado tono="neutro" />{cantidad(0)} ocultos</span>
         </div>
       </div>
 
@@ -311,11 +311,8 @@ export const RequisitosConfigModal = ({ isOpen, onClose, activeItem }) => {
         onConfirm={confirmSave}
         titulo="Guardar configuración"
         mensaje="¿Estás seguro de que deseas guardar la nueva parametrización de requisitos (para todos los tipos de personas/sociedades) en esta cadena de valor?"
-        variant="blue"
         confirmText="Guardar"
         cancelText="Cancelar"
-        confirmVariant="primario"
-        cancelVariant="secundario"
         isLoading={isUpdating}
       />
     </Modal>

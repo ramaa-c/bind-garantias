@@ -11,24 +11,18 @@ export function ConfirmacionModal({
   titulo = "Confirmar acción",
   mensaje = "¿Estás seguro de que deseas continuar?",
   isLoading = false,
-  variant = "default",
-  tone = "neutral",
+  tono = "acento",
   confirmText = "Confirmar",
   cancelText = "Cancelar",
   confirmVariant,
   cancelVariant,
   maxWidth = "420px",
   preventClose = false,
-  // Solo en la versión de cliente (ver `esAdmin` más abajo): ícono propio
-  // del tile en lugar del genérico del tono, y una ficha opcional con el
-  // sujeto de la acción (la persona o el archivo que se elimina, etc.).
   icono,
   detalle,
 }) {
   const dialogRef = useRef(null);
-  const isDanger = tone === "danger";
-  const isWarning = tone === "warning";
-  const isAlerta = isDanger || isWarning;
+  const isAlerta = tono === "peligro" || tono === "advertencia";
 
   // Guarda propia contra doble click, independiente del `isLoading` que
   // mande el caller: si `onConfirm` hace trabajo async ANTES de que el
@@ -79,10 +73,8 @@ export function ConfirmacionModal({
     }
   };
 
-  const esAdmin = variant === "blue";
-  const varianteConfirmar =
-    confirmVariant || (isDanger ? "peligro" : isWarning ? "advertencia" : "primario");
-  const varianteCancelar = cancelVariant || (esAdmin ? "neutro" : "secundario");
+  const varianteConfirmar = confirmVariant || (isAlerta ? tono : "primario");
+  const varianteCancelar = cancelVariant || "secundario";
 
   const botones = (
     <>
@@ -106,13 +98,12 @@ export function ConfirmacionModal({
       isOpen={isOpen}
       onClose={onClose}
       maxWidth={maxWidth}
-      variant="confirm"
-      className={esAdmin ? styles.modalAdmin : ""}
       preventClose={preventClose || bloqueado}
     >
       <div
         ref={dialogRef}
-        className={`${styles.cliente} ${esAdmin ? styles.admin : ""} ${isDanger ? styles.cDanger : isWarning ? styles.cWarning : styles.cNeutral}`}
+        className={styles.cliente}
+        data-tono={tono === "peligro" ? "error" : tono}
         onKeyDown={handleKeyDown}
       >
         <div className={styles.cHead}>

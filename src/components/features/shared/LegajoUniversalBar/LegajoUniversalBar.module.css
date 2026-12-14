@@ -182,31 +182,6 @@
   justify-content: center;
 }
 
-.statusChip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.75rem;
-  border-radius: 999px;
-  background: rgba(var(--overlay-rgb), 0.05);
-  border: 1px solid rgba(var(--overlay-rgb), 0.08);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--text-muted, #a3a3a3);
-  white-space: nowrap;
-}
-
-.statusChipSuccess {
-  background: rgba(61, 220, 132, 0.1);
-  border-color: rgba(61, 220, 132, 0.25);
-  color: var(--success-green, #3ddc84);
-}
-
-:global([data-theme="light"]) .statusChipSuccess {
-  background: rgba(15, 122, 66, 0.1);
-  border-color: rgba(15, 122, 66, 0.3);
-}
-
 .adminSyncBanner {
   display: flex;
   align-items: center;
@@ -305,10 +280,7 @@
     display: inline;
   }
 
-  .statusChip {
-    font-size: 0.82rem;
   }
-}
 
 /* Carga bloqueada (CDA / SGRPlusCore): la tarjeta queda atenuada y sin
    interacción, el aviso de arriba es el que explica por qué. */

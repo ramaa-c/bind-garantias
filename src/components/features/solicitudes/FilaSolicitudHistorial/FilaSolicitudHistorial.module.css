@@ -26,25 +26,9 @@
   border-radius: 0.6rem;
 }
 
-.tono_aprobada {
-  --tone: var(--success-green, #3ddc84);
-}
 
-.tono_rechazada {
-  --tone: var(--error-red, #ef4444);
-}
 
-.tono_cancelada {
-  --tone: var(--text-muted, #8a8f99);
-}
 
-.punto {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--tone);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone) 18%, transparent);
-}
 
 .info {
   display: flex;
@@ -94,23 +78,9 @@
 }
 
 .pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.3rem;
   min-width: 6.25rem;
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  color: var(--tone);
-  background: color-mix(in srgb, var(--tone) 13%, transparent);
-  font-size: 0.68rem;
-  font-weight: 700;
-  white-space: nowrap;
 }
 
-.pill svg {
-  font-size: 0.75rem;
-}
 
 .chevron {
   color: var(--text-muted);

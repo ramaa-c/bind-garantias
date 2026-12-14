@@ -120,7 +120,6 @@ const ProductosVinculadosModal = ({ isOpen, onClose, tipolimiteid }) => {
       title="Productos vinculados"
       subtitle={cargando ? undefined : `${listVinculados.length} ${listVinculados.length === 1 ? "producto" : "productos"} en esta línea`}
       icono={<FiLink />}
-      variant="blue"
       maxWidth="540px"
       footer={
         <Button type="button" variant="neutro" onClick={onClose}>
@@ -319,7 +318,7 @@ const LineaCard = ({
               alignItems: "center",
             }}
           >
-            <Spinner size={18} color="#ffffff" />
+            <Spinner tamano="md" />
           </div>
         )}
       </div>
@@ -723,7 +722,6 @@ export default function LineasCadena() {
         subtitle={selectedCadena?.denominacion}
         icono={<FiCreditCard />}
         maxWidth="780px"
-        variant="blue"
         preventClose={crearMutation.isPending || actualizarMutation.isPending}
         footer={
           <>

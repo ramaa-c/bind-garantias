@@ -123,3 +123,27 @@
   --radio-tarjeta: var(--radio-lg);
   --sombra-tarjeta: var(--sombra-1);
 }
+
+[data-tono="neutro"] {
+  --tono: var(--color-texto-suave);
+}
+
+[data-tono="acento"] {
+  --tono: var(--color-acento-texto);
+}
+
+[data-tono="exito"] {
+  --tono: var(--color-exito);
+}
+
+[data-tono="advertencia"] {
+  --tono: var(--color-advertencia);
+}
+
+[data-tono="error"] {
+  --tono: var(--color-error);
+}
+
+[data-tono="info"] {
+  --tono: var(--color-info);
+}

@@ -176,40 +176,7 @@
 
 .buscador {
   position: relative;
-  display: flex;
-  align-items: center;
   margin: 0 1rem 0.6rem;
-}
-
-.buscador svg {
-  position: absolute;
-  left: 0.8rem;
-  color: var(--texto-suave);
-  pointer-events: none;
-}
-
-.buscador input {
-  width: 100%;
-  height: 2.5rem;
-  padding: 0 0.8rem 0 2.3rem;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 0.7rem;
-  background: rgba(10, 12, 20, 0.55);
-  color: #ffffff;
-  font-size: 0.88rem;
-  outline: none;
-  transition:
-    border-color 0.15s ease,
-    box-shadow 0.15s ease;
-}
-
-.buscador input:focus {
-  border-color: var(--azul);
-  box-shadow: 0 0 0 3px rgba(76, 101, 230, 0.18);
-}
-
-.buscador input::placeholder {
-  color: var(--text-muted, #6e7681);
 }
 
 .items {
@@ -376,22 +343,6 @@
 
 .conteoVacio {
   color: #6e7681;
-}
-
-.puntoObligatorio,
-.puntoOpcional {
-  display: inline-block;
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 999px;
-}
-
-.puntoObligatorio {
-  background: var(--azul-claro);
-}
-
-.puntoOpcional {
-  background: var(--ambar);
 }
 
 /* ── CABECERA DEL DETALLE ────────────────────────────────── */

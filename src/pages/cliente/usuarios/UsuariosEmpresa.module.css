@@ -214,44 +214,6 @@
   font-size: 0.75rem;
 }
 
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.12rem 0.5rem;
-  border-radius: 999px;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.pillVos {
-  background: rgba(var(--overlay-rgb), 0.08);
-  color: var(--white-muted);
-}
-
-.pillAdmin {
-  background: var(--badge-amarillo-bg);
-  border: 1px solid var(--badge-amarillo-border);
-  color: var(--badge-amarillo-text);
-}
-
-.pillUsuario {
-  border: 1px solid rgba(var(--overlay-rgb), 0.18);
-  color: var(--white-muted);
-}
-
-.pillVendor {
-  background: rgba(76, 101, 230, 0.14);
-  border: 1px solid rgba(138, 159, 255, 0.4);
-  color: var(--color-azul-bind-300, #8a9fff);
-}
-
-.pillInvitacion {
-  background: var(--badge-amarillo-bg);
-  color: var(--badge-amarillo-text);
-}
-
 .acciones {
   grid-area: acciones;
   position: relative;

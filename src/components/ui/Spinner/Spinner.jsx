@@ -14,11 +14,22 @@ const PETALOS = [
 
 export function Spinner({
   size = 48,
+  tamano,
   center = false,
-  color = "var(--color-acento)",
+  color,
   className = "",
   style
 }) {
+  if (tamano) {
+    return (
+      <span
+        className={[styles.aro, styles[`aro_${tamano}`], className].filter(Boolean).join(" ")}
+        style={{ color: color || "var(--color-acento-texto)", ...style }}
+        aria-hidden="true"
+      />
+    );
+  }
+
   const clases = [center ? styles.centro : "", className].filter(Boolean).join(" ");
 
   return (
@@ -26,7 +37,7 @@ export function Spinner({
       <svg
         viewBox="0 0 48 68"
         className={styles.svg}
-        style={{ width: size, height: size, color }}
+        style={{ width: size, height: size, color: color || "var(--color-acento)" }}
         aria-hidden="true"
       >
         {PETALOS.map((puntos) => (

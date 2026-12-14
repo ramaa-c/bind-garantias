@@ -9,7 +9,7 @@ import { useFormContext, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { Modal } from "../../../ui/Modal/Modal";
 import { Button } from "../../../ui/Button/Button";
-import { InputSocioMasked } from "../../../ui/InputSocioMasked/InputSocioMasked";
+import { InputSimple } from "../../../ui/InputSimple/InputSimple";
 import { InputOTP } from "../../../ui/InputOtp/InputOtp";
 import styles from "./ContactoModal.module.css";
 import { useValidarNumero } from "../../../../hooks/useSms";
@@ -245,6 +245,7 @@ export default function ContactoModal({ isOpen, onClose, onGuardar, textoCancela
 
   return (
     <Modal
+      acento
       isOpen={isOpen}
       onClose={handleClose}
       maxWidth="30rem"
@@ -295,7 +296,7 @@ export default function ContactoModal({ isOpen, onClose, onGuardar, textoCancela
               {descripcion || "Ingresá tu número y te enviamos un SMS con un código de validación."}
             </p>
             <div className={styles.formSection}>
-              <InputSocioMasked
+              <InputSimple
                 label="Celular (sin 0 ni 15)"
                 mask={[{ mask: "00 0000-0000" }, { mask: "000 000-0000" }]}
                 unmask={true}
@@ -305,7 +306,7 @@ export default function ContactoModal({ isOpen, onClose, onGuardar, textoCancela
                 onChange={(val) =>
                   setCelLocal(typeof val === "string" ? val : val.target?.value || "")
                 }
-                icon={<FiSmartphone />}
+                iconoInicio={<FiSmartphone />}
                 disabled={enviandoSms}
               />
             </div>

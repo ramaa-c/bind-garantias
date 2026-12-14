@@ -342,33 +342,6 @@
   }
 }
 
-.buscador {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  height: 2.25rem;
-  padding: 0 0.65rem;
-  border-radius: 0.6rem;
-  border: 1px solid rgba(var(--overlay-rgb), 0.1);
-  background: rgba(var(--overlay-rgb), 0.03);
-  color: var(--text-muted);
-}
-
-.buscador:focus-within {
-  border-color: var(--azul, #8a9fff);
-}
-
-.buscador input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: 0;
-  background: none;
-  color: var(--white);
-  font-family: inherit;
-  font-size: 0.8rem;
-}
-
 .lista {
   list-style: none;
   margin: 0;

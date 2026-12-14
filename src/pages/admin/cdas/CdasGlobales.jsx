@@ -7,11 +7,13 @@ import { TODAS_PANTALLAS_CDA_GLOBAL } from "../../../utils/pantallasCda";
 import { Button } from "../../../components/ui/Button/Button";
 import { Skeleton } from "../../../components/ui/Skeleton/Skeleton";
 import { Paginacion } from "../../../components/ui/Paginacion/Paginacion";
-import { FiPlus, FiChevronRight, FiSearch, FiInbox } from "react-icons/fi";
+import { FiPlus, FiChevronRight, FiInbox } from "react-icons/fi";
 import { useBloqueoAdminRestringido } from "../../../hooks/useBloqueoAdminRestringido";
 import { useFilasPorPagina } from "../../../hooks/useFilasPorPagina";
 import styles from "./CdasGlobales.module.css";
 import l from "../../../components/features/admin/ListadoAdmin/ListadoAdmin.module.css";
+import { Badge } from "../../../components/ui/Badge/Badge";
+import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 
 // Mismo criterio que Empresas.jsx: con el alto de fila blindado a una sola
 // línea (table-layout:fixed + truncado con elipsis + tope de 2 badges de
@@ -166,16 +168,14 @@ export default function CdasGlobales() {
       </div>
 
       <div className={l.filtros}>
-        <div className={l.buscador}>
-          <FiSearch aria-hidden="true" />
-          <input
-            type="text"
-            placeholder="Buscar por descripción o expresión"
-            value={searchTerm}
-            onChange={(e) => handleBusqueda(e.target.value)}
-            aria-label="Buscar por descripción o expresión"
-          />
-        </div>
+        <CampoBusqueda
+          className={l.buscador}
+          placeholder="Buscar por descripción o expresión"
+          value={searchTerm}
+          onChange={(e) => handleBusqueda(e.target.value)}
+          aria-label="Buscar por descripción o expresión"
+          onLimpiar={() => handleBusqueda("")}
+        />
         <div className={l.segmentado} role="radiogroup" aria-label="Pantalla">
           {[{ value: "TODAS", label: "Todas" }, ...TODAS_PANTALLAS_CDA_GLOBAL].map((p) => (
             <button
@@ -302,7 +302,7 @@ export default function CdasGlobales() {
                         <span title={mensajeRechazo}>{mensajeRechazo}</span>
                       </td>
                       <td style={{ textAlign: "center" }} data-label="Vinculación default">
-                        <span className={esDefault ? styles.pillYes : styles.pillNo}>{esDefault ? "Sí" : "No"}</span>
+                        <Badge tono={esDefault ? "exito" : "neutro"}>{esDefault ? "Sí" : "No"}</Badge>
                       </td>
                       <td style={{ textAlign: "center" }}>
                         <FiChevronRight className={styles.rowChevron} />
@@ -323,7 +323,6 @@ export default function CdasGlobales() {
           hasMoreData={paginaActual < totalPaginas}
           isLoading={isLoadingLista}
           knownEndPage={totalPaginas}
-          variant="admin"
           totalItems={cdasFiltrados.length}
           pageSize={filasPorPagina}
           itemLabel="criterios"

@@ -65,58 +65,13 @@
   color: #8b949e;
 }
 
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  white-space: nowrap;
-}
 
-.tipoAdmin {
-  color: var(--color-azul-bind-300, #8a9fff);
-  background: rgba(76, 101, 230, 0.1);
-  border: 1px solid rgba(76, 101, 230, 0.25);
-}
 
-.tipoUsuario {
-  color: #c9d1d9;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
 
-.estado-activo {
-  color: #4caf50;
-  background: rgba(76, 175, 80, 0.12);
-  border: 1px solid rgba(76, 175, 80, 0.25);
-}
 
-.estado-pendiente {
-  color: #f5c542;
-  background: rgba(245, 197, 66, 0.1);
-  border: 1px solid rgba(245, 197, 66, 0.25);
-}
 
-.estado-intentos {
-  color: #f0883e;
-  background: rgba(240, 136, 62, 0.1);
-  border: 1px solid rgba(240, 136, 62, 0.28);
-}
 
-.estado-admin {
-  color: #f85149;
-  background: rgba(248, 81, 73, 0.1);
-  border: 1px solid rgba(248, 81, 73, 0.28);
-}
 
-.estado-indefinido {
-  color: var(--text-muted);
-  background: transparent;
-  border: 1px dashed rgba(255, 255, 255, 0.15);
-}
 
 .accionCell {
   text-align: right;

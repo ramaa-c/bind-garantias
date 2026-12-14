@@ -5,7 +5,7 @@ import {
   useFormState,
   useWatch,
 } from "react-hook-form";
-import { Button, InputMonto, SelectFecha, Skeleton } from "../../../ui";
+import { Button, InputMonto, SelectFechaSimple, Skeleton } from "../../../ui";
 import SelectorLinea from "./SelectorLinea";
 import styles from "./Paso3Simulador.module.css";
 import { useMonedas, useTiposProducto } from "../../../../hooks/useCatalogos";
@@ -234,7 +234,7 @@ export default function Paso3Simulador({
             )}
 
             {mostrarFecha && (
-              <SelectFecha
+              <SelectFechaSimple
                 key={campoFecha}
                 name={campoFecha}
                 label={labelFecha}

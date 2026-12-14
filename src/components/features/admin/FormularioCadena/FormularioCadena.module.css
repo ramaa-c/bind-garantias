@@ -171,33 +171,6 @@
   gap: 0.5rem;
 }
 
-.buscador {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-height: 2.5rem;
-  padding: 0 0.75rem;
-  border-radius: 0.625rem;
-  background: #161b22;
-  border: 1px solid #30363d;
-  color: #7d8590;
-}
-
-.buscador:focus-within {
-  border-color: var(--color-azul-bind);
-  box-shadow: 0 0 0 3px rgba(76, 101, 230, 0.18);
-}
-
-.buscador input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: none;
-  background: transparent;
-  color: var(--white);
-  font-size: 0.875rem;
-}
-
 .opcion {
   display: flex;
   align-items: center;

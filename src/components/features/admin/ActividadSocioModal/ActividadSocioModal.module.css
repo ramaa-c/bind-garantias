@@ -15,37 +15,6 @@
 .searchBox {
   flex: 1 1 14rem;
   position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.searchIcon {
-  position: absolute;
-  left: 0.75rem;
-  color: #7d8590;
-  pointer-events: none;
-}
-
-.searchInput {
-  width: 100%;
-  min-height: 2.5rem;
-  padding: 0 0.75rem 0 2.2rem;
-  border-radius: 0.625rem;
-  background: #161b22;
-  border: 1px solid #30363d;
-  color: var(--white);
-  font: inherit;
-  font-size: 0.85rem;
-  outline: none;
-}
-
-.searchInput:focus {
-  border-color: var(--color-azul-bind);
-  box-shadow: 0 0 0 3px rgba(76, 101, 230, 0.18);
-}
-
-.searchInput::placeholder {
-  color: #6e7681;
 }
 
 .filterFieldsRow {
@@ -188,6 +157,7 @@
   height: 0.45rem;
   border-radius: 50%;
   box-shadow: 0 0 0 3px var(--bg-surface);
+  background: var(--tono);
 }
 
 .itemMain {
@@ -223,17 +193,6 @@
   width: 7.5rem;
 }
 
-.verboPill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.12rem 0.5rem;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
 .itemLabel {
   flex: 1;
   min-width: 0;
@@ -263,42 +222,6 @@
 .itemChevron {
   flex-shrink: 0;
   color: #6e7681;
-}
-
-.tono-get {
-  background: #6e7681;
-}
-
-.verboPill.tono-get {
-  background: #1c2128;
-  color: #9aa4b0;
-}
-
-.tono-post {
-  background: #56d364;
-}
-
-.verboPill.tono-post {
-  background: rgba(63, 185, 80, 0.13);
-  color: #56d364;
-}
-
-.tono-put {
-  background: var(--color-azul-bind-300);
-}
-
-.verboPill.tono-put {
-  background: rgba(76, 101, 230, 0.16);
-  color: #a5b4ff;
-}
-
-.tono-delete {
-  background: #ff7b72;
-}
-
-.verboPill.tono-delete {
-  background: rgba(248, 81, 73, 0.13);
-  color: #ff7b72;
 }
 
 .itemDetalle {

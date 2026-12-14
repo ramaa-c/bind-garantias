@@ -59,6 +59,7 @@ export default function VinculacionModal({
 
   return (
     <Modal
+      acento
       isOpen={isOpen}
       onClose={onClose}
       maxWidth="32.5rem"

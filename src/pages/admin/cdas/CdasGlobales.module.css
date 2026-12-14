@@ -78,27 +78,7 @@
   white-space: nowrap;
 }
 
-.pillYes {
-  display: inline-block;
-  background: rgba(56, 161, 105, 0.12);
-  color: #38a169;
-  border: 1px solid rgba(56, 161, 105, 0.3);
-  padding: 0.22rem 0.65rem;
-  border-radius: 999px;
-  font-size: 0.68rem;
-  font-weight: 700;
-}
 
-.pillNo {
-  display: inline-block;
-  background: rgba(139, 148, 158, 0.1);
-  color: #8b949e;
-  border: 1px solid rgba(139, 148, 158, 0.22);
-  padding: 0.22rem 0.65rem;
-  border-radius: 999px;
-  font-size: 0.68rem;
-  font-weight: 700;
-}
 
 /* flex-wrap:nowrap (no wrap): con varias pantallas vinculadas, dejar que
    los badges envuelvan a una segunda línea es la otra forma en que esta

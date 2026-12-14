@@ -31,10 +31,8 @@ import {
   CargaArchivos,
   Button,
   Modal,
-  SelectSocio,
-  InputSocioMasked,
   BuscadorCuit,
-  SelectFecha,
+  SelectFechaSimple,
   InfoTooltip,
   Skeleton,
   Spinner,
@@ -58,13 +56,15 @@ import {
 import { useEstructuraLegajo } from "../../../../hooks/useEstructuraLegajo";
 import { mensajeNegocio } from "../../../../utils/mensajesError";
 import { soloArchivosEmpresa } from "../../../../utils/documentacionTerceros";
+import { Badge } from "../../../ui/Badge/Badge";
+import { PuntoEstado } from "../../../ui/PuntoEstado/PuntoEstado";
 
 // Ícono de los botones de descarga en ZIP según en qué fase esté
 // (ver useDescargaConFeedback). A diferencia de la descarga de un archivo
 // suelto, estos ZIP sí tardan de verdad (jszip comprime todo el legajo),
 // así que el spinner acá refleja trabajo real.
 const IconoDescarga = ({ fase }) => {
-  if (fase === "cargando") return <Spinner size={14} />;
+  if (fase === "cargando") return <Spinner tamano="sm" />;
   if (fase === "listo") return <FiCheck size={13} />;
   return <FiDownload size={13} />;
 };
@@ -102,7 +102,7 @@ const formatFechaCorta = (fecha) => {
 };
 
 // No se puede presentar un balance de un período que todavía no concluyó -
-// el calendario de SelectFecha ya bloquea elegir una fecha futura (ver
+// el calendario de SelectFechaSimple ya bloquea elegir una fecha futura (ver
 // maxDate en los 3 usos de "Fecha del período del balance" más abajo), esto
 // es el respaldo por si `fechaStr` llega seteado de otra forma.
 const esFechaFutura = (fechaStr) => {
@@ -817,12 +817,13 @@ export function DocumentosLegajo({
                       <label className={styles.metaLabel}>
                         Fecha del período del balance *
                       </label>
-                      <SelectFecha
+                      <SelectFechaSimple
                         label=""
                         placeholder="Seleccionar fecha"
                         value={metaFechaPeriodo}
                         onChange={(val) => setMetaFechaPeriodo(val)}
-                        variant="compact"
+                        compact
+                        hideErrorSpace
                         placement="top"
                         minDate={new Date(new Date().getFullYear() - 8, 0, 1)}
                         maxDate={new Date()}
@@ -839,12 +840,13 @@ export function DocumentosLegajo({
                         <label className={styles.metaLabel}>
                           Fecha (Opcional)
                         </label>
-                        <SelectFecha
+                        <SelectFechaSimple
                           label=""
                           placeholder="Seleccionar fecha"
                           value={metaFecha}
                           onChange={(val) => setMetaFecha(val)}
-                          variant="compact"
+                          compact
+                          hideErrorSpace
                           placement="top"
                           minDate={new Date(new Date().getFullYear() - 8, 0, 1)}
                         />
@@ -934,7 +936,6 @@ export function DocumentosLegajo({
       isOpen={!!pendingBalanceUpload}
       onClose={cancelarFechaBalanceModal}
       maxWidth="440px"
-      variant="confirm"
       preventClose={confirmandoFechaBalance}
     >
       <div className={styles.fbBody}>
@@ -964,12 +965,13 @@ export function DocumentosLegajo({
 
         <div className={styles.fbCampo}>
           <span className={styles.fbLabel}>Fecha de cierre del período</span>
-          <SelectFecha
+          <SelectFechaSimple
             label=""
             placeholder="Seleccionar fecha"
             value={fechaModalValue}
             onChange={setFechaModalValue}
-            variant="compact"
+            compact
+            hideErrorSpace
             minDate={new Date(new Date().getFullYear() - 8, 0, 1)}
             maxDate={new Date()}
           />
@@ -1007,8 +1009,7 @@ export function DocumentosLegajo({
       }}
       titulo="Eliminar archivo"
       mensaje="Si lo eliminás, vas a tener que volver a subirlo para completar este requisito."
-      tone="danger"
-      variant={adminMode ? "blue" : "default"}
+      tono="peligro"
       icono={<FiTrash2 />}
       detalle={
         archivoAEliminar
@@ -1145,37 +1146,23 @@ export function DocumentosLegajo({
                     <span className={styles.tabTitle}>{doc.title}</span>
                     <div className={styles.badgeRow}>
                       {(isRequired ? (
-                          <span
-                            className={`${styles.reqBadge} ${isComplete ? styles.reqBadgeComplete : styles.reqBadgeMandatory}`}
-                          >
-                            Obligatorio
-                          </span>
+                          <Badge forma="tag" tono={isComplete ? "exito" : "acento"}>Obligatorio</Badge>
                         ) : (
-                          <span
-                            className={`${styles.reqBadge} ${styles.reqBadgeOptional}`}
-                          >
-                            Opcional
-                          </span>
+                          <Badge forma="tag">Opcional</Badge>
                         ))}
                       {isLufe && (
-                        <span
-                          className={`${styles.reqBadge} ${styles.reqBadgeLufe}`}
-                        >
-                          Vía LUFE
-                        </span>
+                        <Badge forma="tag" tono="exito">Vía LUFE</Badge>
                       )}
                       {estadoBalance?.estado === "por_vencer" && (
-                        <span
-                          className={`${styles.reqBadge} ${styles.reqBadgeVenceProximo}`}
-                        >
-                          Vence en {estadoBalance.diasRestantes}d
-                        </span>
+                        <Badge forma="tag" tono="advertencia">Vence en {estadoBalance.diasRestantes}d</Badge>
                       )}
                     </div>
                   </div>
-                  <span
-                    className={`${styles.statusDot} ${cargandoArchivos ? styles.dotLoading : isComplete ? styles.dotGreen : hasError ? styles.dotRed : isRequired ? styles.dotYellow : styles.dotGray}`}
-                  />
+                  {cargandoArchivos ? (
+                    <PuntoEstado cargando />
+                  ) : (
+                    <PuntoEstado tono={isComplete ? "exito" : hasError ? "error" : isRequired ? "acento" : "neutro"} />
+                  )}
                 </button>
               </React.Fragment>
             );
@@ -1231,37 +1218,23 @@ export function DocumentosLegajo({
                 <span className={styles.tabTitle}>{doc.title}</span>
                 <div className={styles.badgeRow}>
                   {(isRequired ? (
-                      <span
-                        className={`${styles.reqBadge} ${isComplete ? styles.reqBadgeComplete : styles.reqBadgeMandatory}`}
-                      >
-                        Obligatorio
-                      </span>
+                      <Badge forma="tag" tono={isComplete ? "exito" : "acento"}>Obligatorio</Badge>
                     ) : (
-                      <span
-                        className={`${styles.reqBadge} ${styles.reqBadgeOptional}`}
-                      >
-                        Opcional
-                      </span>
+                      <Badge forma="tag">Opcional</Badge>
                     ))}
                   {isLufe && (
-                    <span
-                      className={`${styles.reqBadge} ${styles.reqBadgeLufe}`}
-                    >
-                      Vía LUFE
-                    </span>
+                    <Badge forma="tag" tono="exito">Vía LUFE</Badge>
                   )}
                   {estadoBalance?.estado === "por_vencer" && (
-                    <span
-                      className={`${styles.reqBadge} ${styles.reqBadgeVenceProximo}`}
-                    >
-                      Vence en {estadoBalance.diasRestantes}d
-                    </span>
+                    <Badge forma="tag" tono="advertencia">Vence en {estadoBalance.diasRestantes}d</Badge>
                   )}
                 </div>
               </div>
-              <span
-                className={`${styles.statusDot} ${cargandoArchivos ? styles.dotLoading : isComplete ? styles.dotGreen : hasError ? styles.dotRed : isRequired ? styles.dotYellow : styles.dotGray}`}
-              />
+              {cargandoArchivos ? (
+                <PuntoEstado cargando />
+              ) : (
+                <PuntoEstado tono={isComplete ? "exito" : hasError ? "error" : isRequired ? "acento" : "neutro"} />
+              )}
               <FiChevronDown
                 className={styles.mobileChevron}
                 style={{

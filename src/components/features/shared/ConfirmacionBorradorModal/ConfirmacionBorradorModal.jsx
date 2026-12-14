@@ -6,7 +6,7 @@ import styles from "./ConfirmacionBorradorModal.module.css";
 
 export default function ConfirmacionBorradorModal({ isOpen, onClose, onConfirm, onContinueBorrador }) {
   return (
-    <Modal isOpen={isOpen} onClose={onClose} maxWidth="460px" variant="confirm">
+    <Modal acento isOpen={isOpen} onClose={onClose} maxWidth="460px" variant="confirm">
       <div className={styles.body}>
         <div className={styles.head}>
           <span className={styles.tile} aria-hidden="true">

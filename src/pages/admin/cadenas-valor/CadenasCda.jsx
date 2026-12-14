@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { FiSearch, FiFileText, FiUsers, FiDollarSign, FiLayers, FiAlertTriangle, FiChevronLeft, FiInbox } from "react-icons/fi";
+import { FiFileText, FiUsers, FiDollarSign, FiLayers, FiAlertTriangle, FiChevronLeft, FiInbox } from "react-icons/fi";
 import styles from "./CadenasCda.module.css";
 import { Skeleton } from "../../../components/ui/Skeleton/Skeleton";
 import { CdaPanel } from "../../../components/features/admin/CdaPanel/CdaPanel";
@@ -11,6 +11,7 @@ import { useTiposProducto } from "../../../hooks/useCatalogos";
 import { esCdaActivo } from "../../../utils/cdaUtils";
 import { obtenerInicialesEmpresa, obtenerVarianteAvatarEmpresa } from "../../../utils/empresaAvatar";
 import { useBloqueoAdminRestringido } from "../../../hooks/useBloqueoAdminRestringido";
+import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 
 const PANTALLAS = [
   { value: PANTALLAS_CDA[0].value, label: "Validación de CUIT", icono: <FiFileText aria-hidden="true" /> },
@@ -130,16 +131,14 @@ export default function CadenasCda() {
 
       <div className={`${styles.layout} ${verDetalleMovil ? styles.layoutDetalle : ""}`}>
         <aside className={styles.lista} aria-label="Cadenas de valor">
-          <div className={styles.buscador}>
-            <FiSearch className={styles.buscadorIcono} aria-hidden="true" />
-            <input
-              type="text"
-              placeholder="Buscar cadena"
-              value={busqueda}
-              onChange={(e) => setBusqueda(e.target.value)}
-              aria-label="Buscar cadena por nombre, referencia o ID"
-            />
-          </div>
+          <CampoBusqueda
+            className={styles.buscador}
+            placeholder="Buscar cadena"
+            value={busqueda}
+            onChange={(e) => setBusqueda(e.target.value)}
+            aria-label="Buscar cadena por nombre, referencia o ID"
+            onLimpiar={() => setBusqueda("")}
+          />
 
           <div className={styles.items}>
             {isLoadingActive &&

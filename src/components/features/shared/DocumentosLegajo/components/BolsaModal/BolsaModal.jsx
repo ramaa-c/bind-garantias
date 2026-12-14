@@ -4,8 +4,8 @@ import { FiBriefcase, FiCreditCard } from "react-icons/fi";
 import { toast } from "sonner";
 import { Button } from "../../../../../ui/Button/Button";
 import { Modal } from "../../../../../ui/Modal/Modal";
-import { SelectSocio } from "../../../../../ui/SelectSocio/SelectSocio";
-import { InputSocioMasked } from "../../../../../ui/InputSocioMasked/InputSocioMasked";
+import { SelectSimple } from "../../../../../ui/SelectSimple/SelectSimple";
+import { InputSimple } from "../../../../../ui/InputSimple/InputSimple";
 import { useObtenerTerceros } from "../../../../../../hooks/useTerceros";
 import { useRegistrarModalLegajo } from "../../../../../../hooks/useRegistrarModalLegajo";
 import { tercerosService } from "../../../../../../services/tercerosService";
@@ -211,7 +211,7 @@ export function BolsaModal({ isOpen, onClose, onSuccess, agenteBolsa, socioIdAct
         onClose={onClose}
         title={agenteBolsa ? "Editar Agente de Bolsa" : "Vincular Agente de Bolsa"}
         maxWidth={conPestanas ? "720px" : "500px"}
-        variant={isAdmin ? "blue" : "default"}
+        acento={!isAdmin}
         headerExtra={
           conPestanas ? (
             <PestanasTercero
@@ -249,11 +249,12 @@ export function BolsaModal({ isOpen, onClose, onSuccess, agenteBolsa, socioIdAct
               control={control}
               rules={{ required: "La sociedad de bolsa es obligatoria" }}
               render={({ fieldState }) => (
-                <SelectSocio
+                <SelectSimple
+                  isSearchable
                   control={control}
                   name="sociedadBolsa"
                   label={cargandoAgentes ? "Cargando sociedades..." : "Sociedad de Bolsa"}
-                  icon={<FiBriefcase />}
+                  iconoInicio={<FiBriefcase />}
                   options={opcionesAgentes}
                   disabled={cargandoAgentes || !!agenteBolsa}
                   isLoading={cargandoAgentes}
@@ -267,12 +268,12 @@ export function BolsaModal({ isOpen, onClose, onSuccess, agenteBolsa, socioIdAct
               control={control}
               rules={{ required: "El número de cuenta es obligatorio" }}
               render={({ field, fieldState }) => (
-                <InputSocioMasked
+                <InputSimple
                   value={field.value}
                   onChange={(val) => setValue("numeroCuentaBolsa", val, { shouldDirty: true, shouldValidate: true })}
                   onBlur={field.onBlur}
                   label="Número de Cuenta Comitente"
-                  icon={<FiCreditCard />}
+                  iconoInicio={<FiCreditCard />}
                   error={fieldState.error?.message}
                 />
               )}
@@ -304,7 +305,6 @@ export function BolsaModal({ isOpen, onClose, onSuccess, agenteBolsa, socioIdAct
         isOpen={showConfirm}
         onClose={() => setShowConfirm(false)}
         onConfirm={onConfirmSave}
-        variant={isAdmin ? "blue" : "default"}
         {...(conPestanas && documentos.faltantes.length > 0
           ? propsConfirmacionSinDocumentacion({
               faltantes: documentos.faltantes,

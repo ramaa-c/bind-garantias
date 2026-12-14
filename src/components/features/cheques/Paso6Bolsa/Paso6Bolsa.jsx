@@ -1,9 +1,9 @@
 import React, { useMemo, useEffect } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 import { FiBriefcase, FiArrowRight } from "react-icons/fi";
-import { InputSocioMasked } from "../../../ui/InputSocioMasked/InputSocioMasked";
+import { InputSimple } from "../../../ui/InputSimple/InputSimple";
 import { Button } from "../../../ui/Button/Button";
-import { SelectSocio } from "../../../ui/SelectSocio/SelectSocio";
+import { SelectSimple } from "../../../ui/SelectSimple/SelectSimple";
 import styles from "./Paso6Bolsa.module.css";
 import { useObtenerTerceros } from "../../../../hooks/useTerceros";
 
@@ -65,11 +65,12 @@ export default function Paso6Bolsa({ avanzarConBolsa, avanzarSinBolsa, isSubmitt
 
 
       <div className={styles.topGrid}>
-        <SelectSocio
+        <SelectSimple
+          isSearchable
           name="sociedadBolsa"
           control={control}
           label={isLoading ? "Cargando sociedades..." : "Sociedad de Bolsa"}
-          icon={<FiBriefcase />}
+          iconoInicio={<FiBriefcase />}
           options={
             isLoading
               ? [{ value: "", label: "Cargando..." }]
@@ -93,7 +94,7 @@ export default function Paso6Bolsa({ avanzarConBolsa, avanzarSinBolsa, isSubmitt
       {sociedadSeleccionadaId && (
         <div className={styles.expandedArea}>
           <div className={styles.inputWrapper}>
-            <InputSocioMasked
+            <InputSimple
               label={`Número de cuenta en ${nombreSociedadSeleccionada}`}
               esValido={cuentaBolsa.length >= 4}
               error={errors.numeroCuentaBolsa?.message}

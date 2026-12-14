@@ -134,48 +134,6 @@
   /* font-weight removed to prevent height jump */
 }
 
-.reqBadge {
-  font-size: 0.55rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 0.15rem 0.4rem;
-  border-radius: 4px;
-  width: fit-content;
-}
-
-.reqBadgeMandatory {
-  background: var(--badge-amarillo-bg);
-  color: var(--badge-amarillo-text);
-  border: 1px solid var(--badge-amarillo-border);
-}
-
-/* Obligatorio + ya cargado: mismo verde que el statusDot (.dotGreen) */
-.reqBadgeComplete {
-  background: rgba(76, 175, 80, 0.12);
-  color: var(--success-bright);
-  border: 1px solid rgba(76, 175, 80, 0.2);
-}
-
-/* Balance desactualizado pero todavía dentro del margen de prórroga */
-.reqBadgeVenceProximo {
-  background: rgba(255, 167, 38, 0.12);
-  color: #ffa726;
-  border: 1px solid rgba(255, 167, 38, 0.25);
-}
-
-.reqBadgeOptional {
-  background: rgba(var(--overlay-rgb), 0.05);
-  color: var(--text-muted);
-  border: 1px solid rgba(var(--overlay-rgb), 0.1);
-}
-
-.reqBadgeRechazado {
-  background: rgba(239, 68, 68, 0.12);
-  color: var(--error-red);
-  border: 1px solid rgba(239, 68, 68, 0.25);
-}
-
 /* Separa el bloque de Estado CDA (TerceroCdaEstado) del resto de los datos
    de contacto — sin esto quedan pegados y se confunden visualmente. */
 .terceroCdaWrapper {
@@ -184,58 +142,6 @@
   padding-top: 0.875rem;
 }
 
-/* DOT DE ESTADO */
-.statusDot {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.dotGreen {
-  background: var(--success-bright);
-  box-shadow: 0 0 4px rgba(76, 175, 80, 0.4);
-}
-.dotRed {
-  background: var(--danger-bright);
-}
-/* Obligatorio y todavía sin cargar: mismo amarillo que .reqBadgeMandatory,
-   para que el punto adelante ya lea "esto es obligatorio" sin tener que leer
-   el badge del lado. Un documento opcional pendiente sigue en gris (.dotGray,
-   ninguna urgencia real). */
-.dotYellow {
-  background: var(--yellow, #f4f500);
-  box-shadow: 0 0 4px rgba(244, 245, 0, 0.4);
-}
-.dotGray {
-  background: rgba(var(--overlay-rgb), 0.12);
-}
-
-/* Mientras se está trayendo la lista de archivos del legajo (algunos tipos
-   de documento, como Balance o Certificado PyME, se resuelven contra LUFE y
-   pueden tardar bastante) ningún tab sabe todavía si tiene archivo o no —
-   se muestra un anillo girando en vez del punto gris de "sin archivo", que
-   se leería como "no tenés nada cargado" cuando en realidad es que todavía
-   no se sabe. */
-.dotLoading {
-  background: transparent;
-  border: 1.5px solid rgba(var(--overlay-rgb), 0.15);
-  border-top-color: var(--color-azul-bind, #4C65E6);
-  animation: dotSpin 0.7s linear infinite;
-}
-
-@keyframes dotSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dotLoading {
-    animation: none;
-    border-top-color: rgba(var(--overlay-rgb), 0.15);
-  }
-}
 
 /* ── VIEWER ──────────────────────────────────────────────────────────────────── */
 
@@ -595,15 +501,6 @@
   gap: 0.75rem;
 }
 
-.statBadge {
-  background: rgba(245, 244, 0, 0.08);
-  color: var(--color-amarillo-bind);
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 0.25rem 0.65rem;
-  border-radius: 2rem;
-}
-
 .statTotal {
   font-size: 0.75rem;
   color: var(--text-muted);
@@ -654,37 +551,6 @@
     rgba(239, 68, 68, 0.06) 0%,
     transparent 100%
   ) !important;
-}
-
-.estadoRevisionChip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.1rem 0.5rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  font-size: 0.65rem;
-  font-weight: 600;
-  line-height: 1.4;
-  white-space: nowrap;
-  flex-shrink: 0;
-  cursor: inherit;
-}
-
-.estadoRevisionChip svg {
-  flex-shrink: 0;
-}
-
-.estadoRevisionChipCliente {
-  color: var(--color-amarillo-bind);
-  background: rgba(245, 244, 0, 0.06);
-  border-color: rgba(245, 244, 0, 0.18);
-}
-
-.estadoRevisionChipAdmin {
-  color: var(--error-red);
-  background: rgba(239, 68, 68, 0.08);
-  border-color: rgba(239, 68, 68, 0.25);
 }
 
 .socioWarningWrapper {
@@ -1213,23 +1079,6 @@
   font-weight: 500;
 }
 
-/* BADGES DE ROLES Y AGENTES */
-.roleBadge {
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.15rem 0.45rem;
-  border-radius: 0.25rem;
-  flex-shrink: 0;
-}
-
-.roleBadgeMobile {
-  display: none;
-  margin-top: 0.25rem;
-  width: fit-content;
-}
-
 .roleRepresentante {
   background: rgba(33, 150, 243, 0.08);
   border: 1px solid rgba(33, 150, 243, 0.25);
@@ -1314,10 +1163,7 @@
     display: none !important;
   }
   
-  .roleBadgeMobile {
-    display: inline-flex !important;
-  }
-  
+    
   .socioAvatar {
     display: none;
   }
@@ -1717,20 +1563,6 @@
   cursor: not-allowed;
 }
 
-.afipSuccessBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.275rem;
-  font-size: 0.66rem;
-  font-weight: 700;
-  color: var(--success-green, #3ddc84);
-  background: rgba(61, 220, 132, 0.07);
-  border: 1px solid rgba(61, 220, 132, 0.18);
-  padding: 0.15rem 0.5rem;
-  border-radius: 0.3rem;
-  margin-top: 0.35rem;
-}
-
 /* ── IDENTIDAD / DNI DROPZONES ──────────────────────────────────────────────── */
 
 .dropzoneGrid {
@@ -2051,12 +1883,6 @@
   margin-top: 0.15rem;
 }
 
-.reqBadgeLufe {
-  background: rgba(76, 175, 80, 0.12);
-  color: var(--success-bright);
-  border: 1px solid rgba(76, 175, 80, 0.2);
-}
-
 .viewerBadgeLufe {
   background: rgba(76, 175, 80, 0.12) !important;
   color: var(--success-bright) !important;
@@ -2262,7 +2088,6 @@
     transform: translateY(0);
   }
 }
-
 
 .avisoRevisionTercero {
   display: flex;

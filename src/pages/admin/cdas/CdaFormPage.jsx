@@ -410,11 +410,9 @@ export default function CdaFormPage() {
             Se va a desvincular de todas las cadenas de valor y pantallas donde esté activo, así deja de evaluarse en el onboarding y en las líneas. Puede tardar unos segundos. No se puede deshacer desde la plataforma.
           </>
         }
-        variant="blue"
-        tone="danger"
+        tono="peligro"
         confirmText="Eliminar"
         cancelText="Cancelar"
-        cancelVariant="secundario"
         isLoading={isEliminando}
       />
 
@@ -424,11 +422,8 @@ export default function CdaFormPage() {
         onConfirm={() => { setPostSaveModalOpen(false); navigate("/admin/cadenas-cda"); }}
         titulo="Vincular a una cadena"
         mensaje='El criterio se guardó correctamente, pero todavía no está vinculado a ninguna cadena. ¿Querés ir ahora a "CDAs por Cadena" para vincularlo? (Si es para Alta de Línea, se vincula en cambio desde "CDAs Alta de Línea".)'
-        variant="blue"
         confirmText="Ir ahora"
         cancelText="Más tarde"
-        confirmVariant="primario"
-        cancelVariant="secundario"
       />
     </>
   );

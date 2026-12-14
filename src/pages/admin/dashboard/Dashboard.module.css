@@ -380,54 +380,8 @@
 /* ── FILTROS ───────────────────────────────────────────── */
 .searchBox {
   position: relative;
-  display: flex;
-  align-items: center;
   width: 100%;
   min-width: 0;
-}
-
-.searchIcon {
-  position: absolute;
-  left: 0.9rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--text-muted);
-  font-size: 1rem;
-  transition: color 0.2s ease;
-}
-
-.searchBox:focus-within .searchIcon {
-  color: var(--color-azul-bind, #4c65e6);
-}
-
-.searchInput {
-  width: 100%;
-  height: 2.5rem;
-  background: rgba(10, 12, 20, 0.5);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 0.625rem;
-  padding: 0 0.875rem 0 2.5rem;
-  color: #ffffff;
-  font-size: 0.85rem;
-  transition: all 0.2s ease;
-}
-
-.searchInput:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.15);
-}
-
-.searchInput:focus {
-  outline: none;
-  border-color: var(--color-azul-bind, #4c65e6);
-  background: rgba(255, 255, 255, 0.05);
-  box-shadow: 0 0 0 3px rgba(76, 101, 230, 0.18);
-}
-
-.searchInput::placeholder {
-  color: var(--text-muted);
-  font-weight: 400;
 }
 
 .panelGrupo {
@@ -457,7 +411,6 @@
 }
 
 .estado {
-  --punto: #6e7681;
   display: flex;
   align-items: center;
   gap: 0.55rem;
@@ -475,30 +428,6 @@
 
 .estado:hover {
   background: rgba(255, 255, 255, 0.04);
-}
-
-.estado_todos {
-  --punto: #30363d;
-}
-
-.estado_pendiente {
-  --punto: #f5a623;
-}
-
-.estado_aprobada {
-  --punto: var(--success-green, #3ddc84);
-}
-
-.estado_rechazada {
-  --punto: #ff7b72;
-}
-
-.estadoPunto {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: var(--punto);
-  flex-shrink: 0;
 }
 
 .estadoCantidad {
@@ -667,7 +596,6 @@
   }
 }
 
-
 .rowSpacer {
   display: none;
 }
@@ -709,19 +637,11 @@
   background: transparent;
 }
 
-.rowPendiente::before {
-  background: #f5a623;
+.row[data-tono]:not([data-tono="neutro"])::before {
+  background: var(--tono);
 }
 
-.rowAprobada::before {
-  background: var(--success-green, #3ddc84);
-}
-
-.rowRechazada::before {
-  background: #ff7b72;
-}
-
-.rowCancelada {
+.row[data-tono="neutro"] {
   opacity: 0.68;
 }
 
@@ -745,16 +665,8 @@
   border: 1px solid rgba(76, 101, 230, 0.3);
 }
 
-.avatarPendiente {
-  border-color: rgba(245, 166, 35, 0.4);
-}
-
-.avatarAprobada {
-  border-color: rgba(61, 220, 132, 0.4);
-}
-
-.avatarRechazada {
-  border-color: rgba(239, 68, 68, 0.35);
+.row[data-tono]:not([data-tono="neutro"]) .rowAvatar {
+  border-color: color-mix(in srgb, var(--tono) 40%, transparent);
 }
 
 .rowIdentity {
@@ -846,67 +758,20 @@
   }
 }
 
-.rowChipOk {
-  background: rgba(61, 220, 132, 0.08);
-  border-color: rgba(61, 220, 132, 0.22);
-  color: var(--success-green, #3ddc84);
-}
-
-.rowChipPendiente {
-  background: rgba(245, 166, 35, 0.08);
-  border-color: rgba(245, 166, 35, 0.22);
-  color: #f5a623;
-}
-
 .rowPill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0.75rem;
-  border-radius: 9999px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
   flex-shrink: 0;
+}
+
+.row .rowPill {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
 }
 
 @media (min-width: 64rem) {
   .rowPill {
     width: 100%;
   }
-}
-
-.statusDot {
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  flex-shrink: 0;
-  background: currentColor;
-}
-
-.pillPendiente {
-  background: rgba(245, 166, 35, 0.12);
-  color: #f5a623;
-  border: 1px solid rgba(245, 166, 35, 0.3);
-}
-
-.pillAprobada {
-  background: rgba(61, 220, 132, 0.1);
-  color: var(--success-green, #3ddc84);
-  border: 1px solid rgba(61, 220, 132, 0.25);
-}
-
-.pillRechazada {
-  background: rgba(239, 68, 68, 0.08);
-  color: var(--error-red, #ef4444);
-  border: 1px solid rgba(239, 68, 68, 0.2);
-}
-
-.pillCancelada {
-  background: rgba(255, 255, 255, 0.05);
-  color: #8b949e;
-  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .rowAmountBlock {
@@ -1032,37 +897,6 @@
   font-weight: 700;
   color: var(--text-muted);
   letter-spacing: 0.06em;
-}
-
-.solicitudStatusBadge {
-  font-size: 0.6875rem;
-  font-weight: 700;
-  padding: 0.125rem 0.5rem;
-  border-radius: 9999px;
-}
-
-.badgeAproved {
-  background: rgba(62, 207, 142, 0.08);
-  color: #3ecf8e;
-  border: 1px solid rgba(62, 207, 142, 0.2);
-}
-
-.badgeRejected {
-  background: rgba(239, 68, 68, 0.08);
-  color: var(--error-red, #ef4444);
-  border: 1px solid rgba(239, 68, 68, 0.2);
-}
-
-.badgeCancelled {
-  background: rgba(255, 255, 255, 0.03);
-  color: #8b949e;
-  border: 1px dashed rgba(255, 255, 255, 0.2);
-}
-
-.badgePending {
-  background: rgba(245, 166, 35, 0.12);
-  color: #f5a623;
-  border: 1px solid rgba(245, 166, 35, 0.3);
 }
 
 .solicitudProduct {
@@ -1218,39 +1052,7 @@
 }
 
 .modalSearchWrap {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-height: 2.5rem;
   margin-bottom: 0.25rem;
-  padding: 0 0.75rem;
-  border-radius: 0.625rem;
-  background: #161b22;
-  border: 1px solid #30363d;
-}
-
-.modalSearchWrap:focus-within {
-  border-color: var(--color-azul-bind);
-  box-shadow: 0 0 0 3px rgba(76, 101, 230, 0.18);
-}
-
-.iconSearchModal {
-  flex-shrink: 0;
-  color: #7d8590;
-}
-
-.modalSearchInput {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: none;
-  background: transparent;
-  color: var(--white);
-  font-size: 0.875rem;
-}
-
-.modalSearchInput::placeholder {
-  color: #6e7681;
 }
 
 .chainSeccion {
@@ -1384,7 +1186,6 @@
   background: rgba(76, 101, 230, 0.08);
   box-shadow: inset 3px 0 0 var(--color-azul-bind);
 }
-
 
 @media (max-width: 768px) {
   .row {

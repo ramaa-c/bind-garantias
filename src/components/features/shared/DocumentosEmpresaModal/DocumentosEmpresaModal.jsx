@@ -167,7 +167,7 @@ export const DocumentosEmpresaModal = ({
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} maxWidth="56rem">
+    <Modal acento isOpen={isOpen} onClose={onClose} maxWidth="56rem">
         <div className={styles.body}>
           <div className={styles.iconWrapper}>
             <FiFileText size={30} />

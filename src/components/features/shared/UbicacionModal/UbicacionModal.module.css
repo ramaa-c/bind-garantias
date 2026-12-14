@@ -1,7 +1,7 @@
 /* Rediseño 2026-10 (opción A del lienzo): cabecera con ícono a la
    izquierda, campos agrupados en "Dirección" y "Localidad" y footer fijo
    del Modal con el estado + Cancelar / Guardar.
-   Errores: cada InputSocioMasked/SelectSocio ya reserva su propio espacio
+   Errores: cada InputSimple/SelectSimple ya reserva su propio espacio
    fijo para el mensaje (padding-bottom), así que acá solo se suma un gap
    chico entre filas para que el error de un campo no quede pegado a la
    etiqueta flotante del campo de abajo. */

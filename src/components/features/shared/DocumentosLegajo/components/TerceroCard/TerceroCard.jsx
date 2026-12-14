@@ -1,14 +1,28 @@
 import React, { useId } from "react";
-import { FiCheck, FiChevronDown, FiEdit2, FiFileText, FiTrash2 } from "react-icons/fi";
+import { FiCheck, FiChevronDown, FiClock, FiEdit2, FiFileText, FiTrash2, FiXCircle } from "react-icons/fi";
 import s from "./TerceroCard.module.css";
 import { inicialesDe } from "./terceroCardUtils";
-import { EstadoRevisionChip } from "../EstadoRevisionChip/EstadoRevisionChip";
+import { Badge } from "../../../../../ui/Badge/Badge";
 import { Skeleton } from "../../../../../ui/Skeleton/Skeleton";
 
 // Cuántos faltantes se nombran en el chip antes de resumir con "+N": con la
 // lista completa (hasta 6 en Accionistas) el chip ocupaba más que el nombre.
 // El detalle entero queda en el title.
 const FALTANTES_VISIBLES = 2;
+
+const REVISION_ADMIN = {
+  texto: "CDA rechazado",
+  tono: "error",
+  icono: <FiXCircle />,
+  title: "Los CDAs activos para esta persona dieron rechazado. Podés reejecutarlos desde el detalle.",
+};
+
+const REVISION_CLIENTE = {
+  texto: "En revisión",
+  tono: "info",
+  icono: <FiClock />,
+  title: "Estamos revisando los datos de esta persona. Desplegá la tarjeta para ver cómo seguir.",
+};
 
 const textoFaltantes = (faltantes) => {
   const visibles = faltantes.slice(0, FALTANTES_VISIBLES).join(", ");
@@ -75,6 +89,8 @@ export function TerceroCard({
         ? s.estadoPendiente
         : s.estadoCompleto;
 
+  const revision = isAdmin ? REVISION_ADMIN : REVISION_CLIENTE;
+
   const contenidoPrincipal = (
     <>
       <span className={s.avatar} aria-hidden="true">
@@ -84,27 +100,30 @@ export function TerceroCard({
         <span className={s.nameRow}>
           <span className={s.name}>{nombre}</span>
           {cdaRechazado && (
-            <span className={isAdmin ? s.revisionSlot : `${s.revisionSlot} ${s.revisionCliente}`}>
-              <EstadoRevisionChip isAdmin={isAdmin} />
+            <span className={s.revisionSlot}>
+              <Badge tono={revision.tono} icono={revision.icono} title={revision.title}>
+                {revision.texto}
+              </Badge>
             </span>
           )}
           {validado && tieneFaltantes && (
-            <span
-              className={`${s.chip} ${s.chipFalta}`}
+            <Badge
+              tono="advertencia"
+              className={s.chip}
               title={`Faltan datos obligatorios: ${faltantes.join(", ")}`}
             >
               Falta: {textoFaltantes(faltantes)}
-            </span>
+            </Badge>
           )}
           {validado && !tieneFaltantes && !cdaRechazado && cdaPendiente && (
-            <span className={`${s.chip} ${s.chipFalta}`}>
+            <Badge tono="advertencia" className={s.chip}>
               {isAdmin ? "CDA pendiente" : "Validación pendiente"}
-            </span>
+            </Badge>
           )}
           {validado && !tieneFaltantes && !cdaRechazado && !cdaPendiente && (
-            <span className={`${s.chip} ${s.chipOk}`}>
-              <FiCheck size={11} strokeWidth={3} aria-hidden="true" /> Completo
-            </span>
+            <Badge tono="exito" icono={<FiCheck strokeWidth={3} />} className={s.chip}>
+              Completo
+            </Badge>
           )}
         </span>
         {detalle && <span className={s.sub}>{detalle}</span>}

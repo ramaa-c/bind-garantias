@@ -47,38 +47,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-.estadoBadge {
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 0.3rem 0.625rem;
-  border-radius: 999px;
-  white-space: nowrap;
-}
 
-.badgeYellow {
-  background: var(--badge-amarillo-bg);
-  color: var(--badge-amarillo-text);
-}
 
-.badgeGreen {
-  background: rgba(61, 220, 132, 0.13);
-  color: var(--success-green);
-}
 
-.badgeRed {
-  background: rgba(229, 72, 77, 0.14);
-  color: #ff8a8a;
-}
 
-.badgeGrey {
-  background: rgba(var(--overlay-rgb), 0.07);
-  color: var(--text-muted);
-}
 
-.badgeBlue {
-  background: rgba(107, 130, 255, 0.15);
-  color: var(--color-azul-bind-300, #8a9fff);
-}
 
 .empresaNombre {
   margin: 0;

@@ -188,7 +188,6 @@ export function NotificarSocioModal({
       subtitle="Le llega por mail. Usalo para avisar algo que hay que corregir o completar (ej. un documento mal cargado o vencido)."
       icono={<FiBell />}
       maxWidth="540px"
-      variant="blue"
       preventClose={enviando}
       footer={
         <>

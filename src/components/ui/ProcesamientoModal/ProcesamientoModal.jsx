@@ -9,6 +9,7 @@ import {
 import { Modal } from "../Modal/Modal";
 import { Button } from "../Button/Button";
 import styles from "./ProcesamientoModal.module.css";
+import { Spinner } from "../Spinner/Spinner";
 
 const ESTADO_LABELS = {
   completado: "Completado",
@@ -54,6 +55,7 @@ export const ProcesamientoModal = ({
 
   return (
     <Modal
+      acento
       isOpen={isOpen}
       onClose={onClose}
       maxWidth="34rem"
@@ -92,7 +94,7 @@ export const ProcesamientoModal = ({
               className={`${styles.headerIcono} ${styles[`general_${general}`]}`}
               aria-hidden="true"
             >
-              {general === "cargando" && <span className={styles.spinner} />}
+              {general === "cargando" && <Spinner tamano="md" color="currentColor" />}
               {general === "ok" && <FiCheck />}
               {general === "alerta" && <FiAlertCircle />}
               {general === "error" && <FiAlertTriangle />}
@@ -128,7 +130,7 @@ export const ProcesamientoModal = ({
               >
                 <span className={styles.dot}>
                   {isCompleted && <FiCheck strokeWidth={3} />}
-                  {isLoading && <span className={styles.spinnerChico} />}
+                  {isLoading && <Spinner tamano="sm" color="currentColor" />}
                   {isError && <FiX strokeWidth={3} />}
                   {isAlerta && <FiAlertCircle strokeWidth={2.5} />}
                   {isPending && <span className={styles.dotPendiente} />}

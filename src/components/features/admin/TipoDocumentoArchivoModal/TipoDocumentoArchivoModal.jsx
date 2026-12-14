@@ -80,7 +80,6 @@ export const TipoDocumentoArchivoModal = ({ isOpen, onClose, itemEditar, idsActi
       }
       icono={<FiFileText />}
       maxWidth="520px"
-      variant="blue"
       preventClose={isGuardando}
       footer={
         <>
@@ -120,7 +119,6 @@ export const TipoDocumentoArchivoModal = ({ isOpen, onClose, itemEditar, idsActi
                   ? "Todos los documentos ya están activados"
                   : "Seleccioná un documento..."
             }
-            variant="admin"
           />
         )}
 
@@ -129,7 +127,6 @@ export const TipoDocumentoArchivoModal = ({ isOpen, onClose, itemEditar, idsActi
           value={descripcion}
           onChange={setDescripcion}
           maxLength={LARGO_MAXIMO_DESCRIPCION}
-          variant="admin"
         />
       </div>
     </Modal>

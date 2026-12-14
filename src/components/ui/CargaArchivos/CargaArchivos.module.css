@@ -676,35 +676,6 @@
   margin-top: 0.25rem;
 }
 
-.chipCargado,
-.lufeBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.chipCargado {
-  background: rgba(61, 220, 132, 0.12);
-  color: var(--success-green, #3ddc84);
-}
-
-.chipCargado svg {
-  stroke-width: 3;
-}
-
-.lufeBadge {
-  background: rgba(76, 101, 230, 0.15);
-  border: 1px solid rgba(76, 101, 230, 0.3);
-  color: var(--color-azul-bind-300, #8a9fff);
-  font-weight: 600;
-}
-
 .acciones {
   display: flex;
   align-items: center;

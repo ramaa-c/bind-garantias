@@ -16,6 +16,7 @@ import customStyles from "./SelectFechaSimple.module.css";
 const SelectFechaSimpleBase = ({
   name,
   label = "Fecha",
+  placeholder = "",
   disabled = false,
   minDate,
   maxDate,
@@ -23,7 +24,6 @@ const SelectFechaSimpleBase = ({
   error: errorExterno,
   value: manualValue,
   onChange: manualOnChange,
-  variant,
   placement = "bottom",
   hideErrorSpace = false,
   className = "",
@@ -66,7 +66,7 @@ const SelectFechaSimpleBase = ({
   // en un panel con overflow:auto/hidden, un popover `position: absolute`
   // normal queda cortado (o directamente invisible) por ese ancestro. Con
   // Portal + `position: fixed` deja de depender del overflow de ningún
-  // contenedor padre (ver SelectFecha, mismo patrón).
+  // contenedor padre.
   const popoverRef = useRef(null);
 
   useEffect(() => {
@@ -82,7 +82,7 @@ const SelectFechaSimpleBase = ({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Mismo algoritmo de posicionamiento que SelectFecha: mide el popover ya
+  // Mide el popover ya
   // montado (alto real, no una estimación) y muta su estilo directamente
   // (sin pasar por React state) para no necesitar un segundo render ni
   // arriesgar un flash en la posición equivocada. `placement` es una
@@ -149,8 +149,6 @@ const SelectFechaSimpleBase = ({
       ? Math.max(0, differenceInCalendarDays(dateObj, new Date()))
       : null;
     const hasError = !!errorDisplay;
-    const isAdmin = variant === "admin" || (variant !== "client" && typeof window !== "undefined" && window.location.pathname.includes("/admin"));
-    const focusColor = isAdmin ? "var(--color-azul-bind, #4c65e6)" : "var(--yellow, #f4f500)";
 
     let statusClass = inputStyles.statusDefault;
     if (hasError) {
@@ -163,8 +161,8 @@ const SelectFechaSimpleBase = ({
       inputStyles.group,
       statusClass,
       hasValue || isCalendarOpen || isFocused ? inputStyles.hasValue : "",
-      isAdmin ? inputStyles.adminVariant : "",
       hideErrorSpace ? inputStyles.noErrorSpace : "",
+      label ? "" : inputStyles.sinLabel,
       compact ? inputStyles.compact : "",
       className,
     ].filter(Boolean).join(" ");
@@ -195,7 +193,7 @@ const SelectFechaSimpleBase = ({
                   }`
                 : ""
             }
-            placeholder=" "
+            placeholder={label ? " " : placeholder}
             disabled={disabled}
             onFocus={() => {
               if (!disabled) {
@@ -233,7 +231,7 @@ const SelectFechaSimpleBase = ({
                 e.stopPropagation();
                 if (!disabled) setIsCalendarOpen(!isCalendarOpen);
               }}
-              style={{ color: (isCalendarOpen || isFocused || hasValue) ? focusColor : '#8b949e' }}
+              style={{ color: (isCalendarOpen || isFocused || hasValue) ? "var(--color-acento-texto)" : "var(--color-texto-suave)" }}
             >
               <FiCalendar size={compact ? 14 : 17} />
             </button>

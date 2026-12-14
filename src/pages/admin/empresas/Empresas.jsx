@@ -1,7 +1,7 @@
 import React, { useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDebounce } from "use-debounce";
-import { FiInbox, FiSearch, FiChevronRight, FiMail, FiPhone, FiCheckCircle, FiLink, FiActivity } from "react-icons/fi";
+import { FiInbox, FiChevronRight, FiMail, FiPhone, FiCheckCircle, FiLink, FiActivity } from "react-icons/fi";
 import { useObtenerSocios, useObtenerExecuteCda } from "../../../hooks/useSocios";
 import { useObtenerTodasWebConEstado } from "../../../hooks/useCadenaValor";
 import { Paginacion } from "../../../components/ui/Paginacion/Paginacion";
@@ -13,6 +13,8 @@ import { useBloqueoAdminRestringido } from "../../../hooks/useBloqueoAdminRestri
 import { useFilasPorPagina } from "../../../hooks/useFilasPorPagina";
 import styles from "./Empresas.module.css";
 import l from "../../../components/features/admin/ListadoAdmin/ListadoAdmin.module.css";
+import { Badge } from "../../../components/ui/Badge/Badge";
+import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 
 // Filas más altas que antes (avatar + contacto en dos líneas): con 10
 // se generaba scroll de página en full HD, por eso se bajó a 8.
@@ -118,13 +120,13 @@ const EstadoBadge = ({ e, cadenasWeb }) => {
   return (
     <div className={styles.estadoCell}>
       {isMigrado ? (
-        <span className={`${styles.estadoBadge} ${styles.estadoSuccess}`}>
-          <FiCheckCircle size={12} /> Migrado
-        </span>
+        <Badge tono="exito" tamano="md" icono={<FiCheckCircle />}>
+          Migrado
+        </Badge>
       ) : (
-        <span className={`${styles.estadoBadge} ${styles.estadoAzulBind}`}>
+        <Badge tono="acento" tamano="md">
           Postulante
-        </span>
+        </Badge>
       )}
       {nombreCadenaDetectada && (
         <span className={styles.cadenaChip} title={nombreCadenaDetectada}>
@@ -251,16 +253,14 @@ export default function Empresas() {
       </div>
 
       <div className={l.filtros}>
-        <div className={l.buscador}>
-          <FiSearch aria-hidden="true" />
-          <input
-            type="text"
-            placeholder="Buscar por CUIT o denominación"
-            value={busqueda}
-            onChange={(e) => handleBusqueda(e.target.value)}
-            aria-label="Buscar por CUIT o denominación"
-          />
-        </div>
+        <CampoBusqueda
+          className={l.buscador}
+          placeholder="Buscar por CUIT o denominación"
+          value={busqueda}
+          onChange={(e) => handleBusqueda(e.target.value)}
+          aria-label="Buscar por CUIT o denominación"
+          onLimpiar={() => handleBusqueda("")}
+        />
         <FiltroDesplegable
           etiqueta="Tipo"
           valor={tipoPersona}
@@ -386,7 +386,6 @@ export default function Empresas() {
           hasMoreData={paginaActual < totalPaginas}
           isLoading={isFetching}
           knownEndPage={totalPaginas}
-          variant="admin"
           totalItems={empresas.length}
           pageSize={filasPorPagina}
           itemLabel="empresas"

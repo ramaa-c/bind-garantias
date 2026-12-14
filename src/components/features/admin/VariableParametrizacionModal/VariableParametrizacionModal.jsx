@@ -87,7 +87,6 @@ export const VariableParametrizacionModal = ({
       }
       icono={<FiSliders />}
       maxWidth="520px"
-      variant="blue"
       preventClose={isGuardando}
       footer={
         <>
@@ -121,7 +120,6 @@ export const VariableParametrizacionModal = ({
             label="Nombre de la variable"
             value={variable}
             onChange={setVariable}
-            variant="admin"
           />
         )}
 
@@ -129,7 +127,6 @@ export const VariableParametrizacionModal = ({
           label="Valor"
           value={valor}
           onChange={setValor}
-          variant="admin"
         />
       </div>
     </Modal>

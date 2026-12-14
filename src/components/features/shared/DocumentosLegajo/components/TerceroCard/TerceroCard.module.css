@@ -132,46 +132,18 @@
 }
 
 .chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
   max-width: 100%;
-  padding: 0.15rem 0.55rem;
-  border-radius: 0.75rem;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .chip svg {
   flex-shrink: 0;
 }
 
-.chipOk {
-  background: rgba(61, 220, 132, 0.12);
-  color: var(--success-green);
-}
-
-.chipFalta {
-  background: rgba(245, 244, 0, 0.12);
-  color: var(--color-amarillo-bind);
-}
-
 .revisionSlot {
   display: inline-flex;
   max-width: 100%;
-}
-
-/* EstadoRevisionChip trae su variante cliente en amarillo; acá la llevamos
-   al azul de "en revisión" del diseño sin tocar el componente (lo usan
-   otras vistas). */
-.revisionCliente > span {
-  padding: 0.15rem 0.55rem;
-  border-color: transparent;
-  background: rgba(138, 159, 255, 0.13);
-  color: var(--color-azul-bind-300);
-  font-size: 0.6875rem;
-  font-weight: 700;
 }
 
 .pct {
@@ -545,8 +517,7 @@
 
 /* El azul 300 se lava sobre blanco; en claro usamos un tono más profundo. */
 :global(:root[data-theme="light"]) .avatar,
-:global(:root[data-theme="light"]) .emptyIcon,
-:global(:root[data-theme="light"]) .revisionCliente > span {
+:global(:root[data-theme="light"]) .emptyIcon {
   color: var(--color-azul-bind-600);
 }
 
@@ -556,11 +527,6 @@
    ámbar de "pendiente" del resto del panel admin. */
 :global(.legajoAdmin) .estadoPendiente {
   --tc: 245, 166, 35;
-}
-
-:global(.legajoAdmin) .chipFalta {
-  background: rgba(245, 166, 35, 0.12);
-  color: #f5a623;
 }
 
 :global(.legajoAdmin) .btnEditarPendiente,

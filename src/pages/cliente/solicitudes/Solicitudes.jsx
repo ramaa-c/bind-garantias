@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useNavigate, useLocation, useSearchParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { useForm, useWatch } from "react-hook-form";
-import { FiPlus, FiSearch, FiClock, FiX, FiXCircle, FiSliders, FiChevronDown, FiUserCheck } from "react-icons/fi";
+import { FiPlus, FiClock, FiX, FiXCircle, FiSliders, FiChevronDown, FiUserCheck } from "react-icons/fi";
 import { FaFileInvoiceDollar } from "react-icons/fa";
 import { toast } from "sonner";
 import {
@@ -48,6 +48,7 @@ import {
 } from "../../../utils/estadoLimiteSocio";
 
 import styles from "./Solicitudes.module.css";
+import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 
 
 
@@ -656,15 +657,11 @@ export default function Solicitudes() {
                     Historial
                   </h2>
                   <div className={styles.filterBar}>
-                    <div className={styles.searchBox}>
-                      <FiSearch className={styles.searchIcon} />
-                      <input
-                        type="text"
-                        placeholder="Buscar por N° de solicitud o CUIT..."
-                        className={styles.searchInput}
-                        {...register("busqueda")}
-                      />
-                    </div>
+                    <CampoBusqueda
+                      className={styles.searchBox}
+                      placeholder="Buscar por N° de solicitud o CUIT..."
+                      {...register("busqueda")}
+                    />
 
                     <button
                       type="button"
@@ -708,7 +705,6 @@ export default function Solicitudes() {
                     onChange={(val) => setValue("fechaDesde", val, { shouldDirty: true })}
                     disableFuture
                     maxDate={fechaHastaDate}
-                    variant="client"
                     compact
                     hideErrorSpace
                     className={styles.filterField}
@@ -719,7 +715,6 @@ export default function Solicitudes() {
                     onChange={(val) => setValue("fechaHasta", val, { shouldDirty: true })}
                     disableFuture
                     minDate={fechaDesdeDate}
-                    variant="client"
                     compact
                     hideErrorSpace
                     className={styles.filterField}
@@ -729,7 +724,6 @@ export default function Solicitudes() {
                     control={control}
                     label="Estado"
                     options={opcionesEstado}
-                    variant="client"
                     compact
                     hideErrorSpace
                     className={styles.filterField}
@@ -739,7 +733,6 @@ export default function Solicitudes() {
                     control={control}
                     label="Orden"
                     options={opcionesOrden}
-                    variant="client"
                     compact
                     hideErrorSpace
                     className={styles.filterField}
@@ -812,7 +805,7 @@ export default function Solicitudes() {
         onClose={() => setDecisionRevision(null)}
         onConfirm={handleConfirmarDecision}
         isLoading={actualizarLimiteMutation.isPending}
-        tone={decisionRevision?.accion === "rechazar" ? "danger" : "neutral"}
+        tono={decisionRevision?.accion === "rechazar" ? "peligro" : "acento"}
         titulo={
           decisionRevision?.accion === "rechazar"
             ? `¿Rechazar la Solicitud N° ${decisionRevision?.solicitud?.id ?? ""}?`
@@ -825,7 +818,6 @@ export default function Solicitudes() {
         }
         icono={decisionRevision?.accion === "rechazar" ? <FiXCircle /> : <FiUserCheck />}
         confirmText={decisionRevision?.accion === "rechazar" ? "Sí, rechazar" : "Sí, confirmar"}
-        confirmVariant={decisionRevision?.accion === "rechazar" ? "peligro" : "primario"}
         cancelText="Volver"
       />
 
@@ -834,7 +826,7 @@ export default function Solicitudes() {
         onClose={() => setSolicitudACancelar(null)}
         onConfirm={handleConfirmarCancelacion}
         isLoading={actualizarLimiteMutation.isPending}
-        tone="danger"
+        tono="peligro"
         titulo={`¿${retiraSolicitud ? "Retirar" : "Cancelar"} la Solicitud N° ${solicitudACancelar?.id ?? ""}?`}
         mensaje={
           retiraSolicitud

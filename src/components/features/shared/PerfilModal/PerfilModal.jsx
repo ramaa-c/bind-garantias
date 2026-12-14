@@ -487,7 +487,7 @@ export const PerfilModal = ({ isOpen, onClose }) => {
   const nombreVisible = denominacionActual || emailUsuario.split("@")[0];
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} maxWidth="50rem">
+    <Modal acento isOpen={isOpen} onClose={onClose} maxWidth="50rem">
       {/* Opción C: cabecera con el usuario y la empresa como chip, pestañas
           subrayadas debajo. Sin título del Modal: la cabecera hace de
           título y el botón de cerrar flota arriba a la derecha. */}
@@ -676,7 +676,6 @@ export const PerfilModal = ({ isOpen, onClose }) => {
                     name="denominacion"
                     control={usernameControl}
                     label="Nombre de usuario"
-                    variant="client"
                     error={usernameErrors.denominacion}
                     disabled={actualizarUsuarioMutation.isPending}
                   />
@@ -709,7 +708,6 @@ export const PerfilModal = ({ isOpen, onClose }) => {
                   control={passwordControl}
                   label="Contraseña actual"
                   type="password"
-                  variant="client"
                   error={passwordErrors.oldPassword}
                   disabled={cambiarPasswordMutation.isPending}
                 />
@@ -734,7 +732,6 @@ export const PerfilModal = ({ isOpen, onClose }) => {
                   control={passwordControl}
                   label="Confirmar nueva contraseña"
                   type="password"
-                  variant="client"
                   esValido={
                     !!confirmPasswordValue &&
                     newPasswordValue === confirmPasswordValue &&

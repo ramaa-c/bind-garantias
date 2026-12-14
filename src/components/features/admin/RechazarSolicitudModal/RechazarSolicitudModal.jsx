@@ -27,9 +27,8 @@ export function RechazarSolicitudModal({ isOpen, onClose, onConfirm, solicitud, 
       onClose={onClose}
       title="Rechazar solicitud"
       icono={<FiX />}
-      tono="peligro"
+      tono="error"
       maxWidth="520px"
-      variant="blue"
       preventClose={isLoading}
       footer={
         <>
@@ -55,7 +54,6 @@ export function RechazarSolicitudModal({ isOpen, onClose, onConfirm, solicitud, 
             label="Motivo del rechazo"
             value={motivo}
             onChange={setMotivo}
-            variant="admin"
             disabled={isLoading}
             hideErrorSpace
           />

@@ -1,5 +1,5 @@
 import React, { useState, useRef } from "react";
-import { FiSearch, FiArrowLeft, FiChevronRight, FiPower, FiHash, FiBriefcase, FiFileText, FiDollarSign } from "react-icons/fi";
+import { FiArrowLeft, FiChevronRight, FiPower, FiHash, FiBriefcase, FiFileText, FiDollarSign } from "react-icons/fi";
 import { toast } from "sonner";
 import { useObtenerCadenasCursanPlataforma, useCrearCadenaValor } from "../../../../hooks/useCadenaValor";
 import { esCadenaAprobadaYVigente } from "../../../../utils/cadenaValorUtils";
@@ -27,6 +27,7 @@ import {
 } from "../../../../services/requisitosService";
 import { FORMATOS_ARCHIVO, validarTipoArchivo } from "../../../../utils/fileUtils";
 import { mensajeNegocio } from "../../../../utils/mensajesError";
+import { CampoBusqueda } from "../../../ui/CampoBusqueda/CampoBusqueda";
 
 export const ActivarCadenaModal = ({ isOpen, onClose, activeList, onSuccess }) => {
   const [step, setStep] = useState("select"); // "select" or "form"
@@ -300,7 +301,6 @@ export const ActivarCadenaModal = ({ isOpen, onClose, activeList, onSuccess }) =
       subtitle={enFormulario ? undefined : "Habilitá una cadena de SGR+ en la plataforma web."}
       icono={<FiPower />}
       maxWidth={enFormulario ? "780px" : "620px"}
-      variant="blue"
       preventClose={crearMutation.isPending}
       footer={
         enFormulario ? (
@@ -343,16 +343,14 @@ export const ActivarCadenaModal = ({ isOpen, onClose, activeList, onSuccess }) =
         ) : step === "select" ? (
           <>
             <PasosActivacion paso={1} />
-            <label className={f.buscador}>
-              <FiSearch aria-hidden="true" />
-              <input
-                type="text"
-                placeholder="Buscar cadena por denominación o ID"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                aria-label="Buscar cadena"
-              />
-            </label>
+            <CampoBusqueda
+              className={f.buscador}
+              placeholder="Buscar cadena por denominación o ID"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label="Buscar cadena"
+              onLimpiar={() => setSearchQuery("")}
+            />
             <div className={f.lista}>
               {filteredInactive.map((chain) => (
                 <button
@@ -527,11 +525,8 @@ export const ActivarCadenaModal = ({ isOpen, onClose, activeList, onSuccess }) =
         onConfirm={confirmSave}
         titulo="Confirmar activación"
         mensaje="¿Estás seguro de que deseas activar esta cadena de valor en la plataforma web?"
-        variant="blue"
         confirmText="Activar"
         cancelText="Cancelar"
-        confirmVariant="primario"
-        cancelVariant="secundario"
         isLoading={crearMutation.isPending}
       />
     </Modal>

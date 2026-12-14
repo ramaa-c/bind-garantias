@@ -1,25 +1,17 @@
 import React from "react";
 import { FiChevronRight, FiCheckCircle, FiClock, FiXCircle, FiSlash, FiUserCheck } from "react-icons/fi";
 import { EstadoSolicitudPasos } from "../EstadoSolicitudPasos/EstadoSolicitudPasos";
-import { ESTADO_TEXTO_POR_CONFIRMAR, esTextoPorConfirmar } from "../../../../utils/estadoLimiteSocio";
+import { tonoDeEstado } from "../../../../utils/tonoDeEstado";
+import { Badge } from "../../../ui/Badge/Badge";
 import { Skeleton } from "../../../ui/Skeleton/Skeleton";
 import styles from "./TarjetaSolicitud.module.css";
 
-const ESTADOS = {
-  statusApproved: { icon: FiCheckCircle, label: "Aprobada" },
-  statusRejected: { icon: FiXCircle, label: "Rechazada" },
-  statusCancelled: { icon: FiSlash, label: "Cancelada" },
-  statusWaiting: { icon: FiClock, label: "Pendiente" },
-  statusConfirm: { icon: FiUserCheck, label: ESTADO_TEXTO_POR_CONFIRMAR },
-};
-
-const getStatusKey = (estado) => {
-  const e = estado?.toLowerCase();
-  if (e?.includes("aprob")) return "statusApproved";
-  if (e?.includes("rechaz")) return "statusRejected";
-  if (e?.includes("cancel") || e?.includes("venc")) return "statusCancelled";
-  if (esTextoPorConfirmar(e)) return "statusConfirm";
-  return "statusWaiting";
+const ICONO_POR_TONO = {
+  exito: FiCheckCircle,
+  error: FiXCircle,
+  neutro: FiSlash,
+  advertencia: FiClock,
+  info: FiUserCheck,
 };
 
 export const TarjetaSolicitudSkeleton = () => (
@@ -46,8 +38,8 @@ export const TarjetaSolicitudSkeleton = () => (
 );
 
 export const TarjetaSolicitud = ({ solicitud, onVerDetalle, acciones, aviso, destacada = false, etiquetaDetalle }) => {
-  const statusKey = getStatusKey(solicitud.estado);
-  const StatusIcon = ESTADOS[statusKey].icon;
+  const tono = tonoDeEstado("solicitud", solicitud.tipoLimiteEstadoId, solicitud.estado);
+  const StatusIcon = ICONO_POR_TONO[tono] || FiClock;
 
   const verDetalle = () => onVerDetalle && onVerDetalle(solicitud);
   const handleKeyDown = (e) => {
@@ -71,7 +63,8 @@ export const TarjetaSolicitud = ({ solicitud, onVerDetalle, acciones, aviso, des
 
   return (
     <article
-      className={`${styles.card} ${styles[statusKey]} ${destacada ? styles.destacada : ""}`}
+      className={`${styles.card} ${destacada ? styles.destacada : ""}`}
+      data-tono={tono}
       role="button"
       tabIndex={0}
       aria-label={`Ver detalle de la solicitud N° ${solicitud.id}`}
@@ -85,10 +78,9 @@ export const TarjetaSolicitud = ({ solicitud, onVerDetalle, acciones, aviso, des
       <div className={styles.info}>
         <div className={styles.tituloFila}>
           <h3 className={styles.tipo}>{solicitud.tipo || "Operación"}</h3>
-          <span className={styles.statusPill}>
-            <StatusIcon size={11} />
+          <Badge tono={tono} icono={<StatusIcon />}>
             {solicitud.estado || "Pendiente"}
-          </span>
+          </Badge>
         </div>
         {solicitud.lineaNombre && solicitud.lineaNombre !== solicitud.tipo && (
           <span className={styles.linea}>{solicitud.lineaNombre}</span>

@@ -6,7 +6,6 @@ import {
   FiChevronRight,
   FiClock,
   FiCheck,
-  FiSearch,
   FiShield,
   FiLifeBuoy,
 } from "react-icons/fi";
@@ -23,6 +22,8 @@ import { obtenerInicialesEmpresa, obtenerVarianteAvatarEmpresa } from "../../../
 import { esEstadoEnCurso, ESTADO_PENDIENTE } from "../../../../utils/estadoLimiteSocio";
 import { Skeleton } from "../../../../components/ui";
 import styles from "./ElegirEmpresa.module.css";
+import { Badge } from "../../../../components/ui/Badge/Badge";
+import { CampoBusqueda } from "../../../../components/ui/CampoBusqueda/CampoBusqueda";
 
 export default function ElegirEmpresa() {
   const navigate = useNavigate();
@@ -108,17 +109,14 @@ export default function ElegirEmpresa() {
         )}
       </header>
 
-      <label className={styles.buscador}>
-        <FiSearch className={styles.buscadorIcono} aria-hidden="true" />
-        <input
-          type="text"
-          className={styles.buscadorInput}
-          placeholder="Buscar por razón social o CUIT"
-          value={busqueda}
-          onChange={(e) => setBusqueda(e.target.value)}
-          aria-label="Buscar empresa"
-        />
-      </label>
+      <CampoBusqueda
+        className={styles.buscador}
+        placeholder="Buscar por razón social o CUIT"
+        value={busqueda}
+        onChange={(e) => setBusqueda(e.target.value)}
+        aria-label="Buscar empresa"
+        onLimpiar={() => setBusqueda("")}
+      />
 
       <ul className={styles.lista}>
         {cargando
@@ -151,26 +149,26 @@ export default function ElegirEmpresa() {
                     </span>
                     <span className={styles.chips}>
                       {empresa.rol === ROL_EMPRESA_ASISTENCIA ? (
-                        <span className={`${styles.chip} ${styles.chipAsistencia}`}>
-                          <FiLifeBuoy aria-hidden="true" /> {textoAsistencia(empresa)}
-                        </span>
+                        <Badge tono="info" icono={<FiLifeBuoy />}>
+                          {textoAsistencia(empresa)}
+                        </Badge>
                       ) : (
-                        <span
-                          className={`${styles.chip} ${empresa.rol === ROL_EMPRESA_ADMIN ? styles.chipAdmin : styles.chipUsuario}`}
+                        <Badge
+                          tono={empresa.rol === ROL_EMPRESA_ADMIN ? "acento" : "neutro"}
+                          icono={empresa.rol === ROL_EMPRESA_ADMIN ? <FiShield /> : null}
                         >
-                          {empresa.rol === ROL_EMPRESA_ADMIN && <FiShield aria-hidden="true" />}
                           {empresa.rol === ROL_EMPRESA_ADMIN ? "Administrador" : "Usuario"}
-                        </span>
+                        </Badge>
                       )}
                       {enCurso && (
-                        <span className={`${styles.chip} ${styles.chipEnCurso}`}>
-                          <FiClock aria-hidden="true" /> Solicitud en curso
-                        </span>
+                        <Badge tono="advertencia" icono={<FiClock />}>
+                          Solicitud en curso
+                        </Badge>
                       )}
                       {actual && (
-                        <span className={`${styles.chip} ${styles.chipActual}`}>
-                          <FiCheck aria-hidden="true" /> Actual
-                        </span>
+                        <Badge icono={<FiCheck />} className={styles.chipActual}>
+                          Actual
+                        </Badge>
                       )}
                     </span>
                     <FiChevronRight className={styles.chevron} aria-hidden="true" />

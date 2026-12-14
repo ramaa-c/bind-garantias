@@ -160,21 +160,8 @@
   padding: 0.55rem 0.6rem 0.55rem 0.85rem;
 }
 
-.punto {
-  flex-shrink: 0;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: #6e7681;
-}
 
-.puntoOk {
-  background: #56d364;
-}
 
-.puntoMal {
-  background: #ff7b72;
-}
 
 .filaTextos {
   flex: 1;

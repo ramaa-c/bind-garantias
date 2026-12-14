@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { FiSearch, FiCheck, FiX, FiFileText, FiList, FiGlobe, FiGrid, FiChevronRight, FiChevronDown, FiSliders, FiRefreshCw, FiClock, FiFolder, FiLayers, FiEye } from "react-icons/fi";
+import { FiCheck, FiX, FiFileText, FiList, FiGlobe, FiGrid, FiChevronRight, FiChevronDown, FiSliders, FiRefreshCw, FiClock, FiFolder, FiLayers, FiEye } from "react-icons/fi";
 import { toast } from "sonner";
 import { Button } from "../../../components/ui/Button/Button";
 import { LoadingScreen } from "../../../components/ui/LoadingScreen/LoadingScreen";
@@ -41,14 +41,18 @@ import {
   esRetiroDelVendor,
   esRechazoDeLaEmpresa,
 } from "../../../utils/estadoLimiteSocio";
+import { tonoDeEstado } from "../../../utils/tonoDeEstado";
+import { Badge } from "../../../components/ui/Badge/Badge";
+import { PuntoEstado } from "../../../components/ui/PuntoEstado/PuntoEstado";
 import styles from "./Dashboard.module.css";
+import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 
 const opcionesEstado = [
-  { value: "todos", label: "Todos los estados" },
-  { value: "pendiente", label: "Pendiente" },
-  { value: "aprobada", label: "Aprobada" },
-  { value: "rechazada", label: "Rechazada" },
-  { value: "cancelada", label: "Cancelada" },
+  { value: "todos", label: "Todos los estados", tono: "neutro" },
+  { value: "pendiente", label: "Pendiente", tono: "advertencia" },
+  { value: "aprobada", label: "Aprobada", tono: "exito" },
+  { value: "rechazada", label: "Rechazada", tono: "error" },
+  { value: "cancelada", label: "Cancelada", tono: "neutro" },
 ];
 
 const opcionesOrden = [
@@ -72,13 +76,6 @@ const finDelDia = (fecha) => {
   const d = new Date(fecha);
   d.setHours(23, 59, 59, 999);
   return d;
-};
-
-const dotYPillClaseDesde = (isAprobada, isRechazada, isCancelada) => {
-  if (isAprobada) return "Aprobada";
-  if (isRechazada) return "Rechazada";
-  if (isCancelada) return "Cancelada";
-  return "Pendiente";
 };
 
 const formatearFechaHoraFila = (iso) => {
@@ -889,17 +886,14 @@ export default function Dashboard() {
 
   const filtros = (
     <>
-      <div className={styles.searchBox}>
-        <FiSearch className={styles.searchIcon} />
-        <input
-          type="text"
-          placeholder="Cliente, CUIT, usuario o N°"
-          value={busqueda}
-          onChange={(e) => handleBusqueda(e.target.value)}
-          className={styles.searchInput}
-          aria-label="Buscar por cliente, CUIT, usuario o N° de solicitud"
-        />
-      </div>
+      <CampoBusqueda
+        className={styles.searchBox}
+        placeholder="Cliente, CUIT, usuario o N°"
+        value={busqueda}
+        onChange={(e) => handleBusqueda(e.target.value)}
+        aria-label="Buscar por cliente, CUIT, usuario o N° de solicitud"
+        onLimpiar={() => handleBusqueda("")}
+      />
 
       <div className={styles.panelGrupo}>
         <div className={styles.panelGrupoCabecera}>
@@ -911,16 +905,16 @@ export default function Dashboard() {
           )}
         </div>
         <div className={styles.estados} role="radiogroup" aria-label="Estado">
-          {opcionesEstado.map(({ value, label }) => (
+          {opcionesEstado.map(({ value, label, tono }) => (
             <button
               key={value}
               type="button"
               role="radio"
               aria-checked={filtroEstado === value}
-              className={`${styles.estado} ${styles[`estado_${value}`]} ${filtroEstado === value ? styles.estadoActivo : ""}`}
+              className={`${styles.estado} ${filtroEstado === value ? styles.estadoActivo : ""}`}
               onClick={() => handleFiltroEstado(value)}
             >
-              <span className={styles.estadoPunto} aria-hidden="true" />
+              <PuntoEstado tono={tono} />
               {value === "todos" ? "Todos" : label}
               <span className={styles.estadoCantidad}>{loading ? "–" : contarEstado(value)}</span>
             </button>
@@ -937,7 +931,6 @@ export default function Dashboard() {
             onChange={handleFechaDesde}
             disableFuture
             maxDate={fechaHastaDate}
-            variant="admin"
             compact
             hideErrorSpace
           />
@@ -947,7 +940,6 @@ export default function Dashboard() {
             onChange={handleFechaHasta}
             disableFuture
             minDate={fechaDesdeDate}
-            variant="admin"
             compact
             hideErrorSpace
           />
@@ -1000,7 +992,6 @@ export default function Dashboard() {
                   onPageChange={setPagina}
                   hasMoreData={paginaActual < totalPaginas}
                   knownEndPage={totalPaginas}
-                  variant="admin"
                 />
               </div>
             )}
@@ -1028,12 +1019,8 @@ export default function Dashboard() {
             ) : (
               filtradasPagina.map((item) => {
                 const isAprobada = item.tipoLimiteEstadoId === ESTADO_APROBADA;
-                const isRechazada = item.tipoLimiteEstadoId === ESTADO_RECHAZADA;
-                const isCancelada =
-                  item.tipoLimiteEstadoId === ESTADO_CANCELADA ||
-                  item.tipoLimiteEstadoId === ESTADO_VENCIDA;
                 const isPendiente = Number(item.tipoLimiteEstadoId) === ESTADO_PENDIENTE;
-                const estadoKey = dotYPillClaseDesde(isAprobada, isRechazada, isCancelada);
+                const tono = tonoDeEstado("solicitud", item.tipoLimiteEstadoId);
 
                 // La previsualización del documento es solo para solicitudes
                 // pendientes: en los demás estados la operación ya se resolvió.
@@ -1056,11 +1043,12 @@ export default function Dashboard() {
                   <div
                     key={item.id}
                     data-fila
-                    className={`${styles.row} ${styles.rowClickable} ${styles[`row${estadoKey}`]}`}
+                    className={`${styles.row} ${styles.rowClickable}`}
+                    data-tono={tono}
                     onClick={() => setSolicitudDetalle(item)}
                     title="Ver detalle de la solicitud"
                   >
-                    <div className={`${styles.rowAvatar} ${styles[`avatar${estadoKey}`] || ""}`}>
+                    <div className={styles.rowAvatar}>
                       {getIniciales(item.cliente)}
                     </div>
 
@@ -1078,19 +1066,18 @@ export default function Dashboard() {
                         <span className={styles.rowChip}>
                           <FiClock aria-hidden="true" /> Creada {formatearFechaHoraFila(item.creadoISO)}
                         </span>
-                        <span
-                          className={`${styles.rowChip} ${item.legajoMigrado ? styles.rowChipOk : styles.rowChipPendiente}`}
+                        <Badge
+                          tono={item.legajoMigrado ? "exito" : "advertencia"}
+                          icono={item.legajoMigrado ? <FiCheck /> : <FiFolder />}
                         >
-                          {item.legajoMigrado ? <FiCheck aria-hidden="true" /> : <FiFolder aria-hidden="true" />}
                           {item.legajoMigrado ? "Migrado a SGR+" : "Sin migrar a SGR+"}
-                        </span>
+                        </Badge>
                       </span>
                     </div>
 
-                    <span className={`${styles.rowPill} ${styles[`pill${estadoKey}`]}`}>
-                      <span className={styles.statusDot} />
+                    <Badge tono={tono} tamano="md" punto className={styles.rowPill}>
                       {item.estado}
-                    </span>
+                    </Badge>
 
                     <div className={styles.rowAmountBlock}>
                       <span className={styles.rowAmountLabel}>Monto</span>
@@ -1176,7 +1163,6 @@ export default function Dashboard() {
                 onPageChange={setPagina}
                 hasMoreData={paginaActual < totalPaginas}
                 knownEndPage={totalPaginas}
-                variant="admin"
                 totalItems={filtradas.length}
                 pageSize={filasPorPagina}
                 itemLabel="solicitudes"
@@ -1193,7 +1179,6 @@ export default function Dashboard() {
         subtitle="Cadena, estado, fechas y orden de la lista."
         icono={<FiSliders />}
         maxWidth="480px"
-        variant="blue"
         footer={
           <Button variant="primario" onClick={() => setFiltrosAbiertos(false)}>
             Ver {filtradas.length} solicitudes
@@ -1256,7 +1241,6 @@ export default function Dashboard() {
         subtitle="El tablero muestra las solicitudes de la cadena que elijas."
         icono={<FiLayers />}
         maxWidth="640px"
-        variant="blue"
         footer={
           <Button variant="neutro" onClick={() => setIsChainModalOpen(false)}>
             Cancelar
@@ -1264,16 +1248,13 @@ export default function Dashboard() {
         }
       >
         <div className={styles.modalChainContent}>
-          <div className={styles.modalSearchWrap}>
-            <FiSearch className={styles.iconSearchModal} />
-            <input
-              type="text"
-              placeholder="Buscar por denominación o referencia"
-              value={chainSearchQuery}
-              onChange={(e) => setChainSearchQuery(e.target.value)}
-              className={styles.modalSearchInput}
-            />
-          </div>
+          <CampoBusqueda
+            className={styles.modalSearchWrap}
+            placeholder="Buscar por denominación o referencia"
+            value={chainSearchQuery}
+            onChange={(e) => setChainSearchQuery(e.target.value)}
+            onLimpiar={() => setChainSearchQuery("")}
+          />
 
           <button
             type="button"

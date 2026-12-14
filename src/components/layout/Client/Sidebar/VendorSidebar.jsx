@@ -1,11 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { FiBriefcase, FiCheck, FiChevronDown, FiChevronRight, FiFileText, FiSearch, FiUsers } from "react-icons/fi";
+import { FiBriefcase, FiCheck, FiChevronDown, FiChevronRight, FiFileText, FiUsers } from "react-icons/fi";
 import { obtenerInicialesEmpresa } from "../../../../utils/empresaAvatar";
 import { useAuthStore } from "../../../../store/useAuthStore";
 import { useSolicitudesVendor } from "../../../../hooks/useEmpresasVendor";
 import { ESTADO_PENDIENTE, esEstadoEnCurso } from "../../../../utils/estadoLimiteSocio";
 import styles from "./VendorSidebar.module.css";
+import { CampoBusqueda } from "../../../ui/CampoBusqueda/CampoBusqueda";
 
 // Identidad del vendor: solo informativa (la cuenta se maneja desde el menú
 // del usuario en el navbar).
@@ -79,17 +80,15 @@ function OpcionEmpresa({ empresa, activa, enCurso, mostrarCuit = true, onElegir 
 
 function Buscador({ valor, onCambiar }) {
   return (
-    <label className={styles.buscador}>
-      <FiSearch aria-hidden="true" />
-      <input
-        type="text"
-        value={valor}
-        onChange={(e) => onCambiar(e.target.value)}
-        placeholder="Buscar razón social o CUIT"
-        aria-label="Buscar empresa"
-        autoFocus
-      />
-    </label>
+    <CampoBusqueda
+      className={styles.buscador}
+      value={valor}
+      onChange={(e) => onCambiar(e.target.value)}
+      placeholder="Buscar razón social o CUIT"
+      aria-label="Buscar empresa"
+      autoFocus
+      onLimpiar={() => onCambiar("")}
+    />
   );
 }
 

@@ -7,7 +7,6 @@ import {
   FiArchive,
   FiFileText,
   FiPlus,
-  FiSearch,
   FiUsers,
   FiXCircle,
   FiAlertTriangle,
@@ -36,6 +35,7 @@ import {
 import { FilaSolicitudVendor, FilaEmpresaVendor } from "./FilasPanelVendor";
 import { SelectorEmpresaVendor } from "../../../../components/layout/Client/Sidebar/VendorSidebar";
 import styles from "./SeleccionarEmpresa.module.css";
+import { CampoBusqueda } from "../../../../components/ui/CampoBusqueda/CampoBusqueda";
 
 const POR_PAGINA = 10;
 
@@ -408,15 +408,11 @@ export const SeleccionarEmpresa = () => {
       ) : (
         <>
           <div className={styles.filtros}>
-            <label className={styles.buscador}>
-              <FiSearch className={styles.buscadorIcono} aria-hidden="true" />
-              <input
-                type="text"
-                className={styles.buscadorInput}
-                placeholder={vista === "empresas" ? "Razón social o CUIT" : "Empresa, CUIT o N°"}
-                {...register("busqueda")}
-              />
-            </label>
+            <CampoBusqueda
+              className={styles.buscador}
+              placeholder={vista === "empresas" ? "Razón social o CUIT" : "Empresa, CUIT o N°"}
+              {...register("busqueda")}
+            />
             <div className={styles.filtroOrden}>
               {vista === "empresas" ? (
                 <SelectSimple
@@ -425,7 +421,6 @@ export const SeleccionarEmpresa = () => {
                   control={control}
                   label="Orden"
                   options={opcionesOrdenEmpresas}
-                  variant="client"
                   compact
                   hideErrorSpace
                 />
@@ -436,7 +431,6 @@ export const SeleccionarEmpresa = () => {
                   control={control}
                   label="Orden"
                   options={opcionesOrdenSolicitudes}
-                  variant="client"
                   compact
                   hideErrorSpace
                 />
@@ -530,7 +524,6 @@ export const SeleccionarEmpresa = () => {
               totalItems={lista.length}
               pageSize={POR_PAGINA}
               itemLabel={vista === "empresas" ? "empresas" : "solicitudes"}
-              variant="client"
             />
           )}
 
@@ -558,7 +551,7 @@ export const SeleccionarEmpresa = () => {
         onClose={() => setSolicitudACancelar(null)}
         onConfirm={handleConfirmarCancelacion}
         isLoading={actualizarLimiteMutation.isPending}
-        tone="danger"
+        tono="peligro"
         titulo={`¿${retiraSolicitud ? "Retirar" : "Cancelar"} la Solicitud N° ${solicitudACancelar?.id ?? ""}?`}
         mensaje={
           retiraSolicitud

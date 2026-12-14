@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect } from "react";
-import { FiChevronDown, FiSearch, FiTag } from "react-icons/fi";
+import { FiChevronDown, FiTag } from "react-icons/fi";
 import styles from "./CadenaSelectCard.module.css";
 import { CadenaHeaderCard } from "../CadenaHeaderCard/CadenaHeaderCard";
+import { CampoBusqueda } from "../../../ui/CampoBusqueda/CampoBusqueda";
 
 export const CadenaSelectCard = ({
   options = [],
@@ -130,18 +131,15 @@ export const CadenaSelectCard = ({
       {/* Dropdown Menu */}
       {isOpen && (
         <div className={styles.dropdown}>
-          <div className={styles.searchBox}>
-            <FiSearch className={styles.searchIcon} />
-            <input
-              type="text"
-              className={styles.searchInput}
-              placeholder="Buscar por nombre o CUIT..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              onClick={(e) => e.stopPropagation()}
-              autoFocus
-            />
-          </div>
+          <CampoBusqueda
+            className={styles.searchBox}
+            placeholder="Buscar por nombre o CUIT..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            onClick={(e) => e.stopPropagation()}
+            autoFocus
+            onLimpiar={() => setSearch("")}
+          />
 
           <div className={styles.optionsList}>
             {filteredOptions.length === 0 ? (

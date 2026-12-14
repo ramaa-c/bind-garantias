@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { FiCheck, FiRotateCcw, FiSave, FiLock, FiEdit3, FiSearch, FiInfo } from "react-icons/fi";
+import { FiCheck, FiRotateCcw, FiSave, FiLock, FiEdit3, FiInfo } from "react-icons/fi";
 import { toast } from "sonner";
 import { useObtenerGrupoCdaConCdas, useVincularCdasAGrupo, useActualizarVinculacionCda, useObtenerCdaIdsPorPantalla } from "../../../../hooks/useCadenaValor";
 import { useObtenerTodosCdas, useActualizarGrupoCda } from "../../../../hooks/useCda";
@@ -14,6 +14,8 @@ import { CadenaHeaderCard } from "../CadenaHeaderCard/CadenaHeaderCard";
 import { ConfirmacionModal } from "../../shared/ConfirmacionModal/ConfirmacionModal";
 import styles from "./CdaPanel.module.css";
 import { mensajeNegocio } from "../../../../utils/mensajesError";
+import { Badge } from "../../../ui/Badge/Badge";
+import { CampoBusqueda } from "../../../ui/CampoBusqueda/CampoBusqueda";
 
 const SIN_SINCRONIZAR = Symbol("sinSincronizar");
 
@@ -730,15 +732,13 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
             falta hace. */}
         {!hideUnchecked && allCdasListSinAcotar.length > 0 && (
           <div className={styles.searchRow}>
-            <div className={styles.searchWrap}>
-              <FiSearch className={styles.iconSearch} />
-              <input
-                type="text"
-                placeholder={enPagina ? "Buscar criterio" : "Buscar por descripción o expresión..."}
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-            </div>
+            <CampoBusqueda
+              className={styles.searchWrap}
+              placeholder={enPagina ? "Buscar criterio" : "Buscar por descripción o expresión..."}
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              onLimpiar={() => setSearchTerm("")}
+            />
             <label className={styles.activosToggle}>
               <input
                 type="checkbox"
@@ -834,15 +834,16 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
                         <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
                           <strong className={styles.cdaTitleText}>{getCdaProperty(cda, "descripcion")}</strong>
                           {isDefault && (
-                            <span className={styles.defaultBadge}>Por Defecto</span>
+                            <Badge forma="tag" tono="acento">Por defecto</Badge>
                           )}
                           {!esCdaActivoEstricto(cda) && (
-                            <span
-                              className={styles.inactivoGlobalBadge}
+                            <Badge
+                              forma="tag"
+                              tono="advertencia"
                               title="Este CDA está desactivado en Criterios de Aceptación, pero sigue vinculado a esta cadena."
                             >
                               Desactivado globalmente
-                            </span>
+                            </Badge>
                           )}
                         </div>
 
@@ -893,9 +894,9 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
                             el badge "Activo" repetido en cada una no aporta
                             nada, solo ruido. */}
                         {!isReadOnly && (
-                          <span className={`${styles.cdaStatusBadge} ${isChecked ? styles.badgeActive : styles.badgeInactive}`}>
+                          <Badge tono={isChecked ? "exito" : "error"} className={styles.cdaStatusBadge}>
                             {isChecked ? "Activo" : "Inactivo"}
-                          </span>
+                          </Badge>
                         )}
                       </div>
                     </div>
@@ -917,11 +918,8 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
         onConfirm={confirmSaveVinculacion}
         titulo="Confirmar vinculación de CDAs"
         mensaje="¿Estás seguro de que deseas guardar la vinculación de criterios de aceptación para esta cadena de valor?"
-        variant="blue"
         confirmText="Vincular"
         cancelText="Cancelar"
-        confirmVariant="primario"
-        cancelVariant="secundario"
         isLoading={isSaving}
       />
     </div>

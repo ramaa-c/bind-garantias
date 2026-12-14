@@ -1,0 +1,32 @@
+.punto {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--tono);
+  flex-shrink: 0;
+}
+
+.vivo {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tono) 18%, transparent);
+}
+
+.cargando {
+  background: transparent;
+  border: 1.5px solid rgba(var(--overlay-rgb), 0.15);
+  border-top-color: var(--color-acento-texto);
+  animation: girarPunto 0.7s linear infinite;
+}
+
+@keyframes girarPunto {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cargando {
+    animation: none;
+    border-top-color: rgba(var(--overlay-rgb), 0.15);
+  }
+}
