@@ -91,11 +91,16 @@
   --padding-panel: 1.5rem;
   --radio-tarjeta: var(--radio-xl);
   --sombra-tarjeta: 0 0 #0000;
-  --tabla-fondo: rgba(var(--overlay-rgb), 0.02);
-  --tabla-borde: rgba(var(--overlay-rgb), 0.06);
+  --vidrio-fondo: rgba(var(--overlay-rgb), 0.02);
+  --vidrio-fondo-hover: rgba(var(--overlay-rgb), 0.04);
+  --vidrio-borde: rgba(var(--overlay-rgb), 0.06);
+  --vidrio-sombra: 0 8px 28px rgba(0, 0, 0, 0.22);
+  --tarjeta-fondo: var(--color-superficie);
+  --tarjeta-fondo-hover: var(--color-superficie-hover);
+  --tarjeta-borde: var(--color-borde);
   --tabla-separador: rgba(var(--overlay-rgb), 0.05);
-  --tabla-sombra: 0 8px 28px rgba(0, 0, 0, 0.22);
-  --tabla-cabecera: color-mix(in srgb, var(--color-superficie) 94%, var(--color-texto));
+  --tabla-cabecera: rgba(var(--overlay-rgb), 0.035);
+  --desenfoque-fijo: blur(16px) saturate(140%);
 }
 
 .admin-theme {
@@ -126,7 +131,10 @@
   --alto-fila: 3rem;
   --padding-panel: 1.25rem;
   --radio-tarjeta: var(--radio-lg);
-  --sombra-tarjeta: var(--sombra-1);
+  --sombra-tarjeta: var(--vidrio-sombra);
+  --tarjeta-fondo: var(--vidrio-fondo);
+  --tarjeta-fondo-hover: var(--vidrio-fondo-hover);
+  --tarjeta-borde: var(--vidrio-borde);
 }
 
 [data-tono="neutro"] {

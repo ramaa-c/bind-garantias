@@ -4,12 +4,10 @@
   flex: 0 1 auto;
   min-height: 0;
   overflow: hidden;
-  background: var(--tabla-fondo);
-  border: 1px solid var(--tabla-borde);
+  background: var(--vidrio-fondo);
+  border: 1px solid var(--vidrio-borde);
   border-radius: var(--radio-tarjeta);
-  box-shadow: var(--tabla-sombra);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--vidrio-sombra);
 }
 
 @media (max-width: 1440px), (max-height: 716px) {
@@ -51,7 +49,9 @@
   text-transform: uppercase;
   color: var(--color-texto-suave);
   background-color: var(--tabla-cabecera);
-  border-bottom-color: var(--color-borde);
+  border-bottom-color: var(--vidrio-borde);
+  backdrop-filter: var(--desenfoque-fijo);
+  -webkit-backdrop-filter: var(--desenfoque-fijo);
 }
 
 .tabla td {

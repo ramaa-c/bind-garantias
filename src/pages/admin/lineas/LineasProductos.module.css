@@ -974,6 +974,18 @@
   gap: 0.35rem;
 }
 
+.ayudaPie {
+  margin-right: auto;
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+}
+
+@media (max-width: 35.99rem) {
+  .ayudaPie {
+    display: none;
+  }
+}
+
 .ayudaCampo {
   color: var(--text-muted);
   font-size: 0.75rem;

@@ -134,12 +134,10 @@
   display: flex;
   flex-direction: column;
   max-height: calc(100dvh - 2rem);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 0.9rem;
-  background: rgba(255, 255, 255, 0.02);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--vidrio-borde);
+  border-radius: var(--radio-tarjeta);
+  background: var(--vidrio-fondo);
+  box-shadow: var(--vidrio-sombra);
   overflow: hidden;
 }
 
@@ -374,9 +372,11 @@
   justify-content: flex-end;
   gap: 0.6rem;
   padding: 0.75rem 1.1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 0 0 0.9rem 0.9rem;
-  background: #10141c;
+  border-top: 1px solid var(--vidrio-borde);
+  border-radius: 0 0 var(--radio-tarjeta) var(--radio-tarjeta);
+  background: color-mix(in srgb, var(--color-fondo) 55%, transparent);
+  backdrop-filter: var(--desenfoque-fijo);
+  -webkit-backdrop-filter: var(--desenfoque-fijo);
   z-index: 2;
 }
 

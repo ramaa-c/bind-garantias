@@ -1,6 +1,6 @@
 .tarjeta {
-  background-color: var(--color-superficie);
-  border: 1px solid var(--color-borde);
+  background-color: var(--tarjeta-fondo);
+  border: 1px solid var(--tarjeta-borde);
   border-radius: var(--radio-tarjeta);
   box-shadow: var(--sombra-tarjeta);
 }
@@ -35,7 +35,7 @@
 }
 
 .interactiva:hover {
-  background-color: var(--color-superficie-hover);
+  background-color: var(--tarjeta-fondo-hover);
   border-color: var(--color-borde-fuerte);
 }
 

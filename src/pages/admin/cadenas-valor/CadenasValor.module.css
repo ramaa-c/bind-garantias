@@ -28,7 +28,7 @@
   padding: 0.85rem;
   border-radius: var(--radio-tarjeta);
   border: 1px solid var(--color-borde);
-  background: var(--tabla-fondo);
+  background: var(--vidrio-fondo);
 }
 
 .cabecera {
@@ -56,13 +56,11 @@
 @media (min-width: 64rem) {
   .tabla {
     gap: 0;
-    border: 1px solid var(--tabla-borde);
+    border: 1px solid var(--vidrio-borde);
     border-radius: var(--radio-tarjeta);
     overflow: hidden;
-    background: var(--tabla-fondo);
-    box-shadow: var(--tabla-sombra);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: var(--vidrio-fondo);
+    box-shadow: var(--vidrio-sombra);
   }
 
   .fila {
@@ -92,7 +90,7 @@
     padding-top: 0;
     padding-bottom: 0;
     background: var(--tabla-cabecera);
-    border-bottom-color: var(--color-borde);
+    border-bottom-color: var(--vidrio-borde);
     color: var(--color-texto-suave);
     font-size: var(--texto-2xs);
     font-weight: var(--peso-fuerte);

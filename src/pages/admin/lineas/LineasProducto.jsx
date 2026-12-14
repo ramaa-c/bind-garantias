@@ -18,7 +18,6 @@ import {
 } from "../../../components/ui";
 import { CadenaSelectCard } from "../../../components/features/admin/CadenaSelectCard/CadenaSelectCard";
 import { useBloqueoAdminRestringido } from "../../../hooks/useBloqueoAdminRestringido";
-import { PieModal } from "../../../components/features/admin/PieModal/PieModal";
 import styles from "./LineasProductos.module.css";
 import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
 
@@ -123,7 +122,8 @@ const ProductoCard = ({ producto, allObligaciones, onEdit }) => {
 };
 
 // --- COMPONENT: CONFIG MODAL INNER ---
-const ConfigModalInner = ({
+const ProductoModal = ({
+  isOpen,
   activeProducto,
   tipoLimiteId,
   allObligaciones,
@@ -183,42 +183,54 @@ const ConfigModalInner = ({
   const faltanObligatorios = !formData.tipoobligacionid || !String(formData.descripcionProducto || "").trim();
 
   return (
-    <form onSubmit={handleSubmitForm} className={styles.formProducto}>
-      <SelectSimple
-        label="Producto Base *"
-        options={allObligaciones}
-        value={formData.tipoobligacionid}
-        onChange={(val) => {
-          handleInputChange("tipoobligacionid", val);
-          const matchedOption = allObligaciones.find((o) => o.value === val);
-          if (matchedOption && !formData.descripcionProducto) {
-            handleInputChange("descripcionProducto", matchedOption.label);
-          }
-        }}
-      />
-      <div className={styles.campoConAyuda}>
-        <InputSimple
-          label="Nombre Comercial *"
-          value={formData.descripcionProducto}
-          onChange={(val) => handleInputChange("descripcionProducto", val)}
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title={activeProducto ? "Editar producto" : "Nuevo producto vinculado"}
+      icono={<FiLink />}
+      maxWidth="540px"
+      footer={
+        <>
+          <span className={styles.ayudaPie}>Los campos con * son obligatorios</span>
+          <Button type="button" variant="neutro" onClick={onClose} disabled={guardandoProducto}>
+            Cancelar
+          </Button>
+          <Button
+            type="submit"
+            form="form-producto"
+            variant="primario"
+            isLoading={guardandoProducto}
+            disabled={guardandoProducto || faltanObligatorios}
+            title={faltanObligatorios ? "Completá los campos obligatorios" : undefined}
+          >
+            {formData.tipoobligaciontipolimiteid ? "Guardar cambios" : "Vincular producto"}
+          </Button>
+        </>
+      }
+    >
+      <form id="form-producto" onSubmit={handleSubmitForm} className={styles.formProducto}>
+        <SelectSimple
+          label="Producto Base *"
+          options={allObligaciones}
+          value={formData.tipoobligacionid}
+          onChange={(val) => {
+            handleInputChange("tipoobligacionid", val);
+            const matchedOption = allObligaciones.find((o) => o.value === val);
+            if (matchedOption && !formData.descripcionProducto) {
+              handleInputChange("descripcionProducto", matchedOption.label);
+            }
+          }}
         />
-        <span className={styles.ayudaCampo}>Es el nombre con el que se identifica el producto dentro de esta línea.</span>
-      </div>
-      <PieModal ayuda="Los campos con * son obligatorios">
-        <Button type="button" variant="neutro" onClick={onClose} disabled={guardandoProducto}>
-          Cancelar
-        </Button>
-        <Button
-          type="submit"
-          variant="primario"
-          isLoading={guardandoProducto}
-          disabled={guardandoProducto || faltanObligatorios}
-          title={faltanObligatorios ? "Completá los campos obligatorios" : undefined}
-        >
-          {formData.tipoobligaciontipolimiteid ? "Guardar cambios" : "Vincular producto"}
-        </Button>
-      </PieModal>
-    </form>
+        <div className={styles.campoConAyuda}>
+          <InputSimple
+            label="Nombre Comercial *"
+            value={formData.descripcionProducto}
+            onChange={(val) => handleInputChange("descripcionProducto", val)}
+          />
+          <span className={styles.ayudaCampo}>Es el nombre con el que se identifica el producto dentro de esta línea.</span>
+        </div>
+      </form>
+    </Modal>
   );
 };
 // --- MAIN PAGE COMPONENT ---
@@ -326,20 +338,14 @@ export default function LineasProducto() {
         )}
       </div>
 
-      <Modal
+      <ProductoModal
+        key={`${activeProducto?.tipoobligaciontipolimiteid ?? "nuevo"}-${isModalOpen}`}
         isOpen={isModalOpen}
+        activeProducto={activeProducto}
+        tipoLimiteId={selectedTipoLimiteId}
+        allObligaciones={obligacionesOptions}
         onClose={handleCloseModal}
-        title={activeProducto ? "Editar producto" : "Nuevo producto vinculado"}
-        icono={<FiLink />}
-        maxWidth="540px"
-      >
-        <ConfigModalInner
-          activeProducto={activeProducto}
-          tipoLimiteId={selectedTipoLimiteId}
-          allObligaciones={obligacionesOptions}
-          onClose={handleCloseModal}
-        />
-      </Modal>
+      />
     </div>
   );
 }
