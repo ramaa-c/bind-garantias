@@ -93,7 +93,7 @@ Todos están en `src/styles/tokens.css`. En los componentes se usan **solo** est
 | Capas (`z-index`) | `--z-dropdown` 100 · `--z-sticky` 200 · `--z-drawer` 900 · `--z-modal` 1000 · `--z-popover` 1100 · `--z-toast` 1200. Para apilar dentro de un componente se permiten 0 y 1 |
 | Transiciones | `--dur-rapida` 0.15s · `--dur-media` 0.25s · `--ease-out` |
 | Estados | `--color-exito`, `--color-advertencia`, `--color-error`, `--color-error-solido`, `--color-info` (cada uno con su `-rgb`) |
-| Acento y texto | `--color-acento`, `--color-acento-rgb`, `--color-sobre-acento`, `--color-acento-texto`, `--color-secundario`, `--color-texto*` |
+| Acento y texto | `--color-acento`, `--color-acento-rgb`, `--color-sobre-acento`, `--color-acento-texto`, `--color-secundario`, `--color-texto*` · `--color-monto` y `-rgb` (montos destacados: amarillo de marca en los dos temas) |
 | Superficies | `--color-fondo`, `--color-superficie`, `--color-superficie-hover`, `--color-modal`, `--color-hundido` (fondo de un bloque hundido dentro de una tarjeta), `--color-borde`, `--color-borde-fuerte` |
 | Tarjeta, vidrio y tabla | `--tarjeta-fondo`, `--tarjeta-fondo-hover`, `--tarjeta-borde`, `--vidrio-*`, `--tabla-separador`, `--tabla-cabecera`, `--desenfoque-fijo` |
 | Paletas categóricas | `--categoria-1` … `--categoria-16` (se asignan con `colorCategoria(clave)` de `src/utils/empresaAvatar.js`) · `--integracion-arca`, `-nosis`, `-lufe`, `-casfog`, `-sgrplus`, `-otra` (cada uno con su `-rgb`) · resaltado de sintaxis (visor JSON): `--sintaxis-clave`, `-texto`, `-numero`, `-booleano` |
@@ -339,4 +339,4 @@ Componentes duplicados o con API fuera de las reglas. Se resuelven de a uno, y c
 | 7 | Prop `admin` para estilos | `CargaArchivos` | el tema (`.admin-theme` ya alcanza a los portales) |
 | 8 | `variant="warning"` (nombre de color, en inglés) | `InformativoModal` | `tono="advertencia"` |
 
-**Valores sueltos (lista de legado de Stylelint).** Orden de migración: `LineasProductos`, `EmpresaDetalle` y `DocumentosLegajo` (este último junto con el punto 6). Después siguen `Sidebar`, `ModoOffline`, `PendientesEmpresa` y `Terminos`. El resto se migra cuando se toca cada archivo por otro motivo.
+**Valores sueltos (lista de legado de Stylelint).** Orden de migración: `EmpresaDetalle` y `DocumentosLegajo` (este último junto con el punto 6). Después siguen `Sidebar`, `ModoOffline`, `PendientesEmpresa` y `Terminos`. El resto se migra cuando se toca cada archivo por otro motivo.

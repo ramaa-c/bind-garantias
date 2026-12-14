@@ -109,6 +109,8 @@
   --color-superficie: var(--bg-elevado);
   --color-superficie-hover: #252525;
   --color-modal: var(--bg-modal);
+  --color-monto: var(--color-amarillo-bind);
+  --color-monto-rgb: 245, 244, 0;
   --color-hundido: rgba(0, 0, 0, 0.18);
   --color-borde: var(--border);
   --color-borde-fuerte: var(--border-hover);
@@ -151,6 +153,8 @@
   --color-superficie: #161b22;
   --color-superficie-hover: #1c2128;
   --color-modal: #0d1117;
+  --color-monto: var(--color-amarillo-bind);
+  --color-monto-rgb: 245, 244, 0;
   --color-hundido: rgba(0, 0, 0, 0.18);
   --color-borde: #21262d;
   --color-borde-fuerte: #30363d;
