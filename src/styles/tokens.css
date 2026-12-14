@@ -80,6 +80,11 @@
   --categoria-15: #22c55e;
   --categoria-16: #f97316;
 
+  --sintaxis-clave: #79c0ff;
+  --sintaxis-texto: #a5d6ff;
+  --sintaxis-numero: #d2a8ff;
+  --sintaxis-booleano: #ff7b72;
+
   --integracion-arca: #58a6ff;
   --integracion-arca-rgb: 88, 166, 255;
   --integracion-nosis: #b388ff;
@@ -104,6 +109,7 @@
   --color-superficie: var(--bg-elevado);
   --color-superficie-hover: #252525;
   --color-modal: var(--bg-modal);
+  --color-hundido: rgba(0, 0, 0, 0.18);
   --color-borde: var(--border);
   --color-borde-fuerte: var(--border-hover);
 
@@ -145,6 +151,7 @@
   --color-superficie: #161b22;
   --color-superficie-hover: #1c2128;
   --color-modal: #0d1117;
+  --color-hundido: rgba(0, 0, 0, 0.18);
   --color-borde: #21262d;
   --color-borde-fuerte: #30363d;
 

@@ -94,9 +94,9 @@ Todos están en `src/styles/tokens.css`. En los componentes se usan **solo** est
 | Transiciones | `--dur-rapida` 0.15s · `--dur-media` 0.25s · `--ease-out` |
 | Estados | `--color-exito`, `--color-advertencia`, `--color-error`, `--color-error-solido`, `--color-info` (cada uno con su `-rgb`) |
 | Acento y texto | `--color-acento`, `--color-acento-rgb`, `--color-sobre-acento`, `--color-acento-texto`, `--color-secundario`, `--color-texto*` |
-| Superficies | `--color-fondo`, `--color-superficie`, `--color-superficie-hover`, `--color-modal`, `--color-borde`, `--color-borde-fuerte` |
+| Superficies | `--color-fondo`, `--color-superficie`, `--color-superficie-hover`, `--color-modal`, `--color-hundido` (fondo de un bloque hundido dentro de una tarjeta), `--color-borde`, `--color-borde-fuerte` |
 | Tarjeta, vidrio y tabla | `--tarjeta-fondo`, `--tarjeta-fondo-hover`, `--tarjeta-borde`, `--vidrio-*`, `--tabla-separador`, `--tabla-cabecera`, `--desenfoque-fijo` |
-| Paletas categóricas | `--categoria-1` … `--categoria-16` (se asignan con `colorCategoria(clave)` de `src/utils/empresaAvatar.js`) · `--integracion-arca`, `-nosis`, `-lufe`, `-casfog`, `-sgrplus`, `-otra` (cada uno con su `-rgb`) |
+| Paletas categóricas | `--categoria-1` … `--categoria-16` (se asignan con `colorCategoria(clave)` de `src/utils/empresaAvatar.js`) · `--integracion-arca`, `-nosis`, `-lufe`, `-casfog`, `-sgrplus`, `-otra` (cada uno con su `-rgb`) · resaltado de sintaxis (visor JSON): `--sintaxis-clave`, `-texto`, `-numero`, `-booleano` |
 | Medidas de control | `--alto-control`, `--alto-boton`, `--alto-boton-sm`, `--alto-fila`, `--padding-panel`, `--barra-acento` |
 
 Las transparencias se arman con la tripleta `-rgb`, por ejemplo `rgba(var(--color-acento-rgb), 0.12)`. Para bordes y brillos sutiles sobre fondo oscuro, `rgba(var(--overlay-rgb), alfa)`.
@@ -160,7 +160,7 @@ Los campos se integran con react-hook-form a través de `control` y `name`, o se
 | `CampoBusqueda` | buscador de un listado, con botón para limpiar | `value`, `onLimpiar`, `placeholder` |
 | `BuscadorCuit` | CUIT con botón de validar | `onValidar`, `isLoading`, `buttonText`, `inline` |
 | `FiltroDesplegable` | filtro de una opción en una barra de filtros | `etiqueta`, `valor`, `opciones`, `onChange`, `valorPorDefecto` |
-| `Switch` | encendido o apagado | `checked`, `onChange`, `tamano` (`md` · `lg`), `label` |
+| `Switch` | encendido o apagado | `checked`, `onChange`, `tamano` (`sm` · `md` · `lg`), `label` |
 | `CargaArchivos` | subir, ver y reemplazar archivos | `variant="fila"` o zona grande, `compact`, `file`, `onDrop`, `onView`, `onDownload`, `onDelete`, `isUploading`, `hasError`, `mensajeError`, `formatos` |
 
 ```jsx
@@ -213,7 +213,7 @@ Los campos se integran con react-hook-form a través de `control` y `name`, o se
 
 **ProcesamientoModal.** Modal de un proceso de varios pasos (por ejemplo, enviar el legajo). Props: `pasos` (cada uno con su estado), `hasError`, `isSystemError`, `onRetry`.
 
-**InfoTooltip.** Ícono "i" con texto de ayuda. Props: `texto`, `placement`, `tamano` (`sm` · `md`).
+**InfoTooltip.** Ícono "i" con texto de ayuda. Props: `texto`, `label` (texto accesible del ícono), `placement`, `tamano` (`sm` · `md`).
 
 **BarraProgreso.** Hitos de un wizard del cliente. Props: `hitos`, `hitoActual`, `maxHitoAlcanzado`, `onStepClick`, `onVolver`.
 
@@ -333,10 +333,10 @@ Componentes duplicados o con API fuera de las reglas. Se resuelven de a uno, y c
 | 1 | Pestañas armadas a mano | `DocumentosEmpresaModal`, `SociosLegajo`, `DocumentosLegajo` (`.subTab`), selector Editor/Vista previa de `Terminos` | `Pestanas` |
 | 2 | Spinners con `@keyframes` propios | `CriteriosAceptacionModal`, `ModoOffline`, `EmpresaDetalle`, `ErrorServicio` | `Spinner` |
 | 3 | Paneles inferiores con portal y fondo propios | `PendientesEmpresa`, `VendorSidebar` | `Drawer` (falta una prop de lado) |
-| 4 | Tooltip a mano | `CdaWorkbench` | `InfoTooltip` |
+| 4 | Checkbox armado a mano (no hay uno en la base) | `CdaWorkbench` (`.customCheckbox`, "comparar contra vacío") | un `Checkbox` nuevo en la base |
 | 5 | Estados vacíos a mano (revisar: algunos son textos de un desplegable) | `CadenaSelectCard`, `ElegirEmpresa`, `VendorSidebar`, `DetalleSolicitudModal` | `EstadoVacio` |
 | 6 | Detección del admin por la URL | 8 archivos de `DocumentosLegajo/components/` y `RepresentanteModal` (lista `legadoDeteccionAdminPorUrl` de ESLint) | estilos por el tema; comportamiento por `adminMode` |
 | 7 | Prop `admin` para estilos | `CargaArchivos` | el tema (`.admin-theme` ya alcanza a los portales) |
 | 8 | `variant="warning"` (nombre de color, en inglés) | `InformativoModal` | `tono="advertencia"` |
 
-**Valores sueltos (lista de legado de Stylelint).** Orden de migración: `CdaWorkbench`, `CdaPanel`, `Dashboard`, `LineasProductos`, `EmpresaDetalle` y `DocumentosLegajo` (este último junto con el punto 6). Después siguen `Sidebar`, `ModoOffline`, `PendientesEmpresa` y `Terminos`. El resto se migra cuando se toca cada archivo por otro motivo.
+**Valores sueltos (lista de legado de Stylelint).** Orden de migración: `CdaPanel`, `Dashboard`, `LineasProductos`, `EmpresaDetalle` y `DocumentosLegajo` (este último junto con el punto 6). Después siguen `Sidebar`, `ModoOffline`, `PendientesEmpresa` y `Terminos`. El resto se migra cuando se toca cada archivo por otro motivo.

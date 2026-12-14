@@ -1,5 +1,4 @@
-import React, { useState, useRef, useMemo, useEffect } from "react";
-import { createPortal } from "react-dom";
+import React, { useState, useRef, useMemo, useEffect, useId } from "react";
 import { toast } from "sonner";
 import { useCrearCda, useActualizarCda, useProbarCda } from "../../../../hooks/useCda";
 import { useUsuarioWebIdActual } from "../../../../hooks/useUsuario";
@@ -11,11 +10,13 @@ import { SelectSimple } from "../../../ui/SelectSimple/SelectSimple";
 import { ReglaAsistente } from "../ReglaAsistente/ReglaAsistente";
 import { OPERADORES_POR_TIPO, tieneValoresSugeridos } from "../../../../utils/reglaAsistente";
 import { ConfirmacionModal } from "../../../ui/ConfirmacionModal/ConfirmacionModal";
-import { FiAlertCircle, FiCheck, FiChevronDown, FiChevronUp, FiArrowLeft, FiTrash2, FiX, FiInfo } from "react-icons/fi";
+import { FiAlertCircle, FiCheck, FiChevronDown, FiChevronUp, FiArrowLeft, FiTrash2, FiX } from "react-icons/fi";
 import styles from "./CdaWorkbench.module.css";
 import { Badge } from "../../../ui/Badge/Badge";
 import { CampoBusqueda } from "../../../ui/CampoBusqueda/CampoBusqueda";
 import { BotonCerrar } from "../../../ui/BotonIcono/BotonIcono";
+import { Switch } from "../../../ui/Switch/Switch";
+import { InfoTooltip } from "../../../ui/InfoTooltip/InfoTooltip";
 
 // Prefijos para cada integración según el formato esperado por el backend
 const INTEGRACION_PREFIXES = {
@@ -288,50 +289,14 @@ const SgrPlusFuncionPicker = ({ selectedExpresion, onSelect }) => (
   </div>
 );
 
-// Fila compacta para las opciones de vinculación (columna 3): switch chico +
-// nombre corto + ícono de info con la descripción larga en un tooltip, para
-// que entren varias opciones sin que cada una ocupe una tarjeta completa.
-// El tooltip se renderiza en un portal con posición fija: la columna tiene
-// overflow-y:auto, así que un tooltip absoluto quedaría recortado.
 export const ToggleOptionRow = ({ label, description, checked, onToggle, disabled }) => {
-  const infoRef = useRef(null);
-  const [tooltipPos, setTooltipPos] = useState(null);
-
-  const mostrarTooltip = () => {
-    const rect = infoRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    setTooltipPos({ top: rect.top - 8, right: window.innerWidth - rect.right - 6 });
-  };
-  const ocultarTooltip = () => setTooltipPos(null);
+  const id = useId();
 
   return (
     <div className={styles.toggleOptionRow}>
-      <label className={styles.miniSwitch}>
-        <input type="checkbox" checked={checked} onChange={onToggle} disabled={disabled} />
-        <span className={styles.miniSlider} />
-      </label>
-      <span className={styles.toggleOptionLabel} title={label}>{label}</span>
-      <div
-        ref={infoRef}
-        className={styles.toggleOptionInfoWrapper}
-        tabIndex={0}
-        onMouseEnter={mostrarTooltip}
-        onMouseLeave={ocultarTooltip}
-        onFocus={mostrarTooltip}
-        onBlur={ocultarTooltip}
-      >
-        <FiInfo className={styles.toggleOptionInfoIcon} size={17} />
-      </div>
-      {tooltipPos && createPortal(
-        <div
-          className={styles.toggleOptionTooltip}
-          role="tooltip"
-          style={{ top: tooltipPos.top, right: tooltipPos.right }}
-        >
-          {description}
-        </div>,
-        document.body
-      )}
+      <Switch id={id} checked={checked} onChange={onToggle} disabled={disabled} tamano="sm" />
+      <label htmlFor={id} className={styles.toggleOptionLabel} title={label}>{label}</label>
+      <InfoTooltip texto={description} label={`Más información: ${label}`} placement="top" />
     </div>
   );
 };

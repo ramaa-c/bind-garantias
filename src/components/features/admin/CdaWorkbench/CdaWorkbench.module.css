@@ -13,7 +13,7 @@
    (1440px de ancho u 716px de alto - ver AdminLayout.module.css): TODA
    página admin con este patrón debe pasar a height:auto acá, porque
    .containerInner (el padre) también pasa a height:auto en Rango 2 - pedirle
-   height:100% a un padre en auto es el caso circular que ese mismo archivo
+   height: 100% a un padre en auto es el caso circular que ese mismo archivo
    documenta ("el navegador lo trata como indefinido... se miden solas"). Se
    probó mantener .container en height:100% igual (2026-09-22) para intentar
    que .jsonViewerContainer conservara su scroll interno - resultado: el caso
@@ -26,7 +26,7 @@
 .container {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: var(--esp-4);
   width: 100%;
   height: 100%;
   min-height: 0;
@@ -36,28 +36,28 @@
   .container {
     height: auto;
     min-height: auto;
-    gap: 0.85rem;
+    gap: var(--esp-3);
   }
 }
 
 .header {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--esp-1);
   flex: 0 0 auto;
 }
 
 .titleBox h1 {
-  font-size: 1.5rem;
-  font-weight: 800;
+  font-size: var(--texto-2xl);
+  font-weight: var(--peso-fuerte);
   margin: 0;
-  color: #ffffff;
+  color: var(--color-texto);
 }
 
 .titleBox p {
-  color: #8b949e;
-  margin: 0.2rem 0 0 0;
-  font-size: 0.8rem;
+  color: var(--color-texto-suave);
+  margin: var(--esp-1) 0 0 0;
+  font-size: var(--texto-sm);
 }
 
 /* Rango 2: el subtítulo es texto de onboarding - se oculta para recuperar
@@ -72,15 +72,15 @@
 .backButton {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: var(--esp-1-5);
   background: none;
   border: none;
-  color: #58a6ff;
-  font-size: 0.8rem;
-  font-weight: 600;
+  color: var(--color-info);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-semi);
   cursor: pointer;
   padding: 0;
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--esp-2);
 }
 
 .backButton:hover {
@@ -91,9 +91,9 @@
 .workbench {
   display: grid;
   grid-template-columns: minmax(260px, 0.85fr) minmax(340px, 1.15fr) minmax(300px, 1fr);
-  gap: 1.1rem;
+  gap: var(--esp-4);
   flex: 1 1 auto;
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--esp-3);
   min-height: 0;
 }
 
@@ -124,7 +124,7 @@
        .jsonViewerContainer todavía tenía un max-height bajo puesto para
        Rango 2 (ya sacado, ver ese selector), no por el stretch en sí. */
     min-height: auto;
-    gap: 0.85rem;
+    gap: var(--esp-3);
   }
   .colFuente {
     grid-area: colFuente;
@@ -140,11 +140,11 @@
 .col {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 1rem;
-  padding: 1.1rem;
+  gap: var(--esp-4);
+  background: rgba(var(--overlay-rgb), 0.02);
+  border: 1px solid rgba(var(--overlay-rgb), 0.06);
+  border-radius: var(--radio-xl);
+  padding: var(--esp-4);
   min-width: 0;
   overflow: hidden;
   min-height: 0;
@@ -154,8 +154,8 @@
   .col {
     overflow: visible;
     min-height: auto;
-    gap: 0.85rem;
-    padding: 0.85rem;
+    gap: var(--esp-3);
+    padding: var(--esp-3);
   }
 }
 
@@ -195,7 +195,7 @@
 .colAccionesBody {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: var(--esp-4);
   min-height: 0;
 }
 
@@ -203,7 +203,7 @@
   .colAccionesBody {
     flex-direction: row;
     align-items: stretch;
-    gap: 1rem;
+    gap: var(--esp-4);
   }
 }
 
@@ -212,25 +212,25 @@
 .colAccionesSecondary {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
+  gap: var(--esp-4);
 }
 
 @media (max-width: 1440px), (max-height: 716px) {
   .colAccionesSecondary {
     flex: 1 1 0;
     min-width: 0;
-    gap: 0.85rem;
+    gap: var(--esp-3);
     /* Reemplaza al .colDivider horizontal (ver más abajo): acá separa las
        dos mitades de la fila, no un bloque del siguiente. */
-    padding-left: 1rem;
-    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    padding-left: var(--esp-4);
+    border-left: 1px solid rgba(var(--overlay-rgb), 0.08);
   }
 }
 
 .colHeader {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: var(--esp-3);
   flex: 0 0 auto;
 }
 
@@ -238,28 +238,28 @@
   width: 1.75rem;
   height: 1.75rem;
   border-radius: 50%;
-  background: rgba(76, 101, 230, 0.15);
-  border: 1px solid rgba(76, 101, 230, 0.35);
-  color: var(--color-azul-bind, #4c65e6);
+  background: rgba(var(--color-acento-rgb), 0.15);
+  border: 1px solid rgba(var(--color-acento-rgb), 0.35);
+  color: var(--color-acento);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
-  font-size: 0.8rem;
+  font-weight: var(--peso-fuerte);
+  font-size: var(--texto-sm);
   flex-shrink: 0;
 }
 
 .colTitle {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #ffffff;
+  font-size: var(--texto-md);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-texto);
   margin: 0;
 }
 
 .colSubtitle {
-  font-size: 0.7rem;
-  color: #8b949e;
-  margin: 0.1rem 0 0 0;
+  font-size: var(--texto-2xs);
+  color: var(--color-texto-suave);
+  margin: var(--esp-0-5) 0 0 0;
   line-height: 1.3;
 }
 
@@ -268,10 +268,10 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: var(--esp-6);
   overflow-y: auto;
-  padding-right: 0.35rem;
-  margin-right: -0.35rem;
+  padding-right: var(--esp-1-5);
+  margin-right: calc(-1 * var(--esp-1-5));
 }
 
 @media (max-width: 1440px), (max-height: 716px) {
@@ -289,13 +289,13 @@
 .colVinculacion {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: var(--esp-6);
 }
 
 /* Columna "Definí la Regla": secciones más pegadas entre sí que el
    default de .colScroll, para aprovechar mejor el alto disponible. */
 .colScrollTight {
-  gap: 1rem;
+  gap: var(--esp-4);
 }
 
 /* JSON Viewer: flex:1/min-height:0 para llenar el alto disponible de la
@@ -315,15 +315,15 @@
    scroll horizontal en vez de wrapear - mismo criterio ya aplicado en
    Terminos.module.css. */
 .jsonViewerContainer {
-  background-color: #0d1117;
-  border: 1px solid #30363d;
-  border-radius: 0.5rem;
-  padding: 0.85rem;
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  padding: var(--esp-3);
   overflow-y: auto;
   overflow-x: hidden;
   overflow-wrap: anywhere;
   font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
-  font-size: 0.8rem;
+  font-size: var(--texto-sm);
   line-height: 1.5;
   flex: 1 1 auto;
   min-height: 0;
@@ -331,32 +331,32 @@
 }
 
 .jsonViewerMessage {
-  color: #8b949e;
+  color: var(--color-texto-suave);
   text-align: center;
-  padding: 1.5rem 0.5rem;
+  padding: var(--esp-6) var(--esp-2);
   font-family: inherit;
-  font-size: 0.8rem;
+  font-size: var(--texto-sm);
   line-height: 1.4;
 }
 
 .jsonNode {
-  margin-left: 1.25rem;
+  margin-left: var(--esp-5);
 }
 
 .jsonKey {
-  color: #79c0ff;
-  font-weight: 600;
+  color: var(--sintaxis-clave);
+  font-weight: var(--peso-semi);
 }
 
-.jsonValueString { color: #a5d6ff; }
-.jsonValueNumber { color: #d2a8ff; }
-.jsonValueBoolean { color: #ff7b72; }
-.jsonValueNull { color: #8b949e; font-style: italic; }
+.jsonValueString { color: var(--sintaxis-texto); }
+.jsonValueNumber { color: var(--sintaxis-numero); }
+.jsonValueBoolean { color: var(--sintaxis-booleano); }
+.jsonValueNull { color: var(--color-texto-suave); font-style: italic; }
 
 .jsonBuscadorWrap {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--esp-2);
   flex: 1 1 auto;
   min-height: 0;
   min-width: 0;
@@ -367,8 +367,8 @@
 }
 
 .jsonSearchCount {
-  color: #8b949e;
-  font-size: 0.75rem;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-xs);
   white-space: nowrap;
 }
 
@@ -378,14 +378,14 @@
   justify-content: center;
   background: transparent;
   border: none;
-  color: #c9d1d9;
+  color: var(--color-texto-secundario);
   cursor: pointer;
-  border-radius: 4px;
-  padding: 0.2rem;
+  border-radius: var(--radio-xs);
+  padding: var(--esp-1);
 }
 
 .jsonSearchBtn:hover:not(:disabled) {
-  background-color: rgba(88, 166, 255, 0.15);
+  background-color: rgba(var(--color-info-rgb), 0.15);
 }
 
 .jsonSearchBtn:disabled {
@@ -394,33 +394,33 @@
 }
 
 .jsonMatch {
-  background-color: rgba(210, 153, 34, 0.35);
-  border-radius: 4px;
+  background-color: rgba(var(--color-advertencia-rgb), 0.35);
+  border-radius: var(--radio-xs);
 }
 
 .jsonMatchActive {
-  background-color: rgba(255, 166, 0, 0.75);
-  color: #0d1117;
+  background-color: rgba(var(--color-advertencia-rgb), 0.75);
+  color: var(--color-fondo);
 }
 
 .jsonFieldHover {
   cursor: pointer;
-  border-radius: 4px;
-  transition: background-color 0.2s;
+  border-radius: var(--radio-xs);
+  transition: background-color var(--dur-rapida);
 }
 
 .jsonFieldHover:hover {
-  background-color: rgba(88, 166, 255, 0.15);
+  background-color: rgba(var(--color-info-rgb), 0.15);
 }
 
 /* Form */
 .validationError {
-  background-color: rgba(248, 81, 73, 0.1);
-  color: #ff7b72;
-  padding: 0.6rem 0.75rem;
-  border-radius: 0.375rem;
-  font-size: 0.8rem;
-  border: 1px solid rgba(248, 81, 73, 0.4);
+  background-color: rgba(var(--color-error-rgb), 0.1);
+  color: var(--color-error);
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--radio-sm);
+  font-size: var(--texto-sm);
+  border: 1px solid rgba(var(--color-error-rgb), 0.4);
   flex: 0 0 auto;
 }
 
@@ -429,7 +429,7 @@
   grid-template-columns: minmax(11rem, 30%) minmax(0, 1fr);
   grid-template-rows: auto auto;
   column-gap: 0;
-  row-gap: 0.35rem;
+  row-gap: var(--esp-1-5);
   align-items: start;
 }
 
@@ -441,24 +441,24 @@
 }
 
 .fieldOperador:focus-within {
-  z-index: 2;
+  z-index: 1;
 }
 
 .fieldOperador > div > div {
-  border-radius: 0.875rem 0 0 0.875rem;
+  border-radius: var(--radio-lg) 0 0 var(--radio-lg);
 }
 
 .fieldValorComparacion {
   grid-column: 2;
   grid-row: 1 / span 2;
   min-width: 0;
-  margin-left: -1px;
+  left: -1px;
   position: relative;
-  z-index: 1;
+  z-index: 0;
 }
 
 .fieldValorComparacion > div:first-child > div {
-  border-radius: 0 0.875rem 0.875rem 0;
+  border-radius: 0 var(--radio-lg) var(--radio-lg) 0;
   min-height: calc(3.2rem + 2px);
 }
 
@@ -468,7 +468,7 @@
   min-width: 0;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 35.99rem) {
   .fieldRow {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto;
@@ -476,14 +476,14 @@
 
   .fieldOperador > div > div,
   .fieldValorComparacion > div:first-child > div {
-    border-radius: 0.875rem;
+    border-radius: var(--radio-lg);
   }
 
   .fieldValorComparacion {
     grid-column: 1;
     grid-row: 2;
-    margin-left: 0;
-    margin-top: 0.5rem;
+    left: 0;
+    margin-top: var(--esp-2);
   }
 
   .vacioCheckWrap {
@@ -500,48 +500,48 @@
 .campoSeleccionado {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--esp-2);
   min-width: 0;
-  padding: 0.5rem 0.75rem;
-  background: #12141a;
-  border: 1px solid #30363d;
-  border-radius: 0.75rem;
+  padding: var(--esp-2) var(--esp-3);
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-lg);
 }
 
 .campoSeleccionadoError {
-  border-color: rgba(248, 81, 73, 0.6);
+  border-color: rgba(var(--color-error-rgb), 0.6);
 }
 
 .campoSeleccionadoTexto {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: var(--esp-0-5);
   flex: 1 1 auto;
   min-width: 0;
 }
 
 .campoSeleccionadoEtiqueta {
-  font-size: 0.66rem;
-  font-weight: 700;
+  font-size: var(--texto-2xs);
+  font-weight: var(--peso-fuerte);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #8b949e;
+  color: var(--color-texto-suave);
 }
 
 .campoSeleccionadoValor {
   font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
-  font-size: 0.85rem;
-  color: #79c0ff;
+  font-size: var(--texto-md);
+  color: var(--sintaxis-clave);
   overflow-wrap: anywhere;
 }
 
 .campoSeleccionadoVacio {
-  font-size: 0.8rem;
-  color: #8b949e;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
 }
 
 .campoSeleccionadoError .campoSeleccionadoVacio {
-  color: #ff7b72;
+  color: var(--color-error);
 }
 
 .campoSeleccionadoQuitar {
@@ -551,21 +551,21 @@
   flex: 0 0 auto;
   background: transparent;
   border: none;
-  color: #8b949e;
+  color: var(--color-texto-suave);
   cursor: pointer;
-  border-radius: 4px;
-  padding: 0.25rem;
+  border-radius: var(--radio-xs);
+  padding: var(--esp-1);
 }
 
 .campoSeleccionadoQuitar:hover:not(:disabled) {
-  background-color: rgba(248, 81, 73, 0.15);
-  color: #ff7b72;
+  background-color: rgba(var(--color-error-rgb), 0.15);
+  color: var(--color-error);
 }
 
 .helperText {
-  font-size: 0.7rem;
-  color: #8b949e;
-  margin: 0.45rem 0 0 0;
+  font-size: var(--texto-2xs);
+  color: var(--color-texto-suave);
+  margin: var(--esp-2) 0 0 0;
   line-height: 1.3;
 }
 
@@ -573,47 +573,47 @@
 .sectionGroup {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: var(--esp-3);
 }
 
 .sectionLabel {
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: #8b949e;
+  font-size: var(--texto-2xs);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-texto-suave);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  padding-bottom: 0.3rem;
-  margin: 0 0 0.15rem 0;
+  border-bottom: 1px solid rgba(var(--overlay-rgb), 0.06);
+  padding-bottom: var(--esp-1);
+  margin: 0 0 var(--esp-0-5) 0;
 }
 
 /* Toggle para revelar campos secundarios (menos carga visual) */
 .advancedToggle {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 0.4rem;
-  color: #8b949e;
-  font-size: 0.75rem;
-  font-weight: 600;
+  gap: var(--esp-1-5);
+  background: rgba(var(--overlay-rgb), 0.02);
+  border: 1px solid rgba(var(--overlay-rgb), 0.07);
+  border-radius: var(--radio-sm);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-semi);
   cursor: pointer;
-  padding: 0.3rem 0.6rem;
+  padding: var(--esp-1) var(--esp-2);
   align-self: flex-start;
-  margin-top: -0.25rem;
-  transition: all 0.15s ease;
+  margin-top: calc(-1 * var(--esp-1));
+  transition: all var(--dur-rapida) ease;
 }
 
 .advancedToggle:hover {
-  color: #ffffff;
-  border-color: rgba(88, 166, 255, 0.3);
-  background: rgba(88, 166, 255, 0.05);
+  color: var(--color-texto);
+  border-color: rgba(var(--color-info-rgb), 0.3);
+  background: rgba(var(--color-info-rgb), 0.05);
 }
 
 .advancedToggleIcon {
-  font-size: 0.85rem;
-  transition: transform 0.2s ease;
+  font-size: var(--texto-md);
+  transition: transform var(--dur-rapida) ease;
   flex-shrink: 0;
 }
 
@@ -622,36 +622,36 @@
 }
 
 .advancedToggleHint {
-  color: var(--text-muted);
-  font-weight: 500;
+  color: var(--color-texto-suave);
+  font-weight: var(--peso-medio);
 }
 
 /* Custom premium checkbox styles */
 .customCheckbox {
   width: 17px;
   height: 17px;
-  border: 2px solid #30363d;
-  border-radius: 5px;
+  border: 2px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-xs);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.15s ease;
-  background: rgba(0, 0, 0, 0.2);
+  transition: all var(--dur-rapida) ease;
+  background: var(--color-hundido);
   flex-shrink: 0;
 }
 
 .checkboxChecked {
-  border-color: #58a6ff;
-  background: #3b4ed1;
+  border-color: var(--color-info);
+  background: var(--color-acento);
 }
 
 .checkmarkIcon {
-  color: #ffffff;
+  color: var(--color-texto);
 }
 
 .checkboxLabel {
-  font-size: 0.8rem;
-  color: #c9d1d9;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-secundario);
   cursor: pointer;
 }
 
@@ -659,18 +659,18 @@
 .vinculacionBox {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  background: rgba(0, 0, 0, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 0.65rem;
-  padding: 0.85rem;
+  gap: var(--esp-3);
+  background: var(--color-hundido);
+  border: 1px solid rgba(var(--overlay-rgb), 0.06);
+  border-radius: var(--radio-lg);
+  padding: var(--esp-3);
   flex: 0 0 auto;
 }
 
 .boxLabel {
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: #8b949e;
+  font-size: var(--texto-2xs);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-texto-suave);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin: 0;
@@ -682,19 +682,19 @@
 .toggleOptionsPanel {
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 0.5rem;
+  border: 1px solid rgba(var(--overlay-rgb), 0.08);
+  border-radius: var(--radio-md);
   overflow: hidden;
-  background: rgba(0, 0, 0, 0.15);
+  background: var(--color-hundido);
   flex: 0 0 auto;
 }
 
 .toggleOptionRow {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.95rem 0.9rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  gap: var(--esp-2);
+  padding: var(--esp-4) var(--esp-4);
+  border-bottom: 1px solid rgba(var(--overlay-rgb), 0.06);
 }
 
 .toggleOptionRow:last-child {
@@ -703,135 +703,12 @@
 
 .toggleOptionLabel {
   flex: 1;
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: #ffffff;
+  font-size: var(--texto-md);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-texto);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-/* Switch mismo lenguaje visual que el de Administración > Cadenas de Valor,
-   un poco más grande ya que ahora solo son 2 filas y sobra espacio. */
-.miniSwitch {
-  position: relative;
-  display: inline-block;
-  width: 40px;
-  height: 22px;
-  flex-shrink: 0;
-}
-
-.miniSwitch input {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-  z-index: 2;
-  margin: 0;
-}
-
-.miniSwitch input:disabled {
-  cursor: not-allowed;
-}
-
-.miniSlider {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(255, 255, 255, 0.1);
-  transition: 0.2s;
-  border-radius: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  pointer-events: none;
-}
-
-.miniSlider:before {
-  position: absolute;
-  content: "";
-  height: 16px;
-  width: 16px;
-  left: 2px;
-  bottom: 2px;
-  background-color: #ffffff;
-  transition: 0.2s;
-  border-radius: 50%;
-}
-
-.miniSwitch input:checked + .miniSlider {
-  background-color: rgba(76, 101, 230, 0.25);
-  border-color: rgba(76, 101, 230, 0.5);
-}
-
-.miniSwitch input:checked + .miniSlider:before {
-  transform: translateX(18px);
-  background-color: var(--color-azul-bind, #4c65e6);
-}
-
-.miniSwitch input:disabled + .miniSlider {
-  opacity: 0.5;
-}
-
-/* Ícono de info + tooltip con la descripción larga */
-.toggleOptionInfoWrapper {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  cursor: help;
-  outline: none;
-}
-
-.toggleOptionInfoIcon {
-  color: #8b949e;
-  transition: color 0.2s;
-}
-
-.toggleOptionInfoWrapper:hover .toggleOptionInfoIcon,
-.toggleOptionInfoWrapper:focus-visible .toggleOptionInfoIcon {
-  color: #58a6ff;
-}
-
-/* Posicionado en un portal (position: fixed, top/right calculados en JS) para
-   no quedar recortado por el overflow-y:auto de la columna. */
-.toggleOptionTooltip {
-  position: fixed;
-  transform: translateY(-100%);
-  background: #12141a;
-  border: 1px solid rgba(76, 101, 230, 0.3);
-  padding: 0.65rem 0.75rem;
-  border-radius: 0.5rem;
-  width: 250px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
-  z-index: var(--z-popover);
-  pointer-events: none;
-  font-size: 0.72rem;
-  font-weight: 400;
-  line-height: 1.5;
-  color: #c9d1d9;
-  text-align: left;
-  white-space: normal;
-  animation: toggleTooltipIn 0.15s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes toggleTooltipIn {
-  from { opacity: 0; transform: translateY(calc(-100% + 6px)); }
-  to { opacity: 1; transform: translateY(-100%); }
-}
-
-.toggleOptionTooltip::after {
-  content: "";
-  position: absolute;
-  top: 100%;
-  right: 10px;
-  border-width: 6px;
-  border-style: solid;
-  border-color: rgba(76, 101, 230, 0.3) transparent transparent transparent;
 }
 
 /* Fila propia debajo de "Valor de Comparación": mensaje de error a la izquierda
@@ -841,25 +718,25 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 0.5rem;
-  margin-top: 0.4rem;
+  gap: var(--esp-2);
+  margin-top: var(--esp-1-5);
   flex-wrap: wrap;
 }
 
 .valorErrorText {
-  font-size: 0.7rem;
-  color: #ff5252;
+  font-size: var(--texto-2xs);
+  color: var(--color-error);
   min-height: 1.2em;
 }
 
 .valorHintText {
-  font-size: 0.7rem;
-  color: #8b949e;
+  font-size: var(--texto-2xs);
+  color: var(--color-texto-suave);
   min-height: 1.2em;
 }
 
 /* Sin margin-left:auto: .valorBelowRow ya lo empuja a la derecha con
-   justify-content:space-between cuando entra en la misma línea que el
+   justify-content: space-between cuando entra en la misma línea que el
    hint/error de la izquierda. La columna 2 es angosta (una de 3) y ese
    wrap pasa seguido incluso sin zoom - con margin-left:auto, al quedar
    solo en su propia línea, igual se pegaba al borde derecho con un hueco
@@ -869,7 +746,7 @@
 .vacioCheckRow {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--esp-2);
   cursor: pointer;
   user-select: none;
   outline: none;
@@ -884,26 +761,26 @@
 }
 
 .vacioCheckLabel {
-  font-size: 0.78rem;
-  color: #8b949e;
-  transition: color 0.15s ease;
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
+  transition: color var(--dur-rapida) ease;
 }
 
 .vacioCheckRow:hover .vacioCheckLabel {
-  color: #c9d1d9;
+  color: var(--color-texto-secundario);
 }
 
 .vacioCheckRow:hover .customCheckbox {
-  border-color: #58a6ff;
+  border-color: var(--color-info);
 }
 
 .formActions {
   flex: 0 0 auto;
-  padding-top: 0.6rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: var(--esp-2);
+  border-top: 1px solid rgba(var(--overlay-rgb), 0.06);
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--esp-3);
 }
 
 /* Guardar/Crear (siempre el último botón, ver CdaWorkbench.jsx) es la
@@ -925,31 +802,31 @@
    CSS en Rango 1 y por el stretch de Grid entre columnas en Rango 2 (ver
    el comentario de .jsonViewerContainer para el detalle). */
 .nosisPickerContainer {
-  background-color: #0d1117;
-  border: 1px solid #30363d;
-  border-radius: 0.5rem;
-  padding: 0.65rem;
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  padding: var(--esp-3);
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: var(--esp-2);
   flex: 1 1 auto;
   min-height: 0;
   min-width: 0;
 }
 
 .nosisSearchInput {
-  background: #12141a;
-  border: 1px solid #30363d;
-  color: #ffffff;
-  border-radius: 0.375rem;
-  padding: 0.45rem 0.6rem;
-  font-size: 0.8rem;
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde-fuerte);
+  color: var(--color-texto);
+  border-radius: var(--radio-sm);
+  padding: var(--esp-2) var(--esp-2);
+  font-size: var(--texto-sm);
   outline: none;
   flex: 0 0 auto;
 }
 
 .nosisSearchInput:focus {
-  border-color: #b388ff;
+  border-color: var(--integracion-nosis);
 }
 
 .nosisVarListScroll {
@@ -958,7 +835,7 @@
   overflow-x: hidden;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: var(--esp-1-5);
   flex: 1 1 auto;
   min-height: 0;
   max-height: 34rem;
@@ -967,39 +844,39 @@
 .nosisVarRow {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
-  background: rgba(0, 0, 0, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 0.5rem;
-  padding: 0.5rem 0.65rem;
+  gap: var(--esp-1);
+  background: var(--color-hundido);
+  border: 1px solid rgba(var(--overlay-rgb), 0.06);
+  border-radius: var(--radio-md);
+  padding: var(--esp-2) var(--esp-3);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all var(--dur-rapida) ease;
   min-width: 0;
 }
 
 .nosisVarRow:hover {
-  border-color: rgba(179, 136, 255, 0.4);
-  background: rgba(179, 136, 255, 0.06);
+  border-color: rgba(var(--integracion-nosis-rgb), 0.4);
+  background: rgba(var(--integracion-nosis-rgb), 0.06);
 }
 
 .nosisVarRowActive {
-  border-color: #b388ff;
-  background: rgba(179, 136, 255, 0.1);
+  border-color: var(--integracion-nosis);
+  background: rgba(var(--integracion-nosis-rgb), 0.1);
 }
 
 .nosisVarHead {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: var(--esp-2);
   min-width: 0;
 }
 
 .nosisVarName {
   font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #b388ff;
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-fuerte);
+  color: var(--integracion-nosis);
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
@@ -1008,49 +885,49 @@
 }
 
 .nosisVarType {
-  font-size: 0.65rem;
-  font-weight: 700;
+  font-size: var(--texto-2xs);
+  font-weight: var(--peso-fuerte);
   text-transform: uppercase;
-  color: #8b949e;
-  background: rgba(139, 148, 158, 0.12);
-  border-radius: 999px;
-  padding: 0.1rem 0.5rem;
+  color: var(--color-texto-suave);
+  background: color-mix(in srgb, var(--color-texto-suave) 12%, transparent);
+  border-radius: var(--radio-pill);
+  padding: var(--esp-0-5) var(--esp-2);
   flex: 0 0 auto;
 }
 
 .nosisVarDesc {
-  font-size: 0.75rem;
-  color: #c9d1d9;
+  font-size: var(--texto-xs);
+  color: var(--color-texto-secundario);
   overflow-wrap: anywhere;
 }
 
 .nosisVarExample {
-  font-size: 0.7rem;
-  color: #8b949e;
+  font-size: var(--texto-2xs);
+  color: var(--color-texto-suave);
   overflow-wrap: anywhere;
 }
 
 .nosisVarEmpty {
-  color: #8b949e;
+  color: var(--color-texto-suave);
   text-align: center;
-  padding: 1.5rem 0.5rem;
-  font-size: 0.8rem;
+  padding: var(--esp-6) var(--esp-2);
+  font-size: var(--texto-sm);
 }
 
 /* Testing Sandbox: zona fija arriba, no vive dentro de .colScroll. Es
-   position:relative porque el resultado (.testResultBox) se superpone acá
+   position: relative porque el resultado (.testResultBox) se superpone acá
    mismo (overlay), ocupando todo el contenedor -título incluido- sin
    empujar nada hacia abajo ni crecer el bloque. */
 .sandboxContainer {
   position: relative;
   flex: 0 0 auto;
-  padding: 1.1rem;
-  background: rgba(0, 0, 0, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 0.65rem;
+  padding: var(--esp-4);
+  background: var(--color-hundido);
+  border: 1px solid rgba(var(--overlay-rgb), 0.05);
+  border-radius: var(--radio-lg);
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: var(--esp-3);
   min-height: 9rem;
 }
 
@@ -1071,7 +948,7 @@
 .sandboxBody {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: var(--esp-3);
 }
 
 /* Fila de "CUIT para la prueba" + botón "Probar": antes flex:1 sin piso
@@ -1086,7 +963,7 @@
 .sandboxTestRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: var(--esp-3);
   align-items: flex-end;
 }
 
@@ -1100,8 +977,8 @@
    (las dos mitades quedan lado a lado, no una debajo de la otra). */
 .colDivider {
   flex: 0 0 auto;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  margin: 0.1rem 0;
+  border-top: 1px solid rgba(var(--overlay-rgb), 0.08);
+  margin: var(--esp-0-5) 0;
 }
 
 @media (max-width: 1440px), (max-height: 716px) {
@@ -1111,43 +988,43 @@
 }
 
 .sandboxTitle {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #ffffff;
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-texto);
   margin: 0;
 }
 
 .sandboxRulePreview {
-  font-size: 0.7rem;
-  color: #8b949e;
+  font-size: var(--texto-2xs);
+  color: var(--color-texto-suave);
   line-height: 1.4;
   margin: 0;
 }
 
 .sandboxRulePreview code {
   display: block;
-  margin-top: 0.3rem;
+  margin-top: var(--esp-1);
   font-family: monospace;
-  font-size: 0.75rem;
-  color: #58a6ff;
-  background: #0d1117;
-  padding: 0.4rem 0.55rem;
-  border-radius: 0.375rem;
-  border: 1px solid #30363d;
+  font-size: var(--texto-xs);
+  color: var(--color-info);
+  background: var(--color-fondo);
+  padding: var(--esp-1-5) var(--esp-2);
+  border-radius: var(--radio-sm);
+  border: 1px solid var(--color-borde-fuerte);
   word-break: break-all;
   line-height: 1.35;
 }
 
 .confirmModalCode {
   display: inline-block;
-  margin-top: 0.35rem;
+  margin-top: var(--esp-1-5);
   font-family: monospace;
-  font-size: 0.8rem;
-  color: #58a6ff;
-  background: #0d1117;
-  padding: 0.5rem 0.6rem;
-  border-radius: 0.375rem;
-  border: 1px solid #30363d;
+  font-size: var(--texto-sm);
+  color: var(--color-info);
+  background: var(--color-fondo);
+  padding: var(--esp-2) var(--esp-2);
+  border-radius: var(--radio-sm);
+  border: 1px solid var(--color-borde-fuerte);
   word-break: break-all;
   line-height: 1.4;
   text-align: left;
@@ -1157,13 +1034,13 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: #0d1117;
-  border: 1px solid #30363d;
-  border-radius: 0.5rem;
-  padding: 0.6rem 0.75rem;
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  padding: var(--esp-2) var(--esp-3);
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: var(--esp-1);
   overflow-y: auto;
   animation: testResultFadeIn 0.15s ease;
 }
@@ -1177,20 +1054,20 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.75rem;
-  font-weight: bold;
-  color: #8b949e;
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-texto-suave);
 }
 
 .testResultHeaderRight {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: var(--esp-1-5);
 }
 
 .testResultMessage {
-  font-size: 0.8rem;
-  color: #ffffff;
+  font-size: var(--texto-sm);
+  color: var(--color-texto);
   line-height: 1.4;
   word-break: break-all;
   font-family: monospace;
@@ -1199,24 +1076,24 @@
 .testResultLog {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
-  margin-top: 0.2rem;
-  padding-top: 0.4rem;
-  border-top: 1px solid #21262d;
+  gap: var(--esp-1);
+  margin-top: var(--esp-1);
+  padding-top: var(--esp-1-5);
+  border-top: 1px solid var(--color-borde);
 }
 
 .testResultLogLabel {
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: #8b949e;
+  font-size: var(--texto-2xs);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-texto-suave);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
 .testResultLogValue {
   display: block;
-  font-size: 0.8rem;
-  color: #58a6ff;
+  font-size: var(--texto-sm);
+  color: var(--color-info);
   font-family: monospace;
   word-break: break-all;
   line-height: 1.4;
@@ -1224,7 +1101,7 @@
   overflow-y: auto;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 47.99rem) {
   .workbench {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto;
@@ -1240,9 +1117,9 @@
 
   .colAccionesSecondary {
     padding-left: 0;
-    padding-top: 1rem;
+    padding-top: var(--esp-4);
     border-left: none;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(var(--overlay-rgb), 0.08);
   }
 
   .sandboxContainer {
@@ -1254,10 +1131,10 @@
 .valorErrorText {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: var(--esp-1);
 }
 
 .vacioCheckRow .customCheckbox.checkboxChecked,
 .vacioCheckRow:hover .customCheckbox.checkboxChecked {
-  border-color: #3b4ed1;
+  border-color: var(--color-acento);
 }
