@@ -110,18 +110,18 @@
 
 /* FOCUS */
 .statusFocus .innerGroup {
-  border-color: var(--color-amarillo-bind);
-  background-color: rgba(244, 245, 0, 0.025);
-  box-shadow: 0 0 0 3px rgba(244, 245, 0, 0.06);
+  border-color: var(--color-acento);
+  background-color: rgba(var(--color-acento-rgb), 0.025);
+  box-shadow: 0 0 0 3px rgba(var(--color-acento-rgb), 0.06);
 }
 
 .statusFocus .icon {
-  color: var(--color-amarillo-bind);
-  border-right-color: rgba(244, 245, 0, 0.2);
+  color: var(--color-acento);
+  border-right-color: rgba(var(--color-acento-rgb), 0.2);
 }
 
 .statusFocus .label {
-  color: var(--color-amarillo-bind);
+  color: var(--color-acento);
 }
 
 /* SUCCESS (VÁLIDO) */
@@ -211,17 +211,17 @@
 /* ── REACT-DAY-PICKER ────────────────────────────────────────────────────────── */
 
 :global(.rdp-root) {
-  --rdp-accent-color: var(--color-amarillo-bind);
-  --rdp-accent-background-color: rgba(244, 245, 0, 0.1);
-  --rdp-today-color: var(--color-amarillo-bind);
-  --rdp-selected-border: 2px solid var(--yellow, #f4f500);
+  --rdp-accent-color: var(--color-acento);
+  --rdp-accent-background-color: rgba(var(--color-acento-rgb), 0.1);
+  --rdp-today-color: var(--color-acento);
+  --rdp-selected-border: 2px solid var(--color-acento);
   --rdp-day-height: 38px;
   --rdp-day-width: 38px;
   margin: 0;
   color: var(--white, #fff);
 }
 
-:global(.rdp-chevron) { fill: var(--yellow, #f4f500) !important; }
+:global(.rdp-chevron) { fill: var(--color-acento) !important; }
 
 :global(.rdp-nav_button:hover) {
   background-color: rgba(var(--overlay-rgb), 0.05) !important;
@@ -229,8 +229,8 @@
 
 :global(.rdp-selected),
 :global(.rdp-selected .rdp-day_button) {
-  background-color: var(--yellow, #f4f500) !important;
-  color: #000 !important;
+  background-color: var(--color-acento) !important;
+  color: var(--color-sobre-acento) !important;
   font-weight: 700;
   border-radius: 50%;
 }
@@ -241,7 +241,7 @@
 }
 
 :global(.rdp-today:not(.rdp-selected)) {
-  color: var(--color-amarillo-bind);
+  color: var(--color-acento);
   font-weight: 700;
 }
 
@@ -272,7 +272,7 @@
 :global(.rdp-dropdown:hover),
 :global(.rdp-dropdown:focus) {
   background-color: rgba(var(--overlay-rgb), 0.08);
-  border-color: rgba(244, 245, 0, 0.4);
+  border-color: rgba(var(--color-acento-rgb), 0.4);
 }
 
 :global(.rdp-dropdown option) {

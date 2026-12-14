@@ -1,0 +1,40 @@
+.centro {
+  width: 100%;
+  height: 100%;
+  min-height: 20rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.svg {
+  display: block;
+  animation: brilloPulso 2s ease-in-out infinite;
+}
+
+.petalo polygon {
+  fill: currentColor;
+  opacity: 0.2;
+  animation: petaloFade 1s linear infinite;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+.petalo:nth-child(2) polygon { animation-delay: 0.15s; }
+.petalo:nth-child(3) polygon { animation-delay: 0.3s; }
+.petalo:nth-child(4) polygon { animation-delay: 0.45s; }
+.petalo:nth-child(5) polygon { animation-delay: 0.6s; }
+.petalo:nth-child(6) polygon { animation-delay: 0.75s; }
+.petalo:nth-child(7) polygon { animation-delay: 0.9s; }
+.petalo:nth-child(8) polygon { animation-delay: 1.05s; }
+
+@keyframes petaloFade {
+  0% { opacity: 0.2; }
+  50% { opacity: 1; }
+  100% { opacity: 0.2; }
+}
+
+@keyframes brilloPulso {
+  0% { filter: drop-shadow(0 0 3px currentColor); }
+  50% { filter: drop-shadow(0 0 8px currentColor); }
+  100% { filter: drop-shadow(0 0 3px currentColor); }
+}

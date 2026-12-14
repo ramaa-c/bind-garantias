@@ -3,7 +3,7 @@
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  background-color: var(--background-dark, #121212);
+  background-color: var(--color-fondo);
   padding: 2rem;
   font-family: inherit;
 }
@@ -13,10 +13,10 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  background-color: var(--surface-dark, #1e1e1e);
+  background-color: var(--color-superficie);
   padding: 4rem 3rem;
   border-radius: 1rem;
-  border: 1px solid var(--border-dark, #2a2a2a);
+  border: 1px solid var(--color-borde);
   max-width: 32rem;
   width: 100%;
   box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.5);
@@ -48,7 +48,7 @@
 .title {
   font-size: 1.75rem;
   font-weight: 600;
-  color: var(--text-primary, #ffffff);
+  color: var(--color-texto);
   margin-top: 0.5rem;
   margin-bottom: 1rem;
 }
@@ -56,7 +56,7 @@
 .message {
   font-size: 1rem;
   line-height: 1.6;
-  color: var(--text-secondary, #a1a1aa);
+  color: var(--color-texto-suave);
   margin-bottom: 2rem;
   max-width: 25rem;
 }

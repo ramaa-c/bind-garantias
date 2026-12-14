@@ -454,7 +454,7 @@ export const CuentaUsuarioModal = ({ isOpen, onClose }) => {
                   ) : (
                     <Button
                       type="button"
-                      variant="admin"
+                      variant="blue"
                       size="sm"
                       onClick={onSolicitarPrimeraClave}
                       isLoading={solicitarPrimeraClaveMutation.isPending}

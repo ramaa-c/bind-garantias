@@ -96,18 +96,18 @@
 
 /* FOCUS */
 .statusFocus .innerGroup {
-  border-color: var(--color-amarillo-bind);
-  background-color: rgba(244, 245, 0, 0.025);
-  box-shadow: 0 0 0 3px rgba(244, 245, 0, 0.06);
+  border-color: var(--color-acento);
+  background-color: rgba(var(--color-acento-rgb), 0.025);
+  box-shadow: 0 0 0 3px rgba(var(--color-acento-rgb), 0.06);
 }
 
 .statusFocus .icon {
-  color: var(--color-amarillo-bind);
-  border-right-color: rgba(244, 245, 0, 0.2);
+  color: var(--color-acento);
+  border-right-color: rgba(var(--color-acento-rgb), 0.2);
 }
 
 .statusFocus .label {
-  color: var(--color-amarillo-bind);
+  color: var(--color-acento);
 }
 
 /* SUCCESS (VÁLIDO) */
@@ -173,7 +173,7 @@
   width: 1.1rem;
   height: 1.1rem;
   border: 2px solid rgba(var(--overlay-rgb), 0.15);
-  border-top-color: var(--color-amarillo-bind);
+  border-top-color: var(--color-acento);
   border-radius: 50%;
   animation: spin 0.85s linear infinite;
   display: inline-block;
