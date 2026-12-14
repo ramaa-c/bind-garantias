@@ -339,4 +339,4 @@ Componentes duplicados o con API fuera de las reglas. Se resuelven de a uno, y c
 | 7 | Prop `admin` para estilos | `CargaArchivos` | el tema (`.admin-theme` ya alcanza a los portales) |
 | 8 | `variant="warning"` (nombre de color, en inglés) | `InformativoModal` | `tono="advertencia"` |
 
-**Valores sueltos (lista de legado de Stylelint).** Orden de migración: `EmpresaDetalle` y `DocumentosLegajo` (este último junto con el punto 6). Después siguen `Sidebar`, `ModoOffline`, `PendientesEmpresa` y `Terminos`. El resto se migra cuando se toca cada archivo por otro motivo.
+**Valores sueltos (lista de legado de Stylelint).** Orden de migración: `DocumentosLegajo` (junto con el punto 6). Después siguen `Sidebar`, `ModoOffline`, `PendientesEmpresa` y `Terminos`. El resto se migra cuando se toca cada archivo por otro motivo.
