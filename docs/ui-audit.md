@@ -1,5 +1,7 @@
 # Auditoría de UI: cliente y admin
 
+> **Documento histórico.** Describe la UI antes de la migración de diciembre de 2026 y ya no refleja el código: muchos de los componentes y variantes que menciona no existen más. El estado actual está en [ui-catalog.md](ui-catalog.md).
+
 **Fecha:** 13/12/2026 · **Rama:** `feature-rama` (commit `0ca8650`) · **Alcance:** todo `src/`, sin modificar código.
 
 Este documento es el punto de partida para normalizar la UI. Ordena los hallazgos por impacto (primero lo que más se repite) y propone, para cada grupo, una variante canónica y dónde debería vivir. Al final hay un resumen de una página.
