@@ -11,7 +11,7 @@ import {
 import logoBind from "../../../../assets/images/bind-g-logo.svg";
 import styles from "./Navbar.module.css";
 import { PerfilModal } from "../../../features/shared/PerfilModal/PerfilModal";
-import { PendientesEmpresa } from "../../../features/shared/PendientesEmpresa/PendientesEmpresa";
+import { PendientesEmpresa } from "../../../features/cliente/PendientesEmpresa/PendientesEmpresa";
 import { useAuthStore } from "../../../../store/useAuthStore";
 import { useSidebarStore } from "../../../../store/useSidebarStore";
 import { useEmpresaActiva } from "../../../../hooks/useEmpresaActiva";

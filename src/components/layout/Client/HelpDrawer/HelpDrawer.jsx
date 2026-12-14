@@ -1,7 +1,7 @@
 import React from "react";
 import { Drawer } from "../../../ui/Drawer/Drawer";
 import { Badge } from "../../../ui/Badge/Badge";
-import { PanelDudas } from "../../../features/shared/PanelDudas/PanelDudas";
+import { PanelDudas } from "../../../features/cliente/PanelDudas/PanelDudas";
 import styles from "./HelpDrawer.module.css";
 import { BotonCerrar } from "../../../ui/BotonIcono/BotonIcono";
 

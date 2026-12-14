@@ -20,8 +20,8 @@ import {
   LegajoUniversalBar,
 } from "../../../components/features";
 import { FilaSolicitudHistorial } from "../../../components/features/solicitudes/FilaSolicitudHistorial/FilaSolicitudHistorial";
-import ConfirmacionBorradorModal from "../../../components/features/shared/ConfirmacionBorradorModal/ConfirmacionBorradorModal";
-import InformativoModal from "../../../components/features/shared/InformativoModal/InformativoModal";
+import ConfirmacionBorradorModal from "../../../components/features/cliente/ConfirmacionBorradorModal/ConfirmacionBorradorModal";
+import InformativoModal from "../../../components/features/cliente/InformativoModal/InformativoModal";
 import { ConfirmacionModal } from "../../../components/features/shared/ConfirmacionModal/ConfirmacionModal";
 import { useObtenerLimitesSocio, useObtenerSolicitudesEnProceso } from "../../../hooks/useSolicitudes";
 import { useActualizarLimiteSocio } from "../../../hooks/useLinea";

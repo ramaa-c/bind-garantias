@@ -25,7 +25,7 @@ import {
   ROL_VENDOR,
   ESTADO_INVITACION,
 } from "../../../hooks/useUsuariosEmpresa";
-import { InvitarUsuarioModal } from "../../../components/features/shared/InvitarUsuarioModal/InvitarUsuarioModal";
+import { InvitarUsuarioModal } from "../../../components/features/cliente/InvitarUsuarioModal/InvitarUsuarioModal";
 import styles from "./UsuariosEmpresa.module.css";
 import { Badge } from "../../../components/ui/Badge/Badge";
 import { Aviso } from "../../../components/ui/Aviso/Aviso";

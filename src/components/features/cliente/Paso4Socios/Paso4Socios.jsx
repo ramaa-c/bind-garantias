@@ -12,8 +12,8 @@ import {
   Badge,
 } from "../../../ui";
 import { SocioTaskCard } from "../SocioTaskCard/SocioTaskCard";
-import { SocioAccionistaModal } from "../DocumentosLegajo/components/SocioAccionistaModal/SocioAccionistaModal";
-import { ConfirmacionModal } from "../ConfirmacionModal/ConfirmacionModal";
+import { SocioAccionistaModal } from "../../shared/DocumentosLegajo/components/SocioAccionistaModal/SocioAccionistaModal";
+import { ConfirmacionModal } from "../../shared/ConfirmacionModal/ConfirmacionModal";
 import styles from "./Paso4Socios.module.css";
 
 const isAccionistaCompleto = (socio, archivosBackend = []) => {

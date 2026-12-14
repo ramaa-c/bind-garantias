@@ -4,7 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { FiUsers as FiUsersIcon, FiRefreshCw } from "react-icons/fi";
 import { SociosLegajo, LegajoUniversalBar } from "../../../../components/features";
 import { ConfirmacionModal } from "../../../../components/features/shared/ConfirmacionModal/ConfirmacionModal";
-import { AvisoBloqueoLegajoModal } from "../../../../components/features/shared/AvisoBloqueoLegajoModal/AvisoBloqueoLegajoModal";
+import { AvisoBloqueoLegajoModal } from "../../../../components/features/cliente/AvisoBloqueoLegajoModal/AvisoBloqueoLegajoModal";
 import { Button, InfoTooltip } from "../../../../components/ui";
 import { HelpDrawer } from "../../../../components/layout/Client/HelpDrawer/HelpDrawer";
 import { useEmpresaActiva } from "../../../../hooks/useEmpresaActiva";
