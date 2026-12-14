@@ -803,7 +803,7 @@ export function LegajoUniversalBar({
                   navigate(`${basePath}${context === "legajo" ? "/documentacion" : "/legajo"}`);
                 }}
                 className={styles.ctaBtn}
-                iconRight={<FiArrowRight tamano={14} />}
+                iconRight={<FiArrowRight size={14} />}
               >
                 {context === "legajo" ? "Ir a Documentación" : "Ir a Legajo"}
               </Button>
@@ -813,7 +813,7 @@ export function LegajoUniversalBar({
                 variant="secundario"
                 tamano="sm"
                 className={`${styles.ctaBtn} ${styles.ctaTono}`}
-                iconRight={<FiChevronRight tamano={14} />}
+                iconRight={<FiChevronRight size={14} />}
               >
                 Ver qué falta
               </Button>
@@ -828,7 +828,7 @@ export function LegajoUniversalBar({
                     navigate(`${basePath}/legajo`);
                   }}
                   className={styles.ctaBtn}
-                  iconRight={<FiArrowRight tamano={14} />}
+                  iconRight={<FiArrowRight size={14} />}
                 >
                   Completar Legajo
                 </Button>

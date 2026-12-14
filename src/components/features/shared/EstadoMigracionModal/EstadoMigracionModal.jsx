@@ -213,7 +213,11 @@ export function EstadoMigracionModal({ isOpen, onClose }) {
   };
 
   const mostrarCtas = !cargando && !legajoCompleto && (faltanDocumentos || faltanLegajo);
-  const irALegajo = faltanLegajo && legajoDesbloqueado ? () => irA("/legajo") : null;
+  const primeraSeccionPendiente = legajoChecklist.find((i) => !i.done);
+  const irALegajo =
+    faltanLegajo && legajoDesbloqueado
+      ? () => irA(`/legajo?seccion=${primeraSeccionPendiente.key}`)
+      : null;
   const irADocumentacion =
     faltanDocumentos && documentacionDesbloqueada ? () => irA("/documentacion") : null;
   // Acción principal: lo primero que falta y está habilitado.
@@ -234,7 +238,7 @@ export function EstadoMigracionModal({ isOpen, onClose }) {
               Cerrar
             </Button>
             {mostrarCtas && accionPrincipal && (
-              <Button variant="primario" onClick={accionPrincipal} iconRight={<FiArrowRight tamano={14} />}>
+              <Button variant="primario" onClick={accionPrincipal} iconRight={<FiArrowRight size={14} />}>
                 Completar lo que falta
               </Button>
             )}

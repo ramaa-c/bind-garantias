@@ -259,7 +259,7 @@ export default function Paso7Exito({
                   variant="primario"
                   onClick={onNuevaSolicitud}
                   className={styles.botonPrincipal}
-                  iconRight={<FiRefreshCw tamano={15} />}
+                  iconRight={<FiRefreshCw size={15} />}
                 >
                   Realizar otra solicitud
                 </Button>
@@ -270,7 +270,7 @@ export default function Paso7Exito({
                   variant="primario"
                   onClick={accionPrincipal.onClick}
                   className={styles.botonPrincipal}
-                  iconRight={<FiArrowRight tamano={15} />}
+                  iconRight={<FiArrowRight size={15} />}
                 >
                   {accionPrincipal.texto}
                 </Button>
