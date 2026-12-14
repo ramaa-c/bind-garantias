@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { ConfirmacionModal } from "../../../components/features/shared/ConfirmacionModal/ConfirmacionModal";
 import styles from "./TasasMontos.module.css";
 import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
+import { Tarjeta } from "../../../components/ui/Tarjeta/Tarjeta";
 
 const STORAGE_KEY = "tasas_y_montos_config";
 
@@ -298,7 +299,7 @@ export default function TasasMontos() {
                   : styles.iconBoxPurple;
 
           return (
-            <div key={fieldName} className={styles.editorCard}>
+            <Tarjeta padding="md" key={fieldName} className={styles.editorCard}>
               <div className={styles.cardHeader}>
                 <div className={iconClass}>
                   {isPercentage ? <FiPercent /> : <FiDollarSign />}
@@ -350,7 +351,7 @@ export default function TasasMontos() {
               <div className={styles.infoFooter}>
                 <FiInfo /> {config.footer}
               </div>
-            </div>
+            </Tarjeta>
           );
         })}
       </div>

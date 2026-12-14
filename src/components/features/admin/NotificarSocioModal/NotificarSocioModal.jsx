@@ -7,6 +7,7 @@ import { Button } from "../../../ui/Button/Button";
 import { Switch } from "../../../ui/Switch/Switch";
 import { useNotificarUsuario } from "../../../../hooks/useUsuario";
 import styles from "./NotificarSocioModal.module.css";
+import { Tarjeta } from "../../../ui/Tarjeta/Tarjeta";
 
 // POST api/usuario/notificar (SGRPLUSPLA-201): le manda un mail con el
 // mensaje que escriba el admin a uno o más destinatarios de la empresa - el
@@ -248,7 +249,7 @@ export function NotificarSocioModal({
             <span>Mensaje</span>
             <span className={styles.linea} aria-hidden="true" />
           </div>
-          <div className={styles.editorCaja}>
+          <Tarjeta padding="ninguno" className={styles.editorCaja}>
             <div className={styles.toolbar}>
               <button
                 type="button"
@@ -285,7 +286,7 @@ export function NotificarSocioModal({
                 suppressContentEditableWarning
               />
             </div>
-          </div>
+          </Tarjeta>
         </div>
       </div>
     </Modal>

@@ -44,6 +44,7 @@ import { obtenerInicialesEmpresa } from "../../../../../../utils/empresaAvatar";
 import { useCadenaActiva } from "../../../../../../hooks/useCadenaActiva";
 import { CadenaLegajoContext } from "../../../../../../context/cadenaLegajoContextObject";
 import { useDescargaConFeedback } from "../../../../../../hooks/useDescargaConFeedback";
+import { Tarjeta } from "../../../../../ui/Tarjeta/Tarjeta";
 
 // El botón de submit vive en el footer del Modal (ver prop `footer`), fuera
 // del <form> en el DOM - se asocian por este id vía el atributo HTML
@@ -1397,7 +1398,7 @@ export function SocioAccionistaModal({ isOpen, onClose, onSuccess, socio, socioI
                 Accionista
               </h4>
               <div className={styles.identidadRow}>
-                <div className={styles.identidadCard}>
+                <Tarjeta padding="sm" acento="exito" className={styles.identidadCard}>
                   <span className={styles.identidadAvatar} aria-hidden="true">
                     {obtenerInicialesEmpresa(nombreValue || "") || <FiUser />}
                   </span>
@@ -1452,7 +1453,7 @@ export function SocioAccionistaModal({ isOpen, onClose, onSuccess, socio, socioI
                       <FiEdit2 size={12} aria-hidden="true" /> Cambiar CUIT
                     </button>
                   )}
-                </div>
+                </Tarjeta>
 
                 <div className={styles.pctCampo}>
                   <label className={styles.pctLabelFila} htmlFor="participacionSocioInput">

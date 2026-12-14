@@ -18,6 +18,7 @@ import {
 } from "../../../utils/statusPlataforma";
 import styles from "./ModoOffline.module.css";
 import { PuntoEstado } from "../../../components/ui/PuntoEstado/PuntoEstado";
+import { Tarjeta } from "../../../components/ui/Tarjeta/Tarjeta";
 
 const NombreUsuario = ({ usuarioid }) => {
   const { data } = useObtenerUsuarioPorId(usuarioid);
@@ -174,7 +175,7 @@ export default function ModoOffline() {
           </div>
         </div>
         <div className={styles.workspace}>
-          <div className={styles.card}>
+          <Tarjeta padding="md" className={styles.card}>
             <div className={styles.cardHeader}>
               <Skeleton width="2.5rem" height="2.5rem" radius="0.7rem" />
               <div className={styles.cardHeaderText}>
@@ -196,8 +197,8 @@ export default function ModoOffline() {
                 </div>
               ))}
             </div>
-          </div>
-          <div className={styles.card}>
+          </Tarjeta>
+          <Tarjeta padding="md" className={styles.card}>
             <div className={styles.cardHeader}>
               <Skeleton width="2.5rem" height="2.5rem" radius="0.7rem" />
               <div className={styles.cardHeaderText}>
@@ -216,7 +217,7 @@ export default function ModoOffline() {
                 </div>
               ))}
             </div>
-          </div>
+          </Tarjeta>
         </div>
       </div>
     );
@@ -301,7 +302,7 @@ export default function ModoOffline() {
           </div>
 
           <div className={styles.workspace}>
-            <div className={styles.card} ref={integracionesCardRef}>
+            <Tarjeta padding="md" className={styles.card} ref={integracionesCardRef}>
               <div className={styles.cardHeader}>
                 <div className={styles.cardIconWrap}>
                   <FiCpu size={18} />
@@ -347,9 +348,9 @@ export default function ModoOffline() {
                   );
                 })}
               </div>
-            </div>
+            </Tarjeta>
 
-            <div
+            <Tarjeta padding="md"
               className={styles.card}
               style={alturaIntegraciones ? { maxHeight: alturaIntegraciones } : undefined}
             >
@@ -384,7 +385,7 @@ export default function ModoOffline() {
                   );
                 })}
               </div>
-            </div>
+            </Tarjeta>
           </div>
         </>
       )}

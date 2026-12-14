@@ -37,6 +37,7 @@ import {
 } from "../../../components/ui";
 import { CadenaSelectCard } from "../../../components/features/admin/CadenaSelectCard/CadenaSelectCard";
 import styles from "./LineasProductos.module.css";
+import { Tarjeta } from "../../../components/ui/Tarjeta/Tarjeta";
 
 // El input de días usa thousandsSeparator "." (ej: "3.000"), y ese punto
 // hace que parseInt corte en el primer separador (parseInt("3.000", 10) da
@@ -763,7 +764,7 @@ export default function LineasCadena() {
       >
         <form id="form-linea-credito" onSubmit={handleSubmitForm} className={styles.formLinea}>
           {montoMaximoCV > 0 && (
-            <div className={`${styles.cvUsageCard} ${styles.formGroupFull}`}>
+            <Tarjeta padding="sm" acento="acento" className={`${styles.cvUsageCard} ${styles.formGroupFull}`}>
               <div className={styles.cvUsageTop}>
                 <span className={styles.cvUsageLabel}>
                   Disponible de la cadena
@@ -794,7 +795,7 @@ export default function LineasCadena() {
                   Máximo {monedaSimbolo} {montoMaximoCV.toLocaleString("es-AR")}
                 </span>
               </div>
-            </div>
+            </Tarjeta>
           )}
 
           <div className={styles.lineaGrilla2}>
@@ -903,7 +904,7 @@ export default function LineasCadena() {
                 )}
               </div>
             </div>
-            <div className={styles.uniqueAmountCard}>
+            <Tarjeta padding="sm" acento="acento" className={styles.uniqueAmountCard}>
               <label className={styles.uniqueAmountCardTop}>
                 <span className={styles.uniqueAmountSwitch}>
                   <input
@@ -927,7 +928,7 @@ export default function LineasCadena() {
                   ? "Activado: las solicitudes desde el cliente van a usar este monto como valor predeterminado."
                   : "Desactivado: el socio va a poder solicitar cualquier monto dentro de este rango."}
               </span>
-            </div>
+            </Tarjeta>
           </section>
 
           <section className={styles.lineaBloque}>

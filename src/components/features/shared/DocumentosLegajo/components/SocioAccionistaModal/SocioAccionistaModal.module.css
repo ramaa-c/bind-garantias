@@ -58,12 +58,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.875rem;
-  padding: 0.625rem 0.75rem;
-  border-radius: 0.875rem;
   /* Tinte verde de "validado": se nota sin competir con los campos. */
-  background: linear-gradient(90deg, rgba(61, 220, 132, 0.1), rgba(61, 220, 132, 0.02) 60%);
-  border: 1px solid rgba(61, 220, 132, 0.25);
-  box-shadow: inset 3px 0 0 rgba(61, 220, 132, 0.45);
 }
 
 .identidadAvatar {

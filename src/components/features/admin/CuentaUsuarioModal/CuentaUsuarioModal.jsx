@@ -29,6 +29,7 @@ import { cerrarSesionLocal } from "../../../../api/axios";
 import { mensajeNegocio } from "../../../../utils/mensajesError";
 import styles from "./CuentaUsuarioModal.module.css";
 import { Pestanas } from "../../../ui/Pestanas/Pestanas";
+import { Tarjeta } from "../../../ui/Tarjeta/Tarjeta";
 
 const usernameSchema = z.object({
   denominacion: z
@@ -330,7 +331,7 @@ export const CuentaUsuarioModal = ({ isOpen, onClose }) => {
         </div>
       ) : (
         <div className={styles.modalBody}>
-          <div className={styles.identityCard}>
+          <Tarjeta padding="sm" className={styles.identityCard}>
             <div className={styles.identityAvatar} aria-hidden="true">
               {(user?.email || "?").slice(0, 2).toUpperCase()}
             </div>
@@ -341,7 +342,7 @@ export const CuentaUsuarioModal = ({ isOpen, onClose }) => {
             <span className={styles.identityChip}>
               <FiShield aria-hidden="true" /> Admin
             </span>
-          </div>
+          </Tarjeta>
 
           <div className={styles.selectorMovil}>
             <Pestanas

@@ -19,6 +19,7 @@ import { MONEDA_DOLAR, MONEDA_PESOS } from "../../../../utils/monedaUtils";
 import { ESTADO_TEXTO_POR_CONFIRMAR } from "../../../../utils/estadoLimiteSocio";
 import styles from "./Paso7Exito.module.css";
 import { Badge } from "../../../ui/Badge/Badge";
+import { Tarjeta } from "../../../ui/Tarjeta/Tarjeta";
 
 const MONEDAS_CON_NOMBRE_VISIBLE = [MONEDA_PESOS, MONEDA_DOLAR];
 
@@ -121,7 +122,7 @@ export default function Paso7Exito({
 
   return (
     <div className={styles.container}>
-      <article className={styles.card} aria-labelledby="exito-titulo">
+      <Tarjeta as="article" padding="ninguno" className={styles.card} aria-labelledby="exito-titulo">
         {/* ── ESTADO ── */}
         <div className={`${styles.bloque} ${styles.head}`}>
           <span
@@ -275,7 +276,7 @@ export default function Paso7Exito({
                 </Button>
               )}
         </div>
-      </article>
+      </Tarjeta>
     </div>
   );
 }

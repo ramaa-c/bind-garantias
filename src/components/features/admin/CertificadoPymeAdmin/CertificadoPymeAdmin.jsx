@@ -14,6 +14,7 @@ import { Modal } from "../../../ui/Modal/Modal";
 import { ConfirmacionModal } from "../../shared/ConfirmacionModal/ConfirmacionModal";
 import styles from "./CertificadoPymeAdmin.module.css";
 import { Badge } from "../../../ui/Badge/Badge";
+import { Tarjeta } from "../../../ui/Tarjeta/Tarjeta";
 
 const TONO_VIGENCIA = { ok: "exito", porVencer: "advertencia", vencido: "error" };
 
@@ -261,7 +262,7 @@ export function CertificadoPymeAdmin({ socioId, cuit }) {
 
         {!isLoading && tieneCertificado && (
           <>
-            <section className={styles.vigenciaCard}>
+            <Tarjeta as="section" padding="md" className={styles.vigenciaCard}>
               <div>
                 <span className={styles.factLabel}>Vigencia</span>
                 <span className={styles.vigenciaFechas}>
@@ -275,7 +276,7 @@ export function CertificadoPymeAdmin({ socioId, cuit }) {
                     : `Vence en ${vigencia.diasRestantes} días`}
                 </Badge>
               )}
-            </section>
+            </Tarjeta>
 
             <section className={styles.factsGrid}>
               <div className={styles.factCell}>

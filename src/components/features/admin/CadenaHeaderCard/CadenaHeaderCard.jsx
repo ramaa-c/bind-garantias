@@ -1,6 +1,7 @@
 import React from "react";
 import { FiTag } from "react-icons/fi";
 import styles from "./CadenaHeaderCard.module.css";
+import { Tarjeta } from "../../../ui/Tarjeta/Tarjeta";
 
 export const CadenaHeaderCard = ({
   denominacion,
@@ -70,7 +71,7 @@ export const CadenaHeaderCard = ({
   }
 
   return (
-    <div className={styles.headerCard}>
+    <Tarjeta padding="md" className={styles.headerCard}>
       <div className={styles.logoContainer}>
         {logoSrc ? (
           <img
@@ -101,6 +102,6 @@ export const CadenaHeaderCard = ({
         <h3 className={styles.title}>{denominacion || "Cadena de Valor"}</h3>
         {cuittercero && <p className={styles.cuitText}>CUIT: {cuittercero}</p>}
       </div>
-    </div>
+    </Tarjeta>
   );
 };

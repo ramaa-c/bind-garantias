@@ -128,6 +128,7 @@ import { Badge } from "../../../components/ui/Badge/Badge";
 import { PuntoEstado } from "../../../components/ui/PuntoEstado/PuntoEstado";
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
+import { Tarjeta } from "../../../components/ui/Tarjeta/Tarjeta";
 
 const getTipoPersonaLabel = (tipoPersonaId) => {
   const id = Number(tipoPersonaId);
@@ -248,7 +249,7 @@ function UsuariosVinculadosTab({ socioId }) {
 
   return (
     <div className={styles.usuariosVinculadosTab}>
-      <section className={styles.sectionCard}>
+      <Tarjeta as="section" padding="md" className={styles.sectionCard}>
         <header className={styles.sectionCardHeader}>
           <span className={styles.sectionCardIcon}>
             <FiUserCheck size={15} />
@@ -291,7 +292,7 @@ function UsuariosVinculadosTab({ socioId }) {
             ))}
           </ul>
         )}
-      </section>
+      </Tarjeta>
     </div>
   );
 }
@@ -363,7 +364,7 @@ function DatosTab({ socio }) {
     <div className={styles.datosTab}>
       <div className={styles.datosScroll}>
         <div className={styles.sectionsGrid}>
-          <section className={`${styles.sectionCard} ${styles.areaGeneral}`}>
+          <Tarjeta as="section" padding="md" className={`${styles.sectionCard} ${styles.areaGeneral}`}>
             <header className={styles.sectionCardHeader}>
               <span className={styles.sectionCardIcon}>
                 <FiBriefcase size={15} />
@@ -418,9 +419,9 @@ function DatosTab({ socio }) {
                 />
               </div>
             </div>
-          </section>
+          </Tarjeta>
 
-          <section className={`${styles.sectionCard} ${styles.areaDomicilio}`}>
+          <Tarjeta as="section" padding="md" className={`${styles.sectionCard} ${styles.areaDomicilio}`}>
             <header className={styles.sectionCardHeader}>
               <span className={styles.sectionCardIcon}>
                 <FiMapPin size={15} />
@@ -473,9 +474,9 @@ function DatosTab({ socio }) {
                 />
               </div>
             </div>
-          </section>
+          </Tarjeta>
 
-          <section className={`${styles.sectionCard} ${styles.areaClasificacion}`}>
+          <Tarjeta as="section" padding="md" className={`${styles.sectionCard} ${styles.areaClasificacion}`}>
             <header className={styles.sectionCardHeader}>
               <span className={styles.sectionCardIcon}>
                 <FiShield size={15} />
@@ -505,9 +506,9 @@ function DatosTab({ socio }) {
                 hideErrorSpace
               />
             </div>
-          </section>
+          </Tarjeta>
 
-          <section className={`${styles.sectionCard} ${styles.areaFechas}`}>
+          <Tarjeta as="section" padding="md" className={`${styles.sectionCard} ${styles.areaFechas}`}>
             <header className={styles.sectionCardHeader}>
               <span className={styles.sectionCardIcon}>
                 <FiCalendar size={15} />
@@ -532,7 +533,7 @@ function DatosTab({ socio }) {
                 hideErrorSpace
               />
             </div>
-          </section>
+          </Tarjeta>
         </div>
       </div>
 
@@ -2904,7 +2905,7 @@ export default function EmpresaDetalle() {
             <div className={styles.datosScroll}>
               <div className={styles.sectionsGrid} aria-busy="true">
                 {SECCIONES_DATOS_CARGANDO.map(({ area, filas }) => (
-                  <section key={area} className={`${styles.sectionCard} ${styles[area]}`}>
+                  <Tarjeta as="section" padding="md" key={area} className={`${styles.sectionCard} ${styles[area]}`}>
                     <header className={styles.sectionCardHeader}>
                       <Skeleton width="1.9rem" height="1.9rem" radius="0.55rem" />
                       <Skeleton width="8rem" height="0.9rem" />
@@ -2918,7 +2919,7 @@ export default function EmpresaDetalle() {
                         </div>
                       ))}
                     </div>
-                  </section>
+                  </Tarjeta>
                 ))}
               </div>
             </div>

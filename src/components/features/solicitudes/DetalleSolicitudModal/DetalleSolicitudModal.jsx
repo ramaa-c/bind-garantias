@@ -21,6 +21,7 @@ import { EstadoSolicitudPasos } from "../EstadoSolicitudPasos/EstadoSolicitudPas
 import { ESTADO_TEXTO_POR_CONFIRMAR, esTextoPorConfirmar } from "../../../../utils/estadoLimiteSocio";
 import { tonoDeEstado } from "../../../../utils/tonoDeEstado";
 import { Badge } from "../../../ui/Badge/Badge";
+import { Tarjeta } from "../../../ui/Tarjeta/Tarjeta";
 
 export const DetalleSolicitudModal = ({
   isOpen,
@@ -391,13 +392,13 @@ export const DetalleSolicitudModal = ({
             <div id="detalle-solicitud-accionistas" className={styles.fiadoresGrid}>
               {cargandoAccionistas ? (
                 Array.from({ length: 2 }).map((_, i) => (
-                  <div key={i} className={styles.fiadorCard} aria-busy="true">
+                  <Tarjeta padding="sm" key={i} className={styles.fiadorCard} aria-busy="true">
                     <Skeleton width="2rem" height="2rem" radius="0.5625rem" />
                     <div className={styles.fiadorInfo}>
                       <Skeleton width="70%" height="0.85rem" />
                       <Skeleton width="50%" height="0.5rem" radius="pill" style={{ marginTop: "0.45rem" }} />
                     </div>
-                  </div>
+                  </Tarjeta>
                 ))
               ) : accionistas.length > 0 ? (
                 accionistas.map((accionista, i) => {
@@ -421,7 +422,7 @@ export const DetalleSolicitudModal = ({
                   const esFiador = !!accionista.esFiador;
 
                   return (
-                    <div key={accionista.cuit || accionista.nombre || "accionista-" + i} className={styles.fiadorCard}>
+                    <Tarjeta padding="sm" key={accionista.cuit || accionista.nombre || "accionista-" + i} className={styles.fiadorCard}>
                       <div className={styles.fiadorAvatar}>{iniciales}</div>
                       <div className={styles.fiadorInfo}>
                         <p className={styles.fiadorName}>{nombre}</p>
@@ -443,7 +444,7 @@ export const DetalleSolicitudModal = ({
                           </div>
                         )}
                       </div>
-                    </div>
+                    </Tarjeta>
                   );
                 })
               ) : (

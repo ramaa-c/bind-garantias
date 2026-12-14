@@ -90,7 +90,7 @@
   --alto-fila: 3.5rem;
   --padding-panel: 1.5rem;
   --radio-tarjeta: var(--radio-xl);
-  --sombra-tarjeta: none;
+  --sombra-tarjeta: 0 0 #0000;
 }
 
 .admin-theme {

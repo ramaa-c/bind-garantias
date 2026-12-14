@@ -41,6 +41,7 @@ import { propsConfirmacionSinDocumentacion } from "../DocumentosLegajo/component
 import styles from "./RepresentanteModal.module.css";
 import { useCadenaActiva } from "../../../../hooks/useCadenaActiva";
 import { CadenaLegajoContext } from "../../../../context/cadenaLegajoContextObject";
+import { Tarjeta } from "../../../ui/Tarjeta/Tarjeta";
 
 // El botón de submit vive en el footer del Modal (ver prop `footer`), fuera
 // del <form> en el DOM - se asocian por este id vía el atributo HTML
@@ -1274,7 +1275,7 @@ export function RepresentanteModal({
                 <span className={`${styles.sectionNum} ${styles.sectionNumOk}`} aria-hidden="true"><FiCheck /></span>
                 {etiquetaRol}
               </h4>
-              <div className={styles.identidadCard}>
+              <Tarjeta padding="sm" acento="exito" className={styles.identidadCard}>
                 <span className={styles.identidadAvatar} aria-hidden="true">
                   {obtenerInicialesEmpresa(nombreValue || "") || <FiUser />}
                 </span>
@@ -1314,7 +1315,7 @@ export function RepresentanteModal({
                     <FiEdit2 size={12} aria-hidden="true" /> Cambiar CUIT
                   </button>
                 )}
-              </div>
+              </Tarjeta>
 
               {/* El nombre viene de la fuente al validar el CUIT: el cliente
                   no lo edita a mano, salvo que no haya llegado ninguno (sigue

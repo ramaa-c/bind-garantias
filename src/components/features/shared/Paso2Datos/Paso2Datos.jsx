@@ -11,6 +11,7 @@ import {
 import { Button } from "../../../ui";
 import { UbicacionModal, ContactoModal } from "../../../features";
 import styles from "./Paso2Datos.module.css";
+import { Tarjeta } from "../../../ui/Tarjeta/Tarjeta";
 
 export default function Paso2Datos({ onContinuar, isSubmitting, pedirTelefono = true }) {
   const { setValue, trigger, control } = useFormContext();
@@ -75,7 +76,7 @@ export default function Paso2Datos({ onContinuar, isSubmitting, pedirTelefono = 
   return (
     <div className={styles.container}>
       {/* EMPRESA ──────────────────────────────────────────────────────────────── */}
-      <div className={styles.empresaCard}>
+      <Tarjeta padding="sm" className={styles.empresaCard}>
         <div className={styles.empresaAvatar}>{inicialEmpresa}</div>
         <div className={styles.empresaInfo}>
           <h2 className={styles.empresaName}>{razonSocial}</h2>
@@ -93,7 +94,7 @@ export default function Paso2Datos({ onContinuar, isSubmitting, pedirTelefono = 
         >
           <FiLock size={13} />
         </span>
-      </div>
+      </Tarjeta>
 
       {/* PROGRESO ────────────────────────────────────────────────────────────── */}
       <div className={styles.progressRow}>

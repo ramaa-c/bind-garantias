@@ -10,6 +10,7 @@ import SelectorLinea from "./SelectorLinea";
 import styles from "./Paso3Simulador.module.css";
 import { useMonedas, useTiposProducto } from "../../../../hooks/useCatalogos";
 import { esMonedaPesos } from "../../../../utils/monedaUtils";
+import { Tarjeta } from "../../../ui/Tarjeta/Tarjeta";
 
 export default function Paso3Simulador({
   onContinuar,
@@ -246,7 +247,7 @@ export default function Paso3Simulador({
         </section>
       </div>
 
-      <aside className={styles.panel} aria-labelledby="alta-resumen-titulo">
+      <Tarjeta as="aside" padding="md" className={styles.panel} aria-labelledby="alta-resumen-titulo">
         <div className={styles.panelHead}>
           <h2 id="alta-resumen-titulo" className={styles.panelTitulo}>
             Resumen
@@ -295,7 +296,7 @@ export default function Paso3Simulador({
         <p className={styles.panelNota}>
           BIND Garantías va a evaluar tu solicitud y te avisamos el resultado.
         </p>
-      </aside>
+      </Tarjeta>
 
       <div className={styles.barraMovil}>
         <div className={styles.barraNeto}>

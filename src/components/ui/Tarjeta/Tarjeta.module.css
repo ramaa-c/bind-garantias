@@ -1,0 +1,45 @@
+.tarjeta {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.ninguno {
+  padding: 0;
+}
+
+.sm {
+  padding: 0.75rem 0.875rem;
+}
+
+.md {
+  padding: 1rem 1.25rem;
+}
+
+.lg {
+  padding: 1.5rem;
+}
+
+.conAcento {
+  box-shadow:
+    inset var(--barra-acento) 0 0 color-mix(in srgb, var(--tono) 55%, transparent),
+    var(--sombra-tarjeta);
+}
+
+.interactiva {
+  cursor: pointer;
+  transition:
+    border-color var(--dur-rapida) ease,
+    background-color var(--dur-rapida) ease;
+}
+
+.interactiva:hover {
+  background-color: var(--color-superficie-hover);
+  border-color: var(--color-borde-fuerte);
+}
+
+.interactiva:focus-visible {
+  outline: none;
+  box-shadow: var(--anillo-foco);
+}

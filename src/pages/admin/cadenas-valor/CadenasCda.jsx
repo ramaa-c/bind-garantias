@@ -13,6 +13,7 @@ import { obtenerInicialesEmpresa, obtenerVarianteAvatarEmpresa } from "../../../
 import { useBloqueoAdminRestringido } from "../../../hooks/useBloqueoAdminRestringido";
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
+import { Tarjeta } from "../../../components/ui/Tarjeta/Tarjeta";
 
 const PANTALLAS = [
   { value: PANTALLAS_CDA[0].value, label: "Validación de CUIT", icono: <FiFileText aria-hidden="true" /> },
@@ -200,7 +201,7 @@ export default function CadenasCda() {
                     </span>
                   ))}
                 </div>
-                <div className={styles.panel}>
+                <Tarjeta padding="ninguno" className={styles.panel}>
                   <div className={`${styles.panelCuerpo} ${styles.panelCargando}`}>
                     <div className={styles.columnaCargando}>
                       <Skeleton width="45%" height="0.95rem" />
@@ -217,7 +218,7 @@ export default function CadenasCda() {
                       ))}
                     </div>
                   </div>
-                </div>
+                </Tarjeta>
               </div>
             ) : (
               <div className={styles.vacio}>
@@ -283,7 +284,7 @@ export default function CadenasCda() {
                 </div>
               )}
 
-              <div className={styles.panel}>
+              <Tarjeta padding="ninguno" className={styles.panel}>
                 <div className={styles.panelCuerpo}>
                   <CdaPanel
                     activeItem={activeItem}
@@ -298,7 +299,7 @@ export default function CadenasCda() {
                   />
                 </div>
                 <div ref={setContenedorPie} className={styles.panelPie} />
-              </div>
+              </Tarjeta>
             </>
           )}
         </section>

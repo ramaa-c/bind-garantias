@@ -133,10 +133,6 @@
 }
 
 .editorCard {
-  background: #161b22;
-  border: 1px solid #30363d;
-  border-radius: 0.75rem;
-  padding: 1.25rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;

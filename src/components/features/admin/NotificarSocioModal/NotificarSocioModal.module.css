@@ -89,9 +89,6 @@
 }
 
 .editorCaja {
-  border-radius: 0.875rem;
-  background: #111620;
-  border: 1px solid #21262d;
   overflow: hidden;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }

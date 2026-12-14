@@ -212,9 +212,6 @@
   color: #8b949e;
 }
 
-
-
-
 .cardBody {
   padding: 0.9rem 1.25rem;
   display: flex;
@@ -644,10 +641,6 @@
   flex-direction: column;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.85rem 1rem;
-  background: rgba(76, 101, 230, 0.05);
-  border: 1px solid rgba(76, 101, 230, 0.16);
-  border-radius: 0.875rem;
 }
 
 .uniqueAmountCardTop {
@@ -785,10 +778,6 @@
    de notar. Ahora es visible de entrada, con barra de uso coloreada según
    qué tan cerca está del techo de la cadena. */
 .cvUsageCard {
-  background: rgba(76, 101, 230, 0.05);
-  border: 1px solid rgba(76, 101, 230, 0.18);
-  border-radius: 0.75rem;
-  padding: 0.5rem 0.9rem;
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
