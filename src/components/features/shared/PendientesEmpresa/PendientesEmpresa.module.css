@@ -421,19 +421,6 @@ button.boton:hover,
   text-overflow: ellipsis;
 }
 
-.cerrar {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 2rem;
-  height: 2rem;
-  border: 1px solid rgba(var(--overlay-rgb), 0.1);
-  border-radius: 0.55rem;
-  background: none;
-  color: var(--text-muted);
-  cursor: pointer;
-}
-
 .panelCuerpo {
   display: flex;
   flex-direction: column;

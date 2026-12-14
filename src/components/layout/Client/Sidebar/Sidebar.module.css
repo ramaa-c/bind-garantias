@@ -76,32 +76,6 @@
   object-position: left center;
 }
 
-.closeButton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 2.25rem;
-  height: 2.25rem;
-  padding: 0;
-  background: rgba(var(--overlay-rgb), 0.05);
-  border: 1px solid rgba(var(--overlay-rgb), 0.08);
-  border-radius: 0.65rem;
-  color: var(--white);
-  font-size: 1.1rem;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.closeButton:hover {
-  background: rgba(var(--overlay-rgb), 0.1);
-}
-
-.closeButton:focus-visible {
-  outline: 2px solid var(--color-azul-bind-300, #8a9fff);
-  outline-offset: 2px;
-}
-
 /* ── Cuerpo ── */
 .cuerpo {
   flex: 1;
@@ -742,7 +716,7 @@
     padding: 0 0.85rem;
   }
 
-  .closeButton {
+  .marca .closeButton {
     display: none;
   }
 

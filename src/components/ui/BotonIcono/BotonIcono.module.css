@@ -1,42 +1,102 @@
-.btnIcon {
-  background: transparent;
-  border: none;
-  color: var(--text-muted);
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: flex;
+.boton {
+  --tono: var(--color-acento);
+  display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  font-family: inherit;
+  line-height: 0;
+  color: var(--color-texto-suave);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radio-md);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition:
+    background-color var(--dur-rapida) ease,
+    border-color var(--dur-rapida) ease,
+    color var(--dur-rapida) ease;
 }
 
-.btnIcon:hover {
-  background-color: rgba(var(--overlay-rgb), 0.05);
-  color: var(--white);
+.boton[data-tono="error"] {
+  --tono: var(--color-error);
 }
 
-.danger:hover {
-  background-color: rgba(255, 82, 82, 0.1);
-  color: var(--danger-bright);
+.sm {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--radio-sm);
 }
 
-.btnIcon:disabled {
-  opacity: 0.5;
+.lg {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.neutro {
+  background-color: rgba(var(--overlay-rgb), 0.04);
+  border-color: var(--color-borde);
+}
+
+.suave {
+  color: var(--color-acento-texto);
+}
+
+.neutro:hover:not(:disabled),
+.suave:hover:not(:disabled) {
+  color: var(--color-texto);
+  background-color: color-mix(in srgb, var(--tono) 12%, transparent);
+  border-color: color-mix(in srgb, var(--tono) 40%, transparent);
+}
+
+.boton[data-tono]:hover:not(:disabled) {
+  color: var(--tono);
+}
+
+.fantasma:hover:not(:disabled) {
+  color: var(--color-texto);
+  background-color: rgba(var(--overlay-rgb), 0.08);
+}
+
+.fantasma[data-tono]:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--tono) 12%, transparent);
+}
+
+.boton:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.boton:focus-visible {
+  outline: none;
+  box-shadow: var(--anillo-foco);
+}
+
+.boton:disabled {
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
-.btnIcon:disabled:hover {
-  background-color: transparent;
-  color: var(--text-muted);
+.boton[aria-busy="true"] {
+  opacity: 1;
+  cursor: progress;
 }
 
-/* Confirmación: no se atenúa como el resto de los deshabilitados - el punto
-   es que se vea que la acción salió bien. */
-.btnIcon.done,
-.btnIcon.done:disabled {
+.hecho,
+.hecho:disabled {
   opacity: 1;
-  color: var(--success-green, #3ddc84);
-  background-color: rgba(61, 220, 132, 0.12);
+  color: var(--color-exito);
+  background-color: color-mix(in srgb, var(--color-exito) 12%, transparent);
+  border-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton {
+    transition: none;
+  }
+
+  .boton:active:not(:disabled) {
+    transform: none;
+  }
 }

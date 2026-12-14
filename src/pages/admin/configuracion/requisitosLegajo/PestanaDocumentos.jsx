@@ -3,6 +3,7 @@ import { FiAlertCircle, FiArrowRight, FiEdit2, FiFileText, FiGlobe, FiSliders } 
 import { Catalogo, CabeceraPanel, Conteo, ListaRequisitos } from "./PanelRequisitos";
 import { NO_SE_PIDE, contarValores } from "./requisitosLegajoUtils";
 import styles from "./RequisitosLegajo.module.css";
+import { BotonIcono } from "../../../../components/ui/BotonIcono/BotonIcono";
 
 const AYUDAS = {
   0: "No se le pide este documento a este tercero",
@@ -99,15 +100,14 @@ export function PestanaDocumentos({
                   <FiGlobe aria-hidden="true" /> Todas las cadenas
                 </span>
                 {elegido && (
-                  <button
-                    type="button"
-                    className={styles.botonIcono}
-                    onClick={() => onRenombrar(elegido.id)}
-                    title="Editar el nombre"
-                    aria-label={`Editar ${elegido.descripcion}`}
-                  >
-                    <FiEdit2 aria-hidden="true" />
-                  </button>
+                  <BotonIcono
+            variant="fantasma"
+            className={styles.botonIcono}
+            icon={FiEdit2}
+            onClick={() => onRenombrar(elegido.id)}
+            title="Editar el nombre"
+            etiqueta={`Editar ${elegido.descripcion}`}
+          />
                 )}
               </>
             }

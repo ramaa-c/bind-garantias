@@ -109,45 +109,11 @@
   flex-shrink: 0;
 }
 
-.closeButton,
-.closeButtonFloating {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 2rem;
-  height: 2rem;
-  line-height: 0;
-  color: var(--color-texto-suave);
-  background: rgba(var(--overlay-rgb), 0.04);
-  border: 1px solid rgba(var(--overlay-rgb), 0.07);
-  border-radius: var(--radio-md);
-  cursor: pointer;
-  transition:
-    background var(--dur-rapida) ease,
-    border-color var(--dur-rapida) ease,
-    color var(--dur-rapida) ease,
-    transform var(--dur-rapida) ease;
-}
-
 .closeButtonFloating {
   position: absolute;
   top: 1rem;
   right: 1rem;
   z-index: 2;
-}
-
-.closeButton:hover,
-.closeButtonFloating:hover {
-  color: var(--color-acento-texto);
-  background: rgba(var(--color-acento-rgb), 0.1);
-  border-color: rgba(var(--color-acento-rgb), 0.35);
-  transform: scale(1.05);
-}
-
-.closeButton:active,
-.closeButtonFloating:active {
-  transform: scale(0.95);
 }
 
 .body {

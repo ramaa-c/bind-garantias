@@ -1100,11 +1100,13 @@ export default function Dashboard() {
                       {isPendiente && !isRestricted && (
                         <>
                           <BotonIcono
+                            variant="suave"
+                            tamano="lg"
                             icon={FiFileText}
                             onClick={() => abrirModeloDocumento(item, modeloDocumentoId, parametrosModelo, tieneApoderadoFirmante)}
                             title={modeloDocumento.motivo || "Previsualizar documento"}
                             isLoading={pendienteModeloDocumentoId === item.id}
-                            className={`${styles.btnDocumento} ${modeloDocumento.disponible ? "" : styles.btnDocumentoNoDisponible}`}
+                            className={modeloDocumento.disponible ? "" : styles.btnDocumentoNoDisponible}
                           />
                           <span className={styles.actionsDivider} />
                         </>

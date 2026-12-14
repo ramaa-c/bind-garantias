@@ -38,6 +38,7 @@ import FacturacionModal from "../FacturacionModal/FacturacionModal";
 import { PasoInvitacion } from "./PasoInvitacion";
 import { PASOS_INVITACION } from "./pasosInvitacion";
 import styles from "./PendientesEmpresa.module.css";
+import { BotonCerrar } from "../../../ui/BotonIcono/BotonIcono";
 
 const esquemaFacturacion = z.object({
   emailfacturacion: z.string().trim().min(1, "Ingresá un email").email("Ingresá un email válido"),
@@ -536,23 +537,14 @@ export const PendientesEmpresa = () => {
     >
       {esHoja && <span className={styles.asa} aria-hidden="true" />}
       {pasoInvitacion && esHoja && (
-        <button
-          type="button"
-          className={`${styles.cerrar} ${styles.cerrarFlotante}`}
-          onClick={() => setAbierto(false)}
-          aria-label="Cerrar"
-        >
-          <FiX />
-        </button>
+        <BotonCerrar className={styles.cerrarFlotante} onClick={() => setAbierto(false)} />
       )}
       {!pasoInvitacion && (
         <div className={styles.panelCabecera}>
           <strong>Pendientes de la empresa</strong>
           <span className={styles.panelEmpresa}>{nombreEmpresa}</span>
           {esHoja && (
-            <button type="button" className={styles.cerrar} onClick={() => setAbierto(false)} aria-label="Cerrar">
-              <FiX />
-            </button>
+            <BotonCerrar onClick={() => setAbierto(false)} />
           )}
         </div>
       )}

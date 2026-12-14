@@ -15,6 +15,7 @@ import { FiAlertCircle, FiCheck, FiChevronDown, FiChevronUp, FiArrowLeft, FiTras
 import styles from "./CdaWorkbench.module.css";
 import { Badge } from "../../../ui/Badge/Badge";
 import { CampoBusqueda } from "../../../ui/CampoBusqueda/CampoBusqueda";
+import { BotonCerrar } from "../../../ui/BotonIcono/BotonIcono";
 
 // Prefijos para cada integración según el formato esperado por el backend
 const INTEGRACION_PREFIXES = {
@@ -1192,15 +1193,7 @@ export function CdaWorkbench({
                       <span>Resultado:</span>
                       <div className={styles.testResultHeaderRight}>
                         <Badge tono={resultado.tono}>{resultado.label}</Badge>
-                        <button
-                          type="button"
-                          className={styles.testResultCloseBtn}
-                          onClick={() => setTestResult(null)}
-                          title="Cerrar resultado"
-                          aria-label="Cerrar resultado"
-                        >
-                          <FiX size={14} />
-                        </button>
+                        <BotonCerrar variant="fantasma" tamano="sm" onClick={() => setTestResult(null)} etiqueta="Cerrar resultado" />
                       </div>
                     </div>
                     <div className={styles.testResultMessage}>{resultado.descripcion}</div>

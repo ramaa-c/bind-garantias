@@ -1,8 +1,8 @@
 import React, { useEffect } from "react";
 import { createPortal } from "react-dom";
-import { FiX } from "react-icons/fi";
 import { useEscape } from "../../../hooks/useEscape";
 import styles from "./Modal.module.css";
+import { BotonCerrar } from "../BotonIcono/BotonIcono";
 
 export const Modal = ({
   isOpen,
@@ -98,26 +98,12 @@ export const Modal = ({
             {headerExtra && <div className={styles.headerExtra}>{headerExtra}</div>}
             {headerActions && <div className={styles.headerActions}>{headerActions}</div>}
             {!hideCloseButton && (
-              <button
-                type="button"
-                className={styles.closeButton}
-                onClick={handleClose}
-                aria-label="Cerrar modal"
-              >
-                <FiX size={18} />
-              </button>
+              <BotonCerrar onClick={handleClose} etiqueta="Cerrar modal" />
             )}
           </div>
         ) : (
           !hideCloseButton && (
-            <button
-              type="button"
-              className={styles.closeButtonFloating}
-              onClick={handleClose}
-              aria-label="Cerrar modal"
-            >
-              <FiX size={18} />
-            </button>
+            <BotonCerrar className={styles.closeButtonFloating} onClick={handleClose} etiqueta="Cerrar modal" />
           )
         )}
 

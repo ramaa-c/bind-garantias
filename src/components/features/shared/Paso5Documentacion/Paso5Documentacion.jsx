@@ -38,6 +38,7 @@ import { useCadenaActiva } from "../../../../hooks/useCadenaActiva";
 import { useTituloDocumento } from "../../../../hooks/useTipoDocumentoArchivo";
 import { soloArchivosEmpresa } from "../../../../utils/documentacionTerceros";
 import { PuntoEstado } from "../../../ui/PuntoEstado/PuntoEstado";
+import { BotonIcono } from "../../../ui/BotonIcono/BotonIcono";
 
 
 const DOC_ITEMS = [
@@ -568,27 +569,23 @@ export default function Paso5Documentacion({
                       </span>
                     </div>
                     <div className={styles.rowActions}>
-                      <button
-                        type="button"
-                        className={styles.iconBtn}
+                      <BotonIcono
+                        variant="fantasma"
+                        tamano="sm"
+                        icon={FiEdit2}
+                        etiqueta="Editar"
                         onClick={() =>
-                          handleAbrirModalRep(
-                            index,
-                            rep.rol === "Representante Legal" ? "legal" : "apoderado",
-                          )
+                          handleAbrirModalRep(index, rep.rol === "Representante Legal" ? "legal" : "apoderado")
                         }
-                        title="Editar"
-                      >
-                        <FiEdit2 size={13} />
-                      </button>
-                      <button
-                        type="button"
-                        className={`${styles.iconBtn} ${styles.iconBtnDanger}`}
+                      />
+                      <BotonIcono
+                        variant="fantasma"
+                        tamano="sm"
+                        tono="error"
+                        icon={FiTrash2}
+                        etiqueta="Eliminar"
                         onClick={() => handleEliminarRep(index)}
-                        title="Eliminar"
-                      >
-                        <FiTrash2 size={13} />
-                      </button>
+                      />
                     </div>
                   </div>
                 ))}

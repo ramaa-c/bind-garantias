@@ -130,6 +130,7 @@ import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqued
 import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
 import { Tarjeta } from "../../../components/ui/Tarjeta/Tarjeta";
 import { Aviso } from "../../../components/ui/Aviso/Aviso";
+import { BotonIcono, BotonCerrar } from "../../../components/ui/BotonIcono/BotonIcono";
 
 const getTipoPersonaLabel = (tipoPersonaId) => {
   const id = Number(tipoPersonaId);
@@ -831,17 +832,15 @@ function EstadoBadge({ label, titulo, tono: tonoForzado, className = "" }) {
 
 function AccionIcono({ icono, etiqueta, onClick, disabled = false, cargando = false, motivoDeshabilitado }) {
   return (
-    <button
-      type="button"
-      className={styles.accionIcono}
+    <BotonIcono
+      variant="suave"
+      icono={icono}
       onClick={onClick}
-      disabled={disabled || cargando}
-      aria-label={etiqueta}
-      aria-busy={cargando || undefined}
+      disabled={disabled}
+      isLoading={cargando}
+      etiqueta={etiqueta}
       title={disabled && motivoDeshabilitado ? motivoDeshabilitado : etiqueta}
-    >
-      {cargando ? <FiRefreshCw size={14} className={styles.accionIconoGirando} /> : icono}
-    </button>
+    />
   );
 }
 
@@ -2394,15 +2393,7 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
                       <Badge tono={resultadoPrueba.tono} tamano="md">
                         {resultadoPrueba.label}
                       </Badge>
-                      <button
-                        type="button"
-                        className={styles.testResultCloseBtn}
-                        onClick={() => setResultadoPrueba(null)}
-                        title="Cerrar resultado"
-                        aria-label="Cerrar resultado"
-                      >
-                        <FiX size={14} />
-                      </button>
+                      <BotonCerrar variant="fantasma" tamano="sm" onClick={() => setResultadoPrueba(null)} etiqueta="Cerrar resultado" />
                     </div>
                     <div className={styles.testResultMessage}>{resultadoPrueba.descripcion}</div>
                     {(resultadoPrueba.valorResuelto || resultadoPrueba.mensaje) && (

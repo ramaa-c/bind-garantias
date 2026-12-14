@@ -5,7 +5,6 @@ import {
   FiClipboard,
   FiFolder,
   FiUsers,
-  FiX,
   FiLogOut,
   FiUser,
   FiLock,
@@ -39,6 +38,7 @@ import { useAccesoDashboardCliente } from "../../../../hooks/useAccesoDashboardC
 import { obtenerInicialesEmpresa, obtenerVarianteAvatarEmpresa } from "../../../../utils/empresaAvatar";
 import styles from "./Sidebar.module.css";
 import { guardarVistaPanelVendor, rutaPanelVendor } from "../../../../utils/vistaPanelVendor";
+import { BotonCerrar } from "../../../ui/BotonIcono/BotonIcono";
 
 export default function Sidebar({ isOpen, onClose }) {
   const navigate = useNavigate();
@@ -318,9 +318,7 @@ export default function Sidebar({ isOpen, onClose }) {
             </>
           )}
         </button>
-        <button type="button" className={styles.closeButton} onClick={onClose} aria-label="Cerrar menú">
-          <FiX />
-        </button>
+        <BotonCerrar className={styles.closeButton} tamano="lg" onClick={onClose} etiqueta="Cerrar menú" />
       </div>
 
       <div className={styles.cuerpo}>

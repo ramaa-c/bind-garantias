@@ -1188,26 +1188,6 @@
   gap: 0.4rem;
 }
 
-.testResultCloseBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.3rem;
-  height: 1.3rem;
-  border-radius: 50%;
-  border: none;
-  background: transparent;
-  color: #8b949e;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  flex-shrink: 0;
-}
-
-.testResultCloseBtn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-}
-
 .testResultMessage {
   font-size: 0.8rem;
   color: #ffffff;

@@ -17,35 +17,6 @@
   scrollbar-color: rgba(var(--overlay-rgb), 0.1) transparent;
 }
 
-.cerrar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  flex-shrink: 0;
-  color: var(--color-texto-suave);
-  background: rgba(var(--overlay-rgb), 0.05);
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-md);
-  cursor: pointer;
-  transition:
-    color var(--dur-rapida) ease,
-    border-color var(--dur-rapida) ease,
-    background-color var(--dur-rapida) ease;
-}
-
-.cerrar:hover {
-  color: var(--color-acento-texto);
-  border-color: rgba(var(--color-acento-rgb), 0.4);
-  background: rgba(var(--color-acento-rgb), 0.08);
-}
-
-.cerrar:focus-visible {
-  outline: none;
-  box-shadow: var(--anillo-foco);
-}
-
 @media (max-width: 47.99rem) {
   .cabecera {
     padding: 1rem 1.25rem;

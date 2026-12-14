@@ -1,34 +1,51 @@
-import { FiCheck } from "react-icons/fi";
-import styles from "./BotonIcono.module.css";
+import React, { forwardRef } from "react";
+import { FiCheck, FiX } from "react-icons/fi";
 import { Spinner } from "../Spinner/Spinner";
+import styles from "./BotonIcono.module.css";
 
-export const BotonIcono = ({
-  // eslint-disable-next-line no-unused-vars
-  icon: Icon,
-  onClick,
-  variant = "default",
-  className = "",
-  title,
-  isLoading = false,
-  // Confirmación breve después de una acción instantánea (ver
-  // useDescargaConFeedback): el ícono propio se reemplaza por un tilde.
-  isDone = false,
-}) => {
+const TAMANO_ICONO = { sm: 14, md: 16, lg: 18 };
+
+export const BotonIcono = forwardRef(function BotonIcono(
+  {
+    icon: Icono,
+    icono,
+    etiqueta,
+    title,
+    variant = "neutro",
+    tamano = "md",
+    tono,
+    isLoading = false,
+    isDone = false,
+    disabled = false,
+    className = "",
+    ...props
+  },
+  ref,
+) {
+  const tamanoIcono = TAMANO_ICONO[tamano] ?? TAMANO_ICONO.md;
+  let contenido = icono ?? (Icono ? <Icono size={tamanoIcono} aria-hidden="true" /> : null);
+  if (isLoading) contenido = <Spinner tamano="sm" />;
+  else if (isDone) contenido = <FiCheck size={tamanoIcono} aria-hidden="true" />;
+
   return (
     <button
-      className={`${styles.btnIcon} ${styles[variant]} ${isDone ? styles.done : ""} ${className}`}
-      onClick={onClick}
+      ref={ref}
       type="button"
-      title={title}
-      disabled={isLoading || isDone}
+      className={`${styles.boton} ${styles[variant] || ""} ${styles[tamano] || ""} ${isDone ? styles.hecho : ""} ${className}`}
+      data-tono={tono}
+      aria-label={etiqueta ?? title}
+      aria-busy={isLoading || undefined}
+      title={title ?? etiqueta}
+      disabled={disabled || isLoading || isDone}
+      {...props}
     >
-      {isLoading ? (
-        <Spinner tamano="sm" />
-      ) : isDone ? (
-        <FiCheck size={18} />
-      ) : (
-        <Icon size={18} />
-      )}
+      {contenido}
     </button>
   );
-};
+});
+
+export const BotonCerrar = forwardRef(function BotonCerrar({ etiqueta = "Cerrar", ...props }, ref) {
+  return <BotonIcono ref={ref} icon={FiX} etiqueta={etiqueta} {...props} />;
+});
+
+export default BotonIcono;

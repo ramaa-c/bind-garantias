@@ -18,7 +18,7 @@ import {
   FiInbox,
 } from "react-icons/fi";
 import { Button } from "../../../ui/Button/Button";
-import { BotonIcono } from "../../../ui/BotonIcono/BotonIcono";
+import { BotonIcono, BotonCerrar } from "../../../ui/BotonIcono/BotonIcono";
 import { Skeleton } from "../../../ui/Skeleton/Skeleton";
 import { useHistorialCdaLinea } from "../../../../hooks/useLinea";
 import { useObtenerTodosCdas } from "../../../../hooks/useCda";
@@ -463,15 +463,7 @@ export const SolicitudPanel = ({
               {solicitud.estado}
             </Badge>
           </div>
-          <button
-            ref={botonCerrarRef}
-            type="button"
-            className={styles.cerrar}
-            onClick={onClose}
-            aria-label="Cerrar panel"
-          >
-            <FiX />
-          </button>
+          <BotonCerrar ref={botonCerrarRef} tamano="lg" onClick={onClose} etiqueta="Cerrar panel" />
         </div>
         <h2 id="solicitud-panel-titulo" className={styles.titulo}>
           {solicitud.cliente}
@@ -514,6 +506,8 @@ export const SolicitudPanel = ({
         {!soloLectura && esPendiente ? (
           <>
             <BotonIcono
+              variant="suave"
+              tamano="lg"
               icon={FiFileText}
               onClick={onDocumento}
               title={modeloDocumento?.motivo || "Previsualizar documento"}

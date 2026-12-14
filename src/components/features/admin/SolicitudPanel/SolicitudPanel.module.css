@@ -29,27 +29,6 @@
   color: #b4c0ff;
 }
 
-.cerrar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  flex-shrink: 0;
-  background: rgba(var(--overlay-rgb), 0.04);
-  border: 1px solid rgba(var(--overlay-rgb), 0.08);
-  border-radius: 0.65rem;
-  color: var(--white);
-  font-size: 1.1rem;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.cerrar:hover {
-  background: rgba(var(--overlay-rgb), 0.09);
-}
-
-.cerrar:focus-visible,
 .acceso:focus-visible,
 .linkTexto:focus-visible {
   outline: 2px solid rgba(76, 101, 230, 0.7);

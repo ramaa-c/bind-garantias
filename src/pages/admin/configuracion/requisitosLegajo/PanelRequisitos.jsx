@@ -7,6 +7,7 @@ import styles from "./RequisitosLegajo.module.css";
 import { PuntoEstado } from "../../../../components/ui/PuntoEstado/PuntoEstado";
 import { CampoBusqueda } from "../../../../components/ui/CampoBusqueda/CampoBusqueda";
 import { EstadoVacio } from "../../../../components/ui/EstadoVacio/EstadoVacio";
+import { BotonIcono } from "../../../../components/ui/BotonIcono/BotonIcono";
 
 const valorComun = (valores) =>
   valores.length > 0 && valores.every((v) => v === valores[0]) ? valores[0] : null;
@@ -194,15 +195,14 @@ export function Catalogo({
             </span>
             <FiChevronRight className={styles.itemFlecha} aria-hidden="true" />
           </button>
-          <button
-            type="button"
+          <BotonIcono
+            variant="fantasma"
             className={styles.botonIcono}
+            icon={FiEdit2}
             onClick={() => onEditar(item.id)}
             title="Editar el nombre"
-            aria-label={`Editar ${item.titulo}`}
-          >
-            <FiEdit2 aria-hidden="true" />
-          </button>
+            etiqueta={`Editar ${item.titulo}`}
+          />
         </div>
       );
     });

@@ -279,8 +279,7 @@
   .contador {
     display: inline;
   }
-
-  }
+}
 
 /* Carga bloqueada (CDA / SGRPlusCore): la tarjeta queda atenuada y sin
    interacción, el aviso de arriba es el que explica por qué. */
