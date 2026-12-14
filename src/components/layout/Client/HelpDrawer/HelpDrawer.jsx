@@ -1,64 +1,29 @@
-import React, { useState, useEffect } from "react";
-import { createPortal } from "react-dom";
+import React from "react";
 import { FiX } from "react-icons/fi";
+import { Drawer } from "../../../ui/Drawer/Drawer";
+import { Badge } from "../../../ui/Badge/Badge";
 import { PanelDudas } from "../../../features/shared/PanelDudas/PanelDudas";
-import { ModalDudas } from "../../../features/shared/PanelDudas/ModalDudas";
 import styles from "./HelpDrawer.module.css";
 
 export function HelpDrawer({ isOpen, onClose }) {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const checkMobile = () =>
-      setIsMobile(window.matchMedia("(max-width: 63.9rem)").matches);
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const handler = (e) => {
-      if (e.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", handler);
-    return () => document.removeEventListener("keydown", handler);
-  }, [isOpen, onClose]);
-
-  if (isMobile) {
-    return createPortal(
-      <ModalDudas isOpen={isOpen} onClose={onClose} />,
-      document.body,
-    );
-  }
-  if (!isOpen) return null;
-
-  return createPortal(
-    <div className={styles.root}>
-      <div className={styles.overlay} onClick={onClose} aria-hidden="true" />
-      <aside
-        className={styles.drawer}
-        role="complementary"
-        aria-label="Dudas frecuentes"
-      >
-        <div className={styles.drawerHeader}>
-          <div className={styles.drawerMeta}>
-            <span className={styles.drawerBadge}>Centro de Ayuda</span>
-          </div>
-          <button
-            type="button"
-            className={styles.closeBtn}
-            onClick={onClose}
-            aria-label="Cerrar"
-          >
-            <FiX size={15} />
-          </button>
-        </div>
-        <div className={styles.drawerBody}>
-          <PanelDudas />
-        </div>
-      </aside>
-    </div>,
-    document.body,
+  return (
+    <Drawer isOpen={isOpen} onClose={onClose} etiqueta="Dudas frecuentes">
+      <div className={styles.cabecera}>
+        <Badge tono="acento" forma="tag">
+          Centro de Ayuda
+        </Badge>
+        <button
+          type="button"
+          className={styles.cerrar}
+          onClick={onClose}
+          aria-label="Cerrar"
+        >
+          <FiX size={16} />
+        </button>
+      </div>
+      <div className={styles.cuerpo}>
+        <PanelDudas />
+      </div>
+    </Drawer>
   );
 }

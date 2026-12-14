@@ -8,7 +8,6 @@ export { default as Paso5Documentacion } from './shared/Paso5Documentacion/Paso5
 export { default as Paso7Exito } from './shared/Paso7Exito/Paso7Exito';
 export * from './shared/PanelDudas/PanelDudas';
 
-export * from './shared/PanelDudas/ModalDudas';
 export * from './shared/DocumentosEmpresaModal/DocumentosEmpresaModal';
 export { default as Paso6Bolsa } from './cheques/Paso6Bolsa/Paso6Bolsa';
 export * from './shared/RepresentanteLegalModal/RepresentanteLegalModal';

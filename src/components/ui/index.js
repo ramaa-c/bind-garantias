@@ -15,6 +15,7 @@ export * from './CampoBusqueda/CampoBusqueda';
 export * from './MontoEnPalabras/MontoEnPalabras';
 
 export * from './Modal/Modal';
+export * from './Drawer/Drawer';
 
 export * from './SinResultados/SinResultados';
 export { default as Spinner } from './Spinner/Spinner';

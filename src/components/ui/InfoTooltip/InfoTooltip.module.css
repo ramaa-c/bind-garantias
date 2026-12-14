@@ -60,7 +60,7 @@
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 2000;
+  z-index: var(--z-popover);
   visibility: hidden;
   width: max-content;
   max-width: min(17rem, calc(100vw - 1.5rem));

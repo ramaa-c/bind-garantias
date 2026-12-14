@@ -239,7 +239,7 @@
 .hoja {
   --azul: var(--color-azul-bind-300, #8a9fff);
   position: fixed;
-  z-index: 1000;
+  z-index: var(--z-drawer);
   display: flex;
   flex-direction: column;
   background: var(--bg-elevado);
@@ -266,7 +266,7 @@
 .hojaFondo {
   position: fixed;
   inset: 0;
-  z-index: 999;
+  z-index: calc(var(--z-drawer) - 1);
   background: rgba(8, 8, 10, 0.55);
 }
 

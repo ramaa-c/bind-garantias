@@ -76,7 +76,7 @@ const estilosSelect = {
     borderRadius: "var(--radio-lg)",
     boxShadow: "var(--sombra-2)",
     overflow: "hidden",
-    zIndex: 99999,
+    zIndex: "var(--z-popover)",
   }),
   menuList: (base) => ({
     ...base,
@@ -84,7 +84,7 @@ const estilosSelect = {
   }),
   menuPortal: (base) => ({
     ...base,
-    zIndex: 99999,
+    zIndex: "var(--z-popover)",
   }),
   option: (base, state) => ({
     ...base,

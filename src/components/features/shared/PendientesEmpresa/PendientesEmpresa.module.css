@@ -373,7 +373,7 @@ button.boton:hover,
   right: 0;
   bottom: 0;
   left: 0;
-  z-index: 1000;
+  z-index: var(--z-drawer);
   width: auto;
   max-height: 85dvh;
   border-radius: 1.25rem 1.25rem 0 0;
@@ -384,7 +384,7 @@ button.boton:hover,
 .fondoHoja {
   position: fixed;
   inset: 0;
-  z-index: 999;
+  z-index: calc(var(--z-drawer) - 1);
   background: rgba(0, 0, 0, 0.5);
 }
 

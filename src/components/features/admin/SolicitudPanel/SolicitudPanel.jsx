@@ -1,5 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import React, { useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   FiX,
@@ -41,6 +40,7 @@ import {
 } from "../../../../utils/estadoLimiteSocio";
 import { tonoDeEstado } from "../../../../utils/tonoDeEstado";
 import { Badge } from "../../../ui/Badge/Badge";
+import { Drawer } from "../../../ui/Drawer/Drawer";
 import styles from "./SolicitudPanel.module.css";
 
 const PESTANAS = [
@@ -163,19 +163,6 @@ export const SolicitudPanel = ({
   const historialOrdenado = useMemo(() => ordenarEjecucionesCda(historial), [historial]);
   const superados = ultimas.filter((f) => estadoEjecucion(f) === "exito").length;
   const noSuperados = ultimas.filter((f) => estadoEjecucion(f) === "error").length;
-
-  useEffect(() => {
-    if (!isOpen) return undefined;
-    const alPresionar = (e) => {
-      if (e.key === "Escape" && !pausado) onClose();
-    };
-    document.addEventListener("keydown", alPresionar);
-    const enfoque = setTimeout(() => botonCerrarRef.current?.focus(), 50);
-    return () => {
-      document.removeEventListener("keydown", alPresionar);
-      clearTimeout(enfoque);
-    };
-  }, [isOpen, onClose, pausado]);
 
   if (!isOpen || !solicitud) return null;
 
@@ -456,136 +443,134 @@ export const SolicitudPanel = ({
 
   const tonoCabecera = tonoDeEstado("solicitud", estadoId);
 
-  return createPortal(
-    <div className={styles.capa}>
-      <div className={styles.fondo} onClick={onClose} aria-hidden="true" />
-      <aside
-        className={styles.panel}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="solicitud-panel-titulo"
-      >
-        <header className={styles.cabecera}>
-          <div className={styles.cabeceraFila}>
-            <div className={styles.cabeceraMeta}>
-              <span className={styles.numero}>Solicitud N°{solicitud.id}</span>
-              <Badge tono={tonoCabecera} tamano="md" punto>
-                {solicitud.estado}
-              </Badge>
-            </div>
-            <button
-              ref={botonCerrarRef}
-              type="button"
-              className={styles.cerrar}
-              onClick={onClose}
-              aria-label="Cerrar panel"
-            >
-              <FiX />
-            </button>
+  return (
+    <Drawer
+      isOpen={isOpen}
+      onClose={onClose}
+      ancho="lg"
+      etiquetadoPor="solicitud-panel-titulo"
+      pausado={pausado}
+      enfoqueInicialRef={botonCerrarRef}
+    >
+      <header className={styles.cabecera}>
+        <div className={styles.cabeceraFila}>
+          <div className={styles.cabeceraMeta}>
+            <span className={styles.numero}>Solicitud N°{solicitud.id}</span>
+            <Badge tono={tonoCabecera} tamano="md" punto>
+              {solicitud.estado}
+            </Badge>
           </div>
-          <h2 id="solicitud-panel-titulo" className={styles.titulo}>
-            {solicitud.cliente}
-          </h2>
-          <div className={styles.subtituloFila}>
-            {solicitud.cadenaNombre && (
-              <span className={styles.cadena} title={solicitud.cadenaNombreCompleto || solicitud.cadenaNombre}>
-                {solicitud.cadenaNombre}
-              </span>
-            )}
-            <p className={styles.subtitulo}>
-              {[solicitud.lineaNombre || solicitud.tipo, `CUIT ${solicitud.cuit}`].filter(Boolean).join(" · ")}
-            </p>
-          </div>
-          <div className={styles.monto}>
-            <span className={styles.montoLabel}>Monto solicitado</span>
-            <strong className={styles.montoValor}>
-              {solicitud.moneda || "$"} {solicitud.monto}
-            </strong>
-          </div>
-
-          <nav className={styles.pestanas} role="tablist">
-            {PESTANAS.map((p) => (
-              <button
-                key={p.key}
-                type="button"
-                role="tab"
-                aria-selected={pestana === p.key}
-                className={`${styles.pestana} ${pestana === p.key ? styles.pestanaActiva : ""}`}
-                onClick={() => setPestana(p.key)}
-              >
-                {p.label}
-              </button>
-            ))}
-          </nav>
-        </header>
-
-        <div className={styles.cuerpo}>
-          {pestana === "resumen" && contenidoResumen}
-          {pestana === "criterios" && contenidoCriterios}
-          {pestana === "sgr" && contenidoSgr}
+          <button
+            ref={botonCerrarRef}
+            type="button"
+            className={styles.cerrar}
+            onClick={onClose}
+            aria-label="Cerrar panel"
+          >
+            <FiX />
+          </button>
+        </div>
+        <h2 id="solicitud-panel-titulo" className={styles.titulo}>
+          {solicitud.cliente}
+        </h2>
+        <div className={styles.subtituloFila}>
+          {solicitud.cadenaNombre && (
+            <span className={styles.cadena} title={solicitud.cadenaNombreCompleto || solicitud.cadenaNombre}>
+              {solicitud.cadenaNombre}
+            </span>
+          )}
+          <p className={styles.subtitulo}>
+            {[solicitud.lineaNombre || solicitud.tipo, `CUIT ${solicitud.cuit}`].filter(Boolean).join(" · ")}
+          </p>
+        </div>
+        <div className={styles.monto}>
+          <span className={styles.montoLabel}>Monto solicitado</span>
+          <strong className={styles.montoValor}>
+            {solicitud.moneda || "$"} {solicitud.monto}
+          </strong>
         </div>
 
-        <footer className={styles.pie}>
-          {!soloLectura && esPendiente ? (
-            <>
-              <BotonIcono
-                icon={FiFileText}
-                onClick={onDocumento}
-                title={modeloDocumento?.motivo || "Previsualizar documento"}
-                isLoading={cargandoDocumento}
-                className={modeloDocumento?.disponible ? "" : styles.documentoNoDisponible}
-              />
-              <span className={styles.pieEspacio}>
-                {avisoAceptar && <span className={styles.pieAviso}>{avisoAceptar}</span>}
-              </span>
-              <Button type="button" variant="peligro" size="md" onClick={onRechazar} disabled={decidiendo}>
-                <FiX /> Rechazar
-              </Button>
-              <Button
-                type="button"
-                variant="primario"
-                size="md"
-                onClick={onAceptar}
-                disabled={decidiendo || !puedeAceptar}
-                title={avisoAceptar || "Aceptar solicitud"}
-              >
-                <FiCheck /> Aceptar
-              </Button>
-            </>
-          ) : !soloLectura && esAprobada ? (
-            <>
-              <span className={styles.pieEspacio}>
-                {avisoMigrar && <span className={styles.pieAviso}>{avisoMigrar}</span>}
-              </span>
-              <Button
-                type="button"
-                variant="secundario"
-                size="md"
-                onClick={onMigrar}
-                disabled={migrando || !!avisoMigrar}
-                title={avisoMigrar || "Migrar a SGR+"}
-              >
-                <FiRefreshCw /> Migrar a SGR+
-              </Button>
-            </>
-          ) : (
-            <>
-              <span className={styles.pieEspacio}>
-                {esperaEmpresa && (
-                  <span className={styles.pieAviso}>
-                    Pendiente de confirmación del cliente: se puede aprobar o rechazar cuando la confirme.
-                  </span>
-                )}
-              </span>
-              <Button type="button" variant="secundario" size="md" onClick={onClose}>
-                Cerrar
-              </Button>
-            </>
-          )}
-        </footer>
-      </aside>
-    </div>,
-    document.body,
+        <nav className={styles.pestanas} role="tablist">
+          {PESTANAS.map((p) => (
+            <button
+              key={p.key}
+              type="button"
+              role="tab"
+              aria-selected={pestana === p.key}
+              className={`${styles.pestana} ${pestana === p.key ? styles.pestanaActiva : ""}`}
+              onClick={() => setPestana(p.key)}
+            >
+              {p.label}
+            </button>
+          ))}
+        </nav>
+      </header>
+
+      <div className={styles.cuerpo}>
+        {pestana === "resumen" && contenidoResumen}
+        {pestana === "criterios" && contenidoCriterios}
+        {pestana === "sgr" && contenidoSgr}
+      </div>
+
+      <footer className={styles.pie}>
+        {!soloLectura && esPendiente ? (
+          <>
+            <BotonIcono
+              icon={FiFileText}
+              onClick={onDocumento}
+              title={modeloDocumento?.motivo || "Previsualizar documento"}
+              isLoading={cargandoDocumento}
+              className={modeloDocumento?.disponible ? "" : styles.documentoNoDisponible}
+            />
+            <span className={styles.pieEspacio}>
+              {avisoAceptar && <span className={styles.pieAviso}>{avisoAceptar}</span>}
+            </span>
+            <Button type="button" variant="peligro" size="md" onClick={onRechazar} disabled={decidiendo}>
+              <FiX /> Rechazar
+            </Button>
+            <Button
+              type="button"
+              variant="primario"
+              size="md"
+              onClick={onAceptar}
+              disabled={decidiendo || !puedeAceptar}
+              title={avisoAceptar || "Aceptar solicitud"}
+            >
+              <FiCheck /> Aceptar
+            </Button>
+          </>
+        ) : !soloLectura && esAprobada ? (
+          <>
+            <span className={styles.pieEspacio}>
+              {avisoMigrar && <span className={styles.pieAviso}>{avisoMigrar}</span>}
+            </span>
+            <Button
+              type="button"
+              variant="secundario"
+              size="md"
+              onClick={onMigrar}
+              disabled={migrando || !!avisoMigrar}
+              title={avisoMigrar || "Migrar a SGR+"}
+            >
+              <FiRefreshCw /> Migrar a SGR+
+            </Button>
+          </>
+        ) : (
+          <>
+            <span className={styles.pieEspacio}>
+              {esperaEmpresa && (
+                <span className={styles.pieAviso}>
+                  Pendiente de confirmación del cliente: se puede aprobar o rechazar cuando la confirme.
+                </span>
+              )}
+            </span>
+            <Button type="button" variant="secundario" size="md" onClick={onClose}>
+              Cerrar
+            </Button>
+          </>
+        )}
+      </footer>
+    </Drawer>
   );
 };
 

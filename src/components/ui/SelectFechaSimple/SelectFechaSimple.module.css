@@ -15,10 +15,10 @@
    tamaño real del popover montado. Arranca invisible (visibility, no
    display: así se lo puede medir con offsetHeight/offsetWidth) para que ese
    primer pase sin posicionar no se llegue a ver. z-index por sobre el de
-   Modal (9999), para que no quede tapado si el campo se usa en una modal. */
+   Modal (--z-popover), para que no quede tapado si el campo se usa en una modal. */
 .calendarPopoverPortal {
   visibility: hidden;
-  z-index: 10000;
+  z-index: var(--z-popover);
 }
 
 .calendarPopover.placementTop {
