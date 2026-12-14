@@ -30,7 +30,7 @@ Thumbs.db
 !.env.example
 
 # Archivos locales de cada uno (no se suben)
-CLAUDE.md
+CLAUDE.local.md
 .mcp.json
 web.test-*.config
 
