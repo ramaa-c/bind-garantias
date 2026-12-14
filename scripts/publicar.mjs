@@ -155,6 +155,42 @@ export const sincronizar = ({ ramas = RAMAS_COMPARTIDAS } = {}) => {
   return pasos.join("\n");
 };
 
+const CATALOGO_UI = "docs/ui-catalog.md";
+const ZONA_REUTILIZABLE = /^src\/components\/(ui|features)\//;
+const LINEA_DE_API = /^[+-](?![+-])\s*(export\b|[A-Za-z_$][\w$]*(\s*=\s*[^,]+)?,\s*$|[A-Za-z_$][\w$]*\s*:\s*[A-Za-z_$][\w$]*,\s*$)/;
+
+const esComponentePrincipal = (archivo) => {
+  const partes = archivo.split("/");
+  const nombre = partes.at(-1).replace(/\.jsx$/, "");
+  return archivo.endsWith(".jsx") && partes.at(-2) === nombre && ZONA_REUTILIZABLE.test(archivo);
+};
+
+export const revisarCatalogo = (base = "origin/dev", cabeza = "HEAD") => {
+  const cambios = gitSinFallo("diff", "--name-status", "-M", `${base}...${cabeza}`);
+  if (!cambios.ok) return null;
+  const filas = cambios.salida.split(/\r?\n/).filter(Boolean).map((linea) => linea.split("\t"));
+  if (filas.some(([, ...rutas]) => rutas.includes(CATALOGO_UI))) return null;
+
+  const tocados = new Set();
+  for (const [estado, ...rutas] of filas) {
+    const tipo = estado[0];
+    if (tipo === "R" && rutas.some(esComponentePrincipal)) {
+      tocados.add(`${rutas[0]} → ${rutas[1]}`);
+    } else if (["A", "D"].includes(tipo) && esComponentePrincipal(rutas[0])) {
+      tocados.add(rutas[0]);
+    } else if (tipo === "M" && rutas[0].startsWith("src/components/ui/") && rutas[0].endsWith(".jsx")) {
+      const diff = gitSinFallo("diff", "-U0", `${base}...${cabeza}`, "--", rutas[0]);
+      if (diff.ok && diff.salida.split(/\r?\n/).some((linea) => LINEA_DE_API.test(linea))) tocados.add(rutas[0]);
+    }
+  }
+  if (!tocados.size) return null;
+  return (
+    `Aviso: cambiaron componentes reutilizables y ${CATALOGO_UI} no:\n` +
+    [...tocados].map((ruta) => `  - ${ruta}`).join("\n") +
+    `\nSi se agregó, movió o borró un componente, o cambiaron sus props o variantes, actualizá el catálogo.`
+  );
+};
+
 export const publicar = ({ mergearDev = false } = {}) => {
   asegurarRemotos();
   const rama = ramaActual();
@@ -192,6 +228,9 @@ export const publicar = ({ mergearDev = false } = {}) => {
       `'${rama}' en GitHub tiene commits que no están en tu copia local. Traelos (git pull origin ${rama}) antes de publicar.`,
     );
   }
+
+  const avisoCatalogo = revisarCatalogo();
+  if (avisoCatalogo) pasos.push(avisoCatalogo);
 
   const lint = ejecutar("npm", ["run", "lint"], { permitirFallo: true });
   if (!lint.ok) throw new ErrorPublicar(`El lint falló, no se subió nada.\n${ultimasLineas(lint.salida)}`);
