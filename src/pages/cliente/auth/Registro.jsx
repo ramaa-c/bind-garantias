@@ -14,10 +14,8 @@ import {
   avisarDemasiadosIntentos,
 } from "../../../utils/usuarioUtils";
 import { useChannel } from "../../../context/useChannel";
-import { useThemeStore } from "../../../store/useThemeStore";
 import styles from "../../shared/auth/Login.module.css";
 import logoBind from "../../../assets/images/bind-g-logo.svg";
-import logoBindBlack from "../../../assets/images/bind-g-logo-black.svg";
 
 // --- SCHEMA ---
 const registroSchema = z.object({
@@ -31,7 +29,6 @@ const registroSchema = z.object({
 
 const Registro = () => {
   const navigate = useNavigate();
-  const theme = useThemeStore((state) => state.theme);
   const { mutateAsync: crearUsuario, isPending: registrando } =
     useCrearUsuario();
   const { mutateAsync: reenviarCorreo, isPending: reenviando } =
@@ -144,7 +141,7 @@ const Registro = () => {
           <div className={styles.globalLogo}>
             <div className={styles.logosWrapper}>
               <img
-                src={theme === "light" ? logoBindBlack : logoBind}
+                src={logoBind}
                 alt="Logo BIND"
                 onClick={() => navigate(channelInfo?.id && channelInfo.id !== "default" ? `${basePath}/login` : "/login")}
                 className={styles.clickableLogo}

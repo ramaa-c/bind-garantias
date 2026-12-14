@@ -46,14 +46,6 @@
   filter: drop-shadow(0 0.5rem 1.5rem rgba(255, 200, 0, 0.15));
 }
 
-:global([data-theme="light"]) .iconWrap {
-  background: var(--color-amarillo-bind);
-}
-
-:global([data-theme="light"]) .icon {
-  color: var(--on-amarillo-bind);
-}
-
 .title {
   font-size: 1.75rem;
   font-weight: 600;

@@ -9,15 +9,6 @@
   overflow: hidden;
 }
 
-/* En oscuro un 1.5% de blanco alcanza para distinguirse de la página - en
-   claro ese mismo truco (ahora en negro) es demasiado sutil para notarse
-   sobre un fondo ya claro (reportado: "no se distingue del fondo"). Se
-   fuerza un fondo sólido solo para el tema claro. */
-[data-theme="light"] .workspace {
-  background: var(--bg-surface);
-  border-color: var(--border);
-}
-
 /* SIDEBAR BG (desktop) */
 .sidebarBg {
   display: none;
@@ -42,16 +33,6 @@
   margin: 0;
   background: rgba(0, 0, 0, 0.15);
   border-bottom: 0.5px solid rgba(var(--overlay-rgb), 0.04);
-}
-
-/* rgba(0,0,0,0.15) es un negro fijo, no un token de tema: en oscuro apenas
-   se nota (ya era casi negro de por sí), pero en claro ese mismo 15% de
-   negro tiñe la franja de un gris visiblemente más oscuro que el resto de
-   la card - es la "capa gris" que hace parecer inactiva toda esta zona
-   (reportado). Se reemplaza por un tinte sutil con el mismo --overlay-rgb
-   que ya usa el resto del componente para diferenciar superficies. */
-[data-theme="light"] .categoryLabel {
-  background: rgba(var(--overlay-rgb), 0.04);
 }
 
 .tabBtn {
@@ -131,19 +112,10 @@
   max-width: 100%;
 }
 
-/* Mismo criterio que los links del Sidebar principal: --text-muted como
-   color de reposo permanente (no solo del hover) hace que toda pestaña no
-   seleccionada se lea como deshabilitada, más todavía en claro. Un
-   escalón más oscuro/legible para el estado de reposo. */
-[data-theme="light"] .tabTitle {
-  color: var(--white-muted);
-}
-
 .tabActive .tabTitle {
   color: var(--white, #fff);
   /* font-weight removed to prevent height jump */
 }
-
 
 /* ── VIEWER ──────────────────────────────────────────────────────────────────── */
 
@@ -383,17 +355,6 @@
   font-weight: 800;
 }
 
-/* El amarillo tenue sobre negro (fondo traslúcido + letra amarilla) se
-   apoya en que el amarillo brilla contra un fondo oscuro - sobre blanco
-   ningún nivel de opacidad baja alcanza. Se invierte la relación: relleno
-   sólido de marca + letra oscura encima (mismo recurso que ya usan los
-   badges "Obligatorio", --badge-amarillo-*). */
-[data-theme="light"] .perfilAvatar {
-  background: var(--color-amarillo-bind);
-  border-color: var(--color-amarillo-bind);
-  color: var(--on-amarillo-bind);
-}
-
 .perfilNombre {
   margin: 0.15rem 0 0;
   max-width: 100%;
@@ -521,11 +482,6 @@
   color: var(--color-azul-bind-300);
 }
 
-[data-theme="light"] .perfilCardTitle,
-[data-theme="light"] .perfilCardIcono {
-  color: var(--color-azul-bind-600);
-}
-
 /* Acción chica de texto (no un botón lleno): la acción principal del
    panel es "Editar perfil", ésta solo cubre el email de facturación. */
 /* Botón con borde e ícono (antes era solo texto chico): editar el email
@@ -550,12 +506,6 @@
 .perfilEditarLink:hover {
   background: rgba(245, 244, 0, 0.16);
   border-color: rgba(245, 244, 0, 0.6);
-}
-
-[data-theme="light"] .perfilEditarLink {
-  color: var(--badge-amarillo-text);
-  background: var(--badge-amarillo-bg);
-  border-color: var(--badge-amarillo-border);
 }
 
 .perfilRows {
@@ -963,16 +913,6 @@
      del grid, ver el comentario de .sidebarNav. */
   .inlineOnly {
     display: none;
-  }
-
-  /* rgba(0,0,0,0.12) es negro fijo, no un token de tema - en escritorio
-     este panel cubre TODA la columna de pestañas (por eso "toda la zona
-     se ve gris/inactiva", no solo un renglón). En claro se reemplaza por
-     el mismo criterio de superficie recesada que ya usa .workspace más
-     arriba (--bg-surface, un gris apenas perceptible contra el blanco de
-     .viewer, no un velo oscuro encima). */
-  [data-theme="light"] .sidebarBg {
-    background: var(--bg-surface);
   }
 
   .categoryLabel, .tabBtn {

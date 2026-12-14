@@ -65,8 +65,7 @@
   line-height: 1.5;
 }
 
-/* Raya amarilla corta debajo del número: mismo acento de marca que en modo
-   oscuro, legible también en claro (el amarillo como texto no lo es). */
+/* Raya amarilla corta debajo del número, como acento de marca. */
 .siguienteNum::after {
   content: "";
   display: block;

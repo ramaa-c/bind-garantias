@@ -229,12 +229,6 @@
   color: var(--color-amarillo-bind);
 }
 
-[data-theme="light"] .vincularFormIcon {
-  background: var(--color-amarillo-bind);
-  border-color: var(--color-amarillo-bind);
-  color: var(--on-amarillo-bind);
-}
-
 /* Esta sección también vive, sin cambios, como pestaña propia del panel
    admin (ver isUsuarios en SociosLegajo.jsx) - ahí el acento de marca es
    azul, no amarillo (mismo criterio que InputTooltip variant="admin" y
@@ -243,12 +237,6 @@
   background: linear-gradient(135deg, rgba(76, 101, 230, 0.22), rgba(76, 101, 230, 0.05));
   border-color: rgba(76, 101, 230, 0.35);
   color: var(--color-azul-bind, #4c65e6);
-}
-
-[data-theme="light"] .vincularFormIconAdmin {
-  background: var(--color-azul-bind, #4c65e6);
-  border-color: var(--color-azul-bind, #4c65e6);
-  color: var(--white);
 }
 
 .vincularFormHeaderText {

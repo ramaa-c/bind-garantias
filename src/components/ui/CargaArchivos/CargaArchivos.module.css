@@ -25,12 +25,6 @@
   --cz-acento-texto: var(--color-azul-bind-300, #8a9fff);
 }
 
-/* En claro el amarillo puro como texto sobre blanco no se lee: el acento
-   de texto pasa a la tinta y el amarillo queda solo en bordes/fondos. */
-:global([data-theme="light"]) .box {
-  --cz-acento-texto: var(--white);
-}
-
 .srOnly {
   position: absolute;
   width: 1px;
@@ -92,11 +86,6 @@
 .elegilo {
   color: var(--cz-acento-texto);
   font-weight: 600;
-}
-
-:global([data-theme="light"]) .elegilo {
-  text-decoration: underline;
-  text-underline-offset: 2px;
 }
 
 .tile,
@@ -298,17 +287,6 @@
   outline: none;
   border-color: var(--cz-acento);
   background: rgba(var(--cz-acento-rgb), 0.08);
-}
-
-:global([data-theme="light"]) .btnSubir {
-  border-color: rgba(var(--overlay-rgb), 0.25);
-}
-
-:global([data-theme="light"]) .btnSubir:hover,
-:global([data-theme="light"]) .btnSubir:focus-visible {
-  background: var(--color-amarillo-bind);
-  border-color: var(--color-amarillo-bind);
-  color: var(--on-amarillo-bind);
 }
 
 .error .btnSubir {

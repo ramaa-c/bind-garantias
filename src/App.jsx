@@ -15,7 +15,6 @@ import LegajoDataGuard from "./components/guards/LegajoDataGuard/LegajoDataGuard
 import AdminGuard from "./components/guards/AdminGuard/AdminGuard";
 import GuestGuard from "./components/guards/GuestGuard/GuestGuard";
 import SessionTimeoutManager from "./components/guards/SessionTimeoutManager/SessionTimeoutManager";
-import ThemeManager from "./components/guards/ThemeManager/ThemeManager";
 import AdminLayout from "./components/layout/Admin/AdminLayout/AdminLayout";
 import TenantLayout from "./components/layout/TenantLayout/TenantLayout";
 import LoadingScreen from "./components/ui/LoadingScreen/LoadingScreen";
@@ -518,7 +517,6 @@ function App() {
       <ChannelProvider>
         <Toaster position="top-right" closeButton theme="dark" />
         <SessionTimeoutManager />
-        <ThemeManager />
         <RutasApp />
       </ChannelProvider>
     </BrowserRouter>

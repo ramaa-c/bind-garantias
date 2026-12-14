@@ -14,12 +14,10 @@ import {
   FiLifeBuoy,
 } from "react-icons/fi";
 import logoBind from "../../../../assets/images/bind-g-logo.svg";
-import logoBindBlack from "../../../../assets/images/bind-g-logo-black.svg";
 import { useEmpresaActiva } from "../../../../hooks/useEmpresaActiva";
 import { useVendor } from "../../../../hooks/useVendor";
 import { useAuthStore } from "../../../../store/useAuthStore";
 import { useNavigationStore } from "../../../../store/useNavigationStore";
-import { useThemeStore } from "../../../../store/useThemeStore";
 import { useSidebarStore } from "../../../../store/useSidebarStore";
 import { useVersionApi } from "../../../../hooks/useSistema";
 import { useSocioWebPorId } from "../../../../hooks/useSocios";
@@ -50,7 +48,6 @@ export default function Sidebar({ isOpen, onClose }) {
   // otra empresa es confuso y directamente incorrecto, sin importar cuál sea.
   const enAltaDatosEmpresa = location.pathname.includes("/alta-datos-empresa");
   const isVinculado = !!nombreEmpresa && !enAltaDatosEmpresa;
-  const theme = useThemeStore((state) => state.theme);
   const { data: versionApiRaw } = useVersionApi();
   // El backend devuelve un string suelto (ej. "SGRPlus API Web Version
   // 1.0"), no un objeto - se le extrae solo el número para no repetir la
@@ -310,7 +307,7 @@ export default function Sidebar({ isOpen, onClose }) {
     >
       <div className={styles.marca}>
         <button type="button" className={styles.marcaLogos} onClick={irAlInicio} aria-label="Ir al inicio">
-          <img src={theme === "light" ? logoBindBlack : logoBind} alt="Bind Garantías" className={styles.logo} />
+          <img src={logoBind} alt="Bind Garantías" className={styles.logo} />
           {channelInfo.id !== "default" && channelInfo.logo && (
             <>
               <span className={styles.logoSeparator} aria-hidden="true" />

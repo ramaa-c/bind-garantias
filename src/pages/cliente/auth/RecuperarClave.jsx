@@ -8,7 +8,6 @@ import { useResetearPassword } from "../../../hooks/useUsuario";
 import { InputSimple } from "../../../components/ui/InputSimple/InputSimple";
 import { Button } from "../../../components/ui/Button/Button";
 import { useChannel } from "../../../context/useChannel";
-import { useThemeStore } from "../../../store/useThemeStore";
 import {
   denominacionDesdeEmail,
   FECHA_VENCIMIENTO_USUARIO,
@@ -19,7 +18,6 @@ import {
 } from "../../../utils/usuarioUtils";
 import styles from "../../shared/auth/Login.module.css";
 import logoBind from "../../../assets/images/bind-g-logo.svg";
-import logoBindBlack from "../../../assets/images/bind-g-logo-black.svg";
 
 const recuperarSchema = z.object({
   email: z
@@ -31,7 +29,6 @@ const recuperarSchema = z.object({
 const RecuperarClave = () => {
   const navigate = useNavigate();
   const { channelInfo, baseAcceso, esSitioAdmin } = useChannel();
-  const theme = useThemeStore((state) => state.theme);
 
   const {
     control,
@@ -103,7 +100,7 @@ const RecuperarClave = () => {
         <div className={styles.globalLogo}>
           <div className={styles.logosWrapper}>
             <img
-              src={theme === "light" ? logoBindBlack : logoBind}
+              src={logoBind}
               alt="Logo BIND"
               onClick={() => navigate(`${baseAcceso}/login`)}
               className={styles.clickableLogo}

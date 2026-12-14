@@ -49,10 +49,6 @@
   --tone-color: var(--success-green);
 }
 
-:global([data-theme="light"]) .toneSuccess {
-  --tone-rgb: 15, 122, 66;
-}
-
 /* ── Semicírculo de progreso ── */
 .gauge {
   position: relative;

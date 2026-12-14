@@ -11,7 +11,6 @@ import { useLogin, useLoginByCode, useSolicitarCodigoLogin } from "../../../hook
 import { usuarioService } from "../../../services/usuarioService";
 import { cerrarSesionApi } from "../../../api/tokenApi";
 import { useAuthStore } from "../../../store/useAuthStore";
-import { useThemeStore } from "../../../store/useThemeStore";
 import { useChannel } from "../../../context/useChannel";
 import { useRutaInicio } from "../../../hooks/useRutaInicio";
 import {
@@ -34,7 +33,6 @@ import {
 } from "../../../utils/usuarioUtils";
 import styles from "../../shared/auth/Login.module.css";
 import logoBind from "../../../assets/images/bind-g-logo.svg";
-import logoBindBlack from "../../../assets/images/bind-g-logo-black.svg";
 
 const MENSAJE_ADMIN_EN_CLIENTE =
   "Esta cuenta es de administración y no puede operar como cliente. Registrate con un correo distinto para acceder desde acá.";
@@ -340,7 +338,6 @@ const Login = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const setUser = useAuthStore((state) => state.setUser);
-  const theme = useThemeStore((state) => state.theme);
   const { channelInfo, basePath } = useChannel();
   const rutaInicio = useRutaInicio();
   const { mutate: iniciarSesion, isPending: isLoginPending } = useLogin();
@@ -578,7 +575,7 @@ const Login = () => {
         <div className={styles.globalLogo}>
           <div className={styles.logosWrapper}>
             <img
-              src={theme === "light" ? logoBindBlack : logoBind}
+              src={logoBind}
               alt="Logo BIND"
               onClick={() => navigate(channelInfo?.id && channelInfo.id !== "default" ? `${basePath}/login` : "/login")}
               className={styles.clickableLogo}

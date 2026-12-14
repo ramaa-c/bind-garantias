@@ -290,11 +290,6 @@
   white-space: nowrap;
 }
 
-[data-theme="light"] .botonQuitar,
-[data-theme="light"] .menuItemPeligro {
-  color: var(--error-red);
-}
-
 @media (min-width: 48rem) {
   .pagina {
     padding: 1.25rem 1.5rem 2.5rem;

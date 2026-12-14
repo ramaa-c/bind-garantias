@@ -71,10 +71,6 @@
   transform-origin: 24.188px 34px;
 }
 
-[data-theme="light"] .petalo {
-  fill: var(--white);
-}
-
 .florGrupo {
   transform-box: view-box;
   transform-origin: 24.188px 34px;

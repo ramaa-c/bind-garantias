@@ -309,6 +309,3 @@
   color: var(--text-muted);
 }
 
-[data-theme="light"] .itemAccion {
-  color: var(--color-azul-bind-600);
-}

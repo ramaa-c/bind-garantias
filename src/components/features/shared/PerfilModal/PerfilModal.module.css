@@ -72,10 +72,6 @@
   white-space: nowrap;
 }
 
-[data-theme="light"] .heroEmpresa {
-  color: var(--color-azul-bind-600);
-}
-
 /* ── PESTAÑAS SUBRAYADAS ── */
 
 .tabs {
@@ -119,10 +115,6 @@
 
 .formTitulo svg {
   color: var(--color-azul-bind-300);
-}
-
-[data-theme="light"] .formTitulo svg {
-  color: var(--color-azul-bind-600);
 }
 
 /* Nombre de usuario: campo y "Guardar" en la misma fila desde 36rem. */

@@ -372,11 +372,6 @@
   font-weight: 600;
 }
 
-/* El azul claro no contrasta sobre blanco: en modo claro va el oscuro. */
-:global(:root[data-theme="light"]) .linkText {
-  color: var(--color-azul-bind-600);
-}
-
 .modalActions {
   width: 100%;
   display: flex;

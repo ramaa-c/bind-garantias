@@ -64,10 +64,6 @@
 
 /* --- estados: un único token de color por estado, todo lo demás lo deriva --- */
 
-
-
-
-
 .destacada {
   border-color: color-mix(in srgb, var(--tono) 55%, transparent);
   box-shadow:
@@ -120,7 +116,6 @@
   letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }
-
 
 .linea {
   color: var(--white-muted);
@@ -255,14 +250,6 @@
   border: 1px solid rgba(245, 244, 0, 0.3);
   background: rgba(245, 244, 0, 0.08);
   color: var(--color-amarillo-bind);
-}
-
-[data-theme="light"] .btnCancel {
-  color: var(--error-red);
-}
-
-[data-theme="light"] .btnDetalle {
-  color: var(--white);
 }
 
 @media (max-width: 47.99rem) {

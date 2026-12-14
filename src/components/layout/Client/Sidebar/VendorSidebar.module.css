@@ -13,10 +13,6 @@
   background: rgba(76, 101, 230, 0.055);
 }
 
-[data-theme="light"] .grupo {
-  --azul: var(--color-azul-bind-600, #3448b8);
-}
-
 /* ── Tarjeta del vendor (solo informativa) ── */
 .tarjeta {
   display: flex;

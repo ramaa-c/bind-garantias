@@ -327,10 +327,6 @@
   background: rgba(245, 244, 0, 0.2);
 }
 
-:global([data-theme="light"]) .btnDocsPendiente {
-  color: #6b6a00;
-}
-
 @media (min-width: 48rem) {
   .btnDocs {
     padding: 0 0.625rem;
@@ -472,14 +468,6 @@
   width: 8px;
   height: 8px;
   border-radius: 3px;
-}
-
-/* ── MODO CLARO ────────────────────────────────────────────────────────── */
-
-/* El azul 300 se lava sobre blanco; en claro usamos un tono más profundo. */
-:global(:root[data-theme="light"]) .avatar,
-:global(:root[data-theme="light"]) .emptyIcon {
-  color: var(--color-azul-bind-600);
 }
 
 /* ── ADMIN ─────────────────────────────────────────────────────────────── */

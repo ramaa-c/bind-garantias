@@ -73,10 +73,6 @@
   }
 }
 
-:global([data-theme="light"]) .avisoPie {
-  color: #6b6a00;
-}
-
 .seccionTitulo {
   display: flex;
   align-items: center;

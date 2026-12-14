@@ -26,7 +26,6 @@ import {
   useReactivarUsuario,
 } from "../../../hooks/useUsuario";
 import { useChannel } from "../../../context/useChannel";
-import { useThemeStore } from "../../../store/useThemeStore";
 import { useAuthStore } from "../../../store/useAuthStore";
 import {
   denominacionDesdeEmail,
@@ -41,7 +40,6 @@ import {
 import { mensajeNegocio } from "../../../utils/mensajesError";
 import styles from "./CrearClave.module.css";
 import logoBind from "../../../assets/images/bind-g-logo.svg";
-import logoBindBlack from "../../../assets/images/bind-g-logo-black.svg";
 import { Aviso } from "../../../components/ui/Aviso/Aviso";
 
 const passwordSchema = z
@@ -66,7 +64,6 @@ const CrearClave = () => {
   const { channelInfo, baseAcceso } = useChannel();
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const clearAuth = useAuthStore((state) => state.clearAuth);
-  const theme = useThemeStore((state) => state.theme);
   const navigate = useNavigate();
   const [emailManual, setEmailManual] = useState("");
   const [emailManualTouched, setEmailManualTouched] = useState(false);
@@ -409,7 +406,7 @@ const CrearClave = () => {
             <div className={styles.globalLogo}>
               <div className={styles.logosWrapper}>
                 <img
-                  src={theme === "light" ? logoBindBlack : logoBind}
+                  src={logoBind}
                   alt="Logo BIND"
                   onClick={() => navigate(`${baseAcceso}/login`)}
                   className={styles.clickableLogo}

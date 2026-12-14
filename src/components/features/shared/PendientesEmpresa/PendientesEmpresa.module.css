@@ -51,10 +51,6 @@ button.boton:hover,
   color: #1a1a1a;
 }
 
-:global([data-theme="light"]) .tono_paso {
-  --tono: #6b6a00;
-}
-
 .tono_espera {
   --tono-rgb: 138, 159, 255;
   --tono: var(--color-azul-bind-300, #8a9fff);
@@ -65,18 +61,6 @@ button.boton:hover,
   --tono: var(--success-green, #3ddc84);
   cursor: default;
   animation: aparecer 0.25s ease;
-}
-
-:global([data-theme="light"]) .tono_bloqueo {
-  --tono: #c62828;
-}
-
-:global([data-theme="light"]) .tono_pendiente {
-  --tono: #8a6100;
-}
-
-:global([data-theme="light"]) .tono_ok {
-  --tono: #0f7a42;
 }
 
 .botonIcono {
@@ -447,14 +431,6 @@ button.boton:hover,
   --nivel: var(--color-azul-bind-300, #8a9fff);
 }
 
-:global([data-theme="light"]) .nivel_bloqueo {
-  --nivel: #c62828;
-}
-
-:global([data-theme="light"]) .nivel_pendiente {
-  --nivel: #8a6100;
-}
-
 .seccionTitulo {
   display: flex;
   align-items: center;
@@ -600,10 +576,6 @@ button.boton:hover,
 
 .pasoEtiquetaEspera {
   color: var(--color-azul-bind-300, #8a9fff);
-}
-
-:global([data-theme="light"]) .pasoEtiqueta {
-  color: #6b6a00;
 }
 
 .pasoCuerpo {

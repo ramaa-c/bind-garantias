@@ -7,16 +7,12 @@ import {
   FiHelpCircle,
   FiLogOut,
   FiUser,
-  FiSun,
-  FiMoon,
 } from "react-icons/fi";
 import logoBind from "../../../../assets/images/bind-g-logo.svg";
-import logoBindBlack from "../../../../assets/images/bind-g-logo-black.svg";
 import styles from "./Navbar.module.css";
 import { PerfilModal } from "../../../features/shared/PerfilModal/PerfilModal";
 import { PendientesEmpresa } from "../../../features/shared/PendientesEmpresa/PendientesEmpresa";
 import { useAuthStore } from "../../../../store/useAuthStore";
-import { useThemeStore, LIGHT_MODE_ENABLED } from "../../../../store/useThemeStore";
 import { useSidebarStore } from "../../../../store/useSidebarStore";
 import { useEmpresaActiva } from "../../../../hooks/useEmpresaActiva";
 import { useVendor } from "../../../../hooks/useVendor";
@@ -44,8 +40,6 @@ const Navbar = ({
   const { channelInfo, basePath } = useChannel();
   const { data: vendorData } = useVendor();
   const isVendor = vendorData?.isVendor || false;
-  const theme = useThemeStore((state) => state.theme);
-  const toggleTheme = useThemeStore((state) => state.toggleTheme);
 
   const { nombreEmpresa } = useEmpresaActiva();
   // Ver mismo criterio en Sidebar.jsx: en alta-datos-empresa no hay una
@@ -112,7 +106,7 @@ const Navbar = ({
         </button>
 
         <button type="button" className={styles.logoContainer} onClick={irAlInicio} aria-label="Ir al inicio">
-          <img src={theme === "light" ? logoBindBlack : logoBind} alt="Bind Garantías" className={styles.logo} />
+          <img src={logoBind} alt="Bind Garantías" className={styles.logo} />
           {channelInfo.id !== "default" && channelInfo.logo && (
             <>
               <span className={styles.logoSeparator} aria-hidden="true" />
@@ -133,18 +127,6 @@ const Navbar = ({
       </div>
 
       <div className={styles.derecha}>
-        {LIGHT_MODE_ENABLED && (
-          <button
-            type="button"
-            className={styles.iconButton}
-            onClick={toggleTheme}
-            aria-label={theme === "light" ? "Cambiar a modo oscuro" : "Cambiar a modo claro"}
-            title={theme === "light" ? "Modo oscuro" : "Modo claro"}
-          >
-            {theme === "light" ? <FiMoon /> : <FiSun />}
-          </button>
-        )}
-
         {user ? (
           <>
             <PendientesEmpresa />
