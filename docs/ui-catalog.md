@@ -93,7 +93,7 @@ Todos están en `src/styles/tokens.css`. En los componentes se usan **solo** est
 | Capas (`z-index`) | `--z-dropdown` 100 · `--z-sticky` 200 · `--z-drawer` 900 · `--z-modal` 1000 · `--z-popover` 1100 · `--z-toast` 1200. Para apilar dentro de un componente se permiten 0 y 1 |
 | Transiciones | `--dur-rapida` 0.15s · `--dur-media` 0.25s · `--ease-out` |
 | Estados | `--color-exito`, `--color-advertencia`, `--color-error`, `--color-error-solido`, `--color-info` (cada uno con su `-rgb`) |
-| Acento y texto | `--color-acento`, `--color-acento-rgb`, `--color-sobre-acento`, `--color-acento-texto`, `--color-secundario`, `--color-texto*` · `--color-monto` y `-rgb` (montos destacados: amarillo de marca en los dos temas) |
+| Acento y texto | `--color-acento`, `--color-acento-rgb`, `--color-sobre-acento`, `--color-acento-texto`, `--color-secundario`, `--color-texto*` · `--color-monto` y `-rgb` (montos destacados: amarillo de marca en los dos temas) · `--color-pendiente` y `-rgb` (estado pendiente: amarillo en el cliente, ámbar en el admin) |
 | Superficies | `--color-fondo`, `--color-superficie`, `--color-superficie-hover`, `--color-modal`, `--color-hundido` (fondo de un bloque hundido dentro de una tarjeta), `--color-borde`, `--color-borde-fuerte` |
 | Tarjeta, vidrio y tabla | `--tarjeta-fondo`, `--tarjeta-fondo-hover`, `--tarjeta-borde`, `--vidrio-*`, `--tabla-separador`, `--tabla-cabecera`, `--desenfoque-fijo` |
 | Paletas categóricas | `--categoria-1` … `--categoria-16` (se asignan con `colorCategoria(clave)` de `src/utils/empresaAvatar.js`) · `--integracion-arca`, `-nosis`, `-lufe`, `-casfog`, `-sgrplus`, `-otra` (cada uno con su `-rgb`) · resaltado de sintaxis (visor JSON): `--sintaxis-clave`, `-texto`, `-numero`, `-booleano` |
@@ -281,7 +281,7 @@ Los campos se integran con react-hook-form a través de `control` y `name`, o se
 
 ## 5. Negocio compartido (`features/shared`, `features/solicitudes`)
 
-Componentes de dominio que usan las dos apps. Los que muestran algo distinto en el admin reciben `adminMode`.
+Componentes de dominio que usan las dos apps. Los que muestran algo distinto en el admin reciben `adminMode`. Dentro del legajo, las secciones de terceros y sus modales lo leen con `useLegajoAdmin()` (`src/context/legajoAdminContext.js`), que provee `SociosLegajo`; fuera de él vale `false`. El modo admin decide comportamiento y textos, nunca colores: esos salen del tema.
 
 | Componente | Para qué |
 |---|---|
@@ -335,8 +335,8 @@ Componentes duplicados o con API fuera de las reglas. Se resuelven de a uno, y c
 | 3 | Paneles inferiores con portal y fondo propios | `PendientesEmpresa`, `VendorSidebar` | `Drawer` (falta una prop de lado) |
 | 4 | Checkbox armado a mano (no hay uno en la base) | `CdaWorkbench` (`.customCheckbox`, "comparar contra vacío") | un `Checkbox` nuevo en la base |
 | 5 | Estados vacíos a mano (revisar: algunos son textos de un desplegable) | `CadenaSelectCard`, `ElegirEmpresa`, `VendorSidebar`, `DetalleSolicitudModal` | `EstadoVacio` |
-| 6 | Detección del admin por la URL | 8 archivos de `DocumentosLegajo/components/` y `RepresentanteModal` (lista `legadoDeteccionAdminPorUrl` de ESLint) | estilos por el tema; comportamiento por `adminMode` |
+| 6 | `.legajoAdmin` redefine primitivas (`--color-amarillo-bind`, `--yellow`, `--badge-amarillo-*`, `--bg-elevado`) para teñir de azul los descendientes que todavía las usan | `DocumentosLegajo`, `SociosLegajo` | se borra cuando `SociosLegajo` y `CargaArchivos` usen tokens |
 | 7 | Prop `admin` para estilos | `CargaArchivos` | el tema (`.admin-theme` ya alcanza a los portales) |
 | 8 | `variant="warning"` (nombre de color, en inglés) | `InformativoModal` | `tono="advertencia"` |
 
-**Valores sueltos (lista de legado de Stylelint).** Orden de migración: `DocumentosLegajo` (junto con el punto 6). Después siguen `Sidebar`, `ModoOffline`, `PendientesEmpresa` y `Terminos`. El resto se migra cuando se toca cada archivo por otro motivo.
+**Valores sueltos (lista de legado de Stylelint).** Orden de migración: `Sidebar`, `ModoOffline`, `PendientesEmpresa` y `Terminos`. El resto se migra cuando se toca cada archivo por otro motivo.

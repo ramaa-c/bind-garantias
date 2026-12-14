@@ -180,7 +180,7 @@ export function TerceroCard({
           ) : (
             <button
               type="button"
-              className={`${s.iconBtn} ${isAdmin ? s.iconBtnEditAdmin : s.iconBtnEdit}`}
+              className={`${s.iconBtn} ${s.iconBtnEdit}`}
               onClick={onEdit}
               title={editTitle}
               aria-label={editTitle}

@@ -1,2 +1,2 @@
-.modalForm { display: flex; flex-direction: column; gap: 1.125rem; }
+.modalForm { display: flex; flex-direction: column; gap: var(--esp-4); }
 

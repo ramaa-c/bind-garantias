@@ -5,20 +5,20 @@
   flex-direction: column;
   background: rgba(var(--overlay-rgb), 0.015);
   border: 1px solid rgba(var(--overlay-rgb), 0.06);
-  border-radius: 1rem;
+  border-radius: var(--radio-xl);
   overflow: hidden;
 }
 
 /* CATEGORÍA */
 .categoryLabel {
-  font-size: 0.65rem;
-  font-weight: 700;
+  font-size: var(--texto-2xs);
+  font-weight: var(--peso-fuerte);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--color-azul-bind, #4C65E6);
-  padding: 0.875rem 1.25rem 0.5rem;
+  color: var(--color-secundario);
+  padding: var(--esp-3) var(--esp-5) var(--esp-2);
   margin: 0;
-  background: rgba(0, 0, 0, 0.15);
+  background: var(--color-hundido);
   border-bottom: 0.5px solid rgba(var(--overlay-rgb), 0.04);
   flex-shrink: 0;
 }
@@ -28,15 +28,15 @@
   background: rgba(var(--overlay-rgb), 0.025);
   border: none;
   border-bottom: 0.5px solid rgba(var(--overlay-rgb), 0.07);
-  padding: 0.875rem 1.25rem;
+  padding: var(--esp-3) var(--esp-5);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: var(--esp-3);
   width: 100%;
   text-align: left;
-  transition: background 0.15s;
+  transition: background var(--dur-rapida);
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -56,27 +56,27 @@
   top: 0;
   bottom: 0;
   width: 2px;
-  background: var(--color-azul-bind, #4C65E6);
-  border-radius: 0 1px 1px 0;
+  background: var(--color-acento);
+  border-radius: 0 var(--radio-xs) var(--radio-xs) 0;
 }
 
 .tabTitleGroup {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--esp-1);
   flex: 1;
 }
 
 .tabTitle {
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: var(--texto-md);
+  font-weight: var(--peso-medio);
   line-height: 1.25;
-  color: var(--text-muted);
-  transition: color 0.15s;
+  color: var(--color-texto-suave);
+  transition: color var(--dur-rapida);
 }
 
 .tabActive .tabTitle {
-  color: var(--white, #fff);
+  color: var(--color-texto);
   /* font-weight removed to prevent height jump */
 }
 
@@ -84,19 +84,19 @@
    de contacto — sin esto quedan pegados y se confunden visualmente. */
 .terceroCdaWrapper {
   border-top: 1px solid rgba(var(--overlay-rgb), 0.08);
-  margin-top: 0.5rem;
-  padding-top: 0.875rem;
+  margin-top: var(--esp-2);
+  padding-top: var(--esp-3);
 }
 
 /* ── VIEWER ──────────────────────────────────────────────────────────────────── */
 
 .viewer {
-  padding: 1.5rem 1.25rem;
+  padding: var(--esp-6) var(--esp-5);
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: var(--esp-5);
   border-top: 0.5px solid rgba(var(--overlay-rgb), 0.05);
-  background: rgba(0, 0, 0, 0.08);
+  background: var(--color-hundido);
   flex: 1;
 }
 
@@ -104,8 +104,8 @@
 .viewerHeader {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  padding-bottom: 1.125rem;
+  gap: var(--esp-3);
+  padding-bottom: var(--esp-4);
   border-bottom: 1px dashed rgba(var(--overlay-rgb), 0.07);
 }
 
@@ -118,69 +118,65 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 0.75rem;
+  gap: var(--esp-2) var(--esp-3);
 }
 
 .viewerMetaLeft {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--esp-2);
   min-width: 0;
 }
 
 .viewerBadge {
-  font-size: 0.65rem;
-  font-weight: 700;
+  font-size: var(--texto-2xs);
+  font-weight: var(--peso-fuerte);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #f4f500;
-  background: rgba(244, 245, 0, 0.07);
-  border: 1px solid rgba(244, 245, 0, 0.15);
-  border-radius: 999px;
-  padding: 0.15rem 0.55rem;
+  color: var(--color-acento-texto);
+  background: rgba(var(--color-acento-rgb), 0.07);
+  border: 1px solid rgba(var(--color-acento-rgb), 0.15);
+  border-radius: var(--radio-pill);
+  padding: var(--esp-0-5) var(--esp-2);
   flex-shrink: 0;
 }
 
 .viewerTitle {
-  color: var(--white, #fff);
-  font-size: 1.0625rem;
-  font-weight: 700;
+  color: var(--color-texto);
+  font-size: var(--texto-base);
+  font-weight: var(--peso-fuerte);
   margin: 0;
   letter-spacing: -0.02em;
 }
 
 .viewerInfo {
-  color: var(--text-muted);
-  font-size: 0.86rem;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-md);
   line-height: 1.5;
   margin: 0;
 }
 
 .helperLink {
-  color: var(--color-amarillo-bind);
+  color: var(--color-acento-texto);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: var(--peso-semi);
   display: inline-flex;
   align-items: center;
-  gap: 0.2rem;
-  margin-left: 0.25rem;
-  transition: opacity 0.15s;
+  gap: var(--esp-1);
+  margin-left: var(--esp-1);
+  transition: opacity var(--dur-rapida);
 }
 
 .helperLink:hover {
   opacity: 0.75;
 }
 
-.helperLinkAdmin {
-  color: var(--color-azul-bind, #4c65e6);
-}
-
 /* ── USUARIOS VINCULADOS ─────────────────────────────────────────────────────── */
 .usuariosContainer {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: var(--esp-5);
   flex: 1;
 }
 
@@ -193,18 +189,18 @@
 .vincularForm {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: var(--esp-4);
   background: rgba(var(--overlay-rgb), 0.03);
   border: 1px solid rgba(var(--overlay-rgb), 0.08);
-  border-radius: 0.85rem;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
-  padding: 0.9rem 1.1rem 1.1rem;
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-1);
+  padding: var(--esp-4) var(--esp-4) var(--esp-4);
 }
 
 .vincularFormHeader {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
+  gap: var(--esp-3);
 }
 
 /* Mismo chip que .perfilAvatar (ver ese comentario): ícono amarillo sobre
@@ -218,20 +214,10 @@
   width: 2.5rem;
   height: 2.5rem;
   flex-shrink: 0;
-  border-radius: 0.7rem;
-  background: linear-gradient(135deg, rgba(244, 245, 0, 0.2), rgba(244, 245, 0, 0.04));
-  border: 1px solid rgba(244, 245, 0, 0.3);
-  color: var(--color-amarillo-bind);
-}
-
-/* Esta sección también vive, sin cambios, como pestaña propia del panel
-   admin (ver isUsuarios en SociosLegajo.jsx) - ahí el acento de marca es
-   azul, no amarillo (mismo criterio que InputTooltip variant="admin" y
-   el resto del panel admin). */
-.vincularFormIconAdmin {
-  background: linear-gradient(135deg, rgba(76, 101, 230, 0.22), rgba(76, 101, 230, 0.05));
-  border-color: rgba(76, 101, 230, 0.35);
-  color: var(--color-azul-bind, #4c65e6);
+  border-radius: var(--radio-lg);
+  background: linear-gradient(135deg, rgba(var(--color-acento-rgb), 0.2), rgba(var(--color-acento-rgb), 0.04));
+  border: 1px solid rgba(var(--color-acento-rgb), 0.3);
+  color: var(--color-acento-texto);
 }
 
 .vincularFormHeaderText {
@@ -239,17 +225,17 @@
 }
 
 .vincularFormTitle {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--white, #fff);
+  font-size: var(--texto-base);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-texto);
   margin: 0;
   letter-spacing: -0.01em;
 }
 
 .vincularFormText {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  margin: 0.25rem 0 0;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+  margin: var(--esp-1) 0 0;
   line-height: 1.5;
 }
 
@@ -260,7 +246,7 @@
 
 .vincularInputGroup {
   display: flex;
-  gap: 0.75rem;
+  gap: var(--esp-3);
   align-items: center;
 }
 
@@ -275,33 +261,28 @@
 .vincularInputFieldIcon {
   position: absolute;
   left: 0.9rem;
-  color: var(--text-muted);
+  color: var(--color-texto-suave);
   pointer-events: none;
 }
 
 .vincularInput {
   width: 100%;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--color-hundido);
   border: 1px solid rgba(var(--overlay-rgb), 0.1);
-  border-radius: 0.6rem;
-  padding: 0.75rem 1rem 0.75rem 2.3rem;
-  color: var(--white, #fff);
-  font-size: 0.875rem;
+  border-radius: var(--radio-md);
+  padding: var(--esp-3) var(--esp-4) var(--esp-3) var(--esp-10);
+  color: var(--color-texto);
+  font-size: var(--texto-md);
   font-family: inherit;
-  transition:
-    border-color 0.2s,
-    background 0.2s,
-    box-shadow 0.2s;
+  transition: border-color var(--dur-rapida),
+    background var(--dur-rapida),
+    box-shadow var(--dur-rapida);
 }
 
 .vincularInput:focus {
   outline: none;
-  background: rgba(0, 0, 0, 0.4);
-  border-color: var(--color-amarillo-bind);
-}
-
-.vincularInputAdmin:focus {
-  border-color: var(--color-azul-bind, #4c65e6);
+  background: color-mix(in srgb, var(--color-fondo) 40%, transparent);
+  border-color: var(--color-acento);
 }
 
 .vincularInput:disabled {
@@ -310,12 +291,12 @@
 }
 
 .vincularInputError {
-  border-color: rgba(255, 82, 82, 0.5) !important;
+  border-color: rgba(var(--color-error-rgb), 0.5) !important;
 }
 
 .vincularInputError:focus {
-  border-color: var(--danger-bright) !important;
-  box-shadow: 0 0 0 1px rgba(255, 82, 82, 0.2);
+  border-color: var(--color-error) !important;
+  box-shadow: var(--anillo-error);
 }
 
 .errorContainer {
@@ -323,8 +304,8 @@
   display: flex;
   justify-content: center;
   width: 100%;
-  padding-top: 0.35rem;
-  padding-left: 0.25rem;
+  padding-top: var(--esp-1-5);
+  padding-left: var(--esp-1);
 }
 
 @media (min-width: 48rem) {
@@ -334,16 +315,16 @@
 }
 
 .errorMessage {
-  color: var(--danger-bright);
-  font-size: 0.75rem;
-  font-weight: 500;
+  color: var(--color-error);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-medio);
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: var(--esp-1-5);
   animation: fadeIn 0.2s ease-out;
 }
 
-@media (max-width: 48rem) {
+@media (max-width: 47.99rem) {
   .vincularInputGroup {
     flex-direction: column;
     align-items: stretch;
@@ -355,7 +336,7 @@
 .viewerCargando {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--esp-3);
   flex: 1;
 }
 
@@ -391,21 +372,21 @@
 .sociosContainer {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--esp-3);
   flex: 1;
 }
 
 .socioDetailGrid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.75rem;
-  padding-top: 0.875rem;
+  gap: var(--esp-3);
+  padding-top: var(--esp-3);
 }
 
 .socioDetail {
   display: flex;
   align-items: flex-start;
-  gap: 0.5rem;
+  gap: var(--esp-2);
   min-width: 0;
 }
 
@@ -415,27 +396,27 @@
 }
 
 .socioDetailIcon {
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  margin-top: 0.1rem;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-md);
+  margin-top: var(--esp-0-5);
   flex-shrink: 0;
 }
 
 .socioDetailLabel {
   display: block;
-  font-size: 0.6rem;
-  color: var(--white, #fff);
+  font-size: var(--texto-2xs);
+  color: var(--color-texto);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  font-weight: 600;
+  font-weight: var(--peso-semi);
   line-height: 1;
 }
 
 .socioDetailVal {
   display: block;
-  color: var(--text-muted);
-  font-size: 0.8rem;
-  margin-top: 0.1rem;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+  margin-top: var(--esp-0-5);
   line-height: 1.3;
   word-break: break-word;
   overflow-wrap: break-word;
@@ -459,7 +440,7 @@
     flex-direction: column;
     height: 100%;
     overflow-y: auto;
-    background: rgba(0, 0, 0, 0.12);
+    background: var(--color-hundido);
     border-right: 0.5px solid rgba(var(--overlay-rgb), 0.06);
   }
 
@@ -473,7 +454,7 @@
   .categoryLabel {
     background: transparent;
     border-bottom: none;
-    padding: 1.25rem 1.25rem 0.5rem;
+    padding: var(--esp-5) var(--esp-5) var(--esp-2);
   }
 
   /* Mismo criterio que .tabBtn en SociosLegajo.module.css (ver ese
@@ -487,9 +468,9 @@
   .tabBtn {
     background: transparent;
     width: calc(100% - 1.25rem);
-    margin: 0 0.625rem 0.35rem;
-    padding: 0.8rem 0.875rem;
-    border-radius: 0.65rem;
+    margin: 0 var(--esp-2) var(--esp-1-5);
+    padding: var(--esp-3) var(--esp-3);
+    border-radius: var(--radio-lg);
     border-bottom: none;
   }
 
@@ -498,7 +479,7 @@
   }
 
   .tabTitleGroup {
-    gap: 0.3rem;
+    gap: var(--esp-1);
   }
 
   .tabActive {
@@ -508,7 +489,7 @@
   /* Coincide con el radio de .tabBtn de acá arriba - ver el mismo
      comentario en SociosLegajo.module.css. */
   .activeBar {
-    border-radius: 2px;
+    border-radius: var(--radio-xs);
   }
 
   .mobileChevron {
@@ -518,7 +499,7 @@
   .viewer {
     border-top: none;
     border-left: none;
-    padding: 1.75rem 2rem;
+    padding: var(--esp-6) var(--esp-8);
     background: transparent;
     flex: 1;
   }
@@ -533,7 +514,7 @@
   flex-direction: column;
   background: rgba(var(--overlay-rgb), 0.015);
   border: 1px solid rgba(var(--overlay-rgb), 0.06);
-  border-radius: 1rem;
+  border-radius: var(--radio-xl);
   overflow: hidden;
 }
 
@@ -542,32 +523,31 @@
 .sectionBlock {
   background: rgba(var(--overlay-rgb), 0.015);
   border: 1px solid rgba(var(--overlay-rgb), 0.05);
-  border-radius: 0.875rem;
-  padding: 1.25rem;
-  margin-bottom: 1.5rem;
-  transition:
-    box-shadow 0.3s,
-    border-color 0.3s;
+  border-radius: var(--radio-lg);
+  padding: var(--esp-5);
+  margin-bottom: var(--esp-6);
+  transition: box-shadow var(--dur-media),
+    border-color var(--dur-media);
 }
 
 .sectionBlock:hover {
   border-color: rgba(var(--overlay-rgb), 0.08);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--sombra-1);
 }
 
 .addButton {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
-  background: rgba(245, 244, 0, 0.08);
-  border: 1px solid rgba(245, 244, 0, 0.25);
-  color: var(--color-amarillo-bind);
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 0.35rem 0.75rem;
-  border-radius: 0.5rem;
+  gap: var(--esp-1-5);
+  background: rgba(var(--color-acento-rgb), 0.08);
+  border: 1px solid rgba(var(--color-acento-rgb), 0.25);
+  color: var(--color-acento-texto);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-fuerte);
+  padding: var(--esp-1-5) var(--esp-3);
+  border-radius: var(--radio-md);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--dur-rapida) ease;
   max-width: 100%;
   min-width: 0;
 }
@@ -599,41 +579,29 @@
 }
 
 .addButton:hover {
-  background: var(--color-amarillo-bind, #f5f400);
-  color: #000;
+  background: var(--color-acento);
+  color: var(--color-sobre-acento);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(245, 244, 0, 0.2);
+  box-shadow: 0 var(--esp-1) var(--esp-3) rgba(var(--color-acento-rgb), 0.2);
 }
 
 .addButton:disabled {
   background: rgba(var(--overlay-rgb), 0.02) !important;
   border-color: rgba(var(--overlay-rgb), 0.08) !important;
-  color: var(--text-dim) !important;
+  color: var(--color-texto-tenue) !important;
   cursor: not-allowed !important;
   transform: none !important;
   box-shadow: none !important;
 }
 
-.addButtonAdmin {
-  background: rgba(76, 101, 230, 0.1);
-  border-color: rgba(76, 101, 230, 0.3);
-  color: var(--color-azul-bind-300, #8a9fff);
-}
-
-.addButtonAdmin:hover {
-  background: var(--color-azul-bind, #4c65e6);
-  color: var(--white);
-  box-shadow: 0 4px 12px rgba(76, 101, 230, 0.25);
-}
-
-@media (max-width: 48rem) {
+@media (max-width: 47.99rem) {
 
   
     
 
   
   .viewer {
-    padding: 1rem 0.5rem;
+    padding: var(--esp-4) var(--esp-2);
   }
   
   .sectionBlock {
@@ -672,32 +640,22 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.375rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--badge-amarillo-text);
-  background: var(--badge-amarillo-bg);
-  border: 1px solid var(--badge-amarillo-border);
-  padding: 0.35rem 0.75rem;
-  border-radius: 0.375rem;
+  gap: var(--esp-1-5);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-acento-texto);
+  background: rgba(var(--color-acento-rgb), 0.1);
+  border: 1px solid rgba(var(--color-acento-rgb), 0.25);
+  padding: var(--esp-1-5) var(--esp-3);
+  border-radius: var(--radio-sm);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--dur-rapida) ease;
   width: 100%;
 }
 
 .downloadCategoryBtn:hover {
   filter: brightness(1.15);
   transform: translateY(-1px);
-}
-
-.downloadCategoryBtnAdmin {
-  color: #8a9fff;
-  background: rgba(76, 101, 230, 0.1);
-  border-color: rgba(76, 101, 230, 0.25);
-}
-
-.downloadCategoryBtnAdmin:hover {
-  background: rgba(76, 101, 230, 0.18);
 }
 
 /* ── TOOLBAR DEL LEGAJO (descargar todo) ─────────────────────────────────
@@ -707,19 +665,19 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.5rem;
-  margin-bottom: 0.875rem;
+  gap: var(--esp-2);
+  margin-bottom: var(--esp-3);
 }
 
 .legajoToolbarInfoRow {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: var(--esp-1-5);
 }
 
 .legajoToolbarInfo {
-  font-size: 0.78rem;
-  color: var(--text-muted, #8b949e);
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
 }
 
 .legajoToolbarBtn {
@@ -737,7 +695,7 @@
 .viewerContent {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--esp-4);
   flex: 1;
 }
 
@@ -746,11 +704,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem;
+  gap: var(--esp-1);
   background: rgba(var(--overlay-rgb), 0.02);
   border: 1px solid rgba(var(--overlay-rgb), 0.05);
-  padding: 0.25rem;
-  border-radius: 0.625rem;
+  padding: var(--esp-1);
+  border-radius: var(--radio-md);
   width: 100%;
   max-width: 100%;
 }
@@ -759,52 +717,49 @@
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.375rem;
+  gap: var(--esp-1-5);
   background: transparent;
   border: 1px solid transparent;
-  padding: 0.5rem 0.8rem;
-  border-radius: 0.5rem;
-  font-size: 0.75rem;
-  color: var(--text-muted);
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--radio-md);
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
   cursor: pointer;
   font-family: inherit;
-  font-weight: 500;
-  transition: all 0.2s ease;
+  font-weight: var(--peso-medio);
+  transition: all var(--dur-rapida) ease;
   width: 100%;
 }
 
 .subTab:hover {
   background: rgba(var(--overlay-rgb), 0.03);
-  color: var(--white);
+  color: var(--color-texto);
 }
 
 .subTabActive {
   background: rgba(var(--overlay-rgb), 0.06);
   border-color: rgba(var(--overlay-rgb), 0.05);
-  color: var(--white);
-  font-weight: 600;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  color: var(--color-texto);
+  font-weight: var(--peso-semi);
+  box-shadow: var(--sombra-1);
 }
 
 .subTabIcon {
   flex-shrink: 0;
-  color: var(--color-azul-bind, #4C65E6);
-  transition: color 0.2s;
+  color: var(--color-secundario);
+  transition: color var(--dur-rapida);
 }
 
 .subTabActive .subTabIcon {
-  color: var(--color-amarillo-bind);
+  color: var(--color-acento-texto);
 }
 
-.subTabIcon.subTabIconAdminActive {
-  color: var(--color-azul-bind-300, #8a9fff);
-}
 
 .subTabTextGroup {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.05rem;
+  gap: var(--esp-0-5);
   min-width: 0;
   flex: 1;
 }
@@ -819,9 +774,9 @@
 /* Con dos archivos del mismo nombre, esta es la única pista que los
    distingue - ver formatFechaCorta en el JSX. */
 .subTabDate {
-  font-size: 0.62rem;
-  font-weight: 500;
-  color: var(--text-muted);
+  font-size: var(--texto-2xs);
+  font-weight: var(--peso-medio);
+  color: var(--color-texto-suave);
   letter-spacing: 0.01em;
 }
 
@@ -829,7 +784,7 @@
   color: rgba(var(--overlay-rgb), 0.55);
 }
 
-/* Antes era casi invisible (0.125rem de padding, gris oscuro var(--text-dim) sobre
+/* Antes era casi invisible (0.125rem de padding, gris oscuro var(--color-texto-tenue) sobre
    fondo oscuro): en pruebas de usuario nadie la notaba sin que se las
    señalara. Ahora tiene su propio círculo de fondo siempre visible, no
    solo al hacer hover. */
@@ -838,31 +793,31 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  margin-left: 0.375rem;
+  margin-left: var(--esp-1-5);
   width: 1.4rem;
   height: 1.4rem;
   border-radius: 50%;
   background: rgba(var(--overlay-rgb), 0.07);
   border: 1px solid rgba(var(--overlay-rgb), 0.1);
-  color: var(--text-muted);
-  transition: all 0.15s ease;
+  color: var(--color-texto-suave);
+  transition: all var(--dur-rapida) ease;
 }
 
 .subTabClose:hover {
-  background: rgba(255, 82, 82, 0.18);
-  border-color: rgba(255, 82, 82, 0.4);
-  color: var(--danger-bright);
+  background: rgba(var(--color-error-rgb), 0.18);
+  border-color: rgba(var(--color-error-rgb), 0.4);
+  color: var(--color-error);
 }
 
 .subTabAdd {
-  color: var(--color-amarillo-bind);
-  font-weight: 600;
+  color: var(--color-acento-texto);
+  font-weight: var(--peso-semi);
   flex-basis: 100%;
   justify-content: center;
-  border: 1px dashed rgba(244, 245, 0, 0.4);
-  background: rgba(244, 245, 0, 0.05);
-  margin-top: 0.25rem;
-  padding: 0.6rem 0.8rem;
+  border: 1px dashed rgba(var(--color-acento-rgb), 0.4);
+  background: rgba(var(--color-acento-rgb), 0.05);
+  margin-top: var(--esp-1);
+  padding: var(--esp-2) var(--esp-3);
 }
 
 @media (min-width: 48rem) {
@@ -875,7 +830,7 @@
   .subTab {
     width: auto;
     justify-content: flex-start;
-    padding: 0.4rem 0.8rem;
+    padding: var(--esp-1-5) var(--esp-3);
   }
   .subTabAdd {
     flex-basis: auto;
@@ -886,46 +841,29 @@
 }
 
 .subTabAdd:hover {
-  background: rgba(244, 245, 0, 0.05);
-  color: var(--white);
+  background: rgba(var(--color-acento-rgb), 0.05);
+  color: var(--color-texto);
 }
 
 .subTabAdd.subTabActive {
-  background: rgba(244, 245, 0, 0.1);
-  border-color: rgba(244, 245, 0, 0.2);
-  color: var(--white);
-}
-
-.subTabAddAdmin {
-  color: var(--color-azul-bind-300, #8a9fff);
-  border-color: rgba(76, 101, 230, 0.4);
-  background: rgba(76, 101, 230, 0.05);
-}
-
-.subTabAddAdmin:hover {
-  background: rgba(76, 101, 230, 0.08);
-  color: var(--white);
-}
-
-.subTabAddAdmin.subTabActive {
-  background: rgba(76, 101, 230, 0.14);
-  border-color: rgba(76, 101, 230, 0.35);
-  color: var(--white);
+  background: rgba(var(--color-acento-rgb), 0.1);
+  border-color: rgba(var(--color-acento-rgb), 0.2);
+  color: var(--color-texto);
 }
 
 /* Badges de LUFE */
 .badgeRow {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: var(--esp-1-5);
   flex-wrap: wrap;
-  margin-top: 0.15rem;
+  margin-top: var(--esp-0-5);
 }
 
 .viewerBadgeLufe {
-  background: rgba(76, 175, 80, 0.12) !important;
-  color: var(--success-bright) !important;
-  border: 1px solid rgba(76, 175, 80, 0.2) !important;
+  background: rgba(var(--integracion-lufe-rgb), 0.12) !important;
+  color: var(--color-exito) !important;
+  border: 1px solid rgba(var(--integracion-lufe-rgb), 0.2) !important;
 }
 
 /* ── FORMULARIO DE METADATOS ADICIONALES (COMPACTO) ─────────────────────── */
@@ -933,21 +871,21 @@
 .balanceVigenciaAviso {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-  padding: 0.625rem 0.875rem;
-  border-radius: 0.625rem;
-  font-size: 0.8rem;
+  gap: var(--esp-2);
+  margin-top: var(--esp-3);
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--radio-md);
+  font-size: var(--texto-sm);
   line-height: 1.4;
-  background: rgba(255, 167, 38, 0.1);
-  border: 1px solid rgba(255, 167, 38, 0.25);
-  color: #ffa726;
+  background: rgba(var(--color-advertencia-rgb), 0.1);
+  border: 1px solid rgba(var(--color-advertencia-rgb), 0.25);
+  color: var(--color-advertencia);
 }
 
 .balanceVigenciaAvisoVencido {
-  background: rgba(234, 74, 90, 0.1);
-  border-color: rgba(234, 74, 90, 0.25);
-  color: #ea4a5a;
+  background: rgba(var(--color-error-rgb), 0.1);
+  border-color: rgba(var(--color-error-rgb), 0.25);
+  color: var(--color-error);
 }
 
 /* ── COLAPSO DE OPCIONES (mobile, archivo ya cargado) ────────────────── */
@@ -956,35 +894,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  gap: var(--esp-1-5);
   width: 100%;
-  background: rgba(244, 245, 0, 0.05);
-  border: 1px dashed rgba(244, 245, 0, 0.3);
-  border-radius: 0.625rem;
-  padding: 0.55rem 0.8rem;
-  color: var(--color-amarillo-bind);
-  font-size: 0.78rem;
-  font-weight: 600;
+  background: rgba(var(--color-acento-rgb), 0.05);
+  border: 1px dashed rgba(var(--color-acento-rgb), 0.3);
+  border-radius: var(--radio-md);
+  padding: var(--esp-2) var(--esp-3);
+  color: var(--color-acento-texto);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-semi);
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color var(--dur-rapida) ease, border-color var(--dur-rapida) ease;
 }
 
 .mobileOpcionesToggle:hover {
-  background: rgba(244, 245, 0, 0.09);
-}
-
-.mobileOpcionesToggleAdmin {
-  color: var(--color-azul-bind-300, #8a9fff);
-  border-color: rgba(76, 101, 230, 0.4);
-  background: rgba(76, 101, 230, 0.06);
-}
-
-.mobileOpcionesToggleAdmin:hover {
-  background: rgba(76, 101, 230, 0.1);
+  background: rgba(var(--color-acento-rgb), 0.09);
 }
 
 .mobileOpcionesChevron {
-  transition: transform 0.2s ease;
+  transition: transform var(--dur-rapida) ease;
   flex-shrink: 0;
 }
 
@@ -995,20 +923,20 @@
 .mobileOpcionesPanel {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: var(--esp-3);
   animation: fadeIn 0.2s ease-out;
 }
 
 .metaFormContainer {
-  margin-top: 0.75rem;
+  margin-top: var(--esp-3);
   background: rgba(var(--overlay-rgb), 0.02);
   border: 1px solid rgba(var(--overlay-rgb), 0.05);
-  border-radius: 0.625rem;
-  padding: 0.625rem 0.875rem;
+  border-radius: var(--radio-md);
+  padding: var(--esp-2) var(--esp-3);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   animation: fadeIn 0.2s ease-out;
-  transition: border-color 0.2s ease;
+  transition: border-color var(--dur-rapida) ease;
 }
 
 .metaFormContainer:hover {
@@ -1018,7 +946,7 @@
 .metaFormFields {
   display: flex;
   flex-direction: column;
-  gap: 0.625rem;
+  gap: var(--esp-2);
 }
 
 @media (min-width: 36rem) {
@@ -1026,45 +954,45 @@
     display: grid;
     grid-template-columns: 1fr 1.5fr auto;
     align-items: flex-end;
-    gap: 0.75rem;
+    gap: var(--esp-3);
   }
 }
 
 .metaFieldGroup {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: var(--esp-1);
 }
 
 .metaLabel {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  color: var(--text-muted);
+  font-size: var(--texto-2xs);
+  font-weight: var(--peso-semi);
+  color: var(--color-texto-suave);
   letter-spacing: 0.01em;
 }
 
 .metaInput {
-  background: rgba(0, 0, 0, 0.15);
+  background: var(--color-hundido);
   border: 1px solid rgba(var(--overlay-rgb), 0.06);
-  border-radius: 0.375rem;
-  padding: 0.4rem 0.625rem;
-  color: var(--white, #fff);
-  font-size: 0.75rem;
+  border-radius: var(--radio-sm);
+  padding: var(--esp-1-5) var(--esp-2);
+  color: var(--color-texto);
+  font-size: var(--texto-xs);
   font-family: inherit;
-  transition: all 0.15s ease;
+  transition: all var(--dur-rapida) ease;
   height: 1.875rem;
   box-sizing: border-box;
 }
 
 .metaInput::placeholder {
-  color: var(--text-muted);
+  color: var(--color-texto-suave);
 }
 
 .metaInput:focus {
   outline: none;
-  background: rgba(0, 0, 0, 0.3);
-  border-color: var(--color-azul-bind, #4C65E6);
-  box-shadow: 0 0 0 2px rgba(76, 101, 230, 0.15);
+  background: color-mix(in srgb, var(--color-fondo) 30%, transparent);
+  border-color: var(--color-acento);
+  box-shadow: var(--anillo-foco);
 }
 
 /* Forzar estilo oscuro en date picker nativo del navegador */
@@ -1072,7 +1000,7 @@
   filter: invert(1) brightness(0.8);
   cursor: pointer;
   opacity: 0.6;
-  transition: opacity 0.2s;
+  transition: opacity var(--dur-rapida);
 }
 
 .metaInput[type="date"]::-webkit-calendar-picker-indicator:hover {
@@ -1080,22 +1008,22 @@
 }
 
 .saveMetaBtn {
-  background: var(--color-azul-bind, #4C65E6);
-  color: var(--white);
+  background: var(--color-acento);
+  color: var(--color-sobre-acento);
   border: none;
-  border-radius: 0.5rem;
-  padding: 0.6rem 1.25rem;
-  font-size: 0.8rem;
-  font-weight: 600;
+  border-radius: var(--radio-md);
+  padding: var(--esp-2) var(--esp-5);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-semi);
   cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 10px rgba(76, 101, 230, 0.2);
+  transition: all var(--dur-rapida) ease;
+  box-shadow: 0 var(--esp-1) var(--esp-3) rgba(var(--color-acento-rgb), 0.2);
 }
 
 .saveMetaBtn:hover:not(:disabled) {
-  background: #3B53C7;
+  background: var(--color-acento);
   transform: translateY(-1px);
-  box-shadow: 0 6px 14px rgba(76, 101, 230, 0.3);
+  box-shadow: 0 var(--esp-1-5) var(--esp-4) rgba(var(--color-acento-rgb), 0.3);
 }
 
 .saveMetaBtn:active:not(:disabled) {
@@ -1104,7 +1032,7 @@
 
 .saveMetaBtn:disabled {
   background: rgba(var(--overlay-rgb), 0.08);
-  color: var(--text-dim);
+  color: var(--color-texto-tenue);
   cursor: not-allowed;
   box-shadow: none;
 }
@@ -1123,39 +1051,39 @@
 .avisoRevisionTercero {
   display: flex;
   align-items: flex-start;
-  gap: 0.6rem;
-  margin-top: 0.875rem;
-  padding: 0.7rem 0.85rem;
-  border-radius: 0.6rem;
-  background: rgba(245, 244, 0, 0.05);
-  border: 1px solid rgba(245, 244, 0, 0.16);
+  gap: var(--esp-2);
+  margin-top: var(--esp-3);
+  padding: var(--esp-3) var(--esp-3);
+  border-radius: var(--radio-md);
+  background: rgba(var(--color-acento-rgb), 0.05);
+  border: 1px solid rgba(var(--color-acento-rgb), 0.16);
 }
 
 .avisoRevisionTerceroIcono {
   flex-shrink: 0;
-  margin-top: 0.15rem;
-  color: var(--color-amarillo-bind);
+  margin-top: var(--esp-0-5);
+  color: var(--color-acento-texto);
 }
 
 .avisoRevisionTerceroTexto {
   margin: 0;
   max-width: 65ch;
-  font-size: 0.78rem;
+  font-size: var(--texto-xs);
   line-height: 1.5;
   color: rgba(var(--overlay-rgb), 0.82);
 }
 
 .avisoRevisionTerceroLink {
-  color: var(--color-amarillo-bind);
-  font-weight: 600;
+  color: var(--color-acento-texto);
+  font-weight: var(--peso-semi);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .avisoRevisionTerceroLink:focus-visible {
-  outline: 2px solid var(--color-amarillo-bind);
+  outline: 2px solid var(--color-acento-texto);
   outline-offset: 2px;
-  border-radius: 2px;
+  border-radius: var(--radio-xs);
 }
 
 /* ── CLIENTE · RANGO 2 (Documentación) ──────────────────────────────────────
@@ -1181,26 +1109,26 @@
 .fbBody {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  margin-bottom: -0.5rem;
+  gap: var(--esp-4);
+  margin-bottom: calc(-1 * var(--esp-2));
 }
 
 .fbHead {
   display: flex;
   align-items: flex-start;
-  gap: 0.875rem;
-  padding-right: 1.75rem;
+  gap: var(--esp-3);
+  padding-right: var(--esp-6);
 }
 
 .fbTile {
   width: 2.75rem;
   height: 2.75rem;
   flex-shrink: 0;
-  border-radius: 0.75rem;
+  border-radius: var(--radio-lg);
   display: grid;
   place-items: center;
-  color: var(--color-azul-bind-300);
-  background: var(--color-azul-bind-bg);
+  color: var(--color-secundario);
+  background: rgba(var(--color-secundario-rgb), 0.1);
 }
 
 .fbTile svg {
@@ -1211,32 +1139,32 @@
 .fbTexto {
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
+  gap: var(--esp-1-5);
   min-width: 0;
 }
 
 .fbTitulo {
   margin: 0;
-  font-size: 1.125rem;
-  font-weight: 700;
+  font-size: var(--texto-lg);
+  font-weight: var(--peso-fuerte);
   line-height: 1.3;
-  color: var(--white);
+  color: var(--color-texto);
 }
 
 .fbDescripcion {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: var(--texto-md);
   line-height: 1.55;
-  color: var(--text-muted);
+  color: var(--color-texto-suave);
 }
 
 .fbArchivo {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.625rem 0.75rem;
-  border-radius: 0.75rem;
-  background: var(--bg-elevado);
+  gap: var(--esp-3);
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--radio-lg);
+  background: var(--tarjeta-fondo);
   border: 1px solid rgba(var(--overlay-rgb), 0.07);
   min-width: 0;
 }
@@ -1245,28 +1173,28 @@
   width: 2rem;
   height: 2rem;
   flex-shrink: 0;
-  border-radius: 0.5625rem;
+  border-radius: var(--radio-md);
   display: grid;
   place-items: center;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  color: var(--danger-bright);
-  background: rgba(229, 72, 77, 0.12);
+  font-size: var(--texto-2xs);
+  font-weight: var(--peso-fuerte);
+  color: var(--color-error);
+  background: rgba(var(--color-error-rgb), 0.12);
 }
 
 .fbArchivoTexto {
   display: flex;
   flex-direction: column;
-  gap: 0.125rem;
+  gap: var(--esp-0-5);
   min-width: 0;
-  font-size: 0.75rem;
-  color: var(--text-muted);
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
 }
 
 .fbArchivoTexto strong {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--white);
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-semi);
+  color: var(--color-texto);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1275,18 +1203,18 @@
 .fbCampo {
   display: flex;
   flex-direction: column;
-  gap: 0.375rem;
+  gap: var(--esp-1-5);
 }
 
 .fbLabel {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-muted);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-semi);
+  color: var(--color-texto-suave);
 }
 
 .fbHint {
-  font-size: 0.75rem;
-  color: var(--text-muted);
+  font-size: var(--texto-xs);
+  color: var(--color-texto-suave);
   opacity: 0.8;
 }
 
@@ -1294,9 +1222,9 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 0.625rem;
-  margin: 0.25rem -1.5rem 0;
-  padding: 1rem 1.5rem 0;
+  gap: var(--esp-2);
+  margin: var(--esp-1) calc(-1 * var(--esp-6)) 0;
+  padding: var(--esp-4) var(--esp-6) 0;
   border-top: 1px solid rgba(var(--overlay-rgb), 0.06);
 }
 
@@ -1318,20 +1246,20 @@
 .vincularCompacto {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  padding: 0.15rem 0 0.75rem;
+  gap: var(--esp-2);
+  padding: var(--esp-0-5) 0 var(--esp-3);
 }
 
 .vincularCompactoTexto {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: var(--texto-md);
   line-height: 1.45;
-  color: color-mix(in srgb, var(--white-muted) 85%, transparent);
+  color: color-mix(in srgb, var(--color-texto-secundario) 85%, transparent);
 }
 
 .vincularCompacto .vincularInput {
-  padding-top: 0.65rem;
-  padding-bottom: 0.65rem;
+  padding-top: var(--esp-3);
+  padding-bottom: var(--esp-3);
 }
 
 .vincularCompacto .errorContainer {
@@ -1340,7 +1268,7 @@
 }
 
 .vincularCompacto .errorContainer:has(.errorMessage) {
-  padding-top: 0.4rem;
+  padding-top: var(--esp-1-5);
 }
 
 /* ── Admin (EmpresaDetalle): mismo componente que el cliente, adaptado a la
@@ -1348,20 +1276,20 @@
    gris elevado) pasan a los del admin dentro del legajo, y el contenedor y
    la lista lateral toman el estilo translúcido y compacto de los listados. */
 :global(.legajoAdmin) {
-  --color-amarillo-bind: #8a9fff;
-  --yellow: #8a9fff;
-  --on-amarillo-bind: #ffffff;
-  --badge-amarillo-bg: rgba(76, 101, 230, 0.16);
-  --badge-amarillo-text: #c7d0ff;
-  --badge-amarillo-border: rgba(76, 101, 230, 0.4);
-  --bg-elevado: rgba(255, 255, 255, 0.03);
+  --color-amarillo-bind: var(--color-acento-texto);
+  --yellow: var(--color-acento-texto);
+  --on-amarillo-bind: var(--color-texto);
+  --badge-amarillo-bg: rgba(var(--color-acento-rgb), 0.16);
+  --badge-amarillo-text: var(--color-secundario);
+  --badge-amarillo-border: rgba(var(--color-acento-rgb), 0.4);
+  --bg-elevado: rgba(var(--overlay-rgb), 0.03);
 }
 
 .workspace:global(.legajoAdmin) {
-  border-color: rgba(255, 255, 255, 0.06);
-  border-radius: 0.9rem;
-  background: rgba(255, 255, 255, 0.02);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  border-color: rgba(var(--overlay-rgb), 0.06);
+  border-radius: var(--radio-xl);
+  background: rgba(var(--overlay-rgb), 0.02);
+  box-shadow: var(--vidrio-sombra);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -1371,7 +1299,7 @@
 }
 
 :global(.legajoAdmin) .categoryLabel {
-  color: #7d8590;
+  color: var(--color-texto-suave);
 }
 
 @media (min-width: 48rem) {
@@ -1380,21 +1308,21 @@
   }
 
   :global(.legajoAdmin) .tabBtn {
-    margin-bottom: 0.15rem;
-    padding: 0.6rem 0.75rem;
+    margin-bottom: var(--esp-0-5);
+    padding: var(--esp-2) var(--esp-3);
   }
 
   :global(.legajoAdmin) .tabTitleGroup {
     flex-direction: row;
     align-items: center;
-    gap: 0.5rem;
+    gap: var(--esp-2);
     min-width: 0;
   }
 
   :global(.legajoAdmin) .tabTitle {
     flex: 1;
     min-width: 0;
-    font-size: 0.85rem;
+    font-size: var(--texto-md);
   }
 
   :global(.legajoAdmin) .badgeRow {

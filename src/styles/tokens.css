@@ -111,6 +111,8 @@
   --color-modal: var(--bg-modal);
   --color-monto: var(--color-amarillo-bind);
   --color-monto-rgb: 245, 244, 0;
+  --color-pendiente: var(--color-amarillo-bind);
+  --color-pendiente-rgb: 245, 244, 0;
   --color-hundido: rgba(0, 0, 0, 0.18);
   --color-borde: var(--border);
   --color-borde-fuerte: var(--border-hover);
@@ -155,6 +157,8 @@
   --color-modal: #0d1117;
   --color-monto: var(--color-amarillo-bind);
   --color-monto-rgb: 245, 244, 0;
+  --color-pendiente: #f5a623;
+  --color-pendiente-rgb: 245, 166, 35;
   --color-hundido: rgba(0, 0, 0, 0.18);
   --color-borde: #21262d;
   --color-borde-fuerte: #30363d;

@@ -187,7 +187,7 @@
 }
 
 .helperLink {
-  color: var(--color-amarillo-bind);
+  color: var(--color-acento-texto);
   text-decoration: none;
   font-weight: 600;
   display: inline-flex;
@@ -199,10 +199,6 @@
 
 .helperLink:hover {
   opacity: 0.75;
-}
-
-.helperLinkAdmin {
-  color: var(--color-azul-bind, #4c65e6);
 }
 
 /* ── PERFIL: FICHA DE LA EMPRESA ─────────────────────────────────────────────── */

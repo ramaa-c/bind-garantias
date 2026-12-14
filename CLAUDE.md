@@ -169,7 +169,7 @@ Reglas de negocio evaluadas contra datos de integraciones externas para aprobar/
 8. `npm run lint` corre ESLint y Stylelint, y `npm run publicar` lo ejecuta antes de subir.
    - ESLint frena: imports entre zonas, librerías envueltas usadas fuera de su wrapper, colores sueltos en `style`, `variant="admin"` y la detección del admin por URL.
    - Stylelint frena los valores sueltos en CSS.
-   - Los archivos de las listas de legado (`overrides` de `.stylelintrc.json` y `legadoDeteccionAdminPorUrl` en `eslint.config.js`) quedan exentos hasta migrarlos. Al tocar uno no se agregan valores sueltos nuevos, y cuando se migra entero se saca de la lista. `npm run lint:legado` muestra lo que falta.
+   - Los archivos de las listas de legado (`overrides` de `.stylelintrc.json`) quedan exentos hasta migrarlos. Al tocar uno no se agregan valores sueltos nuevos, y cuando se migra entero se saca de la lista. `npm run lint:legado` muestra lo que falta.
 
 ## Gotchas conocidos
 

@@ -37,18 +37,6 @@ const imports = (...patrones) => [
   { paths: libreriasEnvueltas, ...(patrones.length ? { patterns: patrones } : {}) },
 ]
 
-const legadoDeteccionAdminPorUrl = [
-  'src/components/features/shared/DocumentosLegajo/components/AccionistasSection/AccionistasSection.jsx',
-  'src/components/features/shared/DocumentosLegajo/components/AgentesBolsaSection/AgentesBolsaSection.jsx',
-  'src/components/features/shared/DocumentosLegajo/components/ApoderadosSection/ApoderadosSection.jsx',
-  'src/components/features/shared/DocumentosLegajo/components/BolsaModal/BolsaModal.jsx',
-  'src/components/features/shared/DocumentosLegajo/components/RepresentantesSection/RepresentantesSection.jsx',
-  'src/components/features/shared/DocumentosLegajo/components/SocioAccionistaModal/SocioAccionistaModal.jsx',
-  'src/components/features/shared/DocumentosLegajo/components/TerceroRelacionSection/TerceroRelacionSection.jsx',
-  'src/components/features/shared/DocumentosLegajo/components/VincularUsuarioSection/VincularUsuarioSection.jsx',
-  'src/components/features/shared/RepresentanteModal/RepresentanteModal.jsx',
-]
-
 const sintaxisUi = [
   {
     selector: "JSXAttribute[name.name='variant'][value.value='admin']",
@@ -67,7 +55,6 @@ const sintaxisUi = [
     message: 'No detectar el admin por la URL: estilos por .admin-theme y comportamiento por prop.',
   },
 ]
-const sintaxisUiLegado = sintaxisUi.slice(0, -1)
 
 export default defineConfig([
   globalIgnores(['dist']),
@@ -106,8 +93,6 @@ export default defineConfig([
   { files: zonaBase, rules: { 'no-restricted-imports': ['error', { patterns: [haciaApps] }] } },
   {
     files: ['src/**/*.jsx'],
-    ignores: legadoDeteccionAdminPorUrl,
     rules: { 'no-restricted-syntax': ['error', ...sintaxisUi] },
   },
-  { files: legadoDeteccionAdminPorUrl, rules: { 'no-restricted-syntax': ['error', ...sintaxisUiLegado] } },
 ])

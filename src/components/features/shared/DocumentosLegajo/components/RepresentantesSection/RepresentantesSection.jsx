@@ -12,6 +12,7 @@ import { TerceroCdaEstado } from "../TerceroCdaEstado/TerceroCdaEstado";
 import { useEstadoCdaTerceros } from "../../../../../../hooks/useTerceros";
 import { usePortalTarget } from "../../../../../../hooks/usePortalTarget";
 import { AvisoRevisionTercero } from "../EstadoRevisionChip/EstadoRevisionChip";
+import { useLegajoAdmin } from "../../../../../../context/legajoAdminContext";
 
 // Contacto + domicilio + CUIT (sin DNI: ver el comentario de la sección).
 const calcularFaltantes = (t) => {
@@ -47,8 +48,7 @@ export function RepresentantesSection({
   const [editRepresentante, setEditRepresentante] = useState(null);
   const [expandedRep, setExpandedRep] = useState(null);
   const portalTarget = usePortalTarget("socios-header-action-portal");
-  const isAdmin =
-    typeof window !== "undefined" && window.location.pathname.includes("/admin");
+  const isAdmin = useLegajoAdmin();
 
   const { data: estadoCdaMap } = useEstadoCdaTerceros(representantes.map((r) => r.id), cadenaValorId);
 
@@ -88,7 +88,7 @@ export function RepresentantesSection({
           {portalTarget && createPortal(
             <button
               type="button"
-              className={`${styles.addButton} ${isAdmin ? styles.addButtonAdmin : ""}`}
+              className={styles.addButton}
               onClick={() => abrirModal()}
             >
               <FiPlus size={14} /> Agregar Representante Legal

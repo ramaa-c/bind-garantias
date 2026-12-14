@@ -43,6 +43,7 @@ import { useTituloDocumento } from "../../../../hooks/useTipoDocumentoArchivo";
 import { AgentesBolsaSection } from "../DocumentosLegajo/components/AgentesBolsaSection/AgentesBolsaSection";
 import { VincularUsuarioSection } from "../DocumentosLegajo/components/VincularUsuarioSection/VincularUsuarioSection";
 import { CadenaLegajoContext } from "../../../../context/cadenaLegajoContextObject";
+import { LegajoAdminContext } from "../../../../context/legajoAdminContext";
 import { TerceroRelacionSection } from "../DocumentosLegajo/components/TerceroRelacionSection/TerceroRelacionSection";
 import { useCadenaActiva } from "../../../../hooks/useCadenaActiva";
 import { useTiposRelacionSocioActivos } from "../../../../hooks/useTipoRelacionSocio";
@@ -654,6 +655,7 @@ export function SociosLegajo({
 
   return (
     <CadenaLegajoContext.Provider value={adminMode ? cadenaId : null}>
+    <LegajoAdminContext.Provider value={adminMode}>
     <DocumentacionTercerosContext.Provider value={documentacionTerceros}>
     <div className={`${styles.workspace} ${adminMode ? "legajoAdmin" : styles.workspaceCliente}`}>
       <div className={styles.sidebarBg} />
@@ -714,7 +716,7 @@ export function SociosLegajo({
                           href={doc.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`${styles.helperLink} ${adminMode ? styles.helperLinkAdmin : ""}`}
+                          className={styles.helperLink}
                         >
                           {doc.linkText} <FiExternalLink size={11} />
                         </a>
@@ -966,6 +968,7 @@ export function SociosLegajo({
       </FormProvider>
     </div>
     </DocumentacionTercerosContext.Provider>
+    </LegajoAdminContext.Provider>
     </CadenaLegajoContext.Provider>
   );
 }

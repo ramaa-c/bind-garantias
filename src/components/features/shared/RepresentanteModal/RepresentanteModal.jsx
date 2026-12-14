@@ -42,6 +42,7 @@ import styles from "./RepresentanteModal.module.css";
 import { useCadenaActiva } from "../../../../hooks/useCadenaActiva";
 import { CadenaLegajoContext } from "../../../../context/cadenaLegajoContextObject";
 import { Tarjeta } from "../../../ui/Tarjeta/Tarjeta";
+import { useLegajoAdmin } from "../../../../context/legajoAdminContext";
 
 // El botón de submit vive en el footer del Modal (ver prop `footer`), fuera
 // del <form> en el DOM - se asocian por este id vía el atributo HTML
@@ -76,8 +77,7 @@ export function RepresentanteModal({
   const { cadenaSlug } = useCadenaActiva();
   const cadenaLegajo = useContext(CadenaLegajoContext);
   const cadenaValorIdParam = Number(cadenaLegajo ?? cadenaSlug) || 0;
-  const isAdmin =
-    typeof window !== "undefined" && window.location.pathname.includes("/admin");
+  const isAdmin = useLegajoAdmin();
   const [validando, setValidando] = useState(false);
   const [enriqueciendoAuto] = useState(false);
   const [afipValidado, setAfipValidado] = useState(false);
@@ -1195,7 +1195,6 @@ export function RepresentanteModal({
         // formulario quedaba mucho aire a los lados.
         maxWidth={!afipValidado && !representante && !representanteInicial ? "34rem" : "800px"}
         acento={!isAdmin}
-        footerClassName={isAdmin ? styles.modalFooterAdmin : ""}
         headerExtra={
           conPestanas && (afipValidado || representante || representanteInicial) ? (
             <PestanasTercero
@@ -1234,7 +1233,7 @@ export function RepresentanteModal({
                   lo protagonista y "Validar" vive dentro del input. Admin
                   conserva el botón aparte en azul. */}
               <div className={styles.cuitSearchHead}>
-                <span className={`${styles.cuitSearchIcon} ${isAdmin ? styles.cuitSearchIconAdmin : ""}`} aria-hidden="true">
+                <span className={styles.cuitSearchIcon} aria-hidden="true">
                   <FiUser />
                 </span>
                 <div className={styles.cuitSearchHeadText}>
@@ -1258,7 +1257,6 @@ export function RepresentanteModal({
               </div>
               <SugerenciasTerceros
                 sugerencias={sugerencias}
-                isAdmin={isAdmin}
                 disabled={validando}
                 onUsar={(persona) => {
                   setValue("cuit", persona.cuit, { shouldDirty: true });

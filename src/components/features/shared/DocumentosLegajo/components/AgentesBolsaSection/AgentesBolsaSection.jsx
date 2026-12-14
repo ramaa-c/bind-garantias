@@ -8,6 +8,7 @@ import { BolsaModal } from "../BolsaModal/BolsaModal";
 import { usePortalTarget } from "../../../../../../hooks/usePortalTarget";
 import { useDocumentacionTerceros } from "../DocumentacionTercero/documentacionTercerosContext";
 import { RELACION_AGENTE_BOLSA_ID } from "../../../../../../constants/tiposRelacionSocio";
+import { useLegajoAdmin } from "../../../../../../context/legajoAdminContext";
 
 export function AgentesBolsaSection({
   loadingSocios,
@@ -20,8 +21,7 @@ export function AgentesBolsaSection({
   const [editBolsa, setEditBolsa] = useState(null);
   const [pestanaInicial, setPestanaInicial] = useState("datos");
   const portalTarget = usePortalTarget("socios-header-action-portal");
-  const isAdmin =
-    typeof window !== "undefined" && window.location.pathname.includes("/admin");
+  const isAdmin = useLegajoAdmin();
   const documentacion = useDocumentacionTerceros(RELACION_AGENTE_BOLSA_ID);
 
   return (
@@ -33,7 +33,7 @@ export function AgentesBolsaSection({
           {portalTarget && createPortal(
             <button
               type="button"
-              className={`${styles.addButton} ${isAdmin ? styles.addButtonAdmin : ""}`}
+              className={styles.addButton}
               onClick={() => {
                 setEditBolsa(null);
                 setModalBolsaOpen(true);

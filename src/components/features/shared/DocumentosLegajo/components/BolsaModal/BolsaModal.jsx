@@ -25,10 +25,10 @@ import {
 } from "../DocumentacionTercero/DocumentosTerceroPanel";
 import { propsConfirmacionSinDocumentacion } from "../DocumentacionTercero/confirmacionDocumentacion";
 import styles from "./BolsaModal.module.css";
+import { useLegajoAdmin } from "../../../../../../context/legajoAdminContext";
 
 export function BolsaModal({ isOpen, onClose, onSuccess, agenteBolsa, socioIdActivo, pestanaInicial = "datos" }) {
-  const isAdmin =
-    typeof window !== "undefined" && window.location.pathname.includes("/admin");
+  const isAdmin = useLegajoAdmin();
   const [showConfirm, setShowConfirm] = useState(false);
   const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
   useRegistrarModalLegajo(isOpen);

@@ -12,6 +12,7 @@ import { usePortalTarget } from "../../../../../../hooks/usePortalTarget";
 import { AvisoRevisionTercero } from "../EstadoRevisionChip/EstadoRevisionChip";
 import { useDocumentacionTerceros } from "../DocumentacionTercero/documentacionTercerosContext";
 import { RELACION_ACCIONISTA_ID } from "../../../../../../constants/tiposRelacionSocio";
+import { useLegajoAdmin } from "../../../../../../context/legajoAdminContext";
 
 // Contacto + domicilio + CUIT. La documentación configurada para el tipo de
 // relación se suma aparte con useDocumentacionTerceros.
@@ -99,8 +100,7 @@ export function AccionistasSection({
   // "Editar" abre la pestaña Datos; "Documentación", la pestaña Documentación.
   const [pestanaInicial, setPestanaInicial] = useState("datos");
   const portalTarget = usePortalTarget("socios-header-action-portal");
-  const isAdmin =
-    typeof window !== "undefined" && window.location.pathname.includes("/admin");
+  const isAdmin = useLegajoAdmin();
 
   const { data: estadoCdaMap } = useEstadoCdaTerceros(accionistas.map((a) => a.id), cadenaValorId);
 
@@ -135,7 +135,7 @@ export function AccionistasSection({
           {portalTarget && createPortal(
             <button
               type="button"
-              className={`${styles.addButton} ${isAdmin ? styles.addButtonAdmin : ""}`}
+              className={styles.addButton}
               onClick={() => {
                 setEditAccionista(null);
                 setModalAccionistaOpen(true);

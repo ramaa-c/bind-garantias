@@ -6,7 +6,7 @@ import { inicialesDe } from "./terceroCardUtils";
 // pestaña del legajo en vez de volver a tipear su CUIT. "Usar" dispara la
 // misma búsqueda por CUIT que el campo de arriba (vinculación, padrón y CDA
 // incluidos), así que no hay un camino distinto para estos casos.
-export function SugerenciasTerceros({ sugerencias = [], onUsar, disabled = false, isAdmin = false }) {
+export function SugerenciasTerceros({ sugerencias = [], onUsar, disabled = false }) {
   if (sugerencias.length === 0) return null;
 
   return (
@@ -26,7 +26,7 @@ export function SugerenciasTerceros({ sugerencias = [], onUsar, disabled = false
             </span>
             <button
               type="button"
-              className={`${s.sugerenciaUsar} ${isAdmin ? s.sugerenciaUsarAdmin : ""}`}
+              className={s.sugerenciaUsar}
               onClick={() => onUsar(p)}
               disabled={disabled}
               aria-label={`Usar a ${p.nombre || p.cuit}`}

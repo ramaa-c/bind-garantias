@@ -45,6 +45,7 @@ import { useCadenaActiva } from "../../../../../../hooks/useCadenaActiva";
 import { CadenaLegajoContext } from "../../../../../../context/cadenaLegajoContextObject";
 import { useDescargaConFeedback } from "../../../../../../hooks/useDescargaConFeedback";
 import { Tarjeta } from "../../../../../ui/Tarjeta/Tarjeta";
+import { useLegajoAdmin } from "../../../../../../context/legajoAdminContext";
 
 // El botón de submit vive en el footer del Modal (ver prop `footer`), fuera
 // del <form> en el DOM - se asocian por este id vía el atributo HTML
@@ -59,8 +60,7 @@ const DropzoneField = ({ file, title, onChange, onEdit, onView, onDownload, fase
   // avisan con un toast, pero el toast se va y la fila tiene que seguir
   // diciendo por qué no se cargó.
   const [errorArchivo, setErrorArchivo] = useState(null);
-  const isAdmin =
-    typeof window !== "undefined" && window.location.pathname.includes("/admin");
+  const isAdmin = useLegajoAdmin();
 
   const aceptar = (archivo, formato = FORMATOS_ARCHIVO.documento) => {
     if (!archivo) return;
@@ -159,8 +159,7 @@ export function SocioAccionistaModal({ isOpen, onClose, onSuccess, socio, socioI
   const { cadenaSlug } = useCadenaActiva();
   const cadenaLegajo = useContext(CadenaLegajoContext);
   const cadenaValorIdParam = Number(cadenaLegajo ?? cadenaSlug) || 0;
-  const isAdmin =
-    typeof window !== "undefined" && window.location.pathname.includes("/admin");
+  const isAdmin = useLegajoAdmin();
   const [validando, setValidando] = useState(false);
   const [enriqueciendoAuto] = useState(false);
   const [afipValidado, setAfipValidado] = useState(false);
@@ -1317,7 +1316,6 @@ export function SocioAccionistaModal({ isOpen, onClose, onSuccess, socio, socioI
         // formulario quedaba mucho aire a los lados.
         maxWidth={!afipValidado && !socio ? "34rem" : "800px"}
         acento={!isAdmin}
-        footerClassName={isAdmin ? styles.modalFooterAdmin : ""}
         headerExtra={
           conPestanas && (afipValidado || socio) ? (
             <PestanasTercero
@@ -1356,7 +1354,7 @@ export function SocioAccionistaModal({ isOpen, onClose, onSuccess, socio, socioI
                   lo protagonista y "Validar" vive dentro del input. Admin
                   conserva el botón aparte en azul. */}
               <div className={styles.cuitSearchHead}>
-                <span className={`${styles.cuitSearchIcon} ${isAdmin ? styles.cuitSearchIconAdmin : ""}`} aria-hidden="true">
+                <span className={styles.cuitSearchIcon} aria-hidden="true">
                   <FiUser />
                 </span>
                 <div className={styles.cuitSearchHeadText}>
@@ -1380,7 +1378,6 @@ export function SocioAccionistaModal({ isOpen, onClose, onSuccess, socio, socioI
               </div>
               <SugerenciasTerceros
                 sugerencias={sugerencias}
-                isAdmin={isAdmin}
                 disabled={validando}
                 onUsar={(persona) => {
                   setValue("cuit", persona.cuit, { shouldDirty: true });
@@ -1462,7 +1459,7 @@ export function SocioAccionistaModal({ isOpen, onClose, onSuccess, socio, socioI
                       {maximoPermitido > 0 ? `máx. ${maximoPermitido}%` : "Cupo completo"}
                     </span>
                   </label>
-                  <div className={`${styles.customInputWrapper} ${isAdmin ? styles.customInputWrapperAdmin : ""} ${errors.participacion ? styles.wrapperError : ""}`}>
+                  <div className={`${styles.customInputWrapper} ${errors.participacion ? styles.wrapperError : ""}`}>
                       <Controller
                         name="participacion"
                         control={control}

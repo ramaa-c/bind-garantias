@@ -11,6 +11,7 @@ import { TerceroCdaEstado } from "../TerceroCdaEstado/TerceroCdaEstado";
 import { useEstadoCdaTerceros } from "../../../../../../hooks/useTerceros";
 import { usePortalTarget } from "../../../../../../hooks/usePortalTarget";
 import { AvisoRevisionTercero } from "../EstadoRevisionChip/EstadoRevisionChip";
+import { useLegajoAdmin } from "../../../../../../context/legajoAdminContext";
 
 // Contacto + domicilio + CUIT (sin DNI: ver el comentario de la sección).
 const calcularFaltantes = (t) => {
@@ -52,8 +53,7 @@ export function TerceroRelacionSection({
   const [editItem, setEditItem] = useState(null);
   const [expandedItem, setExpandedItem] = useState(null);
   const portalTarget = usePortalTarget("socios-header-action-portal");
-  const isAdmin =
-    typeof window !== "undefined" && window.location.pathname.includes("/admin");
+  const isAdmin = useLegajoAdmin();
 
   const { data: estadoCdaMap } = useEstadoCdaTerceros(items.map((r) => r.id), cadenaValorId);
 
@@ -93,7 +93,7 @@ export function TerceroRelacionSection({
           {portalTarget && createPortal(
             <button
               type="button"
-              className={`${styles.addButton} ${isAdmin ? styles.addButtonAdmin : ""}`}
+              className={styles.addButton}
               onClick={() => abrirModal()}
               title={`Agregar ${titulo}`}
             >

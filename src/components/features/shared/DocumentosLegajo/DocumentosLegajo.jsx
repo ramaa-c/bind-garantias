@@ -637,7 +637,7 @@ export function DocumentosLegajo({
             {files.length > 1 && (
               <button
                 type="button"
-                className={`${styles.downloadCategoryBtn} ${adminMode ? styles.downloadCategoryBtnAdmin : ""}`}
+                className={`${styles.downloadCategoryBtn}`}
                 onClick={handleDownloadCategoryZip}
                 disabled={faseDe("zip-categoria") !== null}
                 title={`Descargar todos los archivos de tipo ${doc.title}`}
@@ -658,7 +658,7 @@ export function DocumentosLegajo({
                 href={doc.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${styles.helperLink} ${adminMode ? styles.helperLinkAdmin : ""}`}
+                className={styles.helperLink}
               >
                 {doc.linkText} <FiExternalLink size={11} />
               </a>
@@ -687,7 +687,7 @@ export function DocumentosLegajo({
                     >
                       <FiFile
                         size={13}
-                        className={`${styles.subTabIcon} ${isActive && adminMode ? styles.subTabIconAdminActive : ""}`}
+                        className={styles.subTabIcon}
                       />
                       <span className={styles.subTabTextGroup}>
                         <span className={styles.subTabText}>
@@ -726,7 +726,7 @@ export function DocumentosLegajo({
                 <button
                   type="button"
                   onClick={() => selectSubTab(doc.key, "nuevo")}
-                  className={`${styles.subTab} ${styles.subTabAdd} ${adminMode ? styles.subTabAddAdmin : ""} ${currentSubTab === "nuevo" ? styles.subTabActive : ""}`}
+                  className={`${styles.subTab} ${styles.subTabAdd} ${currentSubTab === "nuevo" ? styles.subTabActive : ""}`}
                 >
                   <FiPlus size={12} />
                   <span>Subir otro</span>
@@ -892,7 +892,7 @@ export function DocumentosLegajo({
                   <button
                     type="button"
                     onClick={() => setMostrarOpcionesArchivo((v) => !v)}
-                    className={`${styles.mobileOpcionesToggle} ${adminMode ? styles.mobileOpcionesToggleAdmin : ""}`}
+                    className={styles.mobileOpcionesToggle}
                     aria-expanded={mostrarOpcionesArchivo}
                   >
                     <span>
@@ -1054,7 +1054,7 @@ export function DocumentosLegajo({
       </div>
       <button
         type="button"
-        className={`${styles.downloadCategoryBtn} ${styles.legajoToolbarBtn} ${adminMode ? styles.downloadCategoryBtnAdmin : ""}`}
+        className={`${styles.downloadCategoryBtn} ${styles.legajoToolbarBtn}`}
         onClick={() => {
           const cleanRazonSocial = (nombreEmpresa || "Empresa").replace(/\s+/g, "_");
           descargar("zip-legajo", () =>

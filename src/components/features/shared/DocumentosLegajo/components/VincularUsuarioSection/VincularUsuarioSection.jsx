@@ -8,6 +8,7 @@ import { usuarioVinculacionService } from "../../../../../../services/usuarioVin
 import { useChannel } from "../../../../../../context/useChannel";
 import { mensajeDeApi } from "../../../../../../utils/mensajesError";
 import styles from "../../DocumentosLegajo.module.css";
+import { useLegajoAdmin } from "../../../../../../context/legajoAdminContext";
 
 // `compacto`: sin tarjeta ni encabezado propios, para cuando el contenedor
 // ya los pone (tarjeta "Accesos" de Perfil corporativo). El panel admin
@@ -20,8 +21,7 @@ export function VincularUsuarioSection({ socioIdActivo, cuit, compacto = false }
   const [emailVincular, setEmailVincular] = useState("");
   const [emailError, setEmailError] = useState("");
   const [loadingVinculacion, setLoadingVinculacion] = useState(false);
-  const isAdmin =
-    typeof window !== "undefined" && window.location.pathname.includes("/admin");
+  const isAdmin = useLegajoAdmin();
 
   const handleVincularUsuario = async (e) => {
     if (e) e.preventDefault();
@@ -102,7 +102,7 @@ export function VincularUsuarioSection({ socioIdActivo, cuit, compacto = false }
           <FiMail className={styles.vincularInputFieldIcon} size={14} />
           <input
             type="email"
-            className={`${styles.vincularInput} ${isAdmin ? styles.vincularInputAdmin : ""} ${emailError ? styles.vincularInputError : ""}`}
+            className={`${styles.vincularInput} ${emailError ? styles.vincularInputError : ""}`}
             placeholder="ejemplo@correo.com"
             value={emailVincular}
             onChange={(e) => {
@@ -155,7 +155,7 @@ export function VincularUsuarioSection({ socioIdActivo, cuit, compacto = false }
     <div className={styles.usuariosContainer}>
       <div className={styles.vincularForm}>
         <div className={styles.vincularFormHeader}>
-          <span className={`${styles.vincularFormIcon} ${isAdmin ? styles.vincularFormIconAdmin : ""}`}>
+          <span className={styles.vincularFormIcon}>
             <FiUserCheck size={16} />
           </span>
           <div className={styles.vincularFormHeaderText}>
