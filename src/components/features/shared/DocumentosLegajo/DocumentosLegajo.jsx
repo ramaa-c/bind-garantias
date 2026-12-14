@@ -646,9 +646,7 @@ export function DocumentosLegajo({
             <div className={styles.viewerMetaLeft}>
               <h4 className={styles.viewerTitle}>{doc.title}</h4>
               {isLufe && (
-                <span className={`${styles.viewerBadge} ${styles.viewerBadgeLufe}`}>
-                  Vía LUFE
-                </span>
+                <Badge forma="tag" tono="exito">Vía LUFE</Badge>
               )}
             </div>
             {files.length > 1 && (

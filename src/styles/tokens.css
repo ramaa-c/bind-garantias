@@ -101,6 +101,7 @@
   --color-acento: var(--color-amarillo-bind);
   --color-acento-rgb: 245, 244, 0;
   --color-sobre-acento: var(--on-amarillo-bind);
+  --peso-sobre-acento: var(--peso-fuerte);
   --color-acento-texto: var(--color-amarillo-bind);
   --color-secundario: var(--color-azul-bind-400);
   --color-secundario-rgb: 107, 130, 255;
@@ -147,6 +148,7 @@
   --color-acento: var(--color-azul-bind);
   --color-acento-rgb: 76, 101, 230;
   --color-sobre-acento: #ffffff;
+  --peso-sobre-acento: var(--peso-semi);
   --color-acento-texto: var(--color-azul-bind-300);
   --color-secundario: var(--color-azul-bind-200);
   --color-secundario-rgb: 184, 198, 255;

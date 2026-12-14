@@ -86,7 +86,7 @@ Todos están en `src/styles/tokens.css`. En los componentes se usan **solo** est
 | Escala | Tokens |
 |---|---|
 | Tamaño de texto | `--texto-2xs` 0.6875 · `--texto-xs` 0.75 · `--texto-sm` 0.8125 · `--texto-md` 0.875 · `--texto-base` 1 · `--texto-lg` 1.125 · `--texto-xl` 1.25 · `--texto-2xl` 1.5 · `--texto-3xl` 2 (rem) |
-| Peso | `--peso-normal` 400 · `--peso-medio` 500 · `--peso-semi` 600 · `--peso-fuerte` 700 |
+| Peso | `--peso-normal` 400 · `--peso-medio` 500 · `--peso-semi` 600 · `--peso-fuerte` 700 · `--peso-sobre-acento` (texto sobre un relleno de acento: 700 en el cliente, 600 en el admin) |
 | Espaciado (`padding`, `margin`, `gap`) | `--esp-0-5` 0.125 · `--esp-1` 0.25 · `--esp-1-5` 0.375 · `--esp-2` 0.5 · `--esp-3` 0.75 · `--esp-4` 1 · `--esp-5` 1.25 · `--esp-6` 1.5 · `--esp-8` 2 · `--esp-10` 2.5 · `--esp-12` 3 (rem) |
 | Radio | `--radio-xs` 0.25 · `--radio-sm` 0.375 · `--radio-md` 0.5 · `--radio-lg` 0.75 · `--radio-xl` 1 · `--radio-2xl` 1.25 (rem) · `--radio-pill` · `--radio-tarjeta` (según tema) |
 | Sombra y foco | `--sombra-1` (apoyada) · `--sombra-2` (flotante) · `--sombra-3` (modal) · `--sombra-tarjeta` · `--anillo-foco` · `--anillo-error` |

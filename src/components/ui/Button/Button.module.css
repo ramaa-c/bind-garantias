@@ -92,6 +92,7 @@
   background-color: var(--color-acento);
   border-color: var(--color-acento);
   color: var(--color-sobre-acento);
+  font-weight: var(--peso-sobre-acento);
 }
 
 .primario:not(:disabled):hover {
