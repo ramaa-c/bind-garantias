@@ -47,12 +47,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-
-
-
-
-
-
 .empresaNombre {
   margin: 0;
   font-size: 1.25rem;
@@ -110,25 +104,6 @@
 }
 
 /* ── ALERTA (motivo del rechazo) ─────────────────────────────────────────────── */
-
-.alertBox {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.875rem 1rem;
-  border-radius: 0.75rem;
-  background: rgba(229, 72, 77, 0.07);
-  border: 1px solid rgba(229, 72, 77, 0.25);
-}
-
-.alertTitle {
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: #ff8a8a;
-}
 
 .alertList {
   margin: 0;

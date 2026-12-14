@@ -42,6 +42,7 @@ import { mensajeNegocio } from "../../../utils/mensajesError";
 import styles from "./CrearClave.module.css";
 import logoBind from "../../../assets/images/bind-g-logo.svg";
 import logoBindBlack from "../../../assets/images/bind-g-logo-black.svg";
+import { Aviso } from "../../../components/ui/Aviso/Aviso";
 
 const passwordSchema = z
   .object({
@@ -437,54 +438,48 @@ const CrearClave = () => {
               }}
             >
               {mostrarFormulario && (
-                <div
-                  className={styles.successCallout}
-                  style={{ marginBottom: 0 }}
-                >
-                  <FiCheckCircle className={styles.calloutIcon} />
-                  <div className={styles.calloutContent}>
-                    {cuentaActiva && esCreacionClave ? (
-                      <>
-                        <h2 className={styles.calloutTitle}>
-                          Creá tu contraseña
-                        </h2>
-                        <p>
-                          Definí la contraseña con la que vas a ingresar al
-                          panel de administración. También vas a poder seguir
-                          ingresando con un código por correo.
-                        </p>
-                      </>
-                    ) : cuentaActiva ? (
-                      <>
-                        <h2 className={styles.calloutTitle}>
-                          Restablecé tu contraseña
-                        </h2>
-                        <p>
-                          Ingresá tu nueva contraseña a continuación.
-                        </p>
-                      </>
-                    ) : cuentaBloqueada ? (
-                      <>
-                        <h2 className={styles.calloutTitle}>
-                          Desbloqueá tu cuenta
-                        </h2>
-                        <p>
-                          Creá una nueva contraseña para desbloquear tu cuenta.
-                        </p>
-                      </>
-                    ) : (
-                      <>
-                        <h2 className={styles.calloutTitle}>
-                          Activá tu cuenta
-                        </h2>
-                        <p>
-                          Creá tu contraseña para activar tu cuenta, o ingresá
-                          con un código a tu correo.
-                        </p>
-                      </>
-                    )}
-                  </div>
-                </div>
+                <Aviso tono="exito" className={styles.successCallout}>
+                  {cuentaActiva && esCreacionClave ? (
+                    <>
+                      <h2 className={styles.calloutTitle}>
+                        Creá tu contraseña
+                      </h2>
+                      <p>
+                        Definí la contraseña con la que vas a ingresar al
+                        panel de administración. También vas a poder seguir
+                        ingresando con un código por correo.
+                      </p>
+                    </>
+                  ) : cuentaActiva ? (
+                    <>
+                      <h2 className={styles.calloutTitle}>
+                        Restablecé tu contraseña
+                      </h2>
+                      <p>
+                        Ingresá tu nueva contraseña a continuación.
+                      </p>
+                    </>
+                  ) : cuentaBloqueada ? (
+                    <>
+                      <h2 className={styles.calloutTitle}>
+                        Desbloqueá tu cuenta
+                      </h2>
+                      <p>
+                        Creá una nueva contraseña para desbloquear tu cuenta.
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <h2 className={styles.calloutTitle}>
+                        Activá tu cuenta
+                      </h2>
+                      <p>
+                        Creá tu contraseña para activar tu cuenta, o ingresá
+                        con un código a tu correo.
+                      </p>
+                    </>
+                  )}
+                </Aviso>
               )}
 
               <div className={styles.formWrapper}>

@@ -42,6 +42,7 @@ import { obtenerInicialesEmpresa } from "../../../../utils/empresaAvatar";
 import paso2Styles from "../Paso2Datos/Paso2Datos.module.css";
 import styles from "./PerfilModal.module.css";
 import { Pestanas } from "../../../ui/Pestanas/Pestanas";
+import { Aviso } from "../../../ui/Aviso/Aviso";
 
 const usernameSchema = z.object({
   denominacion: z
@@ -459,10 +460,9 @@ export const PerfilModal = ({ isOpen, onClose }) => {
         ))}
       </div>
     ) : !usuarioWebId ? (
-      <div className={styles.avisoNoDisponible}>
-        <FiAlertCircle />
+      <Aviso tono="error" className={styles.avisoNoDisponible}>
         <p>No pudimos identificar tu cuenta de usuario. Intentá nuevamente más tarde.</p>
-      </div>
+      </Aviso>
     ) : null;
 
   const nombreVisible = denominacionActual || emailUsuario.split("@")[0];

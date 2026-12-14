@@ -129,6 +129,7 @@ import { PuntoEstado } from "../../../components/ui/PuntoEstado/PuntoEstado";
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
 import { Tarjeta } from "../../../components/ui/Tarjeta/Tarjeta";
+import { Aviso } from "../../../components/ui/Aviso/Aviso";
 
 const getTipoPersonaLabel = (tipoPersonaId) => {
   const id = Number(tipoPersonaId);
@@ -2087,45 +2088,40 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
     <div className={styles.cdasBloque}>
 
       {cdaDefinicionCambio && (
-        <div className={styles.avisoCambioCda} role="alert">
-          <span className={styles.avisoCambioCdaIcon}>
-            <FiAlertTriangle size={16} />
+        <Aviso tono="advertencia" className={styles.avisoCambioCda}>
+          <strong>Los criterios de {nombreCadenaDetectada} cambiaron</strong> desde
+          la última evaluación de este socio.
+          <span className={styles.avisoCambioCdaSub}>
+            {estadoSinCadena == null ? (
+              "No hay ninguna evaluación real reciente que respalde el estado que ves arriba — reejecutar el grupo puede cambiarlo."
+            ) : (
+              <>
+                El estado que ves arriba es el de la última evaluación real
+                (<strong>{ESTADO_LABEL_EFECTIVO[estadoSinCadena]}</strong>) — puede
+                cambiar si reejecutás el grupo.
+              </>
+            )}
+            {cdasNuevosSinEvaluar.length > 0 && (
+              <>
+                {" "}No {cdasNuevosSinEvaluar.length === 1 ? "tiene" : "tienen"} una
+                ejecución reciente:{" "}
+                {cdasNuevosSinEvaluar
+                  .map((id) => descripcionPorCda.get(id) || `CDA #${id}`)
+                  .join(", ")}.
+              </>
+            )}
+            {cdasDesvinculadosVigentes.length > 0 && (
+              <>
+                {" "}{cdasDesvinculadosVigentes.length === 1 ? "Ya no está vinculado" : "Ya no están vinculados"}:{" "}
+                {cdasDesvinculadosVigentes
+                  .map((item) => descripcionPorCda.get(Number(item.cdaid)) || `CDA #${item.cdaid}`)
+                  .join(", ")}{" "}
+                — reejecutar el grupo va a dejar de tenerlo
+                {cdasDesvinculadosVigentes.length === 1 ? "" : "s"} en cuenta.
+              </>
+            )}
           </span>
-          <div className={styles.avisoCambioCdaTexto}>
-            <strong>Los criterios de {nombreCadenaDetectada} cambiaron</strong> desde
-            la última evaluación de este socio.
-            <span className={styles.avisoCambioCdaSub}>
-              {estadoSinCadena == null ? (
-                "No hay ninguna evaluación real reciente que respalde el estado que ves arriba — reejecutar el grupo puede cambiarlo."
-              ) : (
-                <>
-                  El estado que ves arriba es el de la última evaluación real
-                  (<strong>{ESTADO_LABEL_EFECTIVO[estadoSinCadena]}</strong>) — puede
-                  cambiar si reejecutás el grupo.
-                </>
-              )}
-              {cdasNuevosSinEvaluar.length > 0 && (
-                <>
-                  {" "}No {cdasNuevosSinEvaluar.length === 1 ? "tiene" : "tienen"} una
-                  ejecución reciente:{" "}
-                  {cdasNuevosSinEvaluar
-                    .map((id) => descripcionPorCda.get(id) || `CDA #${id}`)
-                    .join(", ")}.
-                </>
-              )}
-              {cdasDesvinculadosVigentes.length > 0 && (
-                <>
-                  {" "}{cdasDesvinculadosVigentes.length === 1 ? "Ya no está vinculado" : "Ya no están vinculados"}:{" "}
-                  {cdasDesvinculadosVigentes
-                    .map((item) => descripcionPorCda.get(Number(item.cdaid)) || `CDA #${item.cdaid}`)
-                    .join(", ")}{" "}
-                  — reejecutar el grupo va a dejar de tenerlo
-                  {cdasDesvinculadosVigentes.length === 1 ? "" : "s"} en cuenta.
-                </>
-              )}
-            </span>
-          </div>
-        </div>
+        </Aviso>
       )}
 
       <ConfirmacionModal
@@ -2328,17 +2324,14 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
       >
         {forzarItem && (
           <div className={styles.forzarModalBody}>
-            <div className={styles.warnCallout}>
-              <FiAlertTriangle className={styles.warnIcono} aria-hidden="true" />
-              <p className={styles.warnText}>
-                Evalúa <strong>solo este criterio</strong> con la expresión que
-                escribas, en vez de la definida en CDAs Globales. Usalo cuando el
-                rechazo se deba a un valor límite que consideres{" "}
-                <strong>salvable</strong> para este socio: queda registrado en el
-                historial. Es temporal: si se reejecuta el grupo completo, vuelve
-                a evaluarse con su regla real y puede volver a fallar.
-              </p>
-            </div>
+            <Aviso tono="advertencia" className={styles.warnCallout}>
+              Evalúa <strong>solo este criterio</strong> con la expresión que
+              escribas, en vez de la definida en CDAs Globales. Usalo cuando el
+              rechazo se deba a un valor límite que consideres{" "}
+              <strong>salvable</strong> para este socio: queda registrado en el
+              historial. Es temporal: si se reejecuta el grupo completo, vuelve
+              a evaluarse con su regla real y puede volver a fallar.
+            </Aviso>
 
             <div className={styles.forzarPaso}>
               <span className={`${styles.forzarPasoNumero} ${styles.forzarPasoActivo}`}>1</span>

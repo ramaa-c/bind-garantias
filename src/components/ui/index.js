@@ -1,5 +1,5 @@
 export * from './Acordeon/Acordeon';
-export * from './Alert/Alert';
+export * from './Aviso/Aviso';
 export * from './Badge/Badge';
 export * from './BarraProgreso/BarraProgreso';
 export * from './BotonVolver/BotonVolver';

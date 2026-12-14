@@ -4,6 +4,7 @@ import { FiMail, FiInfo } from "react-icons/fi";
 import { Button, Modal } from "../../../ui";
 import { RESULTADO_VINCULADA } from "../../../../hooks/useUsuariosEmpresa";
 import styles from "./InvitarUsuarioModal.module.css";
+import { Aviso } from "../../../ui/Aviso/Aviso";
 
 export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export const LARGO_MAXIMO_NOMBRE = 75;
@@ -115,21 +116,19 @@ export function InvitarUsuarioModal({ isOpen, onClose, onInvitar, entraComoAdmin
 
         {errores.general && <p className={styles.errorGeneral}>{errores.general}</p>}
 
-        <p className={styles.notaInvitar}>
-          <FiInfo aria-hidden="true" />
+        <Aviso tono="info" className={styles.notaInvitar}>
           Si la persona ya tiene una cuenta, le damos acceso y le avisamos por mail. Si no, le enviamos un mail para
           que se registre.{" "}
           {entraComoAdmin
             ? "Va a quedar como administrador de la empresa y vos dejás de administrarla. Indicá el mail de la empresa que quedará asociado a ese CUIT y es el que deben utilizar para operar."
             : "Entra como usuario; una vez vinculada, podés hacerla administradora."}
-        </p>
+        </Aviso>
 
         {entraComoAdmin && invitacionPendiente && (
-          <p className={styles.notaInvitar}>
-            <FiInfo aria-hidden="true" />
+          <Aviso tono="info" className={styles.notaInvitar}>
             Ya invitaste a {invitacionPendiente}. Si invitás a otro mail, esa invitación deja de valer y solo queda la
             nueva.
-          </p>
+          </Aviso>
         )}
       </form>
     </Modal>

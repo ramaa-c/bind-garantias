@@ -516,7 +516,7 @@ function App() {
   return (
     <BrowserRouter>
       <ChannelProvider>
-        <Toaster position="top-right" richColors closeButton theme="dark" />
+        <Toaster position="top-right" closeButton theme="dark" />
         <SessionTimeoutManager />
         <ThemeManager />
         <RutasApp />

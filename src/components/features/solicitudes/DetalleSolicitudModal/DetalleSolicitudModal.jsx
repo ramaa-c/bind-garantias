@@ -22,6 +22,7 @@ import { ESTADO_TEXTO_POR_CONFIRMAR, esTextoPorConfirmar } from "../../../../uti
 import { tonoDeEstado } from "../../../../utils/tonoDeEstado";
 import { Badge } from "../../../ui/Badge/Badge";
 import { Tarjeta } from "../../../ui/Tarjeta/Tarjeta";
+import { Aviso } from "../../../ui/Aviso/Aviso";
 
 export const DetalleSolicitudModal = ({
   isOpen,
@@ -314,11 +315,7 @@ export const DetalleSolicitudModal = ({
               si efectivamente se registró uno (TipoLimiteSocio.Observaciones)
               - nunca un texto inventado. */}
           {esRechazada && (
-            <div className={styles.alertBox}>
-              <span className={styles.alertTitle}>
-                <FiAlertCircle size={12} />
-                Motivo del rechazo
-              </span>
+            <Aviso tono="error" titulo="Motivo del rechazo">
               <ul className={styles.alertList}>
                 {solicitud.raw?.observaciones ? (
                   <li>{solicitud.raw.observaciones}</li>
@@ -328,7 +325,7 @@ export const DetalleSolicitudModal = ({
                   </li>
                 )}
               </ul>
-            </div>
+            </Aviso>
           )}
         </div>
 

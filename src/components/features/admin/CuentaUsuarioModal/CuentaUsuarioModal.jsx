@@ -30,6 +30,7 @@ import { mensajeNegocio } from "../../../../utils/mensajesError";
 import styles from "./CuentaUsuarioModal.module.css";
 import { Pestanas } from "../../../ui/Pestanas/Pestanas";
 import { Tarjeta } from "../../../ui/Tarjeta/Tarjeta";
+import { Aviso } from "../../../ui/Aviso/Aviso";
 
 const usernameSchema = z.object({
   denominacion: z
@@ -322,13 +323,12 @@ export const CuentaUsuarioModal = ({ isOpen, onClose }) => {
           </div>
         </div>
       ) : !usuarioWebId ? (
-        <div className={styles.avisoNoDisponible}>
-          <FiAlertCircle />
+        <Aviso tono="error" className={styles.avisoNoDisponible}>
           <p>
             No pudimos identificar tu cuenta de usuario. Intentá nuevamente más
             tarde.
           </p>
-        </div>
+        </Aviso>
       ) : (
         <div className={styles.modalBody}>
           <Tarjeta padding="sm" className={styles.identityCard}>

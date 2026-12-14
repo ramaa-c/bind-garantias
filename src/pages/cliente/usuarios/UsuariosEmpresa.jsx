@@ -28,6 +28,7 @@ import {
 import { InvitarUsuarioModal } from "../../../components/features/shared/InvitarUsuarioModal/InvitarUsuarioModal";
 import styles from "./UsuariosEmpresa.module.css";
 import { Badge } from "../../../components/ui/Badge/Badge";
+import { Aviso } from "../../../components/ui/Aviso/Aviso";
 
 
 const formatearFecha = (iso) => {
@@ -325,10 +326,9 @@ export default function UsuariosEmpresa() {
             </div>
           </div>
         </header>
-        <p className={styles.avisoComun}>
-          <FiInfo aria-hidden="true" />
+        <Aviso tono="info" className={styles.avisoComun}>
           Estás ingresando como asistencia: la gestión de usuarios queda a cargo de la empresa.
-        </p>
+        </Aviso>
       </section>
     );
   }
@@ -353,14 +353,13 @@ export default function UsuariosEmpresa() {
       </header>
 
       {!soyAdmin && !cargando && (
-        <p className={styles.avisoComun}>
-          <FiInfo aria-hidden="true" />
+        <Aviso tono="info" className={styles.avisoComun}>
           {isVendor
             ? empresaSinCeder
               ? "Como vendor podés invitar a la persona que va a administrar la empresa. Los roles los administra la empresa."
               : "La empresa ya tiene su administrador: las invitaciones y los roles los maneja la empresa."
             : "Solo los administradores de la empresa pueden invitar personas o cambiar roles."}
-        </p>
+        </Aviso>
       )}
 
       <section className={styles.seccion} aria-labelledby="usuarios-lista">

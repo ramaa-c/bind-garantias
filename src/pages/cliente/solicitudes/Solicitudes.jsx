@@ -6,7 +6,7 @@ import { FiPlus, FiClock, FiX, FiXCircle, FiSliders, FiChevronDown, FiUserCheck,
 import { FaFileInvoiceDollar } from "react-icons/fa";
 import { toast } from "sonner";
 import {
-  Alert,
+  Aviso,
   BotonVolver,
   Button,
   SelectSimple,
@@ -593,13 +593,13 @@ export default function Solicitudes() {
       {/* CUERPO PRINCIPAL */}
       <main className={styles.main}>
         {solicitudEnOtraPlataforma ? (
-          <Alert variant="warning" icon={FiClock} className={styles.avisoOtraPlataforma}>
+          <Aviso tono="advertencia" icon={FiClock} className={styles.avisoOtraPlataforma}>
             {MENSAJE_SOLICITUD_OTRA_PLATAFORMA} Si necesitás ayuda, escribinos a{" "}
             <a href="mailto:soporte@bind.com.ar" className={styles.avisoLink}>
               soporte@bind.com.ar
             </a>
             .
-          </Alert>
+          </Aviso>
         ) : (
           <LegajoUniversalBar context="solicitudes" />
         )}

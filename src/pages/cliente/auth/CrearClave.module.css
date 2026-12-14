@@ -198,29 +198,8 @@
 /* ── BANNER DE BIENVENIDA / ESTADO (arriba del form, columna izquierda) ── */
 
 .successCallout {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.875rem;
-  background: rgba(61, 220, 132, 0.08);
-  border: 1px solid rgba(61, 220, 132, 0.25);
-  padding: 1.25rem;
-  border-radius: 0.75rem;
-  margin-bottom: 1.25rem;
   width: 100%;
   max-width: 26rem;
-}
-
-.calloutIcon {
-  color: var(--success-green);
-  font-size: 1.5rem;
-  flex-shrink: 0;
-  margin-top: 0.1rem;
-}
-
-.calloutContent {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
 }
 
 .calloutTitle {
@@ -229,18 +208,6 @@
   color: var(--success-green);
   margin: 0;
   letter-spacing: -0.01em;
-}
-
-.successCallout p {
-  margin: 0;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: var(--white-muted);
-}
-
-.successCallout strong {
-  color: var(--white);
-  font-weight: 600;
 }
 
 /* ── COLUMNA MARCA (DERECHA) ── */

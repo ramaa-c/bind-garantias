@@ -4,6 +4,7 @@ import { Modal } from "../../../ui/Modal/Modal";
 import { Button } from "../../../ui/Button/Button";
 import { esCuitPersonaHumana } from "../../../../utils/socioUtils";
 import styles from "./VinculacionModal.module.css";
+import { Aviso } from "../../../ui/Aviso/Aviso";
 
 // Confirmación de "esta es mi empresa" antes de vincularla al usuario (es
 // irreversible). A diferencia del ConfirmacionModal genérico, muestra la
@@ -102,10 +103,9 @@ export default function VinculacionModal({
           </div>
         </div>
 
-        <p className={styles.aviso}>
-          <FiAlertTriangle aria-hidden="true" />
+        <Aviso tono="advertencia" className={styles.aviso}>
           {textos.aviso}
-        </p>
+        </Aviso>
 
         <label
           className={`${styles.check} ${confirmado ? styles.checkMarcado : ""}`}

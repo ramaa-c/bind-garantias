@@ -496,43 +496,6 @@
   gap: 0.75rem;
 }
 
-/* ── BARRA DE ESTADO DEL GRUPO (CdaID 0) ─────────────────────
-   No es un CDA más: es el resultado combinado de la pantalla, por eso
-   se destaca aparte con un borde de color en vez de vivir en la lista. */
-
-/* ── AVISO: el grupo de CDAs de la cadena cambió desde la última evaluación
-   real de este socio (ver cdaDefinicionCambio) — reejecutar puede dar otro
-   resultado. Usa el mismo ámbar que los estados de advertencia, pero como
-   alerta propia para que no se confunda con el resultado combinado. */
-.avisoCambioCda {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.7rem;
-  background: rgba(255, 179, 0, 0.06);
-  border: 1px solid rgba(255, 179, 0, 0.22);
-  border-radius: 0.9rem;
-  padding: 0.85rem 1.1rem;
-}
-
-.avisoCambioCdaIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: rgba(255, 179, 0, 0.14);
-  color: #ffb300;
-  margin-top: 0.05rem;
-}
-
-.avisoCambioCdaTexto {
-  font-size: 0.8rem;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.85);
-}
-
 .avisoCambioCdaSub {
   display: block;
   margin-top: 0.2rem;
@@ -699,34 +662,6 @@
   color: var(--text-muted);
   margin: 0;
   line-height: 1.4;
-}
-
-.warnCallout {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
-  padding: 0.7rem 0.85rem;
-  border-radius: 0.75rem;
-  background: rgba(210, 153, 34, 0.08);
-  border: 1px solid rgba(210, 153, 34, 0.22);
-}
-
-.warnIcono {
-  flex-shrink: 0;
-  margin-top: 0.15rem;
-  color: #e3b341;
-}
-
-.warnText {
-  margin: 0;
-  font-size: 0.8rem;
-  line-height: 1.5;
-  color: #d9c38f;
-}
-
-.warnText strong {
-  color: #f0d58c;
-  font-weight: 700;
 }
 
 .sandboxFila {

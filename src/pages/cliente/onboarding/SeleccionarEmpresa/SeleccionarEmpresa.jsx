@@ -38,6 +38,7 @@ import styles from "./SeleccionarEmpresa.module.css";
 import { CampoBusqueda } from "../../../../components/ui/CampoBusqueda/CampoBusqueda";
 import { Pestanas } from "../../../../components/ui/Pestanas/Pestanas";
 import { EstadoVacio } from "../../../../components/ui/EstadoVacio/EstadoVacio";
+import { Aviso } from "../../../../components/ui/Aviso/Aviso";
 
 const POR_PAGINA = 10;
 
@@ -450,10 +451,9 @@ export const SeleccionarEmpresa = () => {
           )}
 
           {vista === "solicitudes" && hayErrores && !cargandoSolicitudes && (
-            <p className={styles.aviso} role="status">
-              <FiAlertTriangle aria-hidden="true" />
+            <Aviso tono="advertencia" role="status" className={styles.aviso}>
               No pudimos traer las solicitudes de algunas empresas. Probá actualizar en unos minutos.
-            </p>
+            </Aviso>
           )}
 
           {cargandoLista ? (

@@ -232,16 +232,7 @@
 }
 
 .aviso {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
   margin: 0;
-  padding: 0.6rem 0.8rem;
-  border-radius: 0.8rem;
-  background: rgba(255, 193, 7, 0.08);
-  border: 1px solid rgba(255, 193, 7, 0.25);
-  color: var(--warning);
-  font-size: 0.8rem;
 }
 
 /* ── Secciones y lista ── */

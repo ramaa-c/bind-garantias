@@ -1,0 +1,60 @@
+:root [data-sonner-toaster][data-sonner-theme] {
+  --normal-bg: var(--color-modal);
+  --normal-bg-hover: var(--color-superficie);
+  --normal-border: var(--color-borde-fuerte);
+  --normal-border-hover: var(--color-borde-fuerte);
+  --normal-text: var(--color-texto);
+  --border-radius: var(--radio-lg);
+  font-family: var(--fuente);
+}
+
+:root [data-sonner-toaster] [data-sonner-toast][data-styled="true"] {
+  --tono: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+  box-shadow:
+    inset var(--barra-acento) 0 0 var(--tono),
+    var(--sombra-2);
+}
+
+:root [data-sonner-toaster] [data-sonner-toast][data-type="success"] {
+  --tono: var(--color-exito);
+}
+
+:root [data-sonner-toaster] [data-sonner-toast][data-type="error"] {
+  --tono: var(--color-error);
+}
+
+:root [data-sonner-toaster] [data-sonner-toast][data-type="warning"] {
+  --tono: var(--color-advertencia);
+}
+
+:root [data-sonner-toaster] [data-sonner-toast][data-type="info"] {
+  --tono: var(--color-info);
+}
+
+:root [data-sonner-toaster] [data-sonner-toast][data-type="loading"] {
+  --tono: var(--color-acento);
+}
+
+:root [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-icon] {
+  color: var(--tono);
+}
+
+:root [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-title] {
+  font-weight: var(--peso-semi);
+}
+
+:root [data-sonner-toaster][data-sonner-theme] [data-sonner-toast] [data-description] {
+  color: var(--color-texto-suave);
+}
+
+:root [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-close-button] {
+  color: var(--color-texto-suave);
+  background: var(--color-modal);
+  border-color: var(--color-borde-fuerte);
+}
+
+:root [data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-close-button]:hover {
+  color: var(--color-texto);
+  background: var(--color-superficie);
+}

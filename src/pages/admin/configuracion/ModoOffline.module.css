@@ -486,43 +486,6 @@
   line-height: 1.4;
 }
 
-/* Advertencia de la card de integraciones: callout propio (no el Alert
-   genérico) para que el acento ámbar y el ícono en badge sigan el mismo
-   lenguaje visual que el resto de la página (glass card, radios generosos). */
-.warnCallout {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.55rem;
-  background: linear-gradient(135deg, rgba(245, 244, 0, 0.07) 0%, rgba(245, 244, 0, 0.015) 100%);
-  border: 1px solid rgba(245, 244, 0, 0.2);
-  border-radius: 0.65rem;
-  padding: 0.55rem 0.7rem;
-}
-
-.warnIconWrap {
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 0.45rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  background: rgba(245, 244, 0, 0.12);
-  color: var(--yellow, #f5f400);
-}
-
-.warnText {
-  margin: 0;
-  font-size: 0.75rem;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.6);
-}
-
-.warnText strong {
-  color: #ffffff;
-  font-weight: 700;
-}
-
 /* ── INTEGRACIONES ────────────────────────────────────────── */
 
 .integracionesList {
@@ -620,9 +583,6 @@
 }
 
 /* ── Indicador de estado (dot) compartido ─────────────────── */
-
-
-
 
 @media (max-width: 768px) {
   .statusHero {

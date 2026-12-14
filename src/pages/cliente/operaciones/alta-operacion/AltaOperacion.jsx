@@ -16,7 +16,7 @@ import {
   Paso7Exito,
   ConfirmacionBorradorModal,
 } from "../../../../components/features";
-import { Alert, Spinner, LoadingScreen } from "../../../../components/ui";
+import { Aviso, Spinner, LoadingScreen } from "../../../../components/ui";
 import styles from "./AltaOperacion.module.css";
 import { solicitudesService } from "../../../../services/solicitudesService";
 import { useEmpresaActiva } from "../../../../hooks/useEmpresaActiva";
@@ -961,11 +961,11 @@ export const AltaOperacion = () => {
               <h2 className={styles.bloqueoTitulo}>
                 Alta de operación no disponible
               </h2>
-              <Alert variant="warning">
+              <Aviso tono="advertencia">
                 Por el momento no está disponible esta funcionalidad.
                 Comunicate con el equipo de soporte para más información.
                 {bloqueoAcceso.motivo ? ` (${bloqueoAcceso.motivo})` : ""}
-              </Alert>
+              </Aviso>
               <Button variant="primario" disabled className={styles.bloqueoBoton}>
                 Continuar
               </Button>

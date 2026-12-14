@@ -19,6 +19,7 @@ import {
 import styles from "./ModoOffline.module.css";
 import { PuntoEstado } from "../../../components/ui/PuntoEstado/PuntoEstado";
 import { Tarjeta } from "../../../components/ui/Tarjeta/Tarjeta";
+import { Aviso } from "../../../components/ui/Aviso/Aviso";
 
 const NombreUsuario = ({ usuarioid }) => {
   const { data } = useObtenerUsuarioPorId(usuarioid);
@@ -313,18 +314,13 @@ export default function ModoOffline() {
                 </div>
               </div>
 
-              <div className={styles.warnCallout}>
-                <span className={styles.warnIconWrap}>
-                  <FiAlertTriangle size={14} />
-                </span>
-                <p className={styles.warnText}>
-                  <strong>No se resuelve solo:</strong> las solicitudes que dependen
-                  de este chequeo van a quedar trabadas como pendientes hasta que la
-                  reactives. Además, no alcanza con reactivarla: un admin va a tener
-                  que volver a ejecutar el CDA desde el legajo del socio para que
-                  se destrabe.
-                </p>
-              </div>
+              <Aviso tono="advertencia" className={styles.warnCallout}>
+                <strong>No se resuelve solo:</strong> las solicitudes que dependen
+                de este chequeo van a quedar trabadas como pendientes hasta que la
+                reactives. Además, no alcanza con reactivarla: un admin va a tener
+                que volver a ejecutar el CDA desde el legajo del socio para que
+                se destrabe.
+              </Aviso>
 
               <div className={styles.integracionesList}>
                 {INTEGRACIONES.map(({ campo, nombre, descripcion }) => {

@@ -16,6 +16,7 @@ import styles from "./CdaPanel.module.css";
 import { mensajeNegocio } from "../../../../utils/mensajesError";
 import { Badge } from "../../../ui/Badge/Badge";
 import { CampoBusqueda } from "../../../ui/CampoBusqueda/CampoBusqueda";
+import { Aviso } from "../../../ui/Aviso/Aviso";
 
 const SIN_SINCRONIZAR = Symbol("sinSincronizar");
 
@@ -698,10 +699,9 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
                   </div>
                 )}
 
-                <div className={styles.infoBox}>
-                  <FiInfo style={{ marginRight: "0.4rem", verticalAlign: "middle" }} />
+                <Aviso tono="info" className={styles.infoBox}>
                   Recordá combinar los IDs de la forma: <code>cda1042 and (cda1043 or cda1044)</code>.
-                </div>
+                </Aviso>
               </div>
             )}
           </div>
