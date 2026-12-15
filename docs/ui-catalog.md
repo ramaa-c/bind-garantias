@@ -313,6 +313,23 @@ Componentes de dominio que usan las dos apps. Los que muestran algo distinto en 
 | `NotificarSocioModal`, `RechazarSolicitudModal`, `ActividadSocioModal`, `CuentaUsuarioModal` | acciones sobre socios, solicitudes y usuarios |
 | `TipoDocumentoArchivoModal`, `TipoRelacionSocioModal`, `VariableParametrizacionModal` | catálogos de configuración |
 
+### Permisos del admin (`components/guards/ConPermiso`)
+
+Los permisos de cada administrador salen de su perfil de SGR+ (`GET api/seguridad/permisos`, hook `usePermisos` de `src/hooks/useSeguridad.js`). Cada control del catálogo (`src/seguridad/catalogoPermisos.json`) vale `Habilitado`, `Deshabilitado` u `Oculto`.
+
+**ConPermiso.** Envuelve un botón, una solapa o una acción de fila.
+- Props: `tarea` (usar las constantes `TAREAS` de `src/seguridad/permisos.js`), `control`, `siOculto` (qué mostrar si está oculto; por defecto nada).
+- `Oculto` no renderiza nada; `Deshabilitado` le pasa `disabled` y un `title` al hijo.
+- Con una función como hijo recibe `{ permiso, habilitado, deshabilitado }`, para los componentes que no aceptan `disabled`.
+
+```jsx
+<ConPermiso tarea={TAREAS.LineasCadena} control="btnNuevaLinea">
+  <Button onClick={nuevaLinea}>Nueva línea</Button>
+</ConPermiso>
+```
+
+Para una pantalla entera: `usePermisos().pantalla(TAREAS.X)` devuelve `{ visible, soloLectura }`. Un control nuevo se suma primero al JSON del catálogo.
+
 ## 7. Cliente (`features/cliente`, `features/cheques`, `layout/Client`)
 
 | Componente | Para qué |

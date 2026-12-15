@@ -4,6 +4,9 @@ import { useAuthStore } from "../../../store/useAuthStore";
 import { esAdminGeneralToken } from "../../../api/tokenApi";
 import { useAdminRestrictions } from "../../../hooks/useAdminRestrictions";
 import { LoadingScreen } from "../../ui/LoadingScreen/LoadingScreen";
+import { ESTADO_PERMISOS, useMenuAdmin } from "../../../hooks/useSeguridad";
+import AdminLayout from "../../layout/Admin/AdminLayout/AdminLayout";
+import SinPermisos from "../../../pages/admin/sin-permisos/SinPermisos";
 import { vinculosCadenaActivos } from "../../../utils/usuarioUtils";
 import {
   useObtenerPorNombreOEmail,
@@ -65,6 +68,7 @@ export const AdminGuard = ({ children }) => {
   const isAdminCadena = hasCadenas;
 
   const { isRestricted, isPending } = useAdminRestrictions();
+  const { estado: estadoPermisos, rutaVisible, primeraRutaVisible, recargar } = useMenuAdmin();
 
   const isBasicAdmin = esAdminGeneralToken();
   const tieneSesion = !!user?.email;
@@ -93,6 +97,34 @@ export const AdminGuard = ({ children }) => {
 
   if (!isAdmin) {
     return <Navigate to="/" replace />;
+  }
+
+  if (estadoPermisos === ESTADO_PERMISOS.CARGANDO) {
+    return (
+      <LoadingScreen
+        title="Cargando permisos"
+        message="Consultando los permisos de tu perfil de SGR+..."
+      />
+    );
+  }
+
+  if (estadoPermisos === ESTADO_PERMISOS.ERROR) {
+    return (
+      <AdminLayout>
+        <SinPermisos error onReintentar={recargar} />
+      </AdminLayout>
+    );
+  }
+
+  if (!rutaVisible(location.pathname)) {
+    if (primeraRutaVisible && primeraRutaVisible !== location.pathname) {
+      return <Navigate to={primeraRutaVisible} replace />;
+    }
+    return (
+      <AdminLayout>
+        <SinPermisos />
+      </AdminLayout>
+    );
   }
 
   const isDashboardPage = location.pathname === "/admin";

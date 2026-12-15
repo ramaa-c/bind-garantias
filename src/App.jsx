@@ -90,6 +90,7 @@ const RequisitosLegajo = lazy(() => import("./pages/admin/configuracion/Requisit
 const VariablesParametrizacion = lazy(
   () => import("./pages/admin/configuracion/VariablesParametrizacion"),
 );
+const PermisosPerfil = lazy(() => import("./pages/admin/seguridad/PermisosPerfil"));
 
 // Rutas de la zona cliente, compartidas por los dos modos de ruteo (ver
 // utils/tenantConfig.js): cuelgan de "/" cuando la cadena se resuelve por
@@ -421,6 +422,17 @@ const rutasAdmin = (
         <AdminGuard>
           <AdminLayout>
             <VariablesParametrizacion />
+          </AdminLayout>
+        </AdminGuard>
+      }
+    />
+
+    <Route
+      path="/admin/seguridad"
+      element={
+        <AdminGuard>
+          <AdminLayout>
+            <PermisosPerfil />
           </AdminLayout>
         </AdminGuard>
       }

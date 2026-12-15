@@ -1,4 +1,6 @@
 import api from "./axios";
+import { queryClient } from "./queryClient";
+import { CLAVE_PERMISOS } from "../seguridad/permisos";
 import {
   guardarTokenApi,
   obtenerTokenApi,
@@ -36,6 +38,7 @@ const renovar = async (tokenAnterior) => {
     const { data } = await api.post("api/auth/refresh", null, { noRetry: true, silencioso: true });
     if (!data?.token) return RENOVACION_REINTENTAR;
     guardarTokenApi(data.token);
+    queryClient.invalidateQueries({ queryKey: CLAVE_PERMISOS });
     return RENOVACION_OK;
   } catch (error) {
     if (error.response?.status !== 401) return RENOVACION_REINTENTAR;

@@ -1,0 +1,5 @@
+.contenedor {
+  display: flex;
+  justify-content: center;
+  padding: var(--esp-12) var(--esp-4);
+}

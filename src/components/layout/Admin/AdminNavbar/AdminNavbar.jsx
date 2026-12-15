@@ -9,6 +9,7 @@ import {
   FiFileText,
   FiGlobe,
   FiInbox,
+  FiKey,
   FiLayers,
   FiLink,
   FiLogOut,
@@ -27,6 +28,7 @@ import { useAuthStore } from "../../../../store/useAuthStore";
 import { useAdminRestrictions } from "../../../../hooks/useAdminRestrictions";
 import { useChannel } from "../../../../context/useChannel";
 import { CuentaUsuarioModal } from "../../../features/admin/CuentaUsuarioModal/CuentaUsuarioModal";
+import { useMenuAdmin } from "../../../../hooks/useSeguridad";
 
 export default function AdminNavbar() {
   const navigate = useNavigate();
@@ -35,6 +37,8 @@ export default function AdminNavbar() {
   const user = useAuthStore((state) => state.user);
   const { isRestricted, cadenas } = useAdminRestrictions();
   const { modoPorHost } = useChannel();
+  const { itemVisible, primeraRutaVisible, perfil } = useMenuAdmin();
+  const inicio = primeraRutaVisible || "/admin";
 
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -114,9 +118,9 @@ export default function AdminNavbar() {
       label: "Cadenas de Valor",
       icono: FiLink,
       items: [
-        { label: "Cadenas de Valor", path: "/admin/cadenas-valor", icono: FiLink },
-        { label: "Líneas", path: "/admin/lineas-cadenas", icono: FiLayers },
-        { label: "Productos de Líneas", path: "/admin/lineas-productos", icono: FiBox },
+        { clave: "cadenasValor", label: "Cadenas de Valor", path: "/admin/cadenas-valor", icono: FiLink },
+        { clave: "lineas", label: "Líneas", path: "/admin/lineas-cadenas", icono: FiLayers },
+        { clave: "productosLineas", label: "Productos de Líneas", path: "/admin/lineas-productos", icono: FiBox },
       ],
     },
     {
@@ -124,8 +128,8 @@ export default function AdminNavbar() {
       label: "CDAs",
       icono: FiAward,
       items: [
-        { label: "CDAs Globales", path: "/admin/cdas", icono: FiGlobe },
-        { label: "CDAs por Cadena", path: "/admin/cadenas-cda", icono: FiPercent },
+        { clave: "cdasGlobales", label: "CDAs Globales", path: "/admin/cdas", icono: FiGlobe },
+        { clave: "cdasPorCadena", label: "CDAs por Cadena", path: "/admin/cadenas-cda", icono: FiPercent },
       ],
     },
     {
@@ -133,21 +137,34 @@ export default function AdminNavbar() {
       label: "Configuración",
       icono: FiSettings,
       items: [
-        { label: "Usuarios", path: "/admin/usuarios", icono: FiUsers },
-        { label: "Relaciones y Documentos", path: "/admin/relaciones-documentos", icono: FiFileText },
-        { label: "Variables Parametrizables", path: "/admin/variables-parametrizacion", icono: FiSliders },
-        { label: "Modo Offline", path: "/admin/modo-offline", icono: FiWifiOff },
-        { label: "Términos y Condiciones", path: "/admin/terminos", icono: FiShield },
+        { clave: "usuarios", label: "Usuarios", path: "/admin/usuarios", icono: FiUsers },
+        {
+          clave: "relacionesDocumentos",
+          label: "Relaciones y Documentos",
+          path: "/admin/relaciones-documentos",
+          icono: FiFileText,
+        },
+        {
+          clave: "variablesParametrizables",
+          label: "Variables Parametrizables",
+          path: "/admin/variables-parametrizacion",
+          icono: FiSliders,
+        },
+        { clave: "modoOffline", label: "Modo Offline", path: "/admin/modo-offline", icono: FiWifiOff },
+        { clave: "terminos", label: "Términos y Condiciones", path: "/admin/terminos", icono: FiShield },
+        { clave: "seguridad", label: "Permisos por perfil", path: "/admin/seguridad", icono: FiKey },
       ],
     },
-  ];
+  ]
+    .map((grupo) => ({ ...grupo, items: grupo.items.filter((item) => itemVisible(item.clave)) }))
+    .filter((grupo) => grupo.items.length > 0);
 
   const grupoContieneRutaActiva = (grupo) =>
     grupo.items.some((item) => isActive(item.path));
 
   return (
     <div className={`${styles.navWrapper} ${menuMovilAbierto ? styles.navWrapperAbierto : ""}`}>
-      <div className={styles.logoBox} role="button" tabIndex={0} onClick={() => navigate("/admin")}>
+      <div className={styles.logoBox} role="button" tabIndex={0} onClick={() => navigate(inicio)}>
         <img src={logoBind} alt="BIND Logo" className={styles.logoImg} />
         {!isRestricted && <span className={styles.adminTag}>ADMIN</span>}
       </div>
@@ -157,25 +174,29 @@ export default function AdminNavbar() {
         ref={navRef}
       >
         <div className={styles.navItemsContainer}>
-          <button
-            type="button"
-            className={`${styles.navButton} ${isActive("/admin") ? styles.active : ""}`}
-            onClick={() => handleNavigate("/admin")}
-          >
-            <FiInbox className={styles.navIcono} aria-hidden="true" />
-            Mis Pendientes
-          </button>
+          {itemVisible("misPendientes") && (
+            <button
+              type="button"
+              className={`${styles.navButton} ${isActive("/admin") ? styles.active : ""}`}
+              onClick={() => handleNavigate("/admin")}
+            >
+              <FiInbox className={styles.navIcono} aria-hidden="true" />
+              Mis Pendientes
+            </button>
+          )}
 
           {!isRestricted && (
             <>
-              <button
-                type="button"
-                className={`${styles.navButton} ${isActive("/admin/empresas") ? styles.active : ""}`}
-                onClick={() => handleNavigate("/admin/empresas")}
-              >
-                <FiBriefcase className={styles.navIcono} aria-hidden="true" />
-                Empresas
-              </button>
+              {itemVisible("empresas") && (
+                <button
+                  type="button"
+                  className={`${styles.navButton} ${isActive("/admin/empresas") ? styles.active : ""}`}
+                  onClick={() => handleNavigate("/admin/empresas")}
+                >
+                  <FiBriefcase className={styles.navIcono} aria-hidden="true" />
+                  Empresas
+                </button>
+              )}
 
               {gruposMenu.map((grupo) => (
                 <div className={styles.dropdownContainer} key={grupo.key}>
@@ -238,32 +259,36 @@ export default function AdminNavbar() {
               <div className={styles.userDropdownIdentity}>
                 <div className={styles.userDropdownNameRow}>
                   <p className={styles.userDropdownName}>{nombreMostrado}</p>
-                  <span className={styles.userDropdownRole}>Admin</span>
+                  <span className={styles.userDropdownRole} title={perfil || undefined}>
+                    {perfil || "Admin"}
+                  </span>
                 </div>
                 <p className={styles.userDropdownEmail}>{user?.email || "admin"}</p>
               </div>
             </div>
 
-            <div className={styles.userDropdownList}>
-              <button
-                type="button"
-                role="menuitem"
-                className={styles.userDropdownItem}
-                onClick={() => {
-                  setIsProfileOpen(false);
-                  setIsCuentaModalOpen(true);
-                }}
-              >
-                <span className={styles.userDropdownItemIcon}>
-                  <FiSettings />
-                </span>
-                <span className={styles.userDropdownItemText}>
-                  <span className={styles.userDropdownItemLabel}>Mi cuenta</span>
-                  <span className={styles.userDropdownItemHint}>Usuario y contraseña</span>
-                </span>
-                <FiChevronRight className={styles.userDropdownItemArrow} />
-              </button>
-            </div>
+            {itemVisible("miCuenta") && (
+              <div className={styles.userDropdownList}>
+                <button
+                  type="button"
+                  role="menuitem"
+                  className={styles.userDropdownItem}
+                  onClick={() => {
+                    setIsProfileOpen(false);
+                    setIsCuentaModalOpen(true);
+                  }}
+                >
+                  <span className={styles.userDropdownItemIcon}>
+                    <FiSettings />
+                  </span>
+                  <span className={styles.userDropdownItemText}>
+                    <span className={styles.userDropdownItemLabel}>Mi cuenta</span>
+                    <span className={styles.userDropdownItemHint}>Usuario y contraseña</span>
+                  </span>
+                  <FiChevronRight className={styles.userDropdownItemArrow} />
+                </button>
+              </div>
+            )}
 
             <div className={styles.userDropdownDivider} />
 

@@ -6,11 +6,13 @@ import {
   obtenerCadenaIngreso,
   obtenerTokenApi,
   borrarTokenApi,
+  esAdminGeneralToken,
   esperarFinRenovacion,
   esRenovacionDeLaMismaSesion,
   hayRenovacionEnCurso,
 } from "./tokenApi";
 import { CABECERAS_BASE_API } from "./cabecerasApi";
+import { CLAVE_PERMISOS, esRechazoPorPermiso } from "../seguridad/permisos";
 import { useAuthStore } from "../store/useAuthStore";
 import {
   esIntegracionNoDisponible,
@@ -265,6 +267,17 @@ api.interceptors.response.use(
       if (["POST", "PUT", "PATCH", "DELETE"].includes(method)) {
         toast.error("Error de red. Verifica tu conexión e intenta nuevamente.");
       }
+    }
+
+    if (esRechazoPorPermiso(error) && !/seguridad\/permisos/i.test(config.url || "") && esAdminGeneralToken()) {
+      error.esSinPermiso = true;
+      if (!config.silencioso) {
+        toast.error("No tenés permiso para esta acción", {
+          id: "sin-permiso",
+          description: "Tu perfil de SGR+ no la tiene habilitada. Si cambiaron tus permisos, el panel se actualiza solo.",
+        });
+      }
+      queryClient.invalidateQueries({ queryKey: CLAVE_PERMISOS });
     }
 
     // Rechazos de negocio de la API (400, 403, 409, 429) e integraciones no

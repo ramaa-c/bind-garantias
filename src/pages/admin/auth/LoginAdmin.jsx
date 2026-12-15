@@ -25,6 +25,7 @@ import {
   vinculosCadenaActivos,
   VIGENCIA_CODIGO_LOGIN_MS,
   mensajeCodigoLoginRechazado,
+  esCodigoLoginExpirado,
   esDemasiadosIntentos,
   avisarDemasiadosIntentos,
 } from "../../../utils/usuarioUtils";
@@ -449,7 +450,9 @@ const LoginAdmin = () => {
             if (status === 401) {
               setError("otp", {
                 type: "server",
-                message: mensajeCodigoLoginRechazado(error),
+                message: esCodigoLoginExpirado(error)
+                  ? mensajeCodigoLoginRechazado(error)
+                  : "Código incorrecto, o el usuario no está habilitado para la web en SGR+.",
               });
               return;
             }
@@ -507,7 +510,7 @@ const LoginAdmin = () => {
             }
             setError("password", {
               type: "server",
-              message: "Usuario o contraseña incorrecto.",
+              message: "Usuario o contraseña incorrectos, o el usuario no está habilitado para la web en SGR+.",
             });
           },
         },

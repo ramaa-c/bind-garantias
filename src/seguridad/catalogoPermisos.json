@@ -1,0 +1,856 @@
+{
+  "tareas": [
+    {
+      "tarea": "WEB_TabMisPendientes",
+      "descripcion": "Web - Menu Mis Pendientes",
+      "controles": [
+        {
+          "control": "_Menu",
+          "detalle": "Mis Pendientes (/admin)"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_TabEmpresas",
+      "descripcion": "Web - Menu Empresas",
+      "controles": [
+        {
+          "control": "_Menu",
+          "detalle": "Empresas (/admin/empresas)"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_TabCadenasValor",
+      "descripcion": "Web - Menu Cadenas de Valor",
+      "controles": [
+        {
+          "control": "_Menu",
+          "detalle": "Menu Cadenas de Valor"
+        },
+        {
+          "control": "CadenasValor",
+          "detalle": "Cadenas de Valor (/admin/cadenas-valor)"
+        },
+        {
+          "control": "Lineas",
+          "detalle": "Lineas (/admin/lineas-cadenas)"
+        },
+        {
+          "control": "ProductosLineas",
+          "detalle": "Productos de Lineas (/admin/lineas-productos)"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_TabCDAs",
+      "descripcion": "Web - Menu CDAs",
+      "controles": [
+        {
+          "control": "_Menu",
+          "detalle": "Menu CDAs"
+        },
+        {
+          "control": "CDAsGlobales",
+          "detalle": "CDAs Globales (/admin/cdas)"
+        },
+        {
+          "control": "CDAsPorCadena",
+          "detalle": "CDAs por Cadena (/admin/cadenas-cda)"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_TabConfiguracion",
+      "descripcion": "Web - Menu Configuracion",
+      "controles": [
+        {
+          "control": "_Menu",
+          "detalle": "Menu Configuracion"
+        },
+        {
+          "control": "Usuarios",
+          "detalle": "Usuarios (/admin/usuarios)"
+        },
+        {
+          "control": "RelacionesTerceros",
+          "detalle": "Relaciones de Terceros (/admin/tipos-relacion-socio)"
+        },
+        {
+          "control": "VariablesParametrizables",
+          "detalle": "Variables Parametrizables (/admin/variables-parametrizacion)"
+        },
+        {
+          "control": "ModoOffline",
+          "detalle": "Modo Offline (/admin/modo-offline)"
+        },
+        {
+          "control": "TerminosCondiciones",
+          "detalle": "Terminos y Condiciones (/admin/terminos)"
+        },
+        {
+          "control": "SeguridadWeb",
+          "detalle": "Permisos por perfil (/admin/seguridad)"
+        },
+        {
+          "control": "TiposDocumento",
+          "detalle": "Tipos de documento (/admin/tipos-documento)"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_TabCuenta",
+      "descripcion": "Web - Menu del usuario",
+      "controles": [
+        {
+          "control": "_Menu",
+          "detalle": "Menu del usuario"
+        },
+        {
+          "control": "MiCuenta",
+          "detalle": "Mi cuenta (usuario y contrasenia)"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_MisPendientes",
+      "descripcion": "Web - Mis Pendientes (gestion de solicitudes)",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Pantalla Gestion de Solicitudes"
+        },
+        {
+          "control": "btnCambiarCadena",
+          "detalle": "Cambiar de cadena"
+        },
+        {
+          "control": "grdSolicitudes",
+          "detalle": "Grilla de solicitudes"
+        },
+        {
+          "control": "grdSolicitudes.PrevisualizarDoc",
+          "detalle": "Previsualizar documento"
+        },
+        {
+          "control": "grdSolicitudes.Revisar",
+          "detalle": "REVISAR (abre el panel de la solicitud)"
+        },
+        {
+          "control": "grdSolicitudes.Migrar",
+          "detalle": "MIGRAR a SGR+ (solicitudes aprobadas)"
+        },
+        {
+          "control": "grdSolicitudes.Criterios",
+          "detalle": "CRITERIOS (criterios de aceptacion)"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_Solicitud",
+      "descripcion": "Web - Panel de la solicitud",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Panel de la solicitud"
+        },
+        {
+          "control": "tabResumen",
+          "detalle": "Solapa Resumen"
+        },
+        {
+          "control": "tabCriterios",
+          "detalle": "Solapa Criterios"
+        },
+        {
+          "control": "tabEstadoSGR",
+          "detalle": "Solapa Estado en SGR+"
+        },
+        {
+          "control": "btnVerFichaEmpresa",
+          "detalle": "Ver ficha de la empresa"
+        },
+        {
+          "control": "btnActividadEmpresa",
+          "detalle": "Actividad de la empresa"
+        },
+        {
+          "control": "btnCriteriosEmpresa",
+          "detalle": "Criterios de la empresa y accionistas"
+        },
+        {
+          "control": "btnPrevisualizarDoc",
+          "detalle": "Previsualizar documento"
+        },
+        {
+          "control": "btnAceptar",
+          "detalle": "Aceptar la solicitud"
+        },
+        {
+          "control": "btnRechazar",
+          "detalle": "Rechazar la solicitud"
+        },
+        {
+          "control": "btnMigrarSGR",
+          "detalle": "Migrar a SGR+"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_CriteriosAceptacion",
+      "descripcion": "Web - Criterios de aceptacion de la solicitud",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Criterios de aceptacion"
+        },
+        {
+          "control": "btnReevaluarCriterio",
+          "detalle": "Volver a evaluar el criterio"
+        },
+        {
+          "control": "btnReevaluarTodos",
+          "detalle": "Reevaluar todos"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_Empresas",
+      "descripcion": "Web - Empresas",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Pantalla Empresas"
+        },
+        {
+          "control": "grdEmpresas",
+          "detalle": "Grilla de empresas"
+        },
+        {
+          "control": "grdEmpresas.VerDetalle",
+          "detalle": "Abrir la ficha de la empresa"
+        },
+        {
+          "control": "grdEmpresas.Actividad",
+          "detalle": "Ver la actividad de la empresa"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_EmpresaDetalle",
+      "descripcion": "Web - Ficha de la empresa",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Ficha de la empresa"
+        },
+        {
+          "control": "btnNotificar",
+          "detalle": "Notificar al socio"
+        },
+        {
+          "control": "btnGuardarYMigrar",
+          "detalle": "Guardar y migrar (sincronizar con SGR+)"
+        },
+        {
+          "control": "tabDatos",
+          "detalle": "Solapa Datos"
+        },
+        {
+          "control": "tabDocumentacion",
+          "detalle": "Solapa Documentacion"
+        },
+        {
+          "control": "tabTerceros",
+          "detalle": "Solapa Terceros Relacionados"
+        },
+        {
+          "control": "tabCDAs",
+          "detalle": "Solapa CDAs"
+        },
+        {
+          "control": "tabCertificadoPyme",
+          "detalle": "Solapa Certificado PyME"
+        },
+        {
+          "control": "tabUsuariosVinculados",
+          "detalle": "Solapa Usuarios Vinculados"
+        },
+        {
+          "control": "tabPosicionConsolidada",
+          "detalle": "Solapa Posicion consolidada (contragarantias, productos y detalle por linea)"
+        },
+        {
+          "control": "btnGuardarDatos",
+          "detalle": "Datos: Guardar cambios"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_EmpresaDocumentacion",
+      "descripcion": "Web - Ficha de la empresa: Documentacion",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Solapa Documentacion"
+        },
+        {
+          "control": "btnSubirArchivo",
+          "detalle": "Subir o reemplazar archivo"
+        },
+        {
+          "control": "btnEliminarArchivo",
+          "detalle": "Eliminar archivo"
+        },
+        {
+          "control": "btnGuardarReferencia",
+          "detalle": "Guardar la referencia del archivo"
+        },
+        {
+          "control": "btnDescargar",
+          "detalle": "Descargar archivos y legajo completo (ZIP)"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_EmpresaTerceros",
+      "descripcion": "Web - Ficha de la empresa: Terceros Relacionados",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Solapa Terceros Relacionados"
+        },
+        {
+          "control": "tabAccionistas",
+          "detalle": "Composicion accionaria"
+        },
+        {
+          "control": "tabRepresentantes",
+          "detalle": "Representantes legales"
+        },
+        {
+          "control": "tabApoderados",
+          "detalle": "Apoderados"
+        },
+        {
+          "control": "tabAgentesBolsa",
+          "detalle": "Agentes de bolsa"
+        },
+        {
+          "control": "tabOtrasRelaciones",
+          "detalle": "Solapas de las demas relaciones"
+        },
+        {
+          "control": "tabVincularUsuarios",
+          "detalle": "Vincular usuarios"
+        },
+        {
+          "control": "btnAgregar",
+          "detalle": "Agregar tercero / Vincular agente de bolsa"
+        },
+        {
+          "control": "btnEditar",
+          "detalle": "Editar tercero / cuenta comitente"
+        },
+        {
+          "control": "btnEliminar",
+          "detalle": "Eliminar tercero / Desvincular agente"
+        },
+        {
+          "control": "btnVincularUsuario",
+          "detalle": "Vincular usuario"
+        },
+        {
+          "control": "btnReejecutarCda",
+          "detalle": "Volver a ejecutar los CDAs del tercero"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_EmpresaCDAs",
+      "descripcion": "Web - Ficha de la empresa: CDAs",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Solapa CDAs"
+        },
+        {
+          "control": "btnEjecutarCriteriosAlta",
+          "detalle": "Ejecutar criterios de alta"
+        },
+        {
+          "control": "btnReejecutarGrupo",
+          "detalle": "Reejecutar grupo / todos / todas"
+        },
+        {
+          "control": "btnReejecutarCda",
+          "detalle": "Volver a ejecutar un CDA, una persona o una linea"
+        },
+        {
+          "control": "btnForzarExpresion",
+          "detalle": "Forzar expresion (Probar y Forzar evaluacion)"
+        },
+        {
+          "control": "btnVerExpresion",
+          "detalle": "Ver expresion evaluada"
+        },
+        {
+          "control": "btnHistorial",
+          "detalle": "Ver historial completo"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_EmpresaCertificadoPyme",
+      "descripcion": "Web - Ficha de la empresa: Certificado PyME",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Solapa Certificado PyME"
+        },
+        {
+          "control": "btnReverificar",
+          "detalle": "Reverificar (CASFOG/LUFE)"
+        },
+        {
+          "control": "btnCargarManual",
+          "detalle": "Cargar a mano"
+        },
+        {
+          "control": "btnEditar",
+          "detalle": "Editar certificado"
+        },
+        {
+          "control": "btnEliminar",
+          "detalle": "Eliminar certificado"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_CadenasValor",
+      "descripcion": "Web - Cadenas de valor",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Pantalla Cadenas de valor"
+        },
+        {
+          "control": "btnActivarCadena",
+          "detalle": "Activar cadena"
+        },
+        {
+          "control": "grdCadenas",
+          "detalle": "Grilla de cadenas"
+        },
+        {
+          "control": "grdCadenas.Editar",
+          "detalle": "Editar"
+        },
+        {
+          "control": "grdCadenas.Usuarios",
+          "detalle": "Usuarios"
+        },
+        {
+          "control": "grdCadenas.Requisitos",
+          "detalle": "Requisitos"
+        },
+        {
+          "control": "grdCadenas.CDA",
+          "detalle": "CDA"
+        },
+        {
+          "control": "grdCadenas.Activa",
+          "detalle": "Activa (activar o desactivar la cadena)"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_ActivarCadena",
+      "descripcion": "Web - Activar cadena de valor",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Activar cadena de valor"
+        },
+        {
+          "control": "btnActivar",
+          "detalle": "Activar cadena"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_EditarCadena",
+      "descripcion": "Web - Modificar cadena de valor",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Modificar cadena de valor"
+        },
+        {
+          "control": "btnGuardar",
+          "detalle": "Guardar cambios"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_UsuariosCadena",
+      "descripcion": "Web - Usuarios autorizados de la cadena",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Usuarios autorizados"
+        },
+        {
+          "control": "btnVincular",
+          "detalle": "Vincular usuario existente"
+        },
+        {
+          "control": "swHabilitado",
+          "detalle": "Habilitar o deshabilitar un usuario"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_RequisitosCadena",
+      "descripcion": "Web - Requisitos de la cadena",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Requisitos de la cadena"
+        },
+        {
+          "control": "tabDocumentacion",
+          "detalle": "Documentacion"
+        },
+        {
+          "control": "tabRelaciones",
+          "detalle": "Relaciones y secciones"
+        },
+        {
+          "control": "btnGuardar",
+          "detalle": "Guardar"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_CdaConfigCadena",
+      "descripcion": "Web - CDAs configurados de la cadena",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "CDAs configurados"
+        },
+        {
+          "control": "btnEditarCDAs",
+          "detalle": "Editar CDAs (va a CDAs por cadena)"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_LineasCadena",
+      "descripcion": "Web - Lineas por cadena de valor",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Pantalla Lineas por cadena de valor"
+        },
+        {
+          "control": "btnNuevaLinea",
+          "detalle": "Nueva linea"
+        },
+        {
+          "control": "grdLineas",
+          "detalle": "Lineas de la cadena"
+        },
+        {
+          "control": "grdLineas.ProductosVinculados",
+          "detalle": "Ver productos vinculados"
+        },
+        {
+          "control": "grdLineas.Editar",
+          "detalle": "Editar linea"
+        },
+        {
+          "control": "grdLineas.LineaActiva",
+          "detalle": "Linea Activa"
+        },
+        {
+          "control": "grdLineas.AptaNuevaLinea",
+          "detalle": "Apta Nueva Linea"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_LineasProducto",
+      "descripcion": "Web - Productos por linea",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Pantalla Productos por linea"
+        },
+        {
+          "control": "btnNuevoProducto",
+          "detalle": "Nuevo producto"
+        },
+        {
+          "control": "grdProductos",
+          "detalle": "Productos de la linea"
+        },
+        {
+          "control": "grdProductos.Editar",
+          "detalle": "Editar producto"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_CdasGlobales",
+      "descripcion": "Web - CDAs globales",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Pantalla Criterios de aceptacion globales"
+        },
+        {
+          "control": "btnNuevoCda",
+          "detalle": "Nuevo CDA"
+        },
+        {
+          "control": "grdCdas",
+          "detalle": "Grilla de CDAs"
+        },
+        {
+          "control": "grdCdas.Editar",
+          "detalle": "Abrir el CDA"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_CdaForm",
+      "descripcion": "Web - Alta y modificacion de un CDA",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Pantalla del CDA"
+        },
+        {
+          "control": "btnProbar",
+          "detalle": "Laboratorio de pruebas: Probar / Reejecutar"
+        },
+        {
+          "control": "chkCdaPorDefecto",
+          "detalle": "CDA por defecto"
+        },
+        {
+          "control": "chkVincularExistentes",
+          "detalle": "Vincular a existentes (alta)"
+        },
+        {
+          "control": "chkAplicarValor",
+          "detalle": "Aplicar valor (modificacion)"
+        },
+        {
+          "control": "btnGuardar",
+          "detalle": "Crear criterio / Guardar cambios"
+        },
+        {
+          "control": "btnEliminar",
+          "detalle": "Eliminar"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_CdasPorCadena",
+      "descripcion": "Web - CDAs por cadena",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Pantalla CDAs por cadena"
+        },
+        {
+          "control": "tabValidacionCuit",
+          "detalle": "Validacion de CUIT"
+        },
+        {
+          "control": "tabSociosRepresentantes",
+          "detalle": "Socios y representantes"
+        },
+        {
+          "control": "tabAltaLinea",
+          "detalle": "Alta de linea"
+        },
+        {
+          "control": "btnGuardarVinculacion",
+          "detalle": "Guardar vinculacion"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_Usuarios",
+      "descripcion": "Web - Usuarios",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Pantalla Usuarios"
+        },
+        {
+          "control": "grdUsuarios",
+          "detalle": "Grilla de usuarios"
+        },
+        {
+          "control": "grdUsuarios.Bloquear",
+          "detalle": "Bloquear"
+        },
+        {
+          "control": "grdUsuarios.Desbloquear",
+          "detalle": "Desbloquear"
+        },
+        {
+          "control": "grdUsuarios.EnviarPrimeraClave",
+          "detalle": "Enviar el correo para crear la primera clave"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_RelacionesTerceros",
+      "descripcion": "Web - Relaciones de terceros",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Pantalla Relaciones de terceros"
+        },
+        {
+          "control": "btnNueva",
+          "detalle": "Nueva relacion"
+        },
+        {
+          "control": "grdRelaciones",
+          "detalle": "Catalogo de relaciones"
+        },
+        {
+          "control": "grdRelaciones.Editar",
+          "detalle": "Editar descripcion"
+        },
+        {
+          "control": "btnGuardarParametrizacion",
+          "detalle": "Parametrizacion por cadena: Guardar"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_VariablesParametrizables",
+      "descripcion": "Web - Variables parametrizables",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Pantalla Variables parametrizables"
+        },
+        {
+          "control": "btnNuevaVariable",
+          "detalle": "Nueva variable"
+        },
+        {
+          "control": "grdVariables",
+          "detalle": "Grilla de variables"
+        },
+        {
+          "control": "grdVariables.Editar",
+          "detalle": "Editar valor"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_ModoOffline",
+      "descripcion": "Web - Modo offline",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Pantalla Modo offline"
+        },
+        {
+          "control": "swModoOffline",
+          "detalle": "Poner la plataforma offline / online"
+        },
+        {
+          "control": "swIntegraciones",
+          "detalle": "Integraciones externas"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_Terminos",
+      "descripcion": "Web - Terminos y condiciones",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Pantalla Documentacion legal y TyC"
+        },
+        {
+          "control": "btnPublicar",
+          "detalle": "Publicar nueva version"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_SeguridadWeb",
+      "descripcion": "Web - Permisos por perfil",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Pantalla Permisos por perfil (perfiles de SGR+ y sus permisos)"
+        },
+        {
+          "control": "btnGuardarPermisos",
+          "detalle": "Guardar los permisos de un perfil"
+        },
+        {
+          "control": "btnActualizarCatalogo",
+          "detalle": "Actualizar el catalogo de controles con el del front"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_TiposDocumento",
+      "descripcion": "Web - Tipos de documento y documentos por tipo de relacion",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Pantalla Tipos de documento"
+        },
+        {
+          "control": "btnNuevo",
+          "detalle": "Nuevo tipo de documento"
+        },
+        {
+          "control": "grdTiposDocumento",
+          "detalle": "Grilla de tipos de documento"
+        },
+        {
+          "control": "grdTiposDocumento.Editar",
+          "detalle": "Editar tipo de documento"
+        },
+        {
+          "control": "btnGuardarPorRelacion",
+          "detalle": "Documentos por tipo de relacion: alta, modificacion y baja"
+        }
+      ]
+    },
+    {
+      "tarea": "WEB_MiCuenta",
+      "descripcion": "Web - Mi cuenta",
+      "controles": [
+        {
+          "control": "_Pantalla",
+          "detalle": "Mi cuenta"
+        },
+        {
+          "control": "btnGuardarNombre",
+          "detalle": "Guardar nombre"
+        },
+        {
+          "control": "btnCambiarClave",
+          "detalle": "Cambiar contrasenia"
+        }
+      ]
+    }
+  ]
+}
