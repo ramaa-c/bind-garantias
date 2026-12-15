@@ -61,12 +61,13 @@ const validarContactoDomicilioYDocumentacion = (persona, archivosBackend, etique
 // en vez de salir de useEmpresaActiva/useParams.
 const ORDEN_SECCIONES = ["accionistas", "representanteLegal", "apoderados", "agentesBolsa"];
 
-const rutaLegajoPendiente = (secciones, terceros) => {
-  const seccion = secciones[0];
+export const rutaLegajoDeSeccion = (seccion, terceros = []) => {
   if (!seccion) return "/legajo";
   const tercero = terceros.find((t) => t.seccion === seccion)?.id;
   return tercero ? `/legajo?seccion=${seccion}&tercero=${tercero}` : `/legajo?seccion=${seccion}`;
 };
+
+const rutaLegajoPendiente = (secciones, terceros) => rutaLegajoDeSeccion(secciones[0], terceros);
 
 const ordenarSecciones = (claves) =>
   [...claves].sort((a, b) => {

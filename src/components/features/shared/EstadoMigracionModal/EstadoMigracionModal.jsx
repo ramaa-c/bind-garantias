@@ -16,7 +16,7 @@ import { Skeleton } from "../../../ui/Skeleton/Skeleton";
 import { Button } from "../../../ui/Button/Button";
 import { useEmpresaActiva } from "../../../../hooks/useEmpresaActiva";
 import { useSocioWebPorId } from "../../../../hooks/useSocios";
-import { useValidacionLegajo } from "../../../../hooks/useValidacionLegajo";
+import { useValidacionLegajo, rutaLegajoDeSeccion } from "../../../../hooks/useValidacionLegajo";
 import { useAccesoDashboardCliente } from "../../../../hooks/useAccesoDashboardCliente";
 import { useChannel } from "../../../../context/useChannel";
 import { socioArchivoService } from "../../../../services/socioArchivoService";
@@ -69,7 +69,7 @@ function ChecklistSection({ icon, title, items, bloqueado, notaBloqueo, numero, 
         {item.label}
       </span>
       {!bloqueado && !item.done && onAccion && (
-        <button type="button" className={styles.itemAccion} onClick={onAccion}>
+        <button type="button" className={styles.itemAccion} onClick={() => onAccion(item)}>
           {accion} <FiArrowRight aria-hidden="true" />
         </button>
       )}
@@ -130,6 +130,7 @@ export function EstadoMigracionModal({ isOpen, onClose }) {
     apoderadosCompletos,
     agentesBolsaCompletos,
     rutaLegajoPendiente,
+    tercerosFaltantes,
     isLoading: cargandoValidacion,
   } = useValidacionLegajo();
   const { hayLineaActiva, legajoDesbloqueado, documentacionDesbloqueada } =
@@ -327,7 +328,7 @@ export function EstadoMigracionModal({ isOpen, onClose }) {
             notaBloqueo="Se habilita cuando tengas una solicitud en curso."
             numero={numeroLegajo}
             accion="Completar"
-            onAccion={irALegajo}
+            onAccion={irALegajo && ((item) => irA(rutaLegajoDeSeccion(item.key, tercerosFaltantes)))}
           />
           <ChecklistSection
             icon={<FiFileText size={13} />}
@@ -337,7 +338,7 @@ export function EstadoMigracionModal({ isOpen, onClose }) {
             notaBloqueo="Se habilita cuando completes el Legajo al 100%."
             numero={numeroDocumentacion}
             accion="Subir"
-            onAccion={irADocumentacion}
+            onAccion={irADocumentacion && ((item) => irA(`/documentacion?documento=${item.key}`))}
           />
         </div>
       )}
