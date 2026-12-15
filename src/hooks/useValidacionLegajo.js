@@ -61,13 +61,7 @@ const validarContactoDomicilioYDocumentacion = (persona, archivosBackend, etique
 // en vez de salir de useEmpresaActiva/useParams.
 const ORDEN_SECCIONES = ["accionistas", "representanteLegal", "apoderados", "agentesBolsa"];
 
-export const rutaLegajoDeSeccion = (seccion, terceros = []) => {
-  if (!seccion) return "/legajo";
-  const tercero = terceros.find((t) => t.seccion === seccion)?.id;
-  return tercero ? `/legajo?seccion=${seccion}&tercero=${tercero}` : `/legajo?seccion=${seccion}`;
-};
-
-const rutaLegajoPendiente = (secciones, terceros) => rutaLegajoDeSeccion(secciones[0], terceros);
+export const rutaLegajoDeSeccion = (seccion) => (seccion ? `/legajo?seccion=${seccion}` : "/legajo");
 
 const ordenarSecciones = (claves) =>
   [...claves].sort((a, b) => {
@@ -159,7 +153,6 @@ export const useValidacionLegajo = ({
       completitudPorRelacionExtra: {},
       documentosFaltantes: [],
       seccionesFaltantes: [],
-      tercerosFaltantes: [],
       rutaLegajoPendiente: "/legajo",
       isLoading: true,
       cadenaId,
@@ -177,7 +170,6 @@ export const useValidacionLegajo = ({
   const erroresLegajo = [];
   const documentosFaltantes = [];
   const seccionesFaltantes = [];
-  const tercerosFaltantes = [];
   let totalRequisitos = 0;
   let totalDocumentosObligatorios = 0;
   let totalLegajoObligatorios = 0;
@@ -264,7 +256,6 @@ export const useValidacionLegajo = ({
         if (accionistasRechazados.length > 0) {
           accionistasValidos = false;
           accionistasRechazados.forEach((s) => {
-            tercerosFaltantes.push({ seccion: "accionistas", id: s.id });
             erroresAccionistas.push(
               `El accionista ${s.nombre} no pasó los Criterios de Aceptación — un administrador debe reintentarlo.`
             );
@@ -281,7 +272,6 @@ export const useValidacionLegajo = ({
           );
           if (erroresSocio.length > 0) {
             accionistasValidos = false;
-            tercerosFaltantes.push({ seccion: "accionistas", id: socio.id });
             erroresAccionistas.push(...erroresSocio);
           }
         });
@@ -322,12 +312,10 @@ export const useValidacionLegajo = ({
           );
           if (erroresRep.length > 0) {
             apoderadosValidos = false;
-            tercerosFaltantes.push({ seccion: "apoderados", id: rep.id });
             erroresApoderados.push(...erroresRep);
           }
           if (estadoCdaMap?.get(Number(rep.id)) === "rechazado") {
             apoderadosValidos = false;
-            tercerosFaltantes.push({ seccion: "apoderados", id: rep.id });
             erroresApoderados.push(
               `El apoderado ${rep.nombre} no pasó los Criterios de Aceptación — un administrador debe reintentarlo.`
             );
@@ -369,12 +357,10 @@ export const useValidacionLegajo = ({
           );
           if (erroresRep.length > 0) {
             repLegalValidos = false;
-            tercerosFaltantes.push({ seccion: "representanteLegal", id: rep.id });
             erroresRepLegal.push(...erroresRep);
           }
           if (estadoCdaMap?.get(Number(rep.id)) === "rechazado") {
             repLegalValidos = false;
-            tercerosFaltantes.push({ seccion: "representanteLegal", id: rep.id });
             erroresRepLegal.push(
               `El representante legal ${rep.nombre} no pasó los Criterios de Aceptación — un administrador debe reintentarlo.`
             );
@@ -406,7 +392,6 @@ export const useValidacionLegajo = ({
         agentesBolsa.forEach((agente) => {
           if (!agente.nrosubcuentacaja) {
             agentesBolsaValidos = false;
-            tercerosFaltantes.push({ seccion: "agentesBolsa", id: agente.id });
             erroresAgentes.push(
               `El agente de bolsa ${agente.nombre} no tiene cargada la Cuenta Comitente (Nro Subcuenta Caja).`
             );
@@ -418,7 +403,6 @@ export const useValidacionLegajo = ({
           );
           if (docsFaltantes.length > 0) {
             agentesBolsaValidos = false;
-            tercerosFaltantes.push({ seccion: "agentesBolsa", id: agente.id });
             erroresAgentes.push(...docsFaltantes);
           }
         });
@@ -479,12 +463,10 @@ export const useValidacionLegajo = ({
           );
           if (erroresPersona.length > 0) {
             extraValidos = false;
-            tercerosFaltantes.push({ seccion: String(idKey), id: persona.id });
             erroresExtra.push(...erroresPersona);
           }
           if (estadoCdaMap?.get(Number(persona.id)) === "rechazado") {
             extraValidos = false;
-            tercerosFaltantes.push({ seccion: String(idKey), id: persona.id });
             erroresExtra.push(
               `${etiqueta} ${persona.nombre} no pasó los Criterios de Aceptación — un administrador debe reintentarlo.`,
             );
@@ -502,7 +484,6 @@ export const useValidacionLegajo = ({
               (emailAccionista && emailPersona === emailAccionista)
             ) {
               extraValidos = false;
-              tercerosFaltantes.push({ seccion: String(idKey), id: persona.id });
               erroresExtra.push(
                 `El fiador ${persona.nombre} no puede ser la misma persona que el accionista único.`,
               );
@@ -543,8 +524,7 @@ export const useValidacionLegajo = ({
     faltanLegajo: erroresLegajo.length > 0,
     documentosFaltantes,
     seccionesFaltantes: ordenarSecciones(seccionesFaltantes),
-    tercerosFaltantes,
-    rutaLegajoPendiente: rutaLegajoPendiente(ordenarSecciones(seccionesFaltantes), tercerosFaltantes),
+    rutaLegajoPendiente: rutaLegajoDeSeccion(ordenarSecciones(seccionesFaltantes)[0]),
     archivosBackend,
     socioLegajoData,
     requisitos,

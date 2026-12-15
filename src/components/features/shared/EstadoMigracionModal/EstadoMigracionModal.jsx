@@ -130,7 +130,6 @@ export function EstadoMigracionModal({ isOpen, onClose }) {
     apoderadosCompletos,
     agentesBolsaCompletos,
     rutaLegajoPendiente,
-    tercerosFaltantes,
     isLoading: cargandoValidacion,
   } = useValidacionLegajo();
   const { hayLineaActiva, legajoDesbloqueado, documentacionDesbloqueada } =
@@ -328,7 +327,7 @@ export function EstadoMigracionModal({ isOpen, onClose }) {
             notaBloqueo="Se habilita cuando tengas una solicitud en curso."
             numero={numeroLegajo}
             accion="Completar"
-            onAccion={irALegajo && ((item) => irA(rutaLegajoDeSeccion(item.key, tercerosFaltantes)))}
+            onAccion={irALegajo && ((item) => irA(rutaLegajoDeSeccion(item.key)))}
           />
           <ChecklistSection
             icon={<FiFileText size={13} />}

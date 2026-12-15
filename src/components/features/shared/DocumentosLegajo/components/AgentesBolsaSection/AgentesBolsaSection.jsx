@@ -9,7 +9,6 @@ import { usePortalTarget } from "../../../../../../hooks/usePortalTarget";
 import { useDocumentacionTerceros } from "../DocumentacionTercero/documentacionTercerosContext";
 import { RELACION_AGENTE_BOLSA_ID } from "../../../../../../constants/tiposRelacionSocio";
 import { useLegajoAdmin } from "../../../../../../context/legajoAdminContext";
-import { useTerceroDeUrl, anclaTercero } from "../TerceroCard/useTerceroDeUrl";
 
 export function AgentesBolsaSection({
   loadingSocios,
@@ -18,7 +17,6 @@ export function AgentesBolsaSection({
   cargarSocios,
   socioIdActivo,
 }) {
-  useTerceroDeUrl(agentesBolsa);
   const [modalBolsaOpen, setModalBolsaOpen] = useState(false);
   const [editBolsa, setEditBolsa] = useState(null);
   const [pestanaInicial, setPestanaInicial] = useState("datos");
@@ -63,7 +61,6 @@ export function AgentesBolsaSection({
                 return (
                 <TerceroCard
                   key={bolsa.id}
-                  id={anclaTercero(bolsa.id)}
                   nombre={bolsa.nombre}
                   detalle={
                     <>
