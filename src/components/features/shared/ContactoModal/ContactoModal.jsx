@@ -32,6 +32,7 @@ export default function ContactoModal({ isOpen, onClose, onGuardar, textoCancela
   const [smsDesactivada, setSmsDesactivada] = useState(false);
   const [errorCodigo, setErrorCodigo] = useState(null);
   const [segundosRestantes, setSegundosRestantes] = useState(0);
+  const [numeroEnviado, setNumeroEnviado] = useState("");
 
   const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
 
@@ -43,9 +44,7 @@ export default function ContactoModal({ isOpen, onClose, onGuardar, textoCancela
       setCodigoSms("");
       setProcesando(false);
       setIntentoSolicitarSms(false);
-      setSmsDesactivada(false);
       setErrorCodigo(null);
-      setSegundosRestantes(0);
     }
   }
 
@@ -70,6 +69,8 @@ export default function ContactoModal({ isOpen, onClose, onGuardar, textoCancela
   const isCelValido = !errorCel && celLocal.length === 10;
   const longitudCodigo = LONGITUD_CODIGO_DEFECTO;
   const celularYaValidado = isCelValido && celLocal === celularVerificado;
+  const codigoYaEnviado =
+    !celularYaValidado && segundosRestantes > 0 && celLocal === numeroEnviado;
 
   const enviarSms = (numero) => {
     validarNumero(
@@ -80,6 +81,7 @@ export default function ContactoModal({ isOpen, onClose, onGuardar, textoCancela
           setCodigoSms("");
           setErrorCodigo(null);
           setFase("verificar");
+          setNumeroEnviado(numero);
           setSegundosRestantes(COOLDOWN_SEGUNDOS);
         },
         onError: (error) => {
@@ -89,6 +91,7 @@ export default function ContactoModal({ isOpen, onClose, onGuardar, textoCancela
             setCodigoSms("");
             setErrorCodigo(null);
             setFase("verificar");
+            setNumeroEnviado(numero);
             setSegundosRestantes(COOLDOWN_SEGUNDOS);
             return;
           }
@@ -123,6 +126,12 @@ export default function ContactoModal({ isOpen, onClose, onGuardar, textoCancela
     // sentido (ni cupo) reenviar otro código para lo mismo.
     if (celularYaValidado) {
       onGuardar();
+      return;
+    }
+
+    if (codigoYaEnviado) {
+      setErrorCodigo(null);
+      setFase("verificar");
       return;
     }
 
@@ -217,7 +226,9 @@ export default function ContactoModal({ isOpen, onClose, onGuardar, textoCancela
             ? "ENVIANDO..."
             : celularYaValidado
               ? "Continuar"
-              : "Enviar código"}
+              : codigoYaEnviado
+                ? "Ingresar código"
+                : "Enviar código"}
         </Button>
       </div>
     ) : fase === "verificar" ? (
@@ -293,7 +304,9 @@ export default function ContactoModal({ isOpen, onClose, onGuardar, textoCancela
         {fase === "ingresar" && (
           <>
             <p className={styles.description}>
-              {descripcion || "Ingresá tu número y te enviamos un SMS con un código de validación."}
+              {codigoYaEnviado
+                ? `Ya te enviamos un código a este número. Podés pedir otro en ${mm}:${ss}.`
+                : descripcion || "Ingresá tu número y te enviamos un SMS con un código de validación."}
             </p>
             <div className={styles.formSection}>
               <InputSimple
