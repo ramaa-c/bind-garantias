@@ -3,6 +3,7 @@ import { FiAlertCircle, FiGlobe, FiUsers } from "react-icons/fi";
 import { Catalogo, CabeceraPanel, Conteo, ListaRequisitos } from "./PanelRequisitos";
 import { contarValores } from "./requisitosLegajoUtils";
 import styles from "./RequisitosLegajo.module.css";
+import { TAREAS } from "../../../../seguridad/permisos";
 
 const AYUDAS = {
   0: "No se le pide este documento al tercero",
@@ -51,6 +52,10 @@ export function PestanaRelaciones({ relaciones, documentos, cargando, tercero, p
           onEditar={onRenombrar}
           onNuevo={onActivar}
           textoNuevo="Nueva"
+          tarea={TAREAS.RelacionesTerceros}
+          controlNuevo="btnNueva"
+          controlGrilla="grdRelaciones"
+          controlEditar="grdRelaciones.Editar"
           placeholder="Buscar por nombre o ID"
           nota="El ID es el del catálogo real de SGR+ y no cambia: acá se define el nombre que ve el cliente. Una vez activada, una relación no se puede desactivar."
           cargando={cargando}

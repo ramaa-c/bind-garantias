@@ -97,6 +97,20 @@ export const usePermisos = () => {
     [permiso],
   );
 
+  const accion = useCallback(
+    (tarea, control, tareaDestino) => {
+      const valor = permiso(tarea, control);
+      const destino = tareaDestino ? permiso(tareaDestino, CONTROL_PANTALLA) : HABILITADO;
+      const destinoVisible = destino !== OCULTO;
+      return {
+        permiso: valor,
+        visible: valor !== OCULTO && destinoVisible,
+        habilitado: valor === HABILITADO && destinoVisible,
+      };
+    },
+    [permiso],
+  );
+
   return useMemo(
     () => ({
       estado,
@@ -107,9 +121,10 @@ export const usePermisos = () => {
       puedeVer,
       puedeUsar,
       pantalla,
+      accion,
       recargar: recargarPermisos,
     }),
-    [estado, consulta.data, permiso, puedeVer, puedeUsar, pantalla],
+    [estado, consulta.data, permiso, puedeVer, puedeUsar, pantalla, accion],
   );
 };
 

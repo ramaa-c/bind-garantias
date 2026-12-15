@@ -25,6 +25,8 @@ import {
 } from "./requisitosLegajo/requisitosLegajoUtils";
 import styles from "./requisitosLegajo/RequisitosLegajo.module.css";
 import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
+import { TAREAS, HABILITADO, TEXTO_SIN_PERMISO } from "../../../seguridad/permisos";
+import { usePermisos } from "../../../hooks/useSeguridad";
 
 const MQ_MOBILE = "(max-width: 63.99rem)";
 const suscribirMobile = (avisar) => {
@@ -49,7 +51,19 @@ const SOLAPAS = [
 export default function RequisitosLegajo() {
   const { bloqueado, verificando } = useBloqueoAdminRestringido();
   const esMobile = useEsMobile();
-  const [solapa, setSolapa] = useState("relaciones");
+  const [solapaElegida, setSolapa] = useState("relaciones");
+  const { permiso, pantalla } = usePermisos();
+  const pantallaRelaciones = pantalla(TAREAS.RelacionesTerceros);
+  const pantallaDocumentos = pantalla(TAREAS.TiposDocumento);
+  const solapasVisibles = SOLAPAS.filter(({ id }) =>
+    id === "documentos"
+      ? pantallaDocumentos.visible
+      : id === "relaciones"
+        ? pantallaRelaciones.visible
+        : pantallaDocumentos.visible || pantallaRelaciones.visible,
+  );
+  const solapa = solapasVisibles.some(({ id }) => id === solapaElegida) ? solapaElegida : solapasVisibles[0]?.id;
+  const permisoGuardarTerceros = permiso(TAREAS.TiposDocumento, "btnGuardarPorRelacion");
 
   const { data: relacionesData, isLoading: cargandoRelaciones } = useTiposRelacionSocioActivos();
   const {
@@ -94,7 +108,7 @@ export default function RequisitosLegajo() {
   const tercero = {
     cargando: cargandoTerceros || !docsLocal,
     error: errorTerceros,
-    soloLectura: !esAdminGeneralToken() || errorTerceros,
+    soloLectura: !esAdminGeneralToken() || errorTerceros || permisoGuardarTerceros !== HABILITADO,
     guardando,
     valor: (rel, doc) => docsLocal?.[rel]?.[doc] ?? NO_SE_PIDE,
     guardado: (rel, doc) => configuracion?.[rel]?.[doc] ?? NO_SE_PIDE,
@@ -158,7 +172,11 @@ export default function RequisitosLegajo() {
     <div className={styles.paramPie}>
       <span className={`${styles.pieEstado} ${cambios.length > 0 ? styles.pieEstadoCambios : ""}`}>
         {tercero.soloLectura && !errorTerceros ? (
-          "Solo un administrador general puede cambiar esta configuración"
+          esAdminGeneralToken() ? (
+            TEXTO_SIN_PERMISO
+          ) : (
+            "Solo un administrador general puede cambiar esta configuración"
+          )
         ) : cambios.length > 0 ? (
           <>
             <FiAlertCircle aria-hidden="true" />
@@ -201,7 +219,7 @@ export default function RequisitosLegajo() {
         className={styles.solapas}
         valor={solapa}
         onChange={setSolapa}
-        opciones={SOLAPAS.map(({ id, texto, corto, icono }) => ({
+        opciones={solapasVisibles.map(({ id, texto, corto, icono }) => ({
           valor: id,
           etiqueta: texto,
           etiquetaCorta: corto,

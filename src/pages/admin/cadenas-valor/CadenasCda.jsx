@@ -15,11 +15,13 @@ import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqued
 import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
 import { Tarjeta } from "../../../components/ui/Tarjeta/Tarjeta";
 import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
+import { TAREAS, OCULTO, HABILITADO, TEXTO_SIN_PERMISO } from "../../../seguridad/permisos";
+import { usePermisos } from "../../../hooks/useSeguridad";
 
 const PANTALLAS = [
-  { value: PANTALLAS_CDA[0].value, label: "Validación de CUIT", icono: <FiFileText aria-hidden="true" /> },
-  { value: PANTALLAS_CDA[1].value, label: "Socios y representantes", icono: <FiUsers aria-hidden="true" /> },
-  { value: PANTALLA_LINEAS, label: "Alta de línea", icono: <FiDollarSign aria-hidden="true" /> },
+  { value: PANTALLAS_CDA[0].value, label: "Validación de CUIT", icono: <FiFileText aria-hidden="true" />, control: "tabValidacionCuit" },
+  { value: PANTALLAS_CDA[1].value, label: "Socios y representantes", icono: <FiUsers aria-hidden="true" />, control: "tabSociosRepresentantes" },
+  { value: PANTALLA_LINEAS, label: "Alta de línea", icono: <FiDollarSign aria-hidden="true" />, control: "tabAltaLinea" },
 ];
 
 const DESCRIPCION_LINEAS =
@@ -58,7 +60,16 @@ export default function CadenasCda() {
 
   const [busqueda, setBusqueda] = useState("");
   const [selectedCadenaId, setSelectedCadenaId] = useState(() => searchParams.get("cadena") || "");
-  const [selectedPantalla, setSelectedPantalla] = useState(pantallaInicial);
+  const [pantallaElegida, setSelectedPantalla] = useState(pantallaInicial);
+  const { permiso, pantalla } = usePermisos();
+  const { soloLectura } = pantalla(TAREAS.CdasPorCadena);
+  const pantallasVisibles = PANTALLAS.map((p) => ({ ...p, permiso: permiso(TAREAS.CdasPorCadena, p.control) })).filter(
+    (p) => p.permiso !== OCULTO,
+  );
+  const pantallasHabilitadas = pantallasVisibles.filter((p) => p.permiso === HABILITADO);
+  const selectedPantalla = pantallasHabilitadas.some((p) => p.value === pantallaElegida)
+    ? pantallaElegida
+    : pantallasHabilitadas[0]?.value;
   const [verDetalleMovil, setVerDetalleMovil] = useState(() => !!searchParams.get("cadena"));
   const [contenedorPie, setContenedorPie] = useState(null);
 
@@ -246,11 +257,13 @@ export default function CadenasCda() {
                 etiqueta="Pantalla"
                 valor={selectedPantalla}
                 onChange={setSelectedPantalla}
-                opciones={PANTALLAS.map((p) => ({
+                opciones={pantallasVisibles.map((p) => ({
                   valor: p.value,
                   etiqueta: p.label,
                   icono: p.icono,
                   adorno: renderEstadoPantalla(p.value),
+                  deshabilitada: p.permiso !== HABILITADO,
+                  title: p.permiso !== HABILITADO ? TEXTO_SIN_PERMISO : undefined,
                 }))}
               />
 
@@ -286,17 +299,22 @@ export default function CadenasCda() {
 
               <Tarjeta padding="ninguno" className={styles.panel}>
                 <div className={styles.panelCuerpo}>
-                  <CdaPanel
-                    activeItem={activeItem}
-                    pantalla={selectedPantalla}
-                    hideHeader
-                    hideUnchecked={false}
-                    description={esLineas ? DESCRIPCION_LINEAS : undefined}
-                    enModal
-                    enPagina
-                    contenedorPie={contenedorPie}
-                    key={`${activeItem.cadenavalorid}-${selectedPantalla}`}
-                  />
+                  {selectedPantalla ? (
+                    <CdaPanel
+                      activeItem={activeItem}
+                      pantalla={selectedPantalla}
+                      isReadOnly={soloLectura}
+                      hideHeader
+                      hideUnchecked={false}
+                      description={esLineas ? DESCRIPCION_LINEAS : undefined}
+                      enModal
+                      enPagina
+                      contenedorPie={contenedorPie}
+                      key={`${activeItem.cadenavalorid}-${selectedPantalla}`}
+                    />
+                  ) : (
+                    <EstadoVacio icon={FiInbox} message="Tu perfil no tiene habilitada ninguna pantalla de CDAs." />
+                  )}
                 </div>
                 <div ref={setContenedorPie} className={styles.panelPie} />
               </Tarjeta>

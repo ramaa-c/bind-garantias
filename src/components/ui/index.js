@@ -1,6 +1,7 @@
 export * from './Acordeon/Acordeon';
 export * from './Aviso/Aviso';
 export * from './Badge/Badge';
+export * from './BloqueSoloLectura/BloqueSoloLectura';
 export * from './BarraProgreso/BarraProgreso';
 export * from './BotonIcono/BotonIcono';
 export * from './BotonVolver/BotonVolver';

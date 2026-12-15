@@ -14,6 +14,8 @@ import { CdaWorkbench, ToggleOptionRow } from "../../../components/features/admi
 import { FiAlertCircle } from "react-icons/fi";
 import { useBloqueoAdminRestringido } from "../../../hooks/useBloqueoAdminRestringido";
 import styles from "./CdaFormPage.module.css";
+import { ConPermiso } from "../../../components/guards/ConPermiso/ConPermiso";
+import { TAREAS } from "../../../seguridad/permisos";
 
 // Alta/edición de un Criterio de Aceptación Global. Ruta propia (separada
 // del listado en CdasGlobales.jsx - ver el comentario ahí sobre el porqué)
@@ -373,25 +375,27 @@ export default function CdaFormPage() {
           !cdaEditando ? (
             <>
               {TODAS_PANTALLAS_CDA_GLOBAL.map((p) => (
-                <ToggleOptionRow
-                  key={p.value}
-                  label={`Vincular a existentes — ${p.label}`}
-                  description={`Al guardar, este criterio va a pasar a estar activo en todas las cadenas de valor que ya existen, para la pantalla "${p.label}".`}
-                  checked={vincularPantallas.has(p.value)}
-                  onToggle={() => togglePantallaEnSet(setVincularPantallas, p.value)}
-                />
+                <ConPermiso key={p.value} tarea={TAREAS.CdaForm} control="chkVincularExistentes">
+                  <ToggleOptionRow
+                    label={`Vincular a existentes — ${p.label}`}
+                    description={`Al guardar, este criterio va a pasar a estar activo en todas las cadenas de valor que ya existen, para la pantalla "${p.label}".`}
+                    checked={vincularPantallas.has(p.value)}
+                    onToggle={() => togglePantallaEnSet(setVincularPantallas, p.value)}
+                  />
+                </ConPermiso>
               ))}
             </>
           ) : (
             <>
               {TODAS_PANTALLAS_CDA_GLOBAL.map((p) => (
-                <ToggleOptionRow
-                  key={p.value}
-                  label={`Aplicar valor — ${p.label}`}
-                  description={`Sobrescribe el valor de comparación en cada cadena donde este criterio ya está vinculado y activo para la pantalla "${p.label}". Después se puede volver a personalizar por cadena desde CDAs por Cadena / CDAs Alta de Línea.`}
-                  checked={propagarPantallas.has(p.value)}
-                  onToggle={() => togglePantallaEnSet(setPropagarPantallas, p.value)}
-                />
+                <ConPermiso key={p.value} tarea={TAREAS.CdaForm} control="chkAplicarValor">
+                  <ToggleOptionRow
+                    label={`Aplicar valor — ${p.label}`}
+                    description={`Sobrescribe el valor de comparación en cada cadena donde este criterio ya está vinculado y activo para la pantalla "${p.label}". Después se puede volver a personalizar por cadena desde CDAs por Cadena / CDAs Alta de Línea.`}
+                    checked={propagarPantallas.has(p.value)}
+                    onToggle={() => togglePantallaEnSet(setPropagarPantallas, p.value)}
+                  />
+                </ConPermiso>
               ))}
             </>
           )

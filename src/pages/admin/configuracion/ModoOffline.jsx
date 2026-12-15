@@ -20,6 +20,8 @@ import styles from "./ModoOffline.module.css";
 import { PuntoEstado } from "../../../components/ui/PuntoEstado/PuntoEstado";
 import { Tarjeta } from "../../../components/ui/Tarjeta/Tarjeta";
 import { Aviso } from "../../../components/ui/Aviso/Aviso";
+import { ConPermiso } from "../../../components/guards/ConPermiso/ConPermiso";
+import { TAREAS } from "../../../seguridad/permisos";
 
 const NombreUsuario = ({ usuarioid }) => {
   const { data } = useObtenerUsuarioPorId(usuarioid);
@@ -292,12 +294,14 @@ export default function ModoOffline() {
 
             <div className={styles.statusHeroRight}>
               <span className={styles.switchHint}>{offline ? "Volver a poner online" : "Poner fuera de servicio"}</span>
-              <Switch
-                checked={offline}
-                onChange={() => setConfirmOpen(true)}
-                tamano="lg"
-                disabled={accionesPausadas}
-              />
+              <ConPermiso tarea={TAREAS.ModoOffline} control="swModoOffline">
+                <Switch
+                  checked={offline}
+                  onChange={() => setConfirmOpen(true)}
+                  tamano="lg"
+                  disabled={accionesPausadas}
+                />
+              </ConPermiso>
             </div>
           </div>
 
@@ -333,11 +337,13 @@ export default function ModoOffline() {
                           <span className={styles.integracionDescripcion}>{descripcion}</span>
                         </div>
                       </div>
-                      <Switch
-                        checked={activa}
-                        onChange={() => handleToggleIntegracion(campo)}
-                        disabled={accionesPausadas}
-                      />
+                      <ConPermiso tarea={TAREAS.ModoOffline} control="swIntegraciones">
+                        <Switch
+                          checked={activa}
+                          onChange={() => handleToggleIntegracion(campo)}
+                          disabled={accionesPausadas}
+                        />
+                      </ConPermiso>
                     </div>
                   );
                 })}

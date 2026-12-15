@@ -28,6 +28,8 @@ import {
 import { cerrarSesionLocal } from "../../../../api/axios";
 import { mensajeNegocio } from "../../../../utils/mensajesError";
 import styles from "./CuentaUsuarioModal.module.css";
+import { ConPermiso } from "../../../guards/ConPermiso/ConPermiso";
+import { TAREAS } from "../../../../seguridad/permisos";
 import { Pestanas } from "../../../ui/Pestanas/Pestanas";
 import { Tarjeta } from "../../../ui/Tarjeta/Tarjeta";
 import { Aviso } from "../../../ui/Aviso/Aviso";
@@ -379,15 +381,17 @@ export const CuentaUsuarioModal = ({ isOpen, onClose }) => {
                 />
               </div>
               <div className={styles.sectionActions}>
-                <Button
-                  type="submit"
-                  variant="suave"
-                  tamano="sm"
-                  isLoading={actualizarUsuarioMutation.isPending}
-                  disabled={!usernameIsDirty}
-                >
-                  Guardar nombre
-                </Button>
+                <ConPermiso tarea={TAREAS.MiCuenta} control="btnGuardarNombre">
+                  <Button
+                    type="submit"
+                    variant="suave"
+                    tamano="sm"
+                    isLoading={actualizarUsuarioMutation.isPending}
+                    disabled={!usernameIsDirty}
+                  >
+                    Guardar nombre
+                  </Button>
+                </ConPermiso>
               </div>
             </form>
 
@@ -515,15 +519,17 @@ export const CuentaUsuarioModal = ({ isOpen, onClose }) => {
               </div>
 
               <div className={styles.sectionActions}>
-                <Button
-                  type="submit"
-                  variant="suave"
-                  tamano="sm"
-                  isLoading={cambiarPasswordMutation.isPending}
-                  disabled={!isPasswordValid}
-                >
-                  Cambiar contraseña
-                </Button>
+                <ConPermiso tarea={TAREAS.MiCuenta} control="btnCambiarClave">
+                  <Button
+                    type="submit"
+                    variant="suave"
+                    tamano="sm"
+                    isLoading={cambiarPasswordMutation.isPending}
+                    disabled={!isPasswordValid}
+                  >
+                    Cambiar contraseña
+                  </Button>
+                </ConPermiso>
               </div>
             </form>
             )}

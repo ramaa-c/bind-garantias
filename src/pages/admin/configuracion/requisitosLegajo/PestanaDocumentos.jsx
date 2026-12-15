@@ -4,6 +4,8 @@ import { Catalogo, CabeceraPanel, Conteo, ListaRequisitos } from "./PanelRequisi
 import { NO_SE_PIDE, contarValores } from "./requisitosLegajoUtils";
 import styles from "./RequisitosLegajo.module.css";
 import { BotonIcono } from "../../../../components/ui/BotonIcono/BotonIcono";
+import { ConPermiso } from "../../../../components/guards/ConPermiso/ConPermiso";
+import { TAREAS } from "../../../../seguridad/permisos";
 
 const AYUDAS = {
   0: "No se le pide este documento a este tercero",
@@ -72,6 +74,10 @@ export function PestanaDocumentos({
           onEditar={onRenombrar}
           onNuevo={onActivar}
           textoNuevo="Nuevo"
+          tarea={TAREAS.TiposDocumento}
+          controlNuevo="btnNuevo"
+          controlGrilla="grdTiposDocumento"
+          controlEditar="grdTiposDocumento.Editar"
           placeholder="Buscar por nombre o ID"
           nota="El ID es el del catálogo real de SGR+ y no cambia: acá se define qué documentos están disponibles para la web y el nombre que ve el cliente."
           cargando={cargando}
@@ -100,14 +106,16 @@ export function PestanaDocumentos({
                   <FiGlobe aria-hidden="true" /> Todas las cadenas
                 </span>
                 {elegido && (
-                  <BotonIcono
-            variant="fantasma"
-            className={styles.botonIcono}
-            icon={FiEdit2}
-            onClick={() => onRenombrar(elegido.id)}
-            title="Editar el nombre"
-            etiqueta={`Editar ${elegido.descripcion}`}
-          />
+                  <ConPermiso tarea={TAREAS.TiposDocumento} control="grdTiposDocumento.Editar">
+                    <BotonIcono
+                      variant="fantasma"
+                      className={styles.botonIcono}
+                      icon={FiEdit2}
+                      onClick={() => onRenombrar(elegido.id)}
+                      title="Editar el nombre"
+                      etiqueta={`Editar ${elegido.descripcion}`}
+                    />
+                  </ConPermiso>
                 )}
               </>
             }

@@ -5,6 +5,7 @@ import { inicialesDe } from "./terceroCardUtils";
 import { Badge } from "../../../../../ui/Badge/Badge";
 import { Skeleton } from "../../../../../ui/Skeleton/Skeleton";
 import { EstadoVacio } from "../../../../../ui/EstadoVacio/EstadoVacio";
+import { ConPermisoTercero } from "../ConPermisoTercero/ConPermisoTercero";
 
 // Cuántos faltantes se nombran en el chip antes de resumir con "+N": con la
 // lista completa (hasta 6 en Accionistas) el chip ocupaba más que el nombre.
@@ -173,30 +174,36 @@ export function TerceroCard({
             </button>
           )}
           {faltanDatos ? (
-            <button type="button" className={s.btnEditarPendiente} onClick={onEdit} title={editTitle}>
-              <FiEdit2 size={13} aria-hidden="true" /> Editar
-              <span className={s.btnEditarDot} aria-hidden="true" />
-            </button>
+            <ConPermisoTercero control="btnEditar">
+              <button type="button" className={s.btnEditarPendiente} onClick={onEdit} title={editTitle}>
+                <FiEdit2 size={13} aria-hidden="true" /> Editar
+                <span className={s.btnEditarDot} aria-hidden="true" />
+              </button>
+            </ConPermisoTercero>
           ) : (
+            <ConPermisoTercero control="btnEditar">
+              <button
+                type="button"
+                className={`${s.iconBtn} ${s.iconBtnEdit}`}
+                onClick={onEdit}
+                title={editTitle}
+                aria-label={editTitle}
+              >
+                <FiEdit2 size={13} />
+              </button>
+            </ConPermisoTercero>
+          )}
+          <ConPermisoTercero control="btnEliminar">
             <button
               type="button"
-              className={`${s.iconBtn} ${s.iconBtnEdit}`}
-              onClick={onEdit}
-              title={editTitle}
-              aria-label={editTitle}
+              className={`${s.iconBtn} ${s.iconBtnDelete}`}
+              onClick={onDelete}
+              title={deleteTitle}
+              aria-label={deleteTitle}
             >
-              <FiEdit2 size={13} />
+              <FiTrash2 size={13} />
             </button>
-          )}
-          <button
-            type="button"
-            className={`${s.iconBtn} ${s.iconBtnDelete}`}
-            onClick={onDelete}
-            title={deleteTitle}
-            aria-label={deleteTitle}
-          >
-            <FiTrash2 size={13} />
-          </button>
+          </ConPermisoTercero>
           {expandible && (
             <button
               type="button"

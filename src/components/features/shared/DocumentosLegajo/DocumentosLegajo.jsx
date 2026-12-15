@@ -44,6 +44,8 @@ import { socioArchivoService } from "../../../../services/socioArchivoService";
 import { useDiasMargenVencimientoBalance } from "../../../../hooks/useValorOperativo";
 import { calcularEstadoBalance } from "../../../../utils/balanceVigencia";
 import styles from "./DocumentosLegajo.module.css";
+import { TAREAS, OCULTO, HABILITADO, TEXTO_SIN_PERMISO } from "../../../../seguridad/permisos";
+import { usePermisos } from "../../../../hooks/useSeguridad";
 import { useCadenaActiva } from "../../../../hooks/useCadenaActiva";
 import { useDescargaConFeedback } from "../../../../hooks/useDescargaConFeedback";
 
@@ -126,6 +128,12 @@ export function DocumentosLegajo({
   const formValues = useWatch({ control });
   const { intentoAvanzar } = formValues;
   const queryClient = useQueryClient();
+  const { permiso } = usePermisos();
+  const permisoArchivo = (control) => (adminMode ? permiso(TAREAS.EmpresaDocumentacion, control) : HABILITADO);
+  const puedeSubir = permisoArchivo("btnSubirArchivo") === HABILITADO;
+  const puedeEliminar = permisoArchivo("btnEliminarArchivo") === HABILITADO;
+  const puedeDescargar = permisoArchivo("btnDescargar") === HABILITADO;
+  const permisoReferencia = permisoArchivo("btnGuardarReferencia");
 
   const empresaActiva = useEmpresaActiva(adminMode);
 
@@ -364,7 +372,7 @@ export function DocumentosLegajo({
   }, [activeFile, activeDoc]);
 
   const handleSaveMetadata = async () => {
-    if (!activeFile) return;
+    if (!activeFile || permisoReferencia !== HABILITADO) return;
     if (activeDoc?.key === "balance" && !metaFechaPeriodo) {
       toast.error("Ingresá la fecha del período del balance.");
       return;
@@ -414,6 +422,7 @@ export function DocumentosLegajo({
   // estado, porque el setMetaFechaPeriodo previo todavía no se aplicó en
   // este mismo tick (los setState de React son asincrónicos).
   const handleFileUpload = async (key, file, docTitle, specificId = null, fechaPeriodoOverride = null) => {
+    if (!puedeSubir) return;
     if (file instanceof File) {
       if (!validarArchivo(file, FORMATOS_ARCHIVO.pdf)) return;
 
@@ -718,34 +727,38 @@ export function DocumentosLegajo({
                           <span className={styles.subTabDate}>{fechaCorta}</span>
                         )}
                       </span>
-                      <span
-                        role="button"
-                        tabIndex={0}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setArchivoAEliminar({
-                            key: doc.key,
-                            fileId: file.socioarchivoid,
-                            docTitle: doc.title,
-                            nombreArchivo: file.nombrearchivo,
-                          });
-                        }}
-                        className={styles.subTabClose}
-                        title="Eliminar archivo"
-                      >
-                        <FiX size={13} />
-                      </span>
+                      {puedeEliminar && (
+                        <span
+                          role="button"
+                          tabIndex={0}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setArchivoAEliminar({
+                              key: doc.key,
+                              fileId: file.socioarchivoid,
+                              docTitle: doc.title,
+                              nombreArchivo: file.nombrearchivo,
+                            });
+                          }}
+                          className={styles.subTabClose}
+                          title="Eliminar archivo"
+                        >
+                          <FiX size={13} />
+                        </span>
+                      )}
                     </button>
                   );
                 })}
-                <button
-                  type="button"
-                  onClick={() => selectSubTab(doc.key, "nuevo")}
-                  className={`${styles.subTab} ${styles.subTabAdd} ${currentSubTab === "nuevo" ? styles.subTabActive : ""}`}
-                >
-                  <FiPlus size={12} />
-                  <span>Subir otro</span>
-                </button>
+                {puedeSubir && (
+                  <button
+                    type="button"
+                    onClick={() => selectSubTab(doc.key, "nuevo")}
+                    className={`${styles.subTab} ${styles.subTabAdd} ${currentSubTab === "nuevo" ? styles.subTabActive : ""}`}
+                  >
+                    <FiPlus size={12} />
+                    <span>Subir otro</span>
+                  </button>
+                )}
               </div>
             );
 
@@ -766,6 +779,7 @@ export function DocumentosLegajo({
                   title={currentSubTab === "nuevo" ? `Otro archivo de ${doc.title}` : doc.title}
                   formatos={FORMATOS_ARCHIVO.pdf.etiqueta}
                   admin={adminMode}
+                  disabled={!puedeSubir && !activeFile}
                   hasError={hasError}
                   isUploading={uploadingKey === doc.key}
                   faseDescarga={faseDe(doc.key)}
@@ -773,8 +787,8 @@ export function DocumentosLegajo({
                   onClick={() =>
                     document.getElementById(`file-input-${doc.key}`).click()
                   }
-                  onEdit={() =>
-                    document.getElementById(`file-input-${doc.key}`).click()
+                  onEdit={
+                    puedeSubir ? () => document.getElementById(`file-input-${doc.key}`).click() : undefined
                   }
                   onDrop={(e) => {
                     if (e.dataTransfer.files?.[0]) {
@@ -787,7 +801,7 @@ export function DocumentosLegajo({
                       procesarArchivo(activeFile, socioArchivoService.obtenerContenido, "view");
                     }
                   }}
-                  onDownload={() => {
+                  onDownload={!puedeDescargar ? undefined : () => {
                     if (activeFile) {
                       descargar(doc.key, () =>
                         procesarArchivo(activeFile, socioArchivoService.obtenerContenido, "download"),
@@ -795,7 +809,7 @@ export function DocumentosLegajo({
                     }
                   }}
                   onDelete={
-                    activeFile
+                    activeFile && puedeEliminar
                       ? () =>
                           setArchivoAEliminar({
                             key: doc.key,
@@ -878,16 +892,20 @@ export function DocumentosLegajo({
                           value={metaRef}
                           onChange={(e) => setMetaRef(e.target.value)}
                           className={styles.metaInput}
+                          readOnly={permisoReferencia !== HABILITADO}
                         />
                       </div>
-                      <button
-                        type="button"
-                        onClick={handleSaveMetadata}
-                        disabled={isSavingMeta}
-                        className={styles.saveMetaBtn}
-                      >
-                        {isSavingMeta ? "..." : "Guardar"}
-                      </button>
+                      {permisoReferencia !== OCULTO && (
+                        <button
+                          type="button"
+                          onClick={handleSaveMetadata}
+                          disabled={isSavingMeta || permisoReferencia !== HABILITADO}
+                          title={permisoReferencia !== HABILITADO ? TEXTO_SIN_PERMISO : undefined}
+                          className={styles.saveMetaBtn}
+                        >
+                          {isSavingMeta ? "..." : "Guardar"}
+                        </button>
+                      )}
                     </div>
                   </div>
                 )}

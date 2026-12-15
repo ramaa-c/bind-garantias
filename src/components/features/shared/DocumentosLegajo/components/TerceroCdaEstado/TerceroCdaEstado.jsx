@@ -17,6 +17,7 @@ import { Button } from "../../../../../ui/Button/Button";
 import { Spinner } from "../../../../../ui/Spinner/Spinner";
 import styles from "../../DocumentosLegajo.module.css";
 import { Badge } from "../../../../../ui/Badge/Badge";
+import { ConPermisoTercero } from "../ConPermisoTercero/ConPermisoTercero";
 
 // Herramienta puntual para admin: muestra el resultado de la última corrida
 // de CDAs (pantalla PANTALLA_SOCIOS) para ESTE tercero puntual y permite
@@ -109,16 +110,18 @@ export function TerceroCdaEstado({ terceroId, socioIdActivo }) {
         ) : (
           <span className={styles.socioDetailVal}>Sin ejecuciones registradas todavía.</span>
         )}
-        <Button
-          variant="secundario"
-          tamano="sm"
-          onClick={handleReejecutar}
-          isLoading={ejecutando}
-          disabled={ejecutando || !cadenaValorId}
-          title={!cadenaValorId ? "No se pudo detectar la cadena de valor" : "Volver a ejecutar los CDAs de esta persona"}
-        >
-          <FiRefreshCw size={12} /> Volver a ejecutar
-        </Button>
+        <ConPermisoTercero control="btnReejecutarCda">
+          <Button
+            variant="secundario"
+            tamano="sm"
+            onClick={handleReejecutar}
+            isLoading={ejecutando}
+            disabled={ejecutando || !cadenaValorId}
+            title={!cadenaValorId ? "No se pudo detectar la cadena de valor" : "Volver a ejecutar los CDAs de esta persona"}
+          >
+            <FiRefreshCw size={12} /> Volver a ejecutar
+          </Button>
+        </ConPermisoTercero>
       </div>
     </div>
   );

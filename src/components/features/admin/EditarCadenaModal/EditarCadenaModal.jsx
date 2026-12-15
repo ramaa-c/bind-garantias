@@ -13,6 +13,10 @@ import f from "../FormularioCadena/FormularioCadena.module.css";
 import { ConfirmacionModal } from "../../../ui/ConfirmacionModal/ConfirmacionModal";
 import { FORMATOS_ARCHIVO, validarTipoArchivo } from "../../../../utils/fileUtils";
 import { mensajeNegocio } from "../../../../utils/mensajesError";
+import { ConPermiso } from "../../../guards/ConPermiso/ConPermiso";
+import { TAREAS } from "../../../../seguridad/permisos";
+import { usePermisos } from "../../../../hooks/useSeguridad";
+import { BloqueSoloLectura } from "../../../ui/BloqueSoloLectura/BloqueSoloLectura";
 
 const construirDatosFormulario = (activeItem) => ({
   cadenavalorid: activeItem?.cadenavalorid ?? 0,
@@ -37,6 +41,7 @@ const construirDatosFormulario = (activeItem) => ({
 // así que alcanza con calcular el estado inicial una sola vez a partir de
 // activeItem - no hace falta un efecto que lo vuelva a sincronizar.
 export const EditarCadenaModal = ({ isOpen, onClose, activeItem, onSuccess }) => {
+  const { soloLectura } = usePermisos().pantalla(TAREAS.EditarCadena);
   const [formState, setFormState] = useState(() => construirDatosFormulario(activeItem));
 
   // Solo sirve para filtrar el combo de Modelo - no se persiste (ver comentario
@@ -293,180 +298,184 @@ export const EditarCadenaModal = ({ isOpen, onClose, activeItem, onSuccess }) =>
           <Button variant="neutro" onClick={onClose} disabled={actualizarMutation.isPending}>
             Cancelar
           </Button>
-          <Button
-            variant="primario"
-            onClick={handleSave}
-            isLoading={actualizarMutation.isPending}
-            disabled={sinCambios || !!errorPendiente}
-            title={sinCambios ? "No hay cambios para guardar" : errorPendiente}
-          >
-            Guardar cambios
-          </Button>
+          <ConPermiso tarea={TAREAS.EditarCadena} control="btnGuardar">
+            <Button
+              variant="primario"
+              onClick={handleSave}
+              isLoading={actualizarMutation.isPending}
+              disabled={sinCambios || !!errorPendiente}
+              title={sinCambios ? "No hay cambios para guardar" : errorPendiente}
+            >
+              Guardar cambios
+            </Button>
+          </ConPermiso>
         </>
       }
     >
-      <div className={f.cuerpo}>
-        <CadenaHeaderCard
-          compacta
-          denominacion={activeItem?.denominacion || formState.denominacion}
-          logo={formState.logo || activeItem?.logo}
-          referencia={activeItem?.referencia}
-          cadenavalorid={activeItem?.cadenavalorid || formState.cadenavalorid}
-          cuittercero={activeItem?.cuittercero}
-        />
-
-        <SeccionCadena icono={<FiHash />} titulo="Identificación">
-          <div className={`${f.grilla} ${f.grilla3}`}>
-            <InputSimple label="ID de Cadena" value={formState.cadenavalorid} disabled hideErrorSpace />
-            <InputSimple label="Denominación" value={formState.denominacion} disabled hideErrorSpace />
-            <InputSimple
-              label="Referencia"
-              value={formState.referencia}
-              onChange={(val) => setFormState({ ...formState, referencia: val })}
-              hideErrorSpace
-            />
-          </div>
-          <CargaLogoCadena
-            logoSrc={getLogoSrc(formState.logo)}
-            onElegir={triggerFileSelect}
-            onQuitar={() => setFormState({ ...formState, logo: "" })}
+      <BloqueSoloLectura activo={soloLectura}>
+        <div className={f.cuerpo}>
+          <CadenaHeaderCard
+            compacta
+            denominacion={activeItem?.denominacion || formState.denominacion}
+            logo={formState.logo || activeItem?.logo}
+            referencia={activeItem?.referencia}
+            cadenavalorid={activeItem?.cadenavalorid || formState.cadenavalorid}
+            cuittercero={activeItem?.cuittercero}
           />
-        </SeccionCadena>
 
-        <SeccionCadena icono={<FiBriefcase />} titulo="Configuración comercial">
-          <div className={`${f.grilla} ${f.grilla3}`}>
-            <SelectSimple
-              label="Canal Comercialización *"
-              placeholder="Seleccione canal comercial..."
-              options={canalesOpciones}
-              value={formState.tipocanalcomercializacionid}
-              onChange={(val) => handleInputChange("tipocanalcomercializacionid", val)}
-              hideErrorSpace
-            />
-            <SelectSimple
-              label="Equipo Comercial *"
-              placeholder="Seleccione equipo comercial..."
-              options={equiposOpciones}
-              value={formState.equipocomercialid}
-              onChange={(val) => handleInputChange("equipocomercialid", val)}
-              hideErrorSpace
-            />
-            <SelectSimple
-              label="Tipo de Contrato *"
-              placeholder="Seleccione tipo de contrato..."
-              options={contratosOpciones}
-              value={formState.tipocontratoid}
-              onChange={(val) => handleInputChange("tipocontratoid", val)}
-              hideErrorSpace
-            />
-          </div>
-        </SeccionCadena>
-
-        <SeccionCadena icono={<FiFileText />} titulo="Modelo de documento">
-          <div className={`${f.grilla} ${f.grilla2}`}>
-            <div className={f.campo}>
-              <SelectSimple
-                label="Tipo de Modelo"
-                placeholder="Seleccione tipo de modelo..."
-                options={tiposModeloDocumentoOpciones}
-                value={tipoModeloDocumentoIdUI}
-                onChange={handleTipoModeloDocumentoChange}
+          <SeccionCadena icono={<FiHash />} titulo="Identificación">
+            <div className={`${f.grilla} ${f.grilla3}`}>
+              <InputSimple label="ID de Cadena" value={formState.cadenavalorid} disabled hideErrorSpace />
+              <InputSimple label="Denominación" value={formState.denominacion} disabled hideErrorSpace />
+              <InputSimple
+                label="Referencia"
+                value={formState.referencia}
+                onChange={(val) => setFormState({ ...formState, referencia: val })}
                 hideErrorSpace
               />
-              {!tipoModeloDocumentoIdUI && Number(formState.modelodocumentoid) > 0 && (
-                <span className={f.ayuda}>
-                  Modelo actual N.º {formState.modelodocumentoid}. Elegí un tipo para cambiarlo.
-                </span>
-              )}
             </div>
-            <div className={f.campo}>
+            <CargaLogoCadena
+              logoSrc={getLogoSrc(formState.logo)}
+              onElegir={triggerFileSelect}
+              onQuitar={() => setFormState({ ...formState, logo: "" })}
+            />
+          </SeccionCadena>
+
+          <SeccionCadena icono={<FiBriefcase />} titulo="Configuración comercial">
+            <div className={`${f.grilla} ${f.grilla3}`}>
               <SelectSimple
-                label="Modelo de Documento"
-                placeholder={
-                  cargandoModelosDocumento
-                    ? "Cargando..."
-                    : tipoModeloDocumentoIdUI && modelosDocumentoOpciones.length === 0
-                      ? "Sin modelos disponibles"
-                      : "Seleccione modelo..."
-                }
-                options={modelosDocumentoOpciones}
-                value={formState.modelodocumentoid !== "0" ? formState.modelodocumentoid : ""}
-                onChange={(val) => handleInputChange("modelodocumentoid", val)}
-                disabled={!tipoModeloDocumentoIdUI || modelosDocumentoOpciones.length === 0}
+                label="Canal Comercialización *"
+                placeholder="Seleccione canal comercial..."
+                options={canalesOpciones}
+                value={formState.tipocanalcomercializacionid}
+                onChange={(val) => handleInputChange("tipocanalcomercializacionid", val)}
                 hideErrorSpace
               />
-              {!cargandoModelosDocumento && modelosDocumentoOcultos > 0 && modelosDocumentoOpciones.length === 0 && (
-                <span className={f.ayuda}>
-                  Sin modelos disponibles para este tipo.
-                </span>
-              )}
-            </div>
-          </div>
-        </SeccionCadena>
-
-        <SeccionCadena icono={<FiDollarSign />} titulo="Límites financieros">
-          <div className={`${f.grilla} ${f.grilla2}`}>
-            <SelectSimple
-              label="Moneda *"
-              placeholder="Sin moneda asignada"
-              options={monedasOpciones}
-              value={formState.monedaid}
-              onChange={() => {}}
-              disabled
-              hideErrorSpace
-            />
-            <div className={f.campo}>
-              <InputSimple
-                label="Monto Máximo *"
-                value={formState.montomaximo}
-                onChange={(val) => handleInputChange("montomaximo", val)}
-                mask="$ num"
-                blocks={{ num: bloqueNumerico() }}
-                lazy={false}
-                sinIconos
-                disabled={!formState.monedaid}
+              <SelectSimple
+                label="Equipo Comercial *"
+                placeholder="Seleccione equipo comercial..."
+                options={equiposOpciones}
+                value={formState.equipocomercialid}
+                onChange={(val) => handleInputChange("equipocomercialid", val)}
+                hideErrorSpace
               />
-              {!formState.monedaid && <span className={f.ayudaEnCampo}>Sin moneda asignada</span>}
-              {formState.monedaid && (
-                <MontoEnPalabras value={desenmascarar(formState.montomaximo)} />
-              )}
-            </div>
-            <div className={f.campo}>
-              <InputSimple
-                label="Monto Máximo Utilizado *"
-                value={formState.montomaximoutilizado}
-                onChange={(val) => handleInputChange("montomaximoutilizado", val)}
-                mask="$ num"
-                blocks={{ num: bloqueNumerico() }}
-                lazy={false}
-                sinIconos
-                disabled={!formState.monedaid}
+              <SelectSimple
+                label="Tipo de Contrato *"
+                placeholder="Seleccione tipo de contrato..."
+                options={contratosOpciones}
+                value={formState.tipocontratoid}
+                onChange={(val) => handleInputChange("tipocontratoid", val)}
+                hideErrorSpace
               />
-              {!formState.monedaid && <span className={f.ayudaEnCampo}>Sin moneda asignada</span>}
-              {formState.monedaid && (
-                <MontoEnPalabras value={desenmascarar(formState.montomaximoutilizado)} />
-              )}
             </div>
-            <InputSimple
-              label="Porcentaje Máximo Utilizado (%) *"
-              value={formState.porcentajemaximoutilizado}
-              onChange={(val) => handleInputChange("porcentajemaximoutilizado", val)}
-              mask="% num"
-              blocks={{ num: bloqueNumerico(100) }}
-              lazy={false}
-              hideErrorSpace
-            />
-          </div>
-        </SeccionCadena>
+          </SeccionCadena>
 
-        <input
-          type="file"
-          ref={fileInputRef}
-          style={{ display: "none" }}
-          accept={FORMATOS_ARCHIVO.imagen.accept}
-          onChange={handleFileChange}
-        />
-      </div>
+          <SeccionCadena icono={<FiFileText />} titulo="Modelo de documento">
+            <div className={`${f.grilla} ${f.grilla2}`}>
+              <div className={f.campo}>
+                <SelectSimple
+                  label="Tipo de Modelo"
+                  placeholder="Seleccione tipo de modelo..."
+                  options={tiposModeloDocumentoOpciones}
+                  value={tipoModeloDocumentoIdUI}
+                  onChange={handleTipoModeloDocumentoChange}
+                  hideErrorSpace
+                />
+                {!tipoModeloDocumentoIdUI && Number(formState.modelodocumentoid) > 0 && (
+                  <span className={f.ayuda}>
+                    Modelo actual N.º {formState.modelodocumentoid}. Elegí un tipo para cambiarlo.
+                  </span>
+                )}
+              </div>
+              <div className={f.campo}>
+                <SelectSimple
+                  label="Modelo de Documento"
+                  placeholder={
+                    cargandoModelosDocumento
+                      ? "Cargando..."
+                      : tipoModeloDocumentoIdUI && modelosDocumentoOpciones.length === 0
+                        ? "Sin modelos disponibles"
+                        : "Seleccione modelo..."
+                  }
+                  options={modelosDocumentoOpciones}
+                  value={formState.modelodocumentoid !== "0" ? formState.modelodocumentoid : ""}
+                  onChange={(val) => handleInputChange("modelodocumentoid", val)}
+                  disabled={!tipoModeloDocumentoIdUI || modelosDocumentoOpciones.length === 0}
+                  hideErrorSpace
+                />
+                {!cargandoModelosDocumento && modelosDocumentoOcultos > 0 && modelosDocumentoOpciones.length === 0 && (
+                  <span className={f.ayuda}>
+                    Sin modelos disponibles para este tipo.
+                  </span>
+                )}
+              </div>
+            </div>
+          </SeccionCadena>
+
+          <SeccionCadena icono={<FiDollarSign />} titulo="Límites financieros">
+            <div className={`${f.grilla} ${f.grilla2}`}>
+              <SelectSimple
+                label="Moneda *"
+                placeholder="Sin moneda asignada"
+                options={monedasOpciones}
+                value={formState.monedaid}
+                onChange={() => {}}
+                disabled
+                hideErrorSpace
+              />
+              <div className={f.campo}>
+                <InputSimple
+                  label="Monto Máximo *"
+                  value={formState.montomaximo}
+                  onChange={(val) => handleInputChange("montomaximo", val)}
+                  mask="$ num"
+                  blocks={{ num: bloqueNumerico() }}
+                  lazy={false}
+                  sinIconos
+                  disabled={!formState.monedaid}
+                />
+                {!formState.monedaid && <span className={f.ayudaEnCampo}>Sin moneda asignada</span>}
+                {formState.monedaid && (
+                  <MontoEnPalabras value={desenmascarar(formState.montomaximo)} />
+                )}
+              </div>
+              <div className={f.campo}>
+                <InputSimple
+                  label="Monto Máximo Utilizado *"
+                  value={formState.montomaximoutilizado}
+                  onChange={(val) => handleInputChange("montomaximoutilizado", val)}
+                  mask="$ num"
+                  blocks={{ num: bloqueNumerico() }}
+                  lazy={false}
+                  sinIconos
+                  disabled={!formState.monedaid}
+                />
+                {!formState.monedaid && <span className={f.ayudaEnCampo}>Sin moneda asignada</span>}
+                {formState.monedaid && (
+                  <MontoEnPalabras value={desenmascarar(formState.montomaximoutilizado)} />
+                )}
+              </div>
+              <InputSimple
+                label="Porcentaje Máximo Utilizado (%) *"
+                value={formState.porcentajemaximoutilizado}
+                onChange={(val) => handleInputChange("porcentajemaximoutilizado", val)}
+                mask="% num"
+                blocks={{ num: bloqueNumerico(100) }}
+                lazy={false}
+                hideErrorSpace
+              />
+            </div>
+          </SeccionCadena>
+
+          <input
+            type="file"
+            ref={fileInputRef}
+            style={{ display: "none" }}
+            accept={FORMATOS_ARCHIVO.imagen.accept}
+            onChange={handleFileChange}
+          />
+        </div>
+      </BloqueSoloLectura>
 
       <ConfirmacionModal
         isOpen={confirmOpen}

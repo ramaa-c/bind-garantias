@@ -40,6 +40,9 @@ import { CadenaSelectCard } from "../../../components/features/admin/CadenaSelec
 import styles from "./LineasProductos.module.css";
 import { Tarjeta } from "../../../components/ui/Tarjeta/Tarjeta";
 import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
+import { ConPermiso } from "../../../components/guards/ConPermiso/ConPermiso";
+import { TAREAS, OCULTO } from "../../../seguridad/permisos";
+import { usePermisos } from "../../../hooks/useSeguridad";
 
 // El input de días usa thousandsSeparator "." (ej: "3.000"), y ese punto
 // hace que parseInt corte en el primer separador (parseInt("3.000", 10) da
@@ -178,6 +181,9 @@ const LineaCard = ({
   isToggling,
   isCadenaInactiva,
 }) => {
+  const { permiso } = usePermisos();
+  const activaVisible = permiso(TAREAS.LineasCadena, "grdLineas.LineaActiva") !== OCULTO;
+  const aptaVisible = permiso(TAREAS.LineasCadena, "grdLineas.AptaNuevaLinea") !== OCULTO;
   let limitTypeDesc = "Desconocida";
   if (limitTypes) {
     const matched = limitTypes.find(
@@ -227,26 +233,30 @@ const LineaCard = ({
           <span className={styles.cardSubtitle}>{limitTypeDesc}</span>
         </div>
         <div className={styles.headerActions}>
-          <button
-            type="button"
-            className={`${styles.iconBtnAction} ${styles.btnEdit}`}
-            style={isCadenaInactiva ? { opacity: 0.5, cursor: "not-allowed", marginRight: "0.5rem" } : { marginRight: "0.5rem" }}
-            title={isCadenaInactiva ? "Cadena inactiva" : "Ver Productos Vinculados"}
-            onClick={() => !isCadenaInactiva && onViewProducts(linea)}
-            disabled={isCadenaInactiva}
-          >
-            <FiList />
-          </button>
-          <button
-            type="button"
-            className={`${styles.iconBtnAction} ${styles.btnEdit}`}
-            style={isCadenaInactiva ? { opacity: 0.5, cursor: "not-allowed" } : {}}
-            title={isCadenaInactiva ? "Cadena inactiva" : "Editar Línea"}
-            onClick={() => !isCadenaInactiva && onEdit(linea)}
-            disabled={isCadenaInactiva}
-          >
-            <FiEdit />
-          </button>
+          <ConPermiso tarea={TAREAS.LineasCadena} control="grdLineas.ProductosVinculados">
+            <button
+              type="button"
+              className={`${styles.iconBtnAction} ${styles.btnEdit}`}
+              style={isCadenaInactiva ? { opacity: 0.5, cursor: "not-allowed", marginRight: "0.5rem" } : { marginRight: "0.5rem" }}
+              title={isCadenaInactiva ? "Cadena inactiva" : "Ver Productos Vinculados"}
+              onClick={() => !isCadenaInactiva && onViewProducts(linea)}
+              disabled={isCadenaInactiva}
+            >
+              <FiList />
+            </button>
+          </ConPermiso>
+          <ConPermiso tarea={TAREAS.LineasCadena} control="grdLineas.Editar">
+            <button
+              type="button"
+              className={`${styles.iconBtnAction} ${styles.btnEdit}`}
+              style={isCadenaInactiva ? { opacity: 0.5, cursor: "not-allowed" } : {}}
+              title={isCadenaInactiva ? "Cadena inactiva" : "Editar Línea"}
+              onClick={() => !isCadenaInactiva && onEdit(linea)}
+              disabled={isCadenaInactiva}
+            >
+              <FiEdit />
+            </button>
+          </ConPermiso>
         </div>
       </div>
 
@@ -291,28 +301,36 @@ const LineaCard = ({
         className={styles.cardTogglesBottom}
         style={isToggling || isCadenaInactiva ? { opacity: 0.6, pointerEvents: "none" } : {}}
       >
-        <label className={styles.cardToggleLabel}>
-          <input
-            type="checkbox"
-            className={styles.cardToggleCheckbox}
-            checked={String(linea.activa) === "1"}
-            onChange={(e) => onToggleStatus(linea, "activa", e.target.checked)}
-            disabled={isToggling || isCadenaInactiva}
-          />
-          Línea Activa
-        </label>
-        <label className={styles.cardToggleLabel}>
-          <input
-            type="checkbox"
-            className={styles.cardToggleCheckbox}
-            checked={String(linea.aptanuevalinea) === "1"}
-            onChange={(e) =>
-              onToggleStatus(linea, "aptanuevalinea", e.target.checked)
-            }
-            disabled={isToggling || isCadenaInactiva}
-          />
-          Apta Nueva Línea
-        </label>
+        {activaVisible && (
+          <label className={styles.cardToggleLabel}>
+            <ConPermiso tarea={TAREAS.LineasCadena} control="grdLineas.LineaActiva">
+              <input
+                type="checkbox"
+                className={styles.cardToggleCheckbox}
+                checked={String(linea.activa) === "1"}
+                onChange={(e) => onToggleStatus(linea, "activa", e.target.checked)}
+                disabled={isToggling || isCadenaInactiva}
+              />
+            </ConPermiso>
+            Línea Activa
+          </label>
+        )}
+        {aptaVisible && (
+          <label className={styles.cardToggleLabel}>
+            <ConPermiso tarea={TAREAS.LineasCadena} control="grdLineas.AptaNuevaLinea">
+              <input
+                type="checkbox"
+                className={styles.cardToggleCheckbox}
+                checked={String(linea.aptanuevalinea) === "1"}
+                onChange={(e) =>
+                  onToggleStatus(linea, "aptanuevalinea", e.target.checked)
+                }
+                disabled={isToggling || isCadenaInactiva}
+              />
+            </ConPermiso>
+            Apta Nueva Línea
+          </label>
+        )}
         {isToggling && (
           <div
             style={{
@@ -333,6 +351,7 @@ const LineaCard = ({
 export default function LineasCadena() {
   // Defensa en profundidad: ver useBloqueoAdminRestringido.
   const { bloqueado, verificando } = useBloqueoAdminRestringido();
+  const grillaVisible = usePermisos().permiso(TAREAS.LineasCadena, "grdLineas") !== OCULTO;
   const [selectedCadenaId, setSelectedCadenaId] = useState("");
   const [isLineaModalOpen, setIsLineaModalOpen] = useState(false);
   const [activeLinea, setActiveLinea] = useState(null);
@@ -664,16 +683,18 @@ export default function LineasCadena() {
           <p>Configurá los límites permitidos para cada cadena comercial</p>
         </div>
         <div className={styles.actionsTop}>
-          <Button
-            type="button"
-            variant="primario"
-            tamano="md"
-            onClick={handleOpenCreateModal}
-            disabled={!selectedCadenaId || isCadenaInactiva}
-            title={isCadenaInactiva ? "No podés operar nuevas líneas en una cadena inactiva" : "Nueva línea"}
-          >
-            <FiPlus /> Nueva línea
-          </Button>
+          <ConPermiso tarea={TAREAS.LineasCadena} control="btnNuevaLinea">
+            <Button
+              type="button"
+              variant="primario"
+              tamano="md"
+              onClick={handleOpenCreateModal}
+              disabled={!selectedCadenaId || isCadenaInactiva}
+              title={isCadenaInactiva ? "No podés operar nuevas líneas en una cadena inactiva" : "Nueva línea"}
+            >
+              <FiPlus /> Nueva línea
+            </Button>
+          </ConPermiso>
         </div>
       </div>
 
@@ -690,7 +711,9 @@ export default function LineasCadena() {
         )}
       </div>
 
-      {isLoadingLineas ? (
+      {!grillaVisible ? (
+        <EstadoVacio icon={FiInbox} message="Tu perfil no tiene habilitada la grilla de líneas." />
+      ) : isLoadingLineas ? (
         <div className={styles.cardGrid}>
           {[1, 2, 3].map((i) => (
             <LineaSkeletonCard key={i} />

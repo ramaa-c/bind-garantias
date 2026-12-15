@@ -10,6 +10,9 @@ import { useBloqueoAdminRestringido } from "../../../hooks/useBloqueoAdminRestri
 import styles from "./Terminos.module.css";
 import { mensajeNegocio } from "../../../utils/mensajesError";
 import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
+import { ConPermiso } from "../../../components/guards/ConPermiso/ConPermiso";
+import { TAREAS } from "../../../seguridad/permisos";
+import { usePermisos } from "../../../hooks/useSeguridad";
 
 const formatearMomento = (momento) => {
   if (!momento) return "—";
@@ -23,6 +26,7 @@ const TITULO_TERMINOS = "Términos y Condiciones Generales";
 export default function Terminos() {
   // Defensa en profundidad: ver useBloqueoAdminRestringido.
   const { bloqueado, verificando } = useBloqueoAdminRestringido();
+  const { soloLectura } = usePermisos().pantalla(TAREAS.Terminos);
   const usuarioWebId = useUsuarioWebIdActual();
   const { data: terminosConsultados, isLoading: cargandoTerminos } = useObtenerTerminosVigentes();
   const terminosVigentes = verificando ? undefined : terminosConsultados;
@@ -81,13 +85,15 @@ export default function Terminos() {
             vuelve a pedir la aceptación a los socios en su próximo inicio de sesión.
           </p>
         </div>
-        <button type="button"
-          onClick={handleGuardarCambios}
-          className={`${styles.btnPublish} ${hasUnsaved ? styles.btnPublishGlow : ""}`}
-          disabled={!hasUnsaved || isLoadingTerminos || isPublicando}
-        >
-          <FiSave /> Publicar Nueva Versión
-        </button>
+        <ConPermiso tarea={TAREAS.Terminos} control="btnPublicar">
+          <button type="button"
+            onClick={handleGuardarCambios}
+            className={`${styles.btnPublish} ${hasUnsaved ? styles.btnPublishGlow : ""}`}
+            disabled={!hasUnsaved || isLoadingTerminos || isPublicando}
+          >
+            <FiSave /> Publicar Nueva Versión
+          </button>
+        </ConPermiso>
       </div>
 
       <div className={styles.editorWorkspace}>
@@ -166,6 +172,7 @@ export default function Terminos() {
                     <textarea
                       value={textoEditable}
                       onChange={(e) => handleChangeTexto(e.target.value)}
+                      readOnly={soloLectura}
                       className={styles.richTextarea}
                       placeholder="Escribí aquí las cláusulas en formato texto o Markdown simple..."
                     />

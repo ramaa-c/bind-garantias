@@ -17,10 +17,20 @@ import { DOCUMENTOS_REQUISITOS } from "../../../../constants/documentosRequisito
 import { mensajeNegocio } from "../../../../utils/mensajesError";
 import { PuntoEstado } from "../../../ui/PuntoEstado/PuntoEstado";
 import { Pestanas } from "../../../ui/Pestanas/Pestanas";
+import { EstadoVacio } from "../../../ui/EstadoVacio/EstadoVacio";
+import { BloqueSoloLectura } from "../../../ui/BloqueSoloLectura/BloqueSoloLectura";
+import { ConPermiso } from "../../../guards/ConPermiso/ConPermiso";
+import { TAREAS, OCULTO, HABILITADO, TEXTO_SIN_PERMISO } from "../../../../seguridad/permisos";
+import { usePermisos } from "../../../../hooks/useSeguridad";
 
 const DOCUMENT_METADATA = DOCUMENTOS_REQUISITOS;
 
 const TABS = TABS_TIPO_PERSONA;
+
+const SECCIONES = [
+  { id: "documentos", texto: "Documentación", control: "tabDocumentacion" },
+  { id: "relaciones", texto: "Relaciones y secciones", control: "tabRelaciones" },
+];
 
 export const RequisitosConfigModal = ({ isOpen, onClose, activeItem }) => {
   const cadenaId = activeItem?.cadenavalorid;
@@ -40,7 +50,16 @@ export const RequisitosConfigModal = ({ isOpen, onClose, activeItem }) => {
 
   // Solapa activa actual
   const [activeTab, setActiveTab] = useState("sa");
-  const [seccion, setSeccion] = useState("documentos");
+  const [seccionElegida, setSeccion] = useState("documentos");
+  const { permiso, pantalla } = usePermisos();
+  const { soloLectura } = pantalla(TAREAS.RequisitosCadena);
+  const secciones = SECCIONES.map((s) => ({ ...s, permiso: permiso(TAREAS.RequisitosCadena, s.control) })).filter(
+    (s) => s.permiso !== OCULTO,
+  );
+  const seccionesHabilitadas = secciones.filter((s) => s.permiso === HABILITADO);
+  const seccion = seccionesHabilitadas.some((s) => s.id === seccionElegida)
+    ? seccionElegida
+    : seccionesHabilitadas[0]?.id;
   // Estado local de configuraciones agrupadas: arranca como copia de lo que
   // haya en caché al montar (el padre remonta este modal en cada apertura,
   // ver key en CadenasValor.jsx) y se resincroniza durante el render cuando
@@ -165,7 +184,7 @@ export const RequisitosConfigModal = ({ isOpen, onClose, activeItem }) => {
 
   const valorDe = (tipo, key) => localConfig?.[activeTab]?.[tipo]?.[key] ?? 0;
 
-  const filas = filasDe(seccion);
+  const filas = seccion ? filasDe(seccion) : [];
   const valores = filas.map(({ key }) => valorDe(seccion, key));
   const valorComun = valores.length > 0 && valores.every((v) => v === valores[0]) ? valores[0] : null;
   const cantidad = (valor) => valores.filter((v) => v === valor).length;
@@ -219,16 +238,18 @@ export const RequisitosConfigModal = ({ isOpen, onClose, activeItem }) => {
             <FiRotateCcw aria-hidden="true" />
             Restablecer
           </Button>
-          <Button
-            variant="primario"
-            onClick={handleSave}
-            isLoading={isUpdating}
-            disabled={isUpdating || sinCambios}
-            title={sinCambios ? "No hay cambios para guardar" : undefined}
-          >
-            <FiSave aria-hidden="true" />
-            Guardar
-          </Button>
+          <ConPermiso tarea={TAREAS.RequisitosCadena} control="btnGuardar">
+            <Button
+              variant="primario"
+              onClick={handleSave}
+              isLoading={isUpdating}
+              disabled={isUpdating || sinCambios}
+              title={sinCambios ? "No hay cambios para guardar" : undefined}
+            >
+              <FiSave aria-hidden="true" />
+              Guardar
+            </Button>
+          </ConPermiso>
         </>
       }
     >
@@ -255,41 +276,42 @@ export const RequisitosConfigModal = ({ isOpen, onClose, activeItem }) => {
           />
         </div>
 
-        <div className={styles.solapas} role="tablist">
-          {[
-            ["documentos", "Documentación"],
-            ["relaciones", "Relaciones y secciones"],
-          ].map(([id, texto]) => (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={seccion === id}
-              className={`${styles.solapa} ${seccion === id ? styles.solapaActiva : ""}`}
-              onClick={() => setSeccion(id)}
-            >
-              {texto}
-              <span className={styles.solapaContador}>{filasDe(id).length}</span>
-            </button>
-          ))}
-        </div>
+        <Pestanas
+          variante="subrayada"
+          etiqueta="Sección"
+          valor={seccion}
+          onChange={setSeccion}
+          opciones={secciones.map(({ id, texto, permiso: valorPermiso }) => ({
+            valor: id,
+            etiqueta: texto,
+            contador: filasDe(id).length,
+            deshabilitada: valorPermiso !== HABILITADO,
+            title: valorPermiso !== HABILITADO ? TEXTO_SIN_PERMISO : undefined,
+          }))}
+        />
 
-        <div className={styles.todos}>
-          <span className={styles.todosTexto}>Aplicar a todos</span>
-          {controlTriple(valorComun, (valor) => handleSetTodos(seccion, valor), AYUDAS[seccion], "Aplicar a todos")}
-        </div>
-
-        <div className={styles.list}>
-          {filas.map(({ key, title, desc }) => (
-            <div key={key} className={styles.row}>
-              <div className={styles.info}>
-                <strong className={styles.rowTitle}>{title}</strong>
-                <span className={styles.rowDesc}>{desc}</span>
-              </div>
-              {controlTriple(valorDe(seccion, key), (valor) => handleUpdate(seccion, key, valor), AYUDAS[seccion], title)}
+        {seccion ? (
+          <BloqueSoloLectura activo={soloLectura}>
+            <div className={styles.todos}>
+              <span className={styles.todosTexto}>Aplicar a todos</span>
+              {controlTriple(valorComun, (valor) => handleSetTodos(seccion, valor), AYUDAS[seccion], "Aplicar a todos")}
             </div>
-          ))}
-        </div>
+
+            <div className={styles.list}>
+              {filas.map(({ key, title, desc }) => (
+                <div key={key} className={styles.row}>
+                  <div className={styles.info}>
+                    <strong className={styles.rowTitle}>{title}</strong>
+                    <span className={styles.rowDesc}>{desc}</span>
+                  </div>
+                  {controlTriple(valorDe(seccion, key), (valor) => handleUpdate(seccion, key, valor), AYUDAS[seccion], title)}
+                </div>
+              ))}
+            </div>
+          </BloqueSoloLectura>
+        ) : (
+          <EstadoVacio tamano="sm" message="Tu perfil no tiene habilitada ninguna sección de requisitos." />
+        )}
 
         <div className={styles.resumen}>
           <span><PuntoEstado tono="acento" />{cantidad(1)} obligatorios</span>

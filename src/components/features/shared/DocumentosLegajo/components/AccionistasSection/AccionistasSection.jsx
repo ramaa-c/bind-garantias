@@ -13,6 +13,7 @@ import { AvisoRevisionTercero } from "../EstadoRevisionChip/EstadoRevisionChip";
 import { useDocumentacionTerceros } from "../DocumentacionTercero/documentacionTercerosContext";
 import { RELACION_ACCIONISTA_ID } from "../../../../../../constants/tiposRelacionSocio";
 import { useLegajoAdmin } from "../../../../../../context/legajoAdminContext";
+import { ConPermisoTercero } from "../ConPermisoTercero/ConPermisoTercero";
 
 // Contacto + domicilio + CUIT. La documentación configurada para el tipo de
 // relación se suma aparte con useDocumentacionTerceros.
@@ -133,17 +134,19 @@ export function AccionistasSection({
       ) : (
         <div className={styles.sectionBlock}>
           {portalTarget && createPortal(
-            <button
-              type="button"
-              className={styles.addButton}
-              onClick={() => {
-                setEditAccionista(null);
-                setModalAccionistaOpen(true);
-              }}
-              disabled={totalParticipacion >= 100}
-            >
-              <FiPlus size={14} /> Agregar Accionista
-            </button>,
+            <ConPermisoTercero control="btnAgregar">
+              <button
+                type="button"
+                className={styles.addButton}
+                onClick={() => {
+                  setEditAccionista(null);
+                  setModalAccionistaOpen(true);
+                }}
+                disabled={totalParticipacion >= 100}
+              >
+                <FiPlus size={14} /> Agregar Accionista
+              </button>
+            </ConPermisoTercero>,
             portalTarget
           )}
 

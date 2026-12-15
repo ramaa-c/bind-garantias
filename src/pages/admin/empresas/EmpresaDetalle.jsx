@@ -132,6 +132,10 @@ import { Tarjeta } from "../../../components/ui/Tarjeta/Tarjeta";
 import { Aviso } from "../../../components/ui/Aviso/Aviso";
 import { BotonIcono, BotonCerrar } from "../../../components/ui/BotonIcono/BotonIcono";
 import { tonoDeEstado } from "../../../utils/tonoDeEstado";
+import { BloqueSoloLectura } from "../../../components/ui/BloqueSoloLectura/BloqueSoloLectura";
+import { ConPermiso } from "../../../components/guards/ConPermiso/ConPermiso";
+import { TAREAS, OCULTO, HABILITADO, TEXTO_SIN_PERMISO } from "../../../seguridad/permisos";
+import { usePermisos } from "../../../hooks/useSeguridad";
 
 const getTipoPersonaLabel = (tipoPersonaId) => {
   const id = Number(tipoPersonaId);
@@ -168,12 +172,12 @@ const ESTADO_LABEL_EFECTIVO = {
 const FECHA_MIN = new Date(1950, 0, 1);
 
 const TABS = [
-  { key: "datos", label: "Datos", icon: FiUser },
-  { key: "documentacion", label: "Documentación", icon: FiFileText },
-  { key: "terceros", label: "Terceros Relacionados", icon: FiUsers },
-  { key: "cdas", label: "CDAs", icon: FiShield },
-  { key: "pyme", label: "Certificado PyME", icon: FiAward },
-  { key: "usuarios", label: "Usuarios Vinculados", icon: FiUserCheck },
+  { key: "datos", label: "Datos", icon: FiUser, control: "tabDatos" },
+  { key: "documentacion", label: "Documentación", icon: FiFileText, control: "tabDocumentacion" },
+  { key: "terceros", label: "Terceros Relacionados", icon: FiUsers, control: "tabTerceros" },
+  { key: "cdas", label: "CDAs", icon: FiShield, control: "tabCDAs" },
+  { key: "pyme", label: "Certificado PyME", icon: FiAward, control: "tabCertificadoPyme" },
+  { key: "usuarios", label: "Usuarios Vinculados", icon: FiUserCheck, control: "tabUsuariosVinculados" },
 ];
 
 // Filas fantasma con la forma real del panel de CDAs (encabezado + filas de
@@ -296,6 +300,7 @@ function DatosTab({ socio }) {
   const estadoInicial = useMemo(() => construirEstadoInicial(socio), [socio]);
   const [formState, setFormState] = useState(estadoInicial);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const { soloLectura } = usePermisos().pantalla(TAREAS.EmpresaDetalle);
 
   const { data: situacionesBcra } = useSituacionBCRA();
   const { data: tamaniosEmpresa } = useTamanioEmpresa();
@@ -358,178 +363,180 @@ function DatosTab({ socio }) {
   return (
     <div className={styles.datosTab}>
       <div className={styles.datosScroll}>
-        <div className={styles.sectionsGrid}>
-          <Tarjeta as="section" padding="md" className={`${styles.sectionCard} ${styles.areaGeneral}`}>
-            <header className={styles.sectionCardHeader}>
-              <span className={styles.sectionCardIcon}>
-                <FiBriefcase size={15} />
-              </span>
-              <h3>Datos generales</h3>
-            </header>
-            <div className={styles.sectionCardFields}>
-              <div className={styles.fieldFull}>
-                <InputSimple
-                  label="Denominación"
-                  value={formState.denominacion}
-                  onChange={setField("denominacion")}
-                  hideErrorSpace
-                  disabled
-                  title="La razón social no se puede modificar."
-                />
+        <BloqueSoloLectura activo={soloLectura}>
+          <div className={styles.sectionsGrid}>
+            <Tarjeta as="section" padding="md" className={`${styles.sectionCard} ${styles.areaGeneral}`}>
+              <header className={styles.sectionCardHeader}>
+                <span className={styles.sectionCardIcon}>
+                  <FiBriefcase size={15} />
+                </span>
+                <h3>Datos generales</h3>
+              </header>
+              <div className={styles.sectionCardFields}>
+                <div className={styles.fieldFull}>
+                  <InputSimple
+                    label="Denominación"
+                    value={formState.denominacion}
+                    onChange={setField("denominacion")}
+                    hideErrorSpace
+                    disabled
+                    title="La razón social no se puede modificar."
+                  />
+                </div>
+                <div className={styles.fieldFull}>
+                  <InputSimple
+                    label="Email"
+                    value={formState.email}
+                    onChange={setField("email")}
+                    hideErrorSpace
+                  />
+                </div>
+                <div className={styles.fieldFull}>
+                  <InputSimple
+                    label="Email de facturación"
+                    value={formState.emailfacturacion}
+                    onChange={setField("emailfacturacion")}
+                    hideErrorSpace
+                  />
+                </div>
+                <div className={`${styles.fieldFull} ${styles.fieldRow}`}>
+                  <InputSimple
+                    label="Teléfono"
+                    value={formState.telefono}
+                    onChange={setField("telefono")}
+                    hideErrorSpace
+                  />
+                  <InputSimple
+                    label="Tel. alternativo"
+                    value={formState.telefono2}
+                    onChange={setField("telefono2")}
+                    hideErrorSpace
+                  />
+                  <InputSimple
+                    label="Tel. alternativo 2"
+                    value={formState.telefono3}
+                    onChange={setField("telefono3")}
+                    hideErrorSpace
+                  />
+                </div>
               </div>
-              <div className={styles.fieldFull}>
-                <InputSimple
-                  label="Email"
-                  value={formState.email}
-                  onChange={setField("email")}
-                  hideErrorSpace
-                />
-              </div>
-              <div className={styles.fieldFull}>
-                <InputSimple
-                  label="Email de facturación"
-                  value={formState.emailfacturacion}
-                  onChange={setField("emailfacturacion")}
-                  hideErrorSpace
-                />
-              </div>
-              <div className={`${styles.fieldFull} ${styles.fieldRow}`}>
-                <InputSimple
-                  label="Teléfono"
-                  value={formState.telefono}
-                  onChange={setField("telefono")}
-                  hideErrorSpace
-                />
-                <InputSimple
-                  label="Tel. alternativo"
-                  value={formState.telefono2}
-                  onChange={setField("telefono2")}
-                  hideErrorSpace
-                />
-                <InputSimple
-                  label="Tel. alternativo 2"
-                  value={formState.telefono3}
-                  onChange={setField("telefono3")}
-                  hideErrorSpace
-                />
-              </div>
-            </div>
-          </Tarjeta>
+            </Tarjeta>
 
-          <Tarjeta as="section" padding="md" className={`${styles.sectionCard} ${styles.areaDomicilio}`}>
-            <header className={styles.sectionCardHeader}>
-              <span className={styles.sectionCardIcon}>
-                <FiMapPin size={15} />
-              </span>
-              <h3>Domicilio</h3>
-            </header>
-            <div className={styles.sectionCardFields}>
-              <div className={styles.fieldFull}>
-                <InputSimple
-                  label="Calle"
-                  value={formState.calle}
-                  onChange={setField("calle")}
-                  hideErrorSpace
-                />
+            <Tarjeta as="section" padding="md" className={`${styles.sectionCard} ${styles.areaDomicilio}`}>
+              <header className={styles.sectionCardHeader}>
+                <span className={styles.sectionCardIcon}>
+                  <FiMapPin size={15} />
+                </span>
+                <h3>Domicilio</h3>
+              </header>
+              <div className={styles.sectionCardFields}>
+                <div className={styles.fieldFull}>
+                  <InputSimple
+                    label="Calle"
+                    value={formState.calle}
+                    onChange={setField("calle")}
+                    hideErrorSpace
+                  />
+                </div>
+                <div className={`${styles.fieldFull} ${styles.fieldRow}`}>
+                  <InputSimple
+                    label="Número"
+                    value={formState.numero}
+                    onChange={setField("numero")}
+                    hideErrorSpace
+                  />
+                  <InputSimple
+                    label="Piso"
+                    value={formState.piso}
+                    onChange={setField("piso")}
+                    hideErrorSpace
+                  />
+                </div>
+                <div className={`${styles.fieldFull} ${styles.fieldRow}`}>
+                  <InputSimple
+                    label="Departamento"
+                    value={formState.departamento}
+                    onChange={setField("departamento")}
+                    hideErrorSpace
+                  />
+                  <InputSimple
+                    label="Partido"
+                    value={formState.partido}
+                    onChange={setField("partido")}
+                    hideErrorSpace
+                  />
+                </div>
+                <div className={styles.fieldFull}>
+                  <InputSimple
+                    label="Código postal"
+                    value={formState.codpos}
+                    onChange={setField("codpos")}
+                    hideErrorSpace
+                  />
+                </div>
               </div>
-              <div className={`${styles.fieldFull} ${styles.fieldRow}`}>
-                <InputSimple
-                  label="Número"
-                  value={formState.numero}
-                  onChange={setField("numero")}
-                  hideErrorSpace
-                />
-                <InputSimple
-                  label="Piso"
-                  value={formState.piso}
-                  onChange={setField("piso")}
-                  hideErrorSpace
-                />
-              </div>
-              <div className={`${styles.fieldFull} ${styles.fieldRow}`}>
-                <InputSimple
-                  label="Departamento"
-                  value={formState.departamento}
-                  onChange={setField("departamento")}
-                  hideErrorSpace
-                />
-                <InputSimple
-                  label="Partido"
-                  value={formState.partido}
-                  onChange={setField("partido")}
-                  hideErrorSpace
-                />
-              </div>
-              <div className={styles.fieldFull}>
-                <InputSimple
-                  label="Código postal"
-                  value={formState.codpos}
-                  onChange={setField("codpos")}
-                  hideErrorSpace
-                />
-              </div>
-            </div>
-          </Tarjeta>
+            </Tarjeta>
 
-          <Tarjeta as="section" padding="md" className={`${styles.sectionCard} ${styles.areaClasificacion}`}>
-            <header className={styles.sectionCardHeader}>
-              <span className={styles.sectionCardIcon}>
-                <FiShield size={15} />
-              </span>
-              <h3>Clasificación</h3>
-            </header>
-            <div className={styles.sectionCardFields}>
-              <SelectSimple
-                label="Tamaño de empresa"
-                options={tamaniosEmpresa?.opciones || []}
-                value={formState.tamanioempresaid}
-                onChange={setField("tamanioempresaid")}
-                hideErrorSpace
-              />
-              <SelectSimple
-                label="Situación BCRA"
-                options={situacionesBcra?.opciones || []}
-                value={formState.situacionbcraid}
-                onChange={setField("situacionbcraid")}
-                hideErrorSpace
-              />
-              <SelectSimple
-                label="Canal de comercialización"
-                options={canalesComercializacion?.opciones || []}
-                value={formState.tipocanalcomercializacionid}
-                onChange={setField("tipocanalcomercializacionid")}
-                hideErrorSpace
-              />
-            </div>
-          </Tarjeta>
+            <Tarjeta as="section" padding="md" className={`${styles.sectionCard} ${styles.areaClasificacion}`}>
+              <header className={styles.sectionCardHeader}>
+                <span className={styles.sectionCardIcon}>
+                  <FiShield size={15} />
+                </span>
+                <h3>Clasificación</h3>
+              </header>
+              <div className={styles.sectionCardFields}>
+                <SelectSimple
+                  label="Tamaño de empresa"
+                  options={tamaniosEmpresa?.opciones || []}
+                  value={formState.tamanioempresaid}
+                  onChange={setField("tamanioempresaid")}
+                  hideErrorSpace
+                />
+                <SelectSimple
+                  label="Situación BCRA"
+                  options={situacionesBcra?.opciones || []}
+                  value={formState.situacionbcraid}
+                  onChange={setField("situacionbcraid")}
+                  hideErrorSpace
+                />
+                <SelectSimple
+                  label="Canal de comercialización"
+                  options={canalesComercializacion?.opciones || []}
+                  value={formState.tipocanalcomercializacionid}
+                  onChange={setField("tipocanalcomercializacionid")}
+                  hideErrorSpace
+                />
+              </div>
+            </Tarjeta>
 
-          <Tarjeta as="section" padding="md" className={`${styles.sectionCard} ${styles.areaFechas}`}>
-            <header className={styles.sectionCardHeader}>
-              <span className={styles.sectionCardIcon}>
-                <FiCalendar size={15} />
-              </span>
-              <h3>Fechas</h3>
-            </header>
-            <div className={styles.sectionCardFields}>
-              <SelectFechaSimple
-                label="Inicio de actividades"
-                value={formState.fechainicioactividades}
-                onChange={setField("fechainicioactividades")}
-                minDate={FECHA_MIN}
-                placement="top"
-                hideErrorSpace
-              />
-              <SelectFechaSimple
-                label="Cierre de ejercicio"
-                value={formState.fechacierreejercicio}
-                onChange={setField("fechacierreejercicio")}
-                minDate={FECHA_MIN}
-                placement="top"
-                hideErrorSpace
-              />
-            </div>
-          </Tarjeta>
-        </div>
+            <Tarjeta as="section" padding="md" className={`${styles.sectionCard} ${styles.areaFechas}`}>
+              <header className={styles.sectionCardHeader}>
+                <span className={styles.sectionCardIcon}>
+                  <FiCalendar size={15} />
+                </span>
+                <h3>Fechas</h3>
+              </header>
+              <div className={styles.sectionCardFields}>
+                <SelectFechaSimple
+                  label="Inicio de actividades"
+                  value={formState.fechainicioactividades}
+                  onChange={setField("fechainicioactividades")}
+                  minDate={FECHA_MIN}
+                  placement="top"
+                  hideErrorSpace
+                />
+                <SelectFechaSimple
+                  label="Cierre de ejercicio"
+                  value={formState.fechacierreejercicio}
+                  onChange={setField("fechacierreejercicio")}
+                  minDate={FECHA_MIN}
+                  placement="top"
+                  hideErrorSpace
+                />
+              </div>
+            </Tarjeta>
+          </div>
+        </BloqueSoloLectura>
       </div>
 
       <div className={styles.datosFooter}>
@@ -543,14 +550,16 @@ function DatosTab({ socio }) {
         >
           <FiRotateCcw aria-hidden="true" /> Revertir cambios
         </Button>
-        <Button
-          variant="primario"
-          onClick={handleGuardar}
-          isLoading={actualizarMutation.isPending}
-          disabled={!hayCambios}
-        >
-          <FiCheck aria-hidden="true" /> Guardar cambios
-        </Button>
+        <ConPermiso tarea={TAREAS.EmpresaDetalle} control="btnGuardarDatos">
+          <Button
+            variant="primario"
+            onClick={handleGuardar}
+            isLoading={actualizarMutation.isPending}
+            disabled={!hayCambios}
+          >
+            <FiCheck aria-hidden="true" /> Guardar cambios
+          </Button>
+        </ConPermiso>
       </div>
 
       <ConfirmacionModal
@@ -734,10 +743,12 @@ function EjecutarCriteriosAlta({ socio }) {
         compact
         className={styles.ejecutarAltaSelect}
       />
-      <Button type="button" variant="primario" tamano="md" onClick={ejecutar} disabled={!cadena || ejecutando}>
-        <FiRefreshCw className={ejecutando ? styles.spinning : ""} />
-        {ejecutando ? "Ejecutando…" : "Ejecutar criterios de alta"}
-      </Button>
+      <ConPermiso tarea={TAREAS.EmpresaCDAs} control="btnEjecutarCriteriosAlta">
+        <Button type="button" variant="primario" tamano="md" onClick={ejecutar} disabled={!cadena || ejecutando}>
+          <FiRefreshCw className={ejecutando ? styles.spinning : ""} />
+          {ejecutando ? "Ejecutando…" : "Ejecutar criterios de alta"}
+        </Button>
+      </ConPermiso>
     </div>
   );
 }
@@ -823,16 +834,20 @@ function EstadoBadge({ label, titulo, tono: tonoForzado, className = "" }) {
   );
 }
 
-function AccionIcono({ icono, etiqueta, onClick, disabled = false, cargando = false, motivoDeshabilitado }) {
+function AccionIcono({ icono, etiqueta, onClick, disabled = false, cargando = false, motivoDeshabilitado, control }) {
+  const { permiso } = usePermisos();
+  const valorPermiso = control ? permiso(TAREAS.EmpresaCDAs, control) : HABILITADO;
+  if (valorPermiso === OCULTO) return null;
+  const sinPermiso = valorPermiso !== HABILITADO;
   return (
     <BotonIcono
       variant="suave"
       icono={icono}
       onClick={onClick}
-      disabled={disabled}
+      disabled={disabled || sinPermiso}
       isLoading={cargando}
       etiqueta={etiqueta}
-      title={disabled && motivoDeshabilitado ? motivoDeshabilitado : etiqueta}
+      title={sinPermiso ? TEXTO_SIN_PERMISO : disabled && motivoDeshabilitado ? motivoDeshabilitado : etiqueta}
     />
   );
 }
@@ -1073,16 +1088,18 @@ function CdasTercerosSection({ socio, cadenaValorId, descripcionPorCda, reglaGlo
               }
             />
           )}
-          <Button
-            variant="secundario"
-            tamano="sm"
-            onClick={() => setConfirmReejecutarTodosOpen(true)}
-            isLoading={reejecutandoTodos}
-            disabled={ocupado || !cadena || personas.length === 0}
-            title={!cadena ? motivoSinCadena : "Volver a evaluar a todas las personas"}
-          >
-            <FiRefreshCw size={13} /> Reejecutar todos
-          </Button>
+          <ConPermiso tarea={TAREAS.EmpresaCDAs} control="btnReejecutarGrupo">
+            <Button
+              variant="secundario"
+              tamano="sm"
+              onClick={() => setConfirmReejecutarTodosOpen(true)}
+              isLoading={reejecutandoTodos}
+              disabled={ocupado || !cadena || personas.length === 0}
+              title={!cadena ? motivoSinCadena : "Volver a evaluar a todas las personas"}
+            >
+              <FiRefreshCw size={13} /> Reejecutar todos
+            </Button>
+          </ConPermiso>
         </div>
       </header>
 
@@ -1135,6 +1152,7 @@ function CdasTercerosSection({ socio, cadenaValorId, descripcionPorCda, reglaGlo
                     onToggle={() => setTerceroExpandido(expandido ? null : persona.id)}
                     acciones={
                       <AccionIcono
+                        control="btnReejecutarCda"
                         icono={<FiRefreshCw size={14} />}
                         etiqueta={`Volver a ejecutar los CDAs de ${persona.nombre}`}
                         onClick={() => handleReejecutarPersona(persona)}
@@ -1176,11 +1194,13 @@ function CdasTercerosSection({ socio, cadenaValorId, descripcionPorCda, reglaGlo
                             acciones={
                               <>
                                 <AccionIcono
+                                  control="btnVerExpresion"
                                   icono={<FiEye size={14} />}
                                   etiqueta="Ver expresión evaluada"
                                   onClick={() => setVerExpresionItem(item)}
                                 />
                                 <AccionIcono
+                                  control="btnReejecutarCda"
                                   icono={<FiRefreshCw size={14} />}
                                   etiqueta="Volver a ejecutar este CDA"
                                   onClick={() => handleReejecutarCda(persona, item)}
@@ -1412,16 +1432,18 @@ function CdasLineasSection({ socio, descripcionPorCda, reglaGlobalPorCda }) {
               titulo="Último resultado de cada línea, con los CDAs de alta de línea activos en su cadena."
             />
           )}
-          <Button
-            variant="secundario"
-            tamano="sm"
-            onClick={() => setConfirmReejecutarTodasOpen(true)}
-            isLoading={reejecutandoTodas}
-            disabled={ocupado || lineasConCadena.length === 0}
-            title={lineasConCadena.length === 0 ? motivoSinCadena : "Volver a evaluar todas las líneas"}
-          >
-            <FiRefreshCw size={13} /> Reejecutar todas
-          </Button>
+          <ConPermiso tarea={TAREAS.EmpresaCDAs} control="btnReejecutarGrupo">
+            <Button
+              variant="secundario"
+              tamano="sm"
+              onClick={() => setConfirmReejecutarTodasOpen(true)}
+              isLoading={reejecutandoTodas}
+              disabled={ocupado || lineasConCadena.length === 0}
+              title={lineasConCadena.length === 0 ? motivoSinCadena : "Volver a evaluar todas las líneas"}
+            >
+              <FiRefreshCw size={13} /> Reejecutar todas
+            </Button>
+          </ConPermiso>
         </div>
       </header>
 
@@ -1485,6 +1507,7 @@ function CdasLineasSection({ socio, descripcionPorCda, reglaGlobalPorCda }) {
                     onToggle={() => setLineaExpandida(expandida ? null : linea.id)}
                     acciones={
                       <AccionIcono
+                        control="btnReejecutarCda"
                         icono={<FiRefreshCw size={14} />}
                         etiqueta={`Volver a ejecutar los CDAs de la línea N°${linea.id}`}
                         onClick={() => handleReejecutarLinea(linea)}
@@ -1526,11 +1549,13 @@ function CdasLineasSection({ socio, descripcionPorCda, reglaGlobalPorCda }) {
                             acciones={
                               <>
                                 <AccionIcono
+                                  control="btnVerExpresion"
                                   icono={<FiEye size={14} />}
                                   etiqueta="Ver expresión evaluada"
                                   onClick={() => setVerExpresionItem(item)}
                                 />
                                 <AccionIcono
+                                  control="btnReejecutarCda"
                                   icono={<FiRefreshCw size={14} />}
                                   etiqueta="Volver a ejecutar este CDA"
                                   onClick={() => handleReejecutarCda(linea, item)}
@@ -2178,16 +2203,18 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
               </span>
             ) : null}
             <EstadoBadge label={`Resultado: ${estadoLabelAlta}`} titulo={explicacionResultadoAlta} />
-            <Button
-              variant="secundario"
-              tamano="sm"
-              onClick={() => setConfirmReejecutarGrupoOpen(true)}
-              isLoading={isReejecutandoGrupo}
-              disabled={isReejecutandoGrupo || !hayCadenaDetectada}
-              title={!hayCadenaDetectada ? "No se detectó la cadena de este socio" : "Volver a evaluar todos los CDAs de alta"}
-            >
-              <FiRefreshCw size={13} /> Reejecutar grupo
-            </Button>
+            <ConPermiso tarea={TAREAS.EmpresaCDAs} control="btnReejecutarGrupo">
+              <Button
+                variant="secundario"
+                tamano="sm"
+                onClick={() => setConfirmReejecutarGrupoOpen(true)}
+                isLoading={isReejecutandoGrupo}
+                disabled={isReejecutandoGrupo || !hayCadenaDetectada}
+                title={!hayCadenaDetectada ? "No se detectó la cadena de este socio" : "Volver a evaluar todos los CDAs de alta"}
+              >
+                <FiRefreshCw size={13} /> Reejecutar grupo
+              </Button>
+            </ConPermiso>
           </div>
         </header>
         {abiertaAlta && (
@@ -2249,6 +2276,7 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
                       <>
                         {puedeForzar && (
                           <AccionIcono
+                            control="btnForzarExpresion"
                             icono={<FiEdit3 size={14} />}
                             etiqueta="Forzar expresión"
                             onClick={() => abrirForzarExpresion(item)}
@@ -2257,11 +2285,13 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
                           />
                         )}
                         <AccionIcono
+                          control="btnVerExpresion"
                           icono={<FiEye size={14} />}
                           etiqueta="Ver expresión evaluada"
                           onClick={() => setVerExpresionItem(item)}
                         />
                         <AccionIcono
+                          control="btnReejecutarCda"
                           icono={<FiRefreshCw size={14} />}
                           etiqueta="Volver a ejecutar este CDA"
                           onClick={() => handleReejecutar(item)}
@@ -2303,14 +2333,16 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
             <Button variant="neutro" onClick={cerrarForzarExpresion} disabled={isReejecutando}>
               Cancelar
             </Button>
-            <Button
-              variant="advertencia"
-              onClick={() => setConfirmForzarOpen(true)}
-              disabled={!expresionForzada.trim() || !resultadoPrueba || isReejecutando}
-            >
-              <FiZap aria-hidden="true" />
-              Forzar evaluación
-            </Button>
+            <ConPermiso tarea={TAREAS.EmpresaCDAs} control="btnForzarExpresion">
+              <Button
+                variant="advertencia"
+                onClick={() => setConfirmForzarOpen(true)}
+                disabled={!expresionForzada.trim() || !resultadoPrueba || isReejecutando}
+              >
+                <FiZap aria-hidden="true" />
+                Forzar evaluación
+              </Button>
+            </ConPermiso>
           </>
         }
       >
@@ -2367,17 +2399,19 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
                       ? `Se prueba contra ${socio.denominacion || "el socio"} · CUIT ${formatCuit(socio.cuit)}`
                       : "Escribí una expresión arriba para poder probarla."}
                   </span>
-                  <Button
-                    type="button"
-                    variant="suave"
-                    tamano="sm"
-                    onClick={handleProbarExpresion}
-                    isLoading={isProbando}
-                    disabled={!expresionForzada.trim() || isProbando}
-                  >
-                    <FiPlay aria-hidden="true" />
-                    Probar
-                  </Button>
+                  <ConPermiso tarea={TAREAS.EmpresaCDAs} control="btnForzarExpresion">
+                    <Button
+                      type="button"
+                      variant="suave"
+                      tamano="sm"
+                      onClick={handleProbarExpresion}
+                      isLoading={isProbando}
+                      disabled={!expresionForzada.trim() || isProbando}
+                    >
+                      <FiPlay aria-hidden="true" />
+                      Probar
+                    </Button>
+                  </ConPermiso>
                 </div>
 
                 {resultadoPrueba && (
@@ -2751,7 +2785,14 @@ export default function EmpresaDetalle() {
   const { id } = useParams();
   const estructuraLegajo = useEstructuraLegajo();
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState("datos");
+  const [tabElegida, setActiveTab] = useState("datos");
+  const { permiso } = usePermisos();
+  const tabs = TABS.map((tab) => ({ ...tab, permiso: permiso(TAREAS.EmpresaDetalle, tab.control) })).filter(
+    (tab) => tab.permiso !== OCULTO,
+  );
+  const tabsHabilitadas = tabs.filter((tab) => tab.permiso === HABILITADO);
+  const activeTab = tabsHabilitadas.some((tab) => tab.key === tabElegida) ? tabElegida : tabsHabilitadas[0]?.key;
+  const permisoMigrar = permiso(TAREAS.EmpresaDetalle, "btnGuardarYMigrar");
   const [historialOpen, setHistorialOpen] = useState(false);
   const [notificarOpen, setNotificarOpen] = useState(false);
   const usuarioWebAdminId = useAuthStore((state) => state.user?.usuarioWebId) || 0;
@@ -2927,6 +2968,8 @@ export default function EmpresaDetalle() {
         tipoPersonaId={socio?.tipopersonaid}
         nombreEmpresa={socio?.denominacion}
         cadenaId={cadenaValorIdDetectada}
+        migracionVisible={permisoMigrar !== OCULTO}
+        migracionHabilitada={permisoMigrar === HABILITADO}
       />
       <header className={styles.header}>
         <button
@@ -2954,14 +2997,16 @@ export default function EmpresaDetalle() {
             </div>
           </div>
           <div className={styles.heroActions}>
-            <Button
-              type="button"
-              variant="secundario"
-              tamano="sm"
-              onClick={() => setNotificarOpen(true)}
-            >
-              <FiBell size={13} /> Notificar
-            </Button>
+            <ConPermiso tarea={TAREAS.EmpresaDetalle} control="btnNotificar">
+              <Button
+                type="button"
+                variant="secundario"
+                tamano="sm"
+                onClick={() => setNotificarOpen(true)}
+              >
+                <FiBell size={13} /> Notificar
+              </Button>
+            </ConPermiso>
             <div className={styles.headerBadges}>
               {estaMigrado ? (
               <Badge
@@ -3018,42 +3063,52 @@ export default function EmpresaDetalle() {
           etiqueta="Secciones de la empresa"
           valor={activeTab}
           onChange={setActiveTab}
-          opciones={TABS.map((tab) => {
+          opciones={tabs.map((tab) => {
             const Icon = tab.icon;
-            return { valor: tab.key, etiqueta: tab.label, icono: <Icon /> };
+            return {
+              valor: tab.key,
+              etiqueta: tab.label,
+              icono: <Icon />,
+              deshabilitada: tab.permiso !== HABILITADO,
+              title: tab.permiso !== HABILITADO ? TEXTO_SIN_PERMISO : undefined,
+            };
           })}
         />
 
         {activeTab === "cdas" && (
-          <button
-            type="button"
-            className={styles.historialTrigger}
-            onClick={() => setHistorialOpen(true)}
-          >
-            <FiClock size={14} /> Ver historial completo
-          </button>
+          <ConPermiso tarea={TAREAS.EmpresaCDAs} control="btnHistorial">
+            <button
+              type="button"
+              className={styles.historialTrigger}
+              onClick={() => setHistorialOpen(true)}
+            >
+              <FiClock size={14} /> Ver historial completo
+            </button>
+          </ConPermiso>
         )}
 
         {activeTab === "documentacion" && archivosBackend.length > 0 && (
-          <Button
-            type="button"
-            variant="secundario"
-            tamano="sm"
-            onClick={handleDownloadLegajoCompleto}
-            isLoading={faseDe("zip-legajo") === "cargando"}
-            disabled={faseDe("zip-legajo") !== null}
-            title="Descargar legajo de documentos completo en un archivo ZIP"
-          >
-            {faseDe("zip-legajo") === "listo" ? (
-              <>
-                <FiCheckCircle size={13} /> Descargado
-              </>
-            ) : (
-              <>
-                <FiDownload size={13} /> Descargar Legajo Completo
-              </>
-            )}
-          </Button>
+          <ConPermiso tarea={TAREAS.EmpresaDocumentacion} control="btnDescargar">
+            <Button
+              type="button"
+              variant="secundario"
+              tamano="sm"
+              onClick={handleDownloadLegajoCompleto}
+              isLoading={faseDe("zip-legajo") === "cargando"}
+              disabled={faseDe("zip-legajo") !== null}
+              title="Descargar legajo de documentos completo en un archivo ZIP"
+            >
+              {faseDe("zip-legajo") === "listo" ? (
+                <>
+                  <FiCheckCircle size={13} /> Descargado
+                </>
+              ) : (
+                <>
+                  <FiDownload size={13} /> Descargar Legajo Completo
+                </>
+              )}
+            </Button>
+          </ConPermiso>
         )}
       </div>
 

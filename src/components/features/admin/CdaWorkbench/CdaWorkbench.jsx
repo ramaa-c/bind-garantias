@@ -17,6 +17,10 @@ import { CampoBusqueda } from "../../../ui/CampoBusqueda/CampoBusqueda";
 import { BotonCerrar } from "../../../ui/BotonIcono/BotonIcono";
 import { Switch } from "../../../ui/Switch/Switch";
 import { InfoTooltip } from "../../../ui/InfoTooltip/InfoTooltip";
+import { BloqueSoloLectura } from "../../../ui/BloqueSoloLectura/BloqueSoloLectura";
+import { ConPermiso } from "../../../guards/ConPermiso/ConPermiso";
+import { TAREAS, HABILITADO } from "../../../../seguridad/permisos";
+import { usePermisos } from "../../../../hooks/useSeguridad";
 
 // Prefijos para cada integración según el formato esperado por el backend
 const INTEGRACION_PREFIXES = {
@@ -350,6 +354,9 @@ export function CdaWorkbench({
   extraToggleOptions,
   cargando = false,
 }) {
+  const { permiso, pantalla } = usePermisos();
+  const { soloLectura } = pantalla(TAREAS.CdaForm);
+  const puedeGuardar = permiso(TAREAS.CdaForm, "btnGuardar") === HABILITADO;
   const { mutateAsync: crearCdaBase } = useCrearCda();
   const { mutateAsync: actualizarCdaBase } = useActualizarCda();
   const { mutateAsync: probarCda, isPending: isTesting } = useProbarCda();
@@ -670,6 +677,7 @@ export function CdaWorkbench({
 
   const handleSave = (e) => {
     e.preventDefault();
+    if (!puedeGuardar) return;
 
     const faltaAlgunCampo =
       !descripcion.trim() ||
@@ -917,177 +925,179 @@ export function CdaWorkbench({
 
         {/* COLUMNA 2: Definir la Regla */}
         <div className={`${styles.col} ${styles.colRegla}`}>
-          <div className={styles.colHeader}>
-            <span className={styles.colStepBadge}>2</span>
-            <div>
-              <h2 className={styles.colTitle}>Definí la Regla</h2>
-              <p className={styles.colSubtitle}>Condición, mensaje y datos del criterio</p>
-            </div>
-          </div>
-
-          <div className={`${styles.colScroll} ${styles.colScrollTight}`}>
-            {validationError && (
-              <div className={styles.validationError}>
-                {validationError}
+          <BloqueSoloLectura activo={soloLectura}>
+            <div className={styles.colHeader}>
+              <span className={styles.colStepBadge}>2</span>
+              <div>
+                <h2 className={styles.colTitle}>Definí la Regla</h2>
+                <p className={styles.colSubtitle}>Condición, mensaje y datos del criterio</p>
               </div>
-            )}
-
-            <div className={styles.sectionGroup}>
-              <h3 className={styles.sectionLabel}>Descripción</h3>
-              <InputSimple
-                label="Descripción del CDA"
-                value={descripcion}
-                onChange={setDescripcion}
-                disabled={isGuardando}
-                error={errorDescripcion ? "Campo obligatorio" : undefined}
-              />
             </div>
 
-            <div className={styles.sectionGroup}>
-              <h3 className={styles.sectionLabel}>Armá tu Regla</h3>
+            <div className={`${styles.colScroll} ${styles.colScrollTight}`}>
+              {validationError && (
+                <div className={styles.validationError}>
+                  {validationError}
+                </div>
+              )}
 
-              <div className={`${styles.campoSeleccionado} ${errorExpresion ? styles.campoSeleccionadoError : ""}`}>
-                <div className={styles.campoSeleccionadoTexto}>
-                  <span className={styles.campoSeleccionadoEtiqueta}>Campo a evaluar</span>
-                  {expresion.trim() ? (
-                    <code className={styles.campoSeleccionadoValor} title={expresion.trim()}>{expresion.trim()}</code>
-                  ) : (
-                    <span className={styles.campoSeleccionadoVacio}>
-                      {errorExpresion ? "Campo obligatorio: elegilo en el paso 1" : "Elegilo en el paso 1 (Fuente de Datos)"}
-                    </span>
+              <div className={styles.sectionGroup}>
+                <h3 className={styles.sectionLabel}>Descripción</h3>
+                <InputSimple
+                  label="Descripción del CDA"
+                  value={descripcion}
+                  onChange={setDescripcion}
+                  disabled={isGuardando}
+                  error={errorDescripcion ? "Campo obligatorio" : undefined}
+                />
+              </div>
+
+              <div className={styles.sectionGroup}>
+                <h3 className={styles.sectionLabel}>Armá tu Regla</h3>
+
+                <div className={`${styles.campoSeleccionado} ${errorExpresion ? styles.campoSeleccionadoError : ""}`}>
+                  <div className={styles.campoSeleccionadoTexto}>
+                    <span className={styles.campoSeleccionadoEtiqueta}>Campo a evaluar</span>
+                    {expresion.trim() ? (
+                      <code className={styles.campoSeleccionadoValor} title={expresion.trim()}>{expresion.trim()}</code>
+                    ) : (
+                      <span className={styles.campoSeleccionadoVacio}>
+                        {errorExpresion ? "Campo obligatorio: elegilo en el paso 1" : "Elegilo en el paso 1 (Fuente de Datos)"}
+                      </span>
+                    )}
+                  </div>
+                  {expresion.trim() && (
+                    <button
+                      type="button"
+                      className={styles.campoSeleccionadoQuitar}
+                      onClick={() => {
+                        setExpresion("");
+                        if (!userEditedExpresionLog) setExpresionLog("");
+                      }}
+                      disabled={isGuardando}
+                      aria-label="Quitar campo seleccionado"
+                      title="Quitar campo seleccionado"
+                    >
+                      <FiX size={14} />
+                    </button>
                   )}
                 </div>
-                {expresion.trim() && (
-                  <button
-                    type="button"
-                    className={styles.campoSeleccionadoQuitar}
-                    onClick={() => {
-                      setExpresion("");
-                      if (!userEditedExpresionLog) setExpresionLog("");
-                    }}
-                    disabled={isGuardando}
-                    aria-label="Quitar campo seleccionado"
-                    title="Quitar campo seleccionado"
-                  >
-                    <FiX size={14} />
-                  </button>
-                )}
-              </div>
 
-              <ReglaAsistente
-                integracion={integracionGuia}
-                expresion={expresion}
-                tipo={tipoCampoGuia}
-                simbolo={simbolocomparacion}
-                valor={valorcomparacion}
-                comparaPorVacio={comparaPorVacio}
-                ejemplo={variableNosisGuia?.Valor}
-                descripcion={funcionSgrPlusGuia?.descripcion || variableNosisGuia?.Descripcion}
-                funcionSgrPlus={funcionSgrPlusGuia}
-                onAplicar={aplicarSugerenciaRegla}
-                disabled={isGuardando}
-              />
+                <ReglaAsistente
+                  integracion={integracionGuia}
+                  expresion={expresion}
+                  tipo={tipoCampoGuia}
+                  simbolo={simbolocomparacion}
+                  valor={valorcomparacion}
+                  comparaPorVacio={comparaPorVacio}
+                  ejemplo={variableNosisGuia?.Valor}
+                  descripcion={funcionSgrPlusGuia?.descripcion || variableNosisGuia?.Descripcion}
+                  funcionSgrPlus={funcionSgrPlusGuia}
+                  onAplicar={aplicarSugerenciaRegla}
+                  disabled={isGuardando}
+                />
 
-              {!esSgrPlus && (
-                <div className={styles.fieldRow}>
-                  <div className={styles.fieldOperador}>
-                    <SelectSimple
-                      label="Operador"
-                      value={simbolocomparacion}
-                      onChange={setSimbolocomparacion}
-                      options={(operadoresPermitidosGuia || ["=", ">", "<", ">=", "<=", "<>"]).map((op) => ({ value: op, label: op }))}
-                      disabled={isGuardando}
-                      hideErrorSpace={true}
-                    />
-                  </div>
+                {!esSgrPlus && (
+                  <div className={styles.fieldRow}>
+                    <div className={styles.fieldOperador}>
+                      <SelectSimple
+                        label="Operador"
+                        value={simbolocomparacion}
+                        onChange={setSimbolocomparacion}
+                        options={(operadoresPermitidosGuia || ["=", ">", "<", ">=", "<=", "<>"]).map((op) => ({ value: op, label: op }))}
+                        disabled={isGuardando}
+                        hideErrorSpace={true}
+                      />
+                    </div>
 
-                  <div className={styles.fieldValorComparacion}>
-                    <InputSimple
-                      label="Valor de Comparación"
-                      value={valorcomparacion}
-                      onChange={setValorcomparacion}
-                      disabled={isGuardando || comparaPorVacio}
-                      hideErrorSpace={true}
-                      error={errorValor ? true : undefined}
-                    />
-                    {errorValor && (
-                      <div className={styles.valorBelowRow}>
-                        <span className={styles.valorErrorText}>
-                          <FiAlertCircle size={12} /> Campo obligatorio
-                        </span>
+                    <div className={styles.fieldValorComparacion}>
+                      <InputSimple
+                        label="Valor de Comparación"
+                        value={valorcomparacion}
+                        onChange={setValorcomparacion}
+                        disabled={isGuardando || comparaPorVacio}
+                        hideErrorSpace={true}
+                        error={errorValor ? true : undefined}
+                      />
+                      {errorValor && (
+                        <div className={styles.valorBelowRow}>
+                          <span className={styles.valorErrorText}>
+                            <FiAlertCircle size={12} /> Campo obligatorio
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                    {(comparaPorVacio || mostrarCompararVacio) && (
+                      <div className={styles.vacioCheckWrap}>
+                        <div
+                          className={styles.vacioCheckRow}
+                          onClick={() => {
+                            if (isGuardando) return;
+                            const next = !comparaPorVacio;
+                            setComparaPorVacio(next);
+                            if (next) setValorcomparacion(esCampoNumericoActual() ? "0" : "");
+                          }}
+                          title={
+                            comparaPorVacio && esCampoNumericoActual()
+                              ? "Este campo es numérico: el motor de CDAs no puede comparar un número contra vacío ('') sin fallar, así que se compara contra 0 en su lugar."
+                              : "Marcá esto si el criterio compara contra un texto vacío."
+                          }
+                        >
+                          <div className={`${styles.customCheckbox} ${comparaPorVacio ? styles.checkboxChecked : ""}`}>
+                            {comparaPorVacio && <FiCheck size={11} className={styles.checkmarkIcon} />}
+                          </div>
+                          <span className={styles.vacioCheckLabel}>
+                            {comparaPorVacio && esCampoNumericoActual() ? "Comparar contra vacío (campo numérico → se usa 0)" : "Comparar contra vacío"}
+                          </span>
+                        </div>
                       </div>
                     )}
                   </div>
-                  {(comparaPorVacio || mostrarCompararVacio) && (
-                    <div className={styles.vacioCheckWrap}>
-                      <div
-                        className={styles.vacioCheckRow}
-                        onClick={() => {
-                          if (isGuardando) return;
-                          const next = !comparaPorVacio;
-                          setComparaPorVacio(next);
-                          if (next) setValorcomparacion(esCampoNumericoActual() ? "0" : "");
-                        }}
-                        title={
-                          comparaPorVacio && esCampoNumericoActual()
-                            ? "Este campo es numérico: el motor de CDAs no puede comparar un número contra vacío ('') sin fallar, así que se compara contra 0 en su lugar."
-                            : "Marcá esto si el criterio compara contra un texto vacío."
-                        }
-                      >
-                        <div className={`${styles.customCheckbox} ${comparaPorVacio ? styles.checkboxChecked : ""}`}>
-                          {comparaPorVacio && <FiCheck size={11} className={styles.checkmarkIcon} />}
-                        </div>
-                        <span className={styles.vacioCheckLabel}>
-                          {comparaPorVacio && esCampoNumericoActual() ? "Comparar contra vacío (campo numérico → se usa 0)" : "Comparar contra vacío"}
-                        </span>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
+                )}
 
-              <button
-                type="button"
-                className={styles.advancedToggle}
-                onClick={() => setMostrarExpresionLog((prev) => !prev)}
-                aria-expanded={mostrarExpresionLog}
-              >
-                <FiChevronDown className={`${styles.advancedToggleIcon} ${mostrarExpresionLog ? styles.advancedToggleIconOpen : ""}`} />
-                Personalizar expresión de log
-                <span className={styles.advancedToggleHint}>(opcional)</span>
-              </button>
+                <button
+                  type="button"
+                  className={styles.advancedToggle}
+                  onClick={() => setMostrarExpresionLog((prev) => !prev)}
+                  aria-expanded={mostrarExpresionLog}
+                >
+                  <FiChevronDown className={`${styles.advancedToggleIcon} ${mostrarExpresionLog ? styles.advancedToggleIconOpen : ""}`} />
+                  Personalizar expresión de log
+                  <span className={styles.advancedToggleHint}>(opcional)</span>
+                </button>
 
-              {mostrarExpresionLog && (
-                <div className={styles.compactField}>
-                  <InputSimple
-                    label="Expresión de Retorno para Logs (Opcional)"
-                    type="textarea"
-                    value={expresionLog}
-                    onChange={(val) => {
-                      setExpresionLog(val);
-                      setUserEditedExpresionLog(true);
-                    }}
-                    disabled={isGuardando}
-                    hideErrorSpace={true}
-                  />
-                  <p className={styles.helperText}>
-                    Podés agregar más de una expresión, separándolas con coma, o dejarlo vacío si no lo necesitás.
-                  </p>
-                </div>
-              )}
+                {mostrarExpresionLog && (
+                  <div className={styles.compactField}>
+                    <InputSimple
+                      label="Expresión de Retorno para Logs (Opcional)"
+                      type="textarea"
+                      value={expresionLog}
+                      onChange={(val) => {
+                        setExpresionLog(val);
+                        setUserEditedExpresionLog(true);
+                      }}
+                      disabled={isGuardando}
+                      hideErrorSpace={true}
+                    />
+                    <p className={styles.helperText}>
+                      Podés agregar más de una expresión, separándolas con coma, o dejarlo vacío si no lo necesitás.
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              <div className={styles.sectionGroup}>
+                <h3 className={styles.sectionLabel}>Mensaje</h3>
+                <InputSimple
+                  label="Mensaje de Rechazo Global"
+                  value={mensajerechazo}
+                  onChange={setMensajerechazo}
+                  disabled={isGuardando}
+                  error={errorMensaje ? "Campo obligatorio" : undefined}
+                />
+              </div>
             </div>
-
-            <div className={styles.sectionGroup}>
-              <h3 className={styles.sectionLabel}>Mensaje</h3>
-              <InputSimple
-                label="Mensaje de Rechazo Global"
-                value={mensajerechazo}
-                onChange={setMensajerechazo}
-                disabled={isGuardando}
-                error={errorMensaje ? "Campo obligatorio" : undefined}
-              />
-            </div>
-          </div>
+          </BloqueSoloLectura>
         </div>
 
         {/* COLUMNA 3: Probar y Publicar */}
@@ -1136,16 +1146,18 @@ export function CdaWorkbench({
                     />
                   </div>
                   <div>
-                    <Button
-                      type="button"
-                      variant="secundario"
-                      tamano="md"
-                      onClick={handleTestExpression}
-                      isLoading={isTesting}
-                      disabled={isGuardando || !reglaActual || !testCuit.trim()}
-                    >
-                      {testResult ? "Reejecutar" : "Probar"}
-                    </Button>
+                    <ConPermiso tarea={TAREAS.CdaForm} control="btnProbar">
+                      <Button
+                        type="button"
+                        variant="secundario"
+                        tamano="md"
+                        onClick={handleTestExpression}
+                        isLoading={isTesting}
+                        disabled={isGuardando || !reglaActual || !testCuit.trim()}
+                      >
+                        {testResult ? "Reejecutar" : "Probar"}
+                      </Button>
+                    </ConPermiso>
                   </div>
                 </div>
               </div>
@@ -1196,38 +1208,44 @@ export function CdaWorkbench({
 
               <div className={styles.colVinculacion}>
                 <div className={styles.toggleOptionsPanel}>
-                  <ToggleOptionRow
-                    label="CDA por Defecto"
-                    description="Se vincula automáticamente a las cadenas de valor que se creen de ahora en adelante. No afecta a las cadenas ya existentes."
-                    checked={vinculadefaultcv}
-                    onToggle={() => setVinculadefaultcv(!vinculadefaultcv)}
-                    disabled={isGuardando}
-                  />
+                  <ConPermiso tarea={TAREAS.CdaForm} control="chkCdaPorDefecto">
+                    <ToggleOptionRow
+                      label="CDA por Defecto"
+                      description="Se vincula automáticamente a las cadenas de valor que se creen de ahora en adelante. No afecta a las cadenas ya existentes."
+                      checked={vinculadefaultcv}
+                      onToggle={() => setVinculadefaultcv(!vinculadefaultcv)}
+                      disabled={isGuardando}
+                    />
+                  </ConPermiso>
                   {extraToggleOptions}
                 </div>
               </div>
 
               <div className={styles.formActions}>
                 {onEliminar && (
-                  <Button
-                    type="button"
-                    variant="peligro"
-                    tamano="sm"
-                    onClick={onEliminar}
-                    disabled={isGuardando || isEliminando}
-                  >
-                    <FiTrash2 /> Eliminar
-                  </Button>
+                  <ConPermiso tarea={TAREAS.CdaForm} control="btnEliminar">
+                    <Button
+                      type="button"
+                      variant="peligro"
+                      tamano="sm"
+                      onClick={onEliminar}
+                      disabled={isGuardando || isEliminando}
+                    >
+                      <FiTrash2 /> Eliminar
+                    </Button>
+                  </ConPermiso>
                 )}
-                <Button
-                  type="submit"
-                  variant="primario"
-                  tamano="md"
-                  isLoading={isGuardando}
-                  disabled={isEliminando}
-                >
-                  {submitLabel || (esEdicion ? "Guardar Cambios" : "Crear Criterio")}
-                </Button>
+                <ConPermiso tarea={TAREAS.CdaForm} control="btnGuardar">
+                  <Button
+                    type="submit"
+                    variant="primario"
+                    tamano="md"
+                    isLoading={isGuardando}
+                    disabled={isEliminando}
+                  >
+                    {submitLabel || (esEdicion ? "Guardar Cambios" : "Crear Criterio")}
+                  </Button>
+                </ConPermiso>
               </div>
             </div>
           </div>

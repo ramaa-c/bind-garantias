@@ -22,6 +22,8 @@ import {
 } from "./requisitosLegajoUtils";
 import styles from "./RequisitosLegajo.module.css";
 import { Pestanas } from "../../../../components/ui/Pestanas/Pestanas";
+import { TAREAS, HABILITADO, TEXTO_SIN_PERMISO } from "../../../../seguridad/permisos";
+import { usePermisos } from "../../../../hooks/useSeguridad";
 
 const AYUDAS_DOCUMENTOS = {
   0: "No se mostrará esta carga en el legajo del cliente",
@@ -66,10 +68,16 @@ function ListaCadena({ titulo, icono, filas, grupo, tipo, local, guardado, onCam
 
 /** Parametrización por cadena: documentos de la empresa y terceros, por tipo de persona. */
 export function PestanaCadena({ verificando, resumenTercero, esMobile }) {
+  const { permiso, pantalla } = usePermisos();
+  const verDocumentos = pantalla(TAREAS.TiposDocumento).visible;
+  const verRelaciones = pantalla(TAREAS.RelacionesTerceros).visible;
+  const editaDocumentos = pantalla(TAREAS.TiposDocumento).permiso === HABILITADO;
+  const editaRelaciones = permiso(TAREAS.RelacionesTerceros, "btnGuardarParametrizacion") === HABILITADO;
+  const puedeGuardar = editaDocumentos || editaRelaciones;
   const [cadenaId, setCadenaId] = useState("");
   const [cadenaPendiente, setCadenaPendiente] = useState(null);
   const [tipo, setTipo] = useState("sa");
-  const [grupoMobile, setGrupoMobile] = useState("documentos");
+  const [grupoMobileElegido, setGrupoMobile] = useState("documentos");
   const [configLocal, setConfigLocal] = useState(null);
   const [requisitosSincronizados, setRequisitosSincronizados] = useState(null);
   const [confirmacionAbierta, setConfirmacionAbierta] = useState(false);
@@ -152,7 +160,8 @@ export function PestanaCadena({ verificando, resumenTercero, esMobile }) {
     });
 
   const cargando = cargandoRequisitos || !configLocal;
-  const propsLista = { tipo, local: configLocal, guardado: requisitos, deshabilitado: isUpdating };
+  const propsLista = { tipo, local: configLocal, guardado: requisitos };
+  const grupoMobile = !verDocumentos ? "relaciones" : !verRelaciones ? "documentos" : grupoMobileElegido;
 
   return (
     <div className={styles.cadenaContenido}>
@@ -199,7 +208,7 @@ export function PestanaCadena({ verificando, resumenTercero, esMobile }) {
         </section>
       )}
 
-      {cadenaId && esMobile && (
+      {cadenaId && esMobile && verDocumentos && verRelaciones && (
         <Pestanas
           llenar
           etiqueta="Grupo de requisitos"
@@ -223,7 +232,7 @@ export function PestanaCadena({ verificando, resumenTercero, esMobile }) {
         </div>
       ) : (
         <div className={styles.dosColumnas}>
-          {(!esMobile || grupoMobile === "documentos") && (
+          {verDocumentos && (!esMobile || grupoMobile === "documentos") && (
             <ListaCadena
               titulo="Documentos de la empresa"
               icono={<FiBriefcase />}
@@ -231,10 +240,11 @@ export function PestanaCadena({ verificando, resumenTercero, esMobile }) {
               grupo="documentos"
               onCambiar={cambiar("documentos")}
               ayudas={AYUDAS_DOCUMENTOS}
+              deshabilitado={isUpdating || !editaDocumentos}
               {...propsLista}
             />
           )}
-          {(!esMobile || grupoMobile === "relaciones") && (
+          {verRelaciones && (!esMobile || grupoMobile === "relaciones") && (
             <ListaCadena
               titulo="Terceros que se declaran"
               icono={<FiUsers />}
@@ -242,6 +252,7 @@ export function PestanaCadena({ verificando, resumenTercero, esMobile }) {
               grupo="relaciones"
               onCambiar={cambiar("relaciones")}
               ayudas={AYUDAS_RELACIONES}
+              deshabilitado={isUpdating || !editaRelaciones}
               {...propsLista}
             />
           )}
@@ -251,7 +262,9 @@ export function PestanaCadena({ verificando, resumenTercero, esMobile }) {
       {cadenaId && (
         <div className={`${styles.paramPie} ${styles.pieSuelto}`}>
           <span className={`${styles.pieEstado} ${cambios.length > 0 ? styles.pieEstadoCambios : ""}`}>
-            {cambios.length > 0 ? (
+            {!puedeGuardar ? (
+              TEXTO_SIN_PERMISO
+            ) : cambios.length > 0 ? (
               <>
                 <FiAlertCircle aria-hidden="true" />
                 {cambios.length} cambio{cambios.length === 1 ? "" : "s"} sin guardar · {detallePorTipo(cambios)}
@@ -260,17 +273,21 @@ export function PestanaCadena({ verificando, resumenTercero, esMobile }) {
               "Sin cambios"
             )}
           </span>
-          <Button variant="neutro" onClick={restablecer} disabled={isUpdating || cambios.length === 0}>
-            <FiRotateCcw aria-hidden="true" /> Restablecer
-          </Button>
-          <Button
-            variant="primario"
-            onClick={() => setConfirmacionAbierta(true)}
-            isLoading={isUpdating}
-            disabled={isUpdating || cambios.length === 0}
-          >
-            <FiCheck aria-hidden="true" /> Guardar
-          </Button>
+          {puedeGuardar && (
+            <>
+              <Button variant="neutro" onClick={restablecer} disabled={isUpdating || cambios.length === 0}>
+                <FiRotateCcw aria-hidden="true" /> Restablecer
+              </Button>
+              <Button
+                variant="primario"
+                onClick={() => setConfirmacionAbierta(true)}
+                isLoading={isUpdating}
+                disabled={isUpdating || cambios.length === 0}
+              >
+                <FiCheck aria-hidden="true" /> Guardar
+              </Button>
+            </>
+          )}
         </div>
       )}
 

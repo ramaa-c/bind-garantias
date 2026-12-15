@@ -12,6 +12,7 @@ import { useEstadoCdaTerceros } from "../../../../../../hooks/useTerceros";
 import { usePortalTarget } from "../../../../../../hooks/usePortalTarget";
 import { AvisoRevisionTercero } from "../EstadoRevisionChip/EstadoRevisionChip";
 import { useLegajoAdmin } from "../../../../../../context/legajoAdminContext";
+import { ConPermisoTercero } from "../ConPermisoTercero/ConPermisoTercero";
 
 // Contacto + domicilio + CUIT (sin DNI: ver el comentario de la sección).
 const calcularFaltantes = (t) => {
@@ -91,15 +92,17 @@ export function TerceroRelacionSection({
       ) : (
         <div className={styles.sectionBlock}>
           {portalTarget && createPortal(
-            <button
-              type="button"
-              className={styles.addButton}
-              onClick={() => abrirModal()}
-              title={`Agregar ${titulo}`}
-            >
-              <FiPlus size={14} />
-              <span className={styles.addButtonLabel}>Agregar {titulo}</span>
-            </button>,
+            <ConPermisoTercero control="btnAgregar">
+              <button
+                type="button"
+                className={styles.addButton}
+                onClick={() => abrirModal()}
+                title={`Agregar ${titulo}`}
+              >
+                <FiPlus size={14} />
+                <span className={styles.addButtonLabel}>Agregar {titulo}</span>
+              </button>
+            </ConPermisoTercero>,
             portalTarget
           )}
 

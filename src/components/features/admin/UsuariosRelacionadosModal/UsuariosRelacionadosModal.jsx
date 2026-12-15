@@ -12,6 +12,9 @@ import { sociosService } from "../../../../services/sociosService";
 import styles from "./UsuariosRelacionadosModal.module.css";
 import { FiUserPlus, FiUsers } from "react-icons/fi";
 import { EstadoVacio } from "../../../ui/EstadoVacio/EstadoVacio";
+import { ConPermiso } from "../../../guards/ConPermiso/ConPermiso";
+import { TAREAS } from "../../../../seguridad/permisos";
+import { usePermisos } from "../../../../hooks/useSeguridad";
 
 const EMPTY_ARRAY = [];
 
@@ -38,6 +41,8 @@ const verificarSociosVinculados = async (usuarioWebId) => {
 };
 
 export const UsuariosRelacionadosModal = ({ isOpen, onClose, activeItem }) => {
+  const { permiso } = usePermisos();
+  const vincularVisible = permiso(TAREAS.UsuariosCadena, "btnVincular") !== "Oculto";
   const [searchEmail, setSearchEmail] = useState("");
   const [isVinculando, setIsVinculando] = useState(false);
   const [errorEmail, setErrorEmail] = useState("");
@@ -228,33 +233,37 @@ export const UsuariosRelacionadosModal = ({ isOpen, onClose, activeItem }) => {
           cuittercero={activeItem?.cuittercero}
         />
 
-        <div className={styles.formContainer}>
-          <div className={styles.formRow}>
-            <div className={styles.inputWrap}>
-              <InputSimple
-                className={styles.inputNoPadding}
-                label="Vincular usuario existente (email)"
-                value={searchEmail}
-                onChange={(val) => {
-                  setSearchEmail(val);
-                  if (errorEmail) setErrorEmail("");
-                }}
-                disabled={isVinculando}
-                error={!!errorEmail}
-                hideErrorSpace
-                aria-invalid={!!errorEmail}
-              />
+        {vincularVisible && (
+          <div className={styles.formContainer}>
+            <div className={styles.formRow}>
+              <div className={styles.inputWrap}>
+                <InputSimple
+                  className={styles.inputNoPadding}
+                  label="Vincular usuario existente (email)"
+                  value={searchEmail}
+                  onChange={(val) => {
+                    setSearchEmail(val);
+                    if (errorEmail) setErrorEmail("");
+                  }}
+                  disabled={isVinculando}
+                  error={!!errorEmail}
+                  hideErrorSpace
+                  aria-invalid={!!errorEmail}
+                />
+              </div>
+              <ConPermiso tarea={TAREAS.UsuariosCadena} control="btnVincular">
+                <Button
+                  variant="primario"
+                  onClick={handleVincular}
+                  isLoading={isVinculando}
+                  disabled={!searchEmail.trim()}
+                >
+                  <FiUserPlus aria-hidden="true" /> Vincular
+                </Button>
+              </ConPermiso>
             </div>
-            <Button
-              variant="primario"
-              onClick={handleVincular}
-              isLoading={isVinculando}
-              disabled={!searchEmail.trim()}
-            >
-              <FiUserPlus aria-hidden="true" /> Vincular
-            </Button>
           </div>
-        </div>
+        )}
 
         <div className={styles.seccionTitulo}>
           <span>Con acceso</span>
@@ -293,11 +302,13 @@ export const UsuariosRelacionadosModal = ({ isOpen, onClose, activeItem }) => {
                   <span className={`${styles.estado} ${activa ? styles.estadoActivo : ""}`}>
                     {activa ? "Habilitado" : "Deshabilitado"}
                   </span>
-                  <Switch
-                    checked={activa}
-                    onChange={() => handleToggleStatus(relation)}
-                    disabled={updateMutation.isPending}
-                  />
+                  <ConPermiso tarea={TAREAS.UsuariosCadena} control="swHabilitado">
+                    <Switch
+                      checked={activa}
+                      onChange={() => handleToggleStatus(relation)}
+                      disabled={updateMutation.isPending}
+                    />
+                  </ConPermiso>
                 </li>
               );
             })}

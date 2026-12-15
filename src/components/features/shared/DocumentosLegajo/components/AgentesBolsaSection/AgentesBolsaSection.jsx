@@ -9,6 +9,7 @@ import { usePortalTarget } from "../../../../../../hooks/usePortalTarget";
 import { useDocumentacionTerceros } from "../DocumentacionTercero/documentacionTercerosContext";
 import { RELACION_AGENTE_BOLSA_ID } from "../../../../../../constants/tiposRelacionSocio";
 import { useLegajoAdmin } from "../../../../../../context/legajoAdminContext";
+import { ConPermisoTercero } from "../ConPermisoTercero/ConPermisoTercero";
 
 export function AgentesBolsaSection({
   loadingSocios,
@@ -31,16 +32,18 @@ export function AgentesBolsaSection({
       ) : (
         <div className={styles.sectionBlock}>
           {portalTarget && createPortal(
-            <button
-              type="button"
-              className={styles.addButton}
-              onClick={() => {
-                setEditBolsa(null);
-                setModalBolsaOpen(true);
-              }}
-            >
-              <FiPlus size={14} /> Vincular Agente de Bolsa
-            </button>,
+            <ConPermisoTercero control="btnAgregar">
+              <button
+                type="button"
+                className={styles.addButton}
+                onClick={() => {
+                  setEditBolsa(null);
+                  setModalBolsaOpen(true);
+                }}
+              >
+                <FiPlus size={14} /> Vincular Agente de Bolsa
+              </button>
+            </ConPermisoTercero>,
             portalTarget
           )}
 

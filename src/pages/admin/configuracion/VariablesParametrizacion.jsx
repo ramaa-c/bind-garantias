@@ -8,6 +8,9 @@ import l from "../../../components/features/admin/ListadoAdmin/ListadoAdmin.modu
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
 import { Tabla, AccionFila } from "../../../components/ui/Tabla/Tabla";
+import { useBloqueoAdminRestringido } from "../../../hooks/useBloqueoAdminRestringido";
+import { usePermisos } from "../../../hooks/useSeguridad";
+import { TAREAS, OCULTO, HABILITADO, TEXTO_SIN_PERMISO } from "../../../seguridad/permisos";
 
 const RowSkeleton = () => (
   <tr>
@@ -26,11 +29,18 @@ const RowSkeleton = () => (
 // lugar del código la lea explícitamente - el alta acá solo la deja
 // disponible en el catálogo, no la conecta sola a ninguna pantalla.
 export default function VariablesParametrizacion() {
+  const { bloqueado, verificando } = useBloqueoAdminRestringido();
+  const { permiso } = usePermisos();
+  const permisoNueva = permiso(TAREAS.VariablesParametrizables, "btnNuevaVariable");
+  const permisoEditar = permiso(TAREAS.VariablesParametrizables, "grdVariables.Editar");
+  const grillaVisible = permiso(TAREAS.VariablesParametrizables, "grdVariables") !== OCULTO;
   const [searchTerm, setSearchTerm] = useState("");
   const [modalAbierto, setModalAbierto] = useState(false);
   const [itemEditar, setItemEditar] = useState(null);
 
-  const { data, isLoading } = useVariablesParametrizacion();
+  const { data: datosConsultados, isLoading: cargandoVariables } = useVariablesParametrizacion();
+  const data = verificando ? undefined : datosConsultados;
+  const isLoading = cargandoVariables || verificando;
   const variables = Array.isArray(data) ? data : [];
 
   const listaFiltrada = variables.filter((item) => {
@@ -49,6 +59,8 @@ export default function VariablesParametrizacion() {
     setModalAbierto(true);
   };
 
+  if (bloqueado) return null;
+
   return (
     <div className={styles.container}>
       <div className={l.encabezado}>
@@ -63,9 +75,18 @@ export default function VariablesParametrizacion() {
             label="¿Cómo funciona esto?"
             texto="Dar de alta una variable nueva acá no alcanza para que tenga efecto: el código todavía tiene que leerla explícitamente en algún lugar de la plataforma."
           />
-          <Button type="button" variant="primario" tamano="md" onClick={handleAgregar}>
-            <FiPlus /> Nueva variable
-          </Button>
+          {permisoNueva !== OCULTO && (
+            <Button
+              type="button"
+              variant="primario"
+              tamano="md"
+              onClick={handleAgregar}
+              disabled={permisoNueva !== HABILITADO}
+              title={permisoNueva !== HABILITADO ? TEXTO_SIN_PERMISO : undefined}
+            >
+              <FiPlus /> Nueva variable
+            </Button>
+          )}
         </div>
       </div>
 
@@ -85,35 +106,46 @@ export default function VariablesParametrizacion() {
         )}
       </div>
 
-      <Tabla
-        tablaClassName={styles.table}
-        columnas={[
-          { titulo: "Variable" },
-          { titulo: "Valor", ancho: "9rem" },
-          { ancho: "8rem" },
-        ]}
-        cargando={isLoading}
-        filasCargando={4}
-        renderCargando={(i) => <RowSkeleton key={i} />}
-        mostrarVacio={listaFiltrada.length === 0}
-        vacio={
-          <EstadoVacio borde={false} icon={FiInbox} message="Todavía no hay variables cargadas." />
-        }
-      >
-        {listaFiltrada.map((item) => (
-          <tr key={item.variablesparametrizacionid}>
-            <td>{item.variable || "-"}</td>
-            <td>
-              <span className={styles.valorTag}>{item.valor}</span>
-            </td>
-            <td style={{ textAlign: "right" }}>
-              <AccionFila icono={<FiEdit2 />} onClick={() => handleEditar(item)} title="Editar valor">
+      {!grillaVisible ? (
+        <EstadoVacio icon={FiInbox} message="Tu perfil no tiene habilitada la grilla de variables." />
+      ) : (
+        <Tabla
+          tablaClassName={styles.table}
+          columnas={[
+            { titulo: "Variable" },
+            { titulo: "Valor", ancho: "9rem" },
+            { ancho: "8rem" },
+          ]}
+          cargando={isLoading}
+          filasCargando={4}
+          renderCargando={(i) => <RowSkeleton key={i} />}
+          mostrarVacio={listaFiltrada.length === 0}
+          vacio={
+            <EstadoVacio borde={false} icon={FiInbox} message="Todavía no hay variables cargadas." />
+          }
+        >
+          {listaFiltrada.map((item) => (
+            <tr key={item.variablesparametrizacionid}>
+              <td>{item.variable || "-"}</td>
+              <td>
+                <span className={styles.valorTag}>{item.valor}</span>
+              </td>
+              <td style={{ textAlign: "right" }}>
+                {permisoEditar !== OCULTO && (
+                  <AccionFila
+                    icono={<FiEdit2 />}
+                    onClick={() => handleEditar(item)}
+                    disabled={permisoEditar !== HABILITADO}
+                    title={permisoEditar !== HABILITADO ? TEXTO_SIN_PERMISO : "Editar valor"}
+                  >
                     Editar
                   </AccionFila>
-            </td>
-          </tr>
-        ))}
-      </Tabla>
+                )}
+              </td>
+            </tr>
+          ))}
+        </Tabla>
+      )}
 
       <VariableParametrizacionModal
         key={`${itemEditar?.variable ?? "nueva"}-${modalAbierto ? "open" : "closed"}`}

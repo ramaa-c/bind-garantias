@@ -9,6 +9,7 @@ import { useChannel } from "../../../../../../context/useChannel";
 import { mensajeDeApi } from "../../../../../../utils/mensajesError";
 import styles from "../../DocumentosLegajo.module.css";
 import { useLegajoAdmin } from "../../../../../../context/legajoAdminContext";
+import { ConPermisoTercero } from "../ConPermisoTercero/ConPermisoTercero";
 
 // `compacto`: sin tarjeta ni encabezado propios, para cuando el contenedor
 // ya los pone (tarjeta "Accesos" de Perfil corporativo). El panel admin
@@ -118,15 +119,17 @@ export function VincularUsuarioSection({ socioIdActivo, cuit, compacto = false }
             }}
           />
         </div>
-        <Button
-          type="button"
-          variant="primario"
-          tamano="sm"
-          onClick={handleVincularUsuario}
-          disabled={loadingVinculacion}
-        >
-          {loadingVinculacion ? "Vinculando..." : "Vincular usuario"}
-        </Button>
+        <ConPermisoTercero control="btnVincularUsuario">
+          <Button
+            type="button"
+            variant="primario"
+            tamano="sm"
+            onClick={handleVincularUsuario}
+            disabled={loadingVinculacion}
+          >
+            {loadingVinculacion ? "Vinculando..." : "Vincular usuario"}
+          </Button>
+        </ConPermisoTercero>
       </div>
       <div className={styles.errorContainer}>
         {emailError && (

@@ -17,6 +17,8 @@ import { mensajeNegocio } from "../../../../utils/mensajesError";
 import { Badge } from "../../../ui/Badge/Badge";
 import { CampoBusqueda } from "../../../ui/CampoBusqueda/CampoBusqueda";
 import { Aviso } from "../../../ui/Aviso/Aviso";
+import { ConPermiso } from "../../../guards/ConPermiso/ConPermiso";
+import { TAREAS } from "../../../../seguridad/permisos";
 
 const SIN_SINCRONIZAR = Symbol("sinSincronizar");
 
@@ -523,17 +525,19 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
         <FiRotateCcw aria-hidden="true" />
         Restablecer
       </Button>
-      <Button
-        type="button"
-        variant="primario"
-        tamano={enModal ? "md" : "sm"}
-        onClick={handleSaveVinculacion}
-        disabled={!hasChanges()}
-        isLoading={isSaving}
-      >
-        <FiSave aria-hidden="true" />
-        Guardar vinculación
-      </Button>
+      <ConPermiso tarea={TAREAS.CdasPorCadena} control="btnGuardarVinculacion">
+        <Button
+          type="button"
+          variant="primario"
+          tamano={enModal ? "md" : "sm"}
+          onClick={handleSaveVinculacion}
+          disabled={!hasChanges()}
+          isLoading={isSaving}
+        >
+          <FiSave aria-hidden="true" />
+          Guardar vinculación
+        </Button>
+      </ConPermiso>
     </>
   );
 

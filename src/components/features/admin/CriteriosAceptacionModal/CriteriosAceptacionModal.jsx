@@ -13,6 +13,8 @@ import { useAdminRestrictions } from "../../../../hooks/useAdminRestrictions";
 import { RELACION_ACCIONISTA_ID } from "../../../../constants/tiposRelacionSocio";
 import { armarEstadoPorCda, formatearMomentoControl, ordenarEjecucionesCda } from "../../../../utils/executeCda";
 import styles from "./CriteriosAceptacionModal.module.css";
+import { ConPermiso } from "../../../guards/ConPermiso/ConPermiso";
+import { TAREAS } from "../../../../seguridad/permisos";
 import { PuntoEstado } from "../../../ui/PuntoEstado/PuntoEstado";
 
 const PANTALLA_EMPRESA = "PANTALLA_INGRESO_CUIT";
@@ -227,16 +229,18 @@ export const CriteriosAceptacionModal = ({ isOpen, onClose, solicitud }) => {
           </button>
           <TextoEstado estado={estado} />
           {puedeReevaluar && (
-            <button
-              type="button"
-              className={styles.btnHistory}
-              onClick={() => handleReevaluar(rowKey, cda, { terceroId, pantalla })}
-              title="Volver a evaluar el criterio"
-              aria-label={`Volver a evaluar ${cda.descripcion}`}
-              disabled={isReloading}
-            >
-              <FiRotateCw className={isReloading ? styles.btnHistoryActive : ""} />
-            </button>
+            <ConPermiso tarea={TAREAS.CriteriosAceptacion} control="btnReevaluarCriterio">
+              <button
+                type="button"
+                className={styles.btnHistory}
+                onClick={() => handleReevaluar(rowKey, cda, { terceroId, pantalla })}
+                title="Volver a evaluar el criterio"
+                aria-label={`Volver a evaluar ${cda.descripcion}`}
+                disabled={isReloading}
+              >
+                <FiRotateCw className={isReloading ? styles.btnHistoryActive : ""} />
+              </button>
+            </ConPermiso>
           )}
           <button
             type="button"
@@ -289,15 +293,17 @@ export const CriteriosAceptacionModal = ({ isOpen, onClose, solicitud }) => {
             </span>
           )}
           {puedeReevaluar && !isLoading && grupoMovilActivo?.items.length > 0 && (
-            <Button
-              variant="suave"
-              className={styles.soloMovil}
-              onClick={reevaluarGrupo}
-              isLoading={reevaluandoGrupo}
-              disabled={reevaluandoGrupo}
-            >
-              Reevaluar todos
-            </Button>
+            <ConPermiso tarea={TAREAS.CriteriosAceptacion} control="btnReevaluarTodos">
+              <Button
+                variant="suave"
+                className={styles.soloMovil}
+                onClick={reevaluarGrupo}
+                isLoading={reevaluandoGrupo}
+                disabled={reevaluandoGrupo}
+              >
+                Reevaluar todos
+              </Button>
+            </ConPermiso>
           )}
           <Button variant="neutro" onClick={onClose}>
             Cerrar

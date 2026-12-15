@@ -17,6 +17,7 @@ import { Skeleton } from "../../../ui/Skeleton/Skeleton";
 import { MigracionExitosaModal } from "../MigracionExitosaModal/MigracionExitosaModal";
 import { EstadoMigracionModal } from "../EstadoMigracionModal/EstadoMigracionModal";
 import { ConfirmacionModal } from "../../../ui/ConfirmacionModal/ConfirmacionModal";
+import { TEXTO_SIN_PERMISO } from "../../../../seguridad/permisos";
 import styles from "./LegajoUniversalBar.module.css";
 import { Badge } from "../../../ui/Badge/Badge";
 
@@ -36,6 +37,8 @@ export function LegajoUniversalBar({
   tipoPersonaId: tipoPersonaIdOverride,
   nombreEmpresa: nombreEmpresaOverride,
   cadenaId: cadenaIdOverride,
+  migracionVisible = true,
+  migracionHabilitada = true,
 }) {
   const empresaActiva = useEmpresaActiva(adminMode);
   const socioIdActivo = adminMode ? socioIdOverride : empresaActiva.socioIdActivo;
@@ -512,7 +515,7 @@ export function LegajoUniversalBar({
   // está mirando esta pantalla en el momento, así que corresponde mostrarle
   // el toast de carga/éxito/error igual que en el botón manual.
   useEffect(() => {
-    if (!adminMode) return;
+    if (!adminMode || !migracionHabilitada) return;
     if (!faltaMigrarEnBackend || isMigrating || isLoading || loadingSocioWeb || loadingEstadoCdaSocio) return;
     if (migracionBloqueadaPorLineas) return;
     if (modalesLegajoAbiertos > 0) return;
@@ -533,7 +536,7 @@ export function LegajoUniversalBar({
 
     autoMigrarAdmin();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [adminMode, faltaMigrarEnBackend, isMigrating, isLoading, loadingSocioWeb, loadingEstadoCdaSocio, migracionBloqueadaPorLineas, modalesLegajoAbiertos, lastAttemptedFingerprint, fingerprint, socioIdActivo]);
+  }, [adminMode, migracionHabilitada, faltaMigrarEnBackend, isMigrating, isLoading, loadingSocioWeb, loadingEstadoCdaSocio, migracionBloqueadaPorLineas, modalesLegajoAbiertos, lastAttemptedFingerprint, fingerprint, socioIdActivo]);
 
   // Se renderiza sin importar si la barra decide ocultarse en este contexto:
   // la migración puede completarse en cualquier momento y el aviso tiene que
@@ -589,7 +592,8 @@ export function LegajoUniversalBar({
   // sincronizarConSgrPlus de cero, así que sirve como "reintentar" sin
   // depender de que algo más cambie.
   if (adminMode) {
-    const mostrarBannerMigracion = !migracionBloqueadaPorLineas && (hayCambiosSinSincronizar || faltaMigrarEnBackend);
+    const mostrarBannerMigracion =
+      migracionVisible && !migracionBloqueadaPorLineas && (hayCambiosSinSincronizar || faltaMigrarEnBackend);
     // La cadena tiene líneas habilitadas: acá no se ofrece ni se dispara la
     // migración (ver migracionBloqueadaPorLineas más arriba) - se avisa en
     // vez de desaparecer en silencio, para que no parezca un bug la falta
@@ -613,6 +617,8 @@ export function LegajoUniversalBar({
               tamano="sm"
               isLoading={isMigrating}
               onClick={() => setConfirmMigrarOpen(true)}
+              disabled={!migracionHabilitada}
+              title={migracionHabilitada ? undefined : TEXTO_SIN_PERMISO}
             >
               Guardar y migrar
             </Button>

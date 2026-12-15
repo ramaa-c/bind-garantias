@@ -32,6 +32,16 @@ import {
 import { tercerosService } from "../../../../services/tercerosService";
 import { socioArchivoService } from "../../../../services/socioArchivoService";
 import styles from "./SociosLegajo.module.css";
+import { TAREAS, OCULTO, HABILITADO, TEXTO_SIN_PERMISO } from "../../../../seguridad/permisos";
+import { usePermisos } from "../../../../hooks/useSeguridad";
+
+const CONTROL_TAB_TERCERO = {
+  accionistas: "tabAccionistas",
+  representanteLegal: "tabRepresentantes",
+  apoderados: "tabApoderados",
+  agentesBolsa: "tabAgentesBolsa",
+  usuarios: "tabVincularUsuarios",
+};
 import { ConfirmacionModal } from "../../../ui/ConfirmacionModal/ConfirmacionModal";
 import { PerfilModal } from "../PerfilModal/PerfilModal";
 import FacturacionModal from "../FacturacionModal/FacturacionModal";
@@ -284,7 +294,7 @@ export function SociosLegajo({
       }));
   }, [catalogoActivo]);
 
-  const tabsDisponibles = useMemo(() => {
+  const tabsSegunRequisitos = useMemo(() => {
     const usuariosTab = ESTRUCTURA_SOCIOS.find((t) => t.key === "usuarios");
     const mappedBase = ESTRUCTURA_SOCIOS.filter((t) => t.key !== "usuarios").map((t) => {
       const idConocido = ID_POR_CLAVE_BASE[t.key];
@@ -350,6 +360,21 @@ export function SociosLegajo({
       return configVal !== 0; // 0 = no mostrar
     });
   }, [esPersonaFisica, requisitos, adminMode, tabsExtra, descripcionBasePorClave, clavesBaseActivas, isLoadingCatalogoActivo, fiadorForzado]);
+
+  const { permiso } = usePermisos();
+  const tabsDisponibles = useMemo(
+    () =>
+      tabsSegunRequisitos
+        .map((t) => {
+          const valor = adminMode
+            ? permiso(TAREAS.EmpresaTerceros, CONTROL_TAB_TERCERO[t.key] ?? "tabOtrasRelaciones")
+            : HABILITADO;
+          return { ...t, permiso: valor, deshabilitada: valor !== HABILITADO };
+        })
+        .filter((t) => t.permiso !== OCULTO),
+    [tabsSegunRequisitos, adminMode, permiso],
+  );
+  const tabsSeleccionables = tabsDisponibles.filter((t) => !t.deshabilitada);
 
   const [searchParams, setSearchParams] = useSearchParams();
   const activeTab = searchParams.get("seccion");
@@ -421,15 +446,15 @@ export function SociosLegajo({
   };
 
   useEffect(() => {
-    if (tabsDisponibles.length > 0) {
+    if (tabsSeleccionables.length > 0) {
       const isMobile = window.innerWidth <= 768;
       if (!isMobile && !activeTab) {
-        setActiveTab(tabsDisponibles[0].key);
-      } else if (activeTab && !tabsDisponibles.some(t => t.key === activeTab)) {
-        setActiveTab(isMobile ? null : tabsDisponibles[0].key);
+        setActiveTab(tabsSeleccionables[0].key);
+      } else if (activeTab && !tabsSeleccionables.some(t => t.key === activeTab)) {
+        setActiveTab(isMobile ? null : tabsSeleccionables[0].key);
       }
     }
-  }, [tabsDisponibles, activeTab, setActiveTab]);
+  }, [tabsSeleccionables, activeTab, setActiveTab]);
 
   // socioLegajoData.representantes junta Representante Legal (230) y
   // Apoderado (210, ver useObtenerDatosSocioLegajo) - cada pestaña se
@@ -543,13 +568,13 @@ export function SociosLegajo({
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth > 768 && !activeTab && tabsDisponibles.length > 0) {
-        setActiveTab(tabsDisponibles[0]?.key);
+      if (window.innerWidth > 768 && !activeTab && tabsSeleccionables.length > 0) {
+        setActiveTab(tabsSeleccionables[0]?.key);
       }
     };
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
-  }, [activeTab, tabsDisponibles, setActiveTab]);
+  }, [activeTab, tabsSeleccionables, setActiveTab]);
 
   const totalParticipacion = useMemo(() => {
     const sum = accionistas.reduce((a, s) => a + Number(s.participacion || 0), 0);
@@ -623,6 +648,8 @@ export function SociosLegajo({
             }
           }}
           className={`${styles.tabBtn} ${isActive ? styles.tabActive : ""}${marcaInline}`}
+          disabled={doc.deshabilitada}
+          title={doc.deshabilitada ? TEXTO_SIN_PERMISO : undefined}
         >
           {isActive && <span className={styles.activeBar} />}
           <div className={styles.tabTitleGroup}>

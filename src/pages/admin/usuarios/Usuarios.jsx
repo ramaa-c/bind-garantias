@@ -25,6 +25,8 @@ import { Badge } from "../../../components/ui/Badge/Badge";
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
 import { Tabla, AccionFila } from "../../../components/ui/Tabla/Tabla";
+import { usePermisos } from "../../../hooks/useSeguridad";
+import { TAREAS, OCULTO, HABILITADO, TEXTO_SIN_PERMISO } from "../../../seguridad/permisos";
 
 const ELEMENTOS_POR_PAGINA = 8;
 
@@ -133,6 +135,10 @@ export default function Usuarios() {
   const isLoading = cargandoUsuarios || verificando;
   const bloquearMutation = useBloquearUsuario();
   const desbloquearMutation = useDesbloquearUsuario();
+  const { permiso } = usePermisos();
+  const grillaVisible = permiso(TAREAS.Usuarios, "grdUsuarios") !== OCULTO;
+  const permisoBloquear = permiso(TAREAS.Usuarios, "grdUsuarios.Bloquear");
+  const permisoDesbloquear = permiso(TAREAS.Usuarios, "grdUsuarios.Desbloquear");
 
   const usuarios = useMemo(() => {
     const termino = debouncedBusqueda.trim().toLowerCase();
@@ -256,100 +262,120 @@ export default function Usuarios() {
         )}
       </div>
 
-      <Tabla
-        ref={listaRef}
-        tablaClassName={styles.table}
-        columnas={[
-          { titulo: "Usuario", ancho: "40%" },
-          { titulo: "Tipo", ancho: "15%" },
-          { titulo: "Estado", ancho: "19%" },
-          { titulo: "Alta", ancho: "11%" },
-          { ancho: "15%" },
-        ]}
-        cargando={isLoading}
-        filasCargando={6}
-        renderCargando={(i) => <UsuarioRowSkeleton key={i} />}
-        mostrarVacio={isError || usuariosPagina.length === 0}
-        vacio={
-          <EstadoVacio
-            borde={false}
-            icon={FiInbox}
-            tono={isError ? "error" : undefined}
-            message={
-              isError
-                ? "No se pudo cargar el listado de usuarios. Intentá más tarde."
-                : "No se encontraron usuarios que coincidan con los criterios de búsqueda."
-            }
-          />
-        }
-      >
-        {usuariosPagina.map((u, idx) => {
-          const estadoUsuario = getEstado(u);
-          const esAdmin = esAdministradorActivo(u);
-          const bloqueadoPorAdmin = esUsuarioBloqueadoPorAdmin(u);
-          const esUsuarioActual =
-            !!emailActual &&
-            String(u.email || "").toLowerCase() === emailActual.toLowerCase();
-          return (
-            <tr key={leerId(u) ?? `${u.email}-${idx}`} data-fila>
-              <td>
-                <div className={styles.usuarioCell}>
-                  <div className={styles.avatar}>{getIniciales(u.email)}</div>
-                  <div className={styles.usuarioInfo}>
-                    <span className={styles.email} title={u.email}>
-                      {u.email || "-"}
-                    </span>
-                    <span className={styles.usuarioId}>
-                      ID {leerId(u) ?? "-"}
-                      {esUsuarioActual && " · Vos"}
-                    </span>
+      {!grillaVisible ? (
+        <EstadoVacio icon={FiInbox} message="Tu perfil no tiene habilitada la grilla de usuarios." />
+      ) : (
+        <>
+        <Tabla
+          ref={listaRef}
+          tablaClassName={styles.table}
+          columnas={[
+            { titulo: "Usuario", ancho: "40%" },
+            { titulo: "Tipo", ancho: "15%" },
+            { titulo: "Estado", ancho: "19%" },
+            { titulo: "Alta", ancho: "11%" },
+            { ancho: "15%" },
+          ]}
+          cargando={isLoading}
+          filasCargando={6}
+          renderCargando={(i) => <UsuarioRowSkeleton key={i} />}
+          mostrarVacio={isError || usuariosPagina.length === 0}
+          vacio={
+            <EstadoVacio
+              borde={false}
+              icon={FiInbox}
+              tono={isError ? "error" : undefined}
+              message={
+                isError
+                  ? "No se pudo cargar el listado de usuarios. Intentá más tarde."
+                  : "No se encontraron usuarios que coincidan con los criterios de búsqueda."
+              }
+            />
+          }
+        >
+          {usuariosPagina.map((u, idx) => {
+            const estadoUsuario = getEstado(u);
+            const esAdmin = esAdministradorActivo(u);
+            const bloqueadoPorAdmin = esUsuarioBloqueadoPorAdmin(u);
+            const esUsuarioActual =
+              !!emailActual &&
+              String(u.email || "").toLowerCase() === emailActual.toLowerCase();
+            return (
+              <tr key={leerId(u) ?? `${u.email}-${idx}`} data-fila>
+                <td>
+                  <div className={styles.usuarioCell}>
+                    <div className={styles.avatar}>{getIniciales(u.email)}</div>
+                    <div className={styles.usuarioInfo}>
+                      <span className={styles.email} title={u.email}>
+                        {u.email || "-"}
+                      </span>
+                      <span className={styles.usuarioId}>
+                        ID {leerId(u) ?? "-"}
+                        {esUsuarioActual && " · Vos"}
+                      </span>
+                    </div>
                   </div>
-                </div>
-              </td>
-              <td>
-                <Badge tono={esAdmin ? "acento" : "neutro"} tamano="md">
-                  {esAdmin ? "Administrador" : "Usuario"}
-                </Badge>
-              </td>
-              <td>
-                <Badge tono={estadoUsuario.tono} tamano="md">
-                  {estadoUsuario.label}
-                </Badge>
-              </td>
-              <td className={styles.fecha}>{formatearFecha(u.fchalta)}</td>
-              <td className={styles.accionCell}>
-                {bloqueadoPorAdmin ? (
-                  <AccionFila tono="exito" icono={<FiUnlock />} onClick={() => setAccionPendiente({ usuario: u, accion: "desbloquear" })}>
-                    Desbloquear
-                  </AccionFila>
-                ) : (
-                  <AccionFila
-                    tono="error"
-                    icono={<FiLock />}
-                    onClick={() => setAccionPendiente({ usuario: u, accion: "bloquear" })}
-                    disabled={esUsuarioActual}
-                    title={esUsuarioActual ? "No podés bloquear tu propia cuenta" : undefined}
-                  >
-                    Bloquear
-                  </AccionFila>
-                )}
-              </td>
-            </tr>
-          );
-        })}
-      </Tabla>
+                </td>
+                <td>
+                  <Badge tono={esAdmin ? "acento" : "neutro"} tamano="md">
+                    {esAdmin ? "Administrador" : "Usuario"}
+                  </Badge>
+                </td>
+                <td>
+                  <Badge tono={estadoUsuario.tono} tamano="md">
+                    {estadoUsuario.label}
+                  </Badge>
+                </td>
+                <td className={styles.fecha}>{formatearFecha(u.fchalta)}</td>
+                <td className={styles.accionCell}>
+                  {bloqueadoPorAdmin
+                    ? permisoDesbloquear !== OCULTO && (
+                        <AccionFila
+                          tono="exito"
+                          icono={<FiUnlock />}
+                          onClick={() => setAccionPendiente({ usuario: u, accion: "desbloquear" })}
+                          disabled={permisoDesbloquear !== HABILITADO}
+                          title={permisoDesbloquear !== HABILITADO ? TEXTO_SIN_PERMISO : undefined}
+                        >
+                          Desbloquear
+                        </AccionFila>
+                      )
+                    : permisoBloquear !== OCULTO && (
+                        <AccionFila
+                          tono="error"
+                          icono={<FiLock />}
+                          onClick={() => setAccionPendiente({ usuario: u, accion: "bloquear" })}
+                          disabled={esUsuarioActual || permisoBloquear !== HABILITADO}
+                          title={
+                            permisoBloquear !== HABILITADO
+                              ? TEXTO_SIN_PERMISO
+                              : esUsuarioActual
+                                ? "No podés bloquear tu propia cuenta"
+                                : undefined
+                          }
+                        >
+                          Bloquear
+                        </AccionFila>
+                      )}
+                </td>
+              </tr>
+            );
+          })}
+        </Tabla>
 
-      {!isLoading && usuarios.length > 0 && (
-        <Paginacion
-          page={paginaActual}
-          onPageChange={setPagina}
-          hasMoreData={paginaActual < totalPaginas}
-          isLoading={isFetching}
-          knownEndPage={totalPaginas}
-          totalItems={usuarios.length}
-          pageSize={filasPorPagina}
-          itemLabel="usuarios"
-        />
+        {!isLoading && usuarios.length > 0 && (
+          <Paginacion
+            page={paginaActual}
+            onPageChange={setPagina}
+            hasMoreData={paginaActual < totalPaginas}
+            isLoading={isFetching}
+            knownEndPage={totalPaginas}
+            totalItems={usuarios.length}
+            pageSize={filasPorPagina}
+            itemLabel="usuarios"
+          />
+        )}
+        </>
       )}
 
       <ConfirmacionModal

@@ -27,46 +27,6 @@
   font-size: 0.75rem;
 }
 
-.solapas {
-  display: flex;
-  gap: 0.25rem;
-  border-bottom: 1px solid #21262d;
-}
-
-.solapa {
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-bottom: -1px;
-  padding: 0.55rem 0.75rem;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: none;
-  color: #8b949e;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.solapa:hover {
-  color: var(--white);
-}
-
-.solapaActiva,
-.solapaActiva:hover {
-  color: var(--white);
-  border-bottom-color: var(--color-azul-bind);
-}
-
-.solapaContador {
-  padding: 0.05rem 0.4rem;
-  border-radius: 999px;
-  background: #1c2128;
-  color: #9aa4b0;
-  font-size: 0.7rem;
-}
-
 .todos {
   display: flex;
   align-items: center;

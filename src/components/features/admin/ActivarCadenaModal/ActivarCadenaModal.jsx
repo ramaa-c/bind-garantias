@@ -28,6 +28,8 @@ import {
 import { FORMATOS_ARCHIVO, validarTipoArchivo } from "../../../../utils/fileUtils";
 import { mensajeNegocio } from "../../../../utils/mensajesError";
 import { CampoBusqueda } from "../../../ui/CampoBusqueda/CampoBusqueda";
+import { ConPermiso } from "../../../guards/ConPermiso/ConPermiso";
+import { TAREAS } from "../../../../seguridad/permisos";
 
 export const ActivarCadenaModal = ({ isOpen, onClose, activeList, onSuccess }) => {
   const [step, setStep] = useState("select"); // "select" or "form"
@@ -309,15 +311,17 @@ export const ActivarCadenaModal = ({ isOpen, onClose, activeList, onSuccess }) =
             <Button variant="neutro" onClick={() => setStep("select")} disabled={crearMutation.isPending}>
               <FiArrowLeft aria-hidden="true" /> Volver
             </Button>
-            <Button
-              variant="primario"
-              onClick={handleSave}
-              isLoading={crearMutation.isPending}
-              disabled={!!errorPendiente}
-              title={errorPendiente}
-            >
-              <FiPower aria-hidden="true" /> Activar cadena
-            </Button>
+            <ConPermiso tarea={TAREAS.ActivarCadena} control="btnActivar">
+              <Button
+                variant="primario"
+                onClick={handleSave}
+                isLoading={crearMutation.isPending}
+                disabled={!!errorPendiente}
+                title={errorPendiente}
+              >
+                <FiPower aria-hidden="true" /> Activar cadena
+              </Button>
+            </ConPermiso>
           </>
         ) : (
           <Button variant="neutro" onClick={onClose}>

@@ -16,6 +16,8 @@ import styles from "./CertificadoPymeAdmin.module.css";
 import { Badge } from "../../../ui/Badge/Badge";
 import { Tarjeta } from "../../../ui/Tarjeta/Tarjeta";
 import { EstadoVacio } from "../../../ui/EstadoVacio/EstadoVacio";
+import { ConPermiso } from "../../../guards/ConPermiso/ConPermiso";
+import { TAREAS } from "../../../../seguridad/permisos";
 
 const TONO_VIGENCIA = { ok: "exito", porVencer: "advertencia", vencido: "error" };
 
@@ -317,24 +319,32 @@ export function CertificadoPymeAdmin({ socioId, cuit }) {
           real del panel, no al del viewport. */}
       <div className={styles.footer}>
         <div className={styles.footerGroup}>
-          <Button variant="secundario" tamano="sm" onClick={handleReverificar} isLoading={reverificando}>
-            <FiRefreshCw size={12} /> Reverificar (CASFOG/LUFE)
-          </Button>
+          <ConPermiso tarea={TAREAS.EmpresaCertificadoPyme} control="btnReverificar">
+            <Button variant="secundario" tamano="sm" onClick={handleReverificar} isLoading={reverificando}>
+              <FiRefreshCw size={12} /> Reverificar (CASFOG/LUFE)
+            </Button>
+          </ConPermiso>
         </div>
         <div className={styles.footerGroup}>
           {tieneCertificado ? (
             <>
-              <Button variant="secundario" tamano="sm" onClick={abrirEdicion}>
-                <FiEdit2 size={12} /> Editar
-              </Button>
-              <Button variant="peligro" tamano="sm" onClick={() => setConfirmEliminarOpen(true)}>
-                <FiTrash2 size={12} /> Eliminar
-              </Button>
+              <ConPermiso tarea={TAREAS.EmpresaCertificadoPyme} control="btnEditar">
+                <Button variant="secundario" tamano="sm" onClick={abrirEdicion}>
+                  <FiEdit2 size={12} /> Editar
+                </Button>
+              </ConPermiso>
+              <ConPermiso tarea={TAREAS.EmpresaCertificadoPyme} control="btnEliminar">
+                <Button variant="peligro" tamano="sm" onClick={() => setConfirmEliminarOpen(true)}>
+                  <FiTrash2 size={12} /> Eliminar
+                </Button>
+              </ConPermiso>
             </>
           ) : (
-            <Button variant="secundario" tamano="sm" onClick={abrirAlta}>
-              <FiPlus size={12} /> Cargar a mano
-            </Button>
+            <ConPermiso tarea={TAREAS.EmpresaCertificadoPyme} control="btnCargarManual">
+              <Button variant="secundario" tamano="sm" onClick={abrirAlta}>
+                <FiPlus size={12} /> Cargar a mano
+              </Button>
+            </ConPermiso>
           )}
         </div>
       </div>

@@ -44,11 +44,14 @@ import { Drawer } from "../../../ui/Drawer/Drawer";
 import { Pestanas } from "../../../ui/Pestanas/Pestanas";
 import styles from "./SolicitudPanel.module.css";
 import { EstadoVacio } from "../../../ui/EstadoVacio/EstadoVacio";
+import { ConPermiso } from "../../../guards/ConPermiso/ConPermiso";
+import { TAREAS, OCULTO, HABILITADO, TEXTO_SIN_PERMISO } from "../../../../seguridad/permisos";
+import { usePermisos } from "../../../../hooks/useSeguridad";
 
 const PESTANAS = [
-  { key: "resumen", label: "Resumen" },
-  { key: "criterios", label: "Criterios" },
-  { key: "sgr", label: "Estado en SGR+" },
+  { key: "resumen", label: "Resumen", control: "tabResumen" },
+  { key: "criterios", label: "Criterios", control: "tabCriterios" },
+  { key: "sgr", label: "Estado en SGR+", control: "tabEstadoSGR" },
 ];
 
 const PASOS_SGR = [
@@ -123,7 +126,18 @@ export const SolicitudPanel = ({
   onVerActividad,
 }) => {
   const navigate = useNavigate();
-  const [pestana, setPestana] = useState("resumen");
+  const [pestanaElegida, setPestana] = useState("resumen");
+  const { permiso, accion } = usePermisos();
+  const pestanas = PESTANAS.map((p) => ({ ...p, permiso: permiso(TAREAS.Solicitud, p.control) })).filter(
+    (p) => p.permiso !== OCULTO,
+  );
+  const pestanasHabilitadas = pestanas.filter((p) => p.permiso === HABILITADO);
+  const pestana = pestanasHabilitadas.some((p) => p.key === pestanaElegida)
+    ? pestanaElegida
+    : pestanasHabilitadas[0]?.key;
+  const permisoFicha = accion(TAREAS.Solicitud, "btnVerFichaEmpresa", TAREAS.EmpresaDetalle);
+  const actividadVisible = permiso(TAREAS.Solicitud, "btnActividadEmpresa") !== OCULTO;
+  const criteriosVisible = permiso(TAREAS.Solicitud, "btnCriteriosEmpresa") !== OCULTO;
   const [verHistorialCompleto, setVerHistorialCompleto] = useState(false);
   const botonCerrarRef = useRef(null);
 
@@ -306,35 +320,40 @@ export const SolicitudPanel = ({
       <section className={styles.seccion}>
         <h3 className={styles.seccionTitulo}>Empresa</h3>
         <ul className={styles.accesos}>
-          <li>
-            <button
-              type="button"
-              className={styles.acceso}
-              onClick={() => navigate(`/admin/empresas/${solicitud.socioid}`)}
-              disabled={!solicitud.socioid}
-            >
-              <span className={styles.accesoIcono} aria-hidden="true">
-                <FiBriefcase />
-              </span>
-              <span className={styles.accesoTexto}>
-                <span className={styles.accesoLabel}>Ver ficha de la empresa</span>
-                <span className={styles.accesoAyuda}>Legajo, documentación y terceros</span>
-              </span>
-              <FiChevronRight className={styles.accesoFlecha} aria-hidden="true" />
-            </button>
-          </li>
-          {!soloLectura && (
+          {permisoFicha.visible && (
             <li>
-              <button type="button" className={styles.acceso} onClick={onVerActividad}>
+              <button
+                type="button"
+                className={styles.acceso}
+                onClick={() => navigate(`/admin/empresas/${solicitud.socioid}`)}
+                disabled={!solicitud.socioid || !permisoFicha.habilitado}
+                title={permisoFicha.habilitado ? undefined : TEXTO_SIN_PERMISO}
+              >
                 <span className={styles.accesoIcono} aria-hidden="true">
-                  <FiActivity />
+                  <FiBriefcase />
                 </span>
                 <span className={styles.accesoTexto}>
-                  <span className={styles.accesoLabel}>Actividad de la empresa</span>
-                  <span className={styles.accesoAyuda}>Consultas y cambios registrados</span>
+                  <span className={styles.accesoLabel}>Ver ficha de la empresa</span>
+                  <span className={styles.accesoAyuda}>Legajo, documentación y terceros</span>
                 </span>
                 <FiChevronRight className={styles.accesoFlecha} aria-hidden="true" />
               </button>
+            </li>
+          )}
+          {!soloLectura && actividadVisible && (
+            <li>
+              <ConPermiso tarea={TAREAS.Solicitud} control="btnActividadEmpresa">
+                <button type="button" className={styles.acceso} onClick={onVerActividad}>
+                  <span className={styles.accesoIcono} aria-hidden="true">
+                    <FiActivity />
+                  </span>
+                  <span className={styles.accesoTexto}>
+                    <span className={styles.accesoLabel}>Actividad de la empresa</span>
+                    <span className={styles.accesoAyuda}>Consultas y cambios registrados</span>
+                  </span>
+                  <FiChevronRight className={styles.accesoFlecha} aria-hidden="true" />
+                </button>
+              </ConPermiso>
             </li>
           )}
         </ul>
@@ -406,18 +425,22 @@ export const SolicitudPanel = ({
 
       <section className={styles.seccion}>
         <ul className={styles.accesos}>
-          <li>
-            <button type="button" className={styles.acceso} onClick={onVerCriterios}>
-              <span className={styles.accesoIcono} aria-hidden="true">
-                <FiList />
-              </span>
-              <span className={styles.accesoTexto}>
-                <span className={styles.accesoLabel}>Criterios de la empresa y accionistas</span>
-                <span className={styles.accesoAyuda}>Resultado por pantalla, con opción de reevaluar</span>
-              </span>
-              <FiChevronRight className={styles.accesoFlecha} aria-hidden="true" />
-            </button>
-          </li>
+          {criteriosVisible && (
+            <li>
+              <ConPermiso tarea={TAREAS.Solicitud} control="btnCriteriosEmpresa">
+                <button type="button" className={styles.acceso} onClick={onVerCriterios}>
+                  <span className={styles.accesoIcono} aria-hidden="true">
+                    <FiList />
+                  </span>
+                  <span className={styles.accesoTexto}>
+                    <span className={styles.accesoLabel}>Criterios de la empresa y accionistas</span>
+                    <span className={styles.accesoAyuda}>Resultado por pantalla, con opción de reevaluar</span>
+                  </span>
+                  <FiChevronRight className={styles.accesoFlecha} aria-hidden="true" />
+                </button>
+              </ConPermiso>
+            </li>
+          )}
         </ul>
       </section>
     </>
@@ -492,7 +515,12 @@ export const SolicitudPanel = ({
           className={styles.pestanas}
           valor={pestana}
           onChange={setPestana}
-          opciones={PESTANAS.map((p) => ({ valor: p.key, etiqueta: p.label }))}
+          opciones={pestanas.map((p) => ({
+            valor: p.key,
+            etiqueta: p.label,
+            deshabilitada: p.permiso !== HABILITADO,
+            title: p.permiso !== HABILITADO ? TEXTO_SIN_PERMISO : undefined,
+          }))}
         />
       </header>
 
@@ -505,47 +533,55 @@ export const SolicitudPanel = ({
       <footer className={styles.pie}>
         {!soloLectura && esPendiente ? (
           <>
-            <BotonIcono
-              variant="suave"
-              tamano="lg"
-              icon={FiFileText}
-              onClick={onDocumento}
-              title={modeloDocumento?.motivo || "Previsualizar documento"}
-              isLoading={cargandoDocumento}
-              className={modeloDocumento?.disponible ? "" : styles.documentoNoDisponible}
-            />
+            <ConPermiso tarea={TAREAS.Solicitud} control="btnPrevisualizarDoc">
+              <BotonIcono
+                variant="suave"
+                tamano="lg"
+                icon={FiFileText}
+                onClick={onDocumento}
+                title={modeloDocumento?.motivo || "Previsualizar documento"}
+                isLoading={cargandoDocumento}
+                className={modeloDocumento?.disponible ? "" : styles.documentoNoDisponible}
+              />
+            </ConPermiso>
             <span className={styles.pieEspacio}>
               {avisoAceptar && <span className={styles.pieAviso}>{avisoAceptar}</span>}
             </span>
-            <Button type="button" variant="peligro" tamano="md" onClick={onRechazar} disabled={decidiendo}>
-              <FiX /> Rechazar
-            </Button>
-            <Button
-              type="button"
-              variant="primario"
-              tamano="md"
-              onClick={onAceptar}
-              disabled={decidiendo || !puedeAceptar}
-              title={avisoAceptar || "Aceptar solicitud"}
-            >
-              <FiCheck /> Aceptar
-            </Button>
+            <ConPermiso tarea={TAREAS.Solicitud} control="btnRechazar">
+              <Button type="button" variant="peligro" tamano="md" onClick={onRechazar} disabled={decidiendo}>
+                <FiX /> Rechazar
+              </Button>
+            </ConPermiso>
+            <ConPermiso tarea={TAREAS.Solicitud} control="btnAceptar">
+              <Button
+                type="button"
+                variant="primario"
+                tamano="md"
+                onClick={onAceptar}
+                disabled={decidiendo || !puedeAceptar}
+                title={avisoAceptar || "Aceptar solicitud"}
+              >
+                <FiCheck /> Aceptar
+              </Button>
+            </ConPermiso>
           </>
         ) : !soloLectura && esAprobada ? (
           <>
             <span className={styles.pieEspacio}>
               {avisoMigrar && <span className={styles.pieAviso}>{avisoMigrar}</span>}
             </span>
-            <Button
-              type="button"
-              variant="secundario"
-              tamano="md"
-              onClick={onMigrar}
-              disabled={migrando || !!avisoMigrar}
-              title={avisoMigrar || "Migrar a SGR+"}
-            >
-              <FiRefreshCw /> Migrar a SGR+
-            </Button>
+            <ConPermiso tarea={TAREAS.Solicitud} control="btnMigrarSGR">
+              <Button
+                type="button"
+                variant="secundario"
+                tamano="md"
+                onClick={onMigrar}
+                disabled={migrando || !!avisoMigrar}
+                title={avisoMigrar || "Migrar a SGR+"}
+              >
+                <FiRefreshCw /> Migrar a SGR+
+              </Button>
+            </ConPermiso>
           </>
         ) : (
           <>

@@ -46,6 +46,7 @@ Las reglas completas están en CLAUDE.md, sección "UI: componentes y tokens". E
 | Validar un CUIT | `BuscadorCuit` | |
 | Un filtro desplegable de una opción | `FiltroDesplegable` | |
 | Encender o apagar algo | `Switch` | checkboxes con estilo de switch |
+| Dejar un formulario en solo lectura | `BloqueSoloLectura` | `disabled` campo por campo |
 | Subir archivos | `CargaArchivos` | |
 | El progreso de un wizard | `BarraProgreso` | |
 
@@ -227,6 +228,8 @@ Los campos se integran con react-hook-form a través de `control` y `name`, o se
 <Tarjeta padding="lg" acento="exito">…</Tarjeta>
 ```
 
+**BloqueSoloLectura.** Envuelve un formulario o una sección y, con `activo`, deshabilita todos sus campos y botones nativos de una vez (es un `fieldset` con `display: contents`, así que no cambia la maqueta: los hijos se acomodan como si no estuviera). Props: `activo`, `className`.
+
 **Acordeon.** Sección que se expande. Props: `title`, `subtitle`, `status`, `defaultOpen` o controlado con `isOpen` + `onToggle`, `headerAction`.
 
 **Modal.** Diálogo.
@@ -288,7 +291,7 @@ Componentes de dominio que usan las dos apps. Los que muestran algo distinto en 
 |---|---|
 | `DocumentosLegajo` | documentación del legajo y de sus terceros; en el admin, con `socioIdOverride` y `adminMode` |
 | `SociosLegajo` | accionistas, representantes y apoderados del legajo |
-| `LegajoUniversalBar` | barra de estado del legajo con la acción que falta (`context`, `adminMode`) |
+| `LegajoUniversalBar` | barra de estado del legajo con la acción que falta (`context`, `adminMode`; en el admin, `migracionVisible` y `migracionHabilitada` según el perfil) |
 | `EstadoMigracionModal` / `MigracionExitosaModal` | estado y resultado de la migración a SGR+ |
 | `RepresentanteModal` | alta y edición de un tercero; `RepresentanteLegalModal` y `ApoderadoModal` lo envuelven con el tipo de relación |
 | `PerfilModal` | perfil de la empresa; abre `UbicacionModal`, `ContactoModal`, `FacturacionModal` y reutiliza `Paso2Datos` |
@@ -327,6 +330,10 @@ Los permisos de cada administrador salen de su perfil de SGR+ (`GET api/segurida
   <Button onClick={nuevaLinea}>Nueva línea</Button>
 </ConPermiso>
 ```
+
+Para pantallas enteras, `usePermisos().pantalla(tarea)` devuelve `soloLectura`, que se combina con `BloqueSoloLectura`; `accion(tarea, control, tareaDestino)` además oculta la acción si la pantalla a la que lleva está oculta.
+
+En los componentes compartidos del legajo, los botones de terceros usan `ConPermisoTercero` (`features/shared/DocumentosLegajo/components/ConPermisoTercero`): en el admin aplica `WEB_EmpresaTerceros` y en la app cliente deja el botón como está.
 
 Para una pantalla entera: `usePermisos().pantalla(TAREAS.X)` devuelve `{ visible, soloLectura }`. Un control nuevo se suma primero al JSON del catálogo.
 

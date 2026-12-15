@@ -17,6 +17,8 @@ import { Badge } from "../../../components/ui/Badge/Badge";
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
 import { Tabla, FilaTabla, AccionFila } from "../../../components/ui/Tabla/Tabla";
+import { usePermisos } from "../../../hooks/useSeguridad";
+import { TAREAS, OCULTO, HABILITADO, TEXTO_SIN_PERMISO } from "../../../seguridad/permisos";
 
 // Filas más altas que antes (avatar + contacto en dos líneas): con 10
 // se generaba scroll de página en full HD, por eso se bajó a 8.
@@ -153,6 +155,10 @@ export default function Empresas() {
   const [orden, setOrden] = useState(FILTROS_POR_DEFECTO.orden);
   const [pagina, setPagina] = useState(1);
   const [empresaActividad, setEmpresaActividad] = useState(null);
+  const { permiso, accion } = usePermisos();
+  const grillaVisible = permiso(TAREAS.Empresas, "grdEmpresas") !== OCULTO;
+  const permisoDetalle = accion(TAREAS.Empresas, "grdEmpresas.VerDetalle", TAREAS.EmpresaDetalle);
+  const permisoActividad = permiso(TAREAS.Empresas, "grdEmpresas.Actividad");
   const contenedorRef = useRef(null);
   const listaRef = useRef(null);
   const filasPorPagina = useFilasPorPagina(contenedorRef, listaRef, {
@@ -291,89 +297,96 @@ export default function Empresas() {
         )}
       </div>
 
-      <Tabla
-        ref={listaRef}
-        tablaClassName={styles.table}
-        columnas={[
-          { titulo: "Empresa", ancho: "34%" },
-          { titulo: "Contacto", ancho: "28%" },
-          { titulo: "Tipo", ancho: "13%" },
-          { titulo: "Estado", ancho: "13%" },
-          { ancho: "8rem" },
-          { ancho: "2.5rem" },
-        ]}
-        cargando={isLoading}
-        filasCargando={6}
-        renderCargando={(i) => <EmpresaRowSkeleton key={i} />}
-        mostrarVacio={empresasPagina.length === 0}
-        vacio={
-          <EstadoVacio
-            borde={false}
-            icon={FiInbox}
-            message="No se encontraron empresas que coincidan con los criterios de búsqueda."
-          />
-        }
-      >
-        {empresasPagina.map((e, idx) => {
-          const tipo = getTipoPersona(e.tipopersonaid);
-          return (
-            <FilaTabla
-              key={e.socioid || `${e.cuit}-${idx}`}
-              data-fila
-              className={styles.clickableRow}
-              onClick={() => navigate(`/admin/empresas/${e.socioid}`)}
-            >
-              <td>
-                <div className={styles.empresaCell}>
-                  <div className={styles.avatar}>{getIniciales(e.denominacion)}</div>
-                  <div className={styles.empresaInfo}>
-                    <span className={styles.denominacion}>{e.denominacion || "-"}</span>
-                    <span className={styles.cuit}>CUIT {e.cuit || "-"}</span>
+      {!grillaVisible ? (
+        <EstadoVacio icon={FiInbox} message="Tu perfil no tiene habilitada la grilla de empresas." />
+      ) : (
+        <Tabla
+          ref={listaRef}
+          tablaClassName={styles.table}
+          columnas={[
+            { titulo: "Empresa", ancho: "34%" },
+            { titulo: "Contacto", ancho: "28%" },
+            { titulo: "Tipo", ancho: "13%" },
+            { titulo: "Estado", ancho: "13%" },
+            { ancho: "8rem" },
+            { ancho: "2.5rem" },
+          ]}
+          cargando={isLoading}
+          filasCargando={6}
+          renderCargando={(i) => <EmpresaRowSkeleton key={i} />}
+          mostrarVacio={empresasPagina.length === 0}
+          vacio={
+            <EstadoVacio
+              borde={false}
+              icon={FiInbox}
+              message="No se encontraron empresas que coincidan con los criterios de búsqueda."
+            />
+          }
+        >
+          {empresasPagina.map((e, idx) => {
+            const tipo = getTipoPersona(e.tipopersonaid);
+            return (
+              <FilaTabla
+                key={e.socioid || `${e.cuit}-${idx}`}
+                data-fila
+                className={permisoDetalle.habilitado ? styles.clickableRow : undefined}
+                onClick={permisoDetalle.habilitado ? () => navigate(`/admin/empresas/${e.socioid}`) : undefined}
+              >
+                <td>
+                  <div className={styles.empresaCell}>
+                    <div className={styles.avatar}>{getIniciales(e.denominacion)}</div>
+                    <div className={styles.empresaInfo}>
+                      <span className={styles.denominacion}>{e.denominacion || "-"}</span>
+                      <span className={styles.cuit}>CUIT {e.cuit || "-"}</span>
+                    </div>
                   </div>
-                </div>
-              </td>
-              <td>
-                <div className={styles.contactoCell}>
-                  <span className={styles.contactoLinea}>
-                    <FiMail className={styles.contactoIcon} />
-                    <span className={styles.contactoTexto}>{e.email || "-"}</span>
+                </td>
+                <td>
+                  <div className={styles.contactoCell}>
+                    <span className={styles.contactoLinea}>
+                      <FiMail className={styles.contactoIcon} />
+                      <span className={styles.contactoTexto}>{e.email || "-"}</span>
+                    </span>
+                    <span className={styles.contactoLinea}>
+                      <FiPhone className={styles.contactoIcon} />
+                      <span className={styles.contactoTexto}>{e.telefono || "-"}</span>
+                    </span>
+                  </div>
+                </td>
+                <td>
+                  <span className={`${styles.tipoBadge} ${styles[`tipo-${tipo.tono}`]}`}>
+                    {tipo.label}
                   </span>
-                  <span className={styles.contactoLinea}>
-                    <FiPhone className={styles.contactoIcon} />
-                    <span className={styles.contactoTexto}>{e.telefono || "-"}</span>
-                  </span>
-                </div>
-              </td>
-              <td>
-                <span className={`${styles.tipoBadge} ${styles[`tipo-${tipo.tono}`]}`}>
-                  {tipo.label}
-                </span>
-              </td>
-              <td>
-                <EstadoBadge e={e} cadenasWeb={cadenasWeb} />
-              </td>
-              <td style={{ textAlign: "right" }}>
-                <AccionFila
-                        icono={<FiActivity />}
-                  title="Ver la actividad de la empresa"
-                  aria-label="Ver la actividad de la empresa"
-                  onClick={(ev) => {
-                    ev.stopPropagation();
-                    setEmpresaActividad(e);
-                  }}
-                      >
-                        Actividad
-                      </AccionFila>
-              </td>
-              <td style={{ textAlign: "center" }}>
-                <FiChevronRight className={styles.rowChevron} />
-              </td>
-            </FilaTabla>
-          );
-        })}
-      </Tabla>
+                </td>
+                <td>
+                  <EstadoBadge e={e} cadenasWeb={cadenasWeb} />
+                </td>
+                <td style={{ textAlign: "right" }}>
+                  {permisoActividad !== OCULTO && (
+                    <AccionFila
+                      icono={<FiActivity />}
+                      title={permisoActividad === HABILITADO ? "Ver la actividad de la empresa" : TEXTO_SIN_PERMISO}
+                      aria-label="Ver la actividad de la empresa"
+                      disabled={permisoActividad !== HABILITADO}
+                      onClick={(ev) => {
+                        ev.stopPropagation();
+                        setEmpresaActividad(e);
+                      }}
+                    >
+                      Actividad
+                    </AccionFila>
+                  )}
+                </td>
+                <td style={{ textAlign: "center" }}>
+                  {permisoDetalle.habilitado && <FiChevronRight className={styles.rowChevron} />}
+                </td>
+              </FilaTabla>
+            );
+          })}
+        </Tabla>
+      )}
 
-      {!isLoading && empresas.length > 0 && (
+      {grillaVisible && !isLoading && empresas.length > 0 && (
         <Paginacion
           page={paginaActual}
           onPageChange={setPagina}

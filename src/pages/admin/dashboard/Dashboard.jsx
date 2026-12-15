@@ -46,6 +46,9 @@ import { Badge } from "../../../components/ui/Badge/Badge";
 import { PuntoEstado } from "../../../components/ui/PuntoEstado/PuntoEstado";
 import styles from "./Dashboard.module.css";
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
+import { ConPermiso } from "../../../components/guards/ConPermiso/ConPermiso";
+import { TAREAS, OCULTO, HABILITADO, TEXTO_SIN_PERMISO } from "../../../seguridad/permisos";
+import { usePermisos } from "../../../hooks/useSeguridad";
 
 const opcionesEstado = [
   { value: "todos", label: "Todos los estados", tono: "neutro" },
@@ -236,6 +239,12 @@ export default function Dashboard() {
   const { data: sociosData, isLoading: isLoadingSocios, refetch: refetchSocios } = useObtenerSocios();
   const actualizarEstadoMutation = useActualizarLimiteSocio();
   const migrarLineaMutation = useMigrarLinea();
+  const { permiso, accion } = usePermisos();
+  const permisoCambiarCadena = permiso(TAREAS.MisPendientes, "btnCambiarCadena");
+  const grillaVisible = permiso(TAREAS.MisPendientes, "grdSolicitudes") !== OCULTO;
+  const permisoRevisar = accion(TAREAS.MisPendientes, "grdSolicitudes.Revisar", TAREAS.Solicitud);
+  const previsualizarVisible = permiso(TAREAS.MisPendientes, "grdSolicitudes.PrevisualizarDoc") !== OCULTO;
+  const puedeMigrarAlAprobar = permiso(TAREAS.Solicitud, "btnMigrarSGR") === HABILITADO;
   const queryClient = useQueryClient();
 
   // Catálogo global de TipoLimite: desde que las líneas dejaron de ser un
@@ -317,6 +326,7 @@ export default function Dashboard() {
   // fija directamente en vez de arrancar en "all" y mostrar un selector que
   // solo tendría una opción posible.
   const unicaCadenaRestringida = isRestricted && visibleCadenas.length === 1;
+  const cadenaFija = unicaCadenaRestringida || permisoCambiarCadena !== HABILITADO;
 
   useEffect(() => {
     if (!unicaCadenaRestringida || selectedCadenaId !== "all") return;
@@ -626,7 +636,13 @@ export default function Dashboard() {
           toast.success(`Solicitud N°${item.id} Aprobada exitosamente`, {
             description: "Los fondos o cupos han sido habilitados para el cliente.",
           });
-          migrarSocioYLinea(item);
+          if (puedeMigrarAlAprobar) {
+            migrarSocioYLinea(item);
+          } else {
+            toast.info(`La línea N°${item.id} queda sin migrar a SGR+`, {
+              description: "Tu perfil no tiene habilitada la migración a SGR+.",
+            });
+          }
         } else {
           toast.error(`Solicitud N°${item.id} Rechazada`, {
             description: "Se ha notificado al cliente el rechazo de la operación.",
@@ -832,8 +848,14 @@ export default function Dashboard() {
         type="button"
         className={styles.panelCadena}
         onClick={abrirSelectorCadena}
-        disabled={unicaCadenaRestringida}
-        title={unicaCadenaRestringida ? undefined : "Cambiar de cadena"}
+        disabled={cadenaFija}
+        title={
+          unicaCadenaRestringida || permisoCambiarCadena === OCULTO
+            ? undefined
+            : cadenaFija
+              ? TEXTO_SIN_PERMISO
+              : "Cambiar de cadena"
+        }
       >
         {selectedCadenaId !== "all" && logoCadena ? (
           <span className={styles.panelCadenaLogo}>
@@ -852,9 +874,9 @@ export default function Dashboard() {
               : `Ref: ${selectedChain?.referencia || "Sin ref"} · #${selectedChain?.cadenavalorid || selectedChain?.CadenaValorID}`}
           </span>
         </span>
-        {!unicaCadenaRestringida && <FiChevronDown className={styles.panelCadenaChevron} aria-hidden="true" />}
+        {!cadenaFija && <FiChevronDown className={styles.panelCadenaChevron} aria-hidden="true" />}
       </button>
-      {selectedCadenaId !== "all" && !unicaCadenaRestringida && (
+      {selectedCadenaId !== "all" && !cadenaFija && (
         <button type="button" className={styles.panelEnlace} onClick={() => handleSelectCadena("all")}>
           Ver todas las cadenas
         </button>
@@ -1009,7 +1031,9 @@ export default function Dashboard() {
 
           {/* Lista de solicitudes */}
           <div className={styles.listWrapper} ref={listaRef}>
-            {loading ? (
+            {!grillaVisible ? (
+              <EstadoVacio icon={FiInbox} message="Tu perfil no tiene habilitada la grilla de solicitudes." />
+            ) : loading ? (
               Array.from({ length: filasPorPagina }).map((_, i) => <SolicitudRowSkeleton key={i} />)
             ) : filtradas.length === 0 ? (
               <EstadoVacio
@@ -1043,10 +1067,10 @@ export default function Dashboard() {
                   <div
                     key={item.id}
                     data-fila
-                    className={`${styles.row} ${styles.rowClickable}`}
+                    className={`${styles.row} ${permisoRevisar.habilitado ? styles.rowClickable : ""}`}
                     data-tono={tono}
-                    onClick={() => setSolicitudDetalle(item)}
-                    title="Ver detalle de la solicitud"
+                    onClick={permisoRevisar.habilitado ? () => setSolicitudDetalle(item) : undefined}
+                    title={permisoRevisar.habilitado ? "Ver detalle de la solicitud" : undefined}
                   >
                     <div className={styles.rowAvatar}>
                       {getIniciales(item.cliente)}
@@ -1097,61 +1121,76 @@ export default function Dashboard() {
                       {/* Siempre seguido de otra acción (CRITERIOS si el admin
                           está restringido, ACEPTAR/RECHAZAR si no), así que el
                           divisor va sin condición extra. */}
-                      {isPendiente && !isRestricted && (
+                      {isPendiente && !isRestricted && previsualizarVisible && (
                         <>
-                          <BotonIcono
-                            variant="suave"
-                            tamano="lg"
-                            icon={FiFileText}
-                            onClick={() => abrirModeloDocumento(item, modeloDocumentoId, parametrosModelo, tieneApoderadoFirmante)}
-                            title={modeloDocumento.motivo || "Previsualizar documento"}
-                            isLoading={pendienteModeloDocumentoId === item.id}
-                            className={modeloDocumento.disponible ? "" : styles.btnDocumentoNoDisponible}
-                          />
+                          <ConPermiso tarea={TAREAS.MisPendientes} control="grdSolicitudes.PrevisualizarDoc">
+                            <BotonIcono
+                              variant="suave"
+                              tamano="lg"
+                              icon={FiFileText}
+                              onClick={() => abrirModeloDocumento(item, modeloDocumentoId, parametrosModelo, tieneApoderadoFirmante)}
+                              title={modeloDocumento.motivo || "Previsualizar documento"}
+                              isLoading={pendienteModeloDocumentoId === item.id}
+                              className={modeloDocumento.disponible ? "" : styles.btnDocumentoNoDisponible}
+                            />
+                          </ConPermiso>
                           <span className={styles.actionsDivider} />
                         </>
                       )}
                       {isRestricted ? (
-                        <Button
-                          onClick={() => setSolicitudCda(item)}
-                          variant="secundario"
-                          tamano="sm"
-                        >
-                          <FiList /> CRITERIOS
-                        </Button>
+                        <ConPermiso tarea={TAREAS.MisPendientes} control="grdSolicitudes.Criterios">
+                          <Button
+                            onClick={() => setSolicitudCda(item)}
+                            variant="secundario"
+                            tamano="sm"
+                          >
+                            <FiList /> CRITERIOS
+                          </Button>
+                        </ConPermiso>
                       ) : (
                         <>
                           {isAprobada && (
-                            <Button
-                              onClick={() => handleReintentarMigracion(item)}
-                              variant="secundario"
-                              tamano="sm"
-                              title={
-                                faltaContactoSinMigrar
-                                  ? `La empresa todavía no tiene ${item.faltantesContacto.join(" ni ")}`
-                                  : configuracionIncompleta
-                                    ? textoFaltantesConfiguracion(faltantesConfiguracion)
-                                    : "Reintentar la migración de esta línea a SGR+"
-                              }
-                              disabled={migrarLineaMutation.isPending || faltaContactoSinMigrar || configuracionIncompleta}
-                            >
-                              <FiRefreshCw /> MIGRAR
-                            </Button>
+                            <ConPermiso tarea={TAREAS.MisPendientes} control="grdSolicitudes.Migrar">
+                              <Button
+                                onClick={() => handleReintentarMigracion(item)}
+                                variant="secundario"
+                                tamano="sm"
+                                title={
+                                  faltaContactoSinMigrar
+                                    ? `La empresa todavía no tiene ${item.faltantesContacto.join(" ni ")}`
+                                    : configuracionIncompleta
+                                      ? textoFaltantesConfiguracion(faltantesConfiguracion)
+                                      : "Reintentar la migración de esta línea a SGR+"
+                                }
+                                disabled={migrarLineaMutation.isPending || faltaContactoSinMigrar || configuracionIncompleta}
+                              >
+                                <FiRefreshCw /> MIGRAR
+                              </Button>
+                            </ConPermiso>
                           )}
 
-                          <Button
-                            onClick={() => setSolicitudDetalle(item)}
-                            variant="secundario"
-                            tamano="sm"
-                            title={isPendiente ? "Revisar el legajo y decidir la solicitud" : "Ver el detalle de la solicitud"}
-                          >
-                            <FiEye /> REVISAR
-                          </Button>
+                          {permisoRevisar.visible && (
+                            <Button
+                              onClick={() => setSolicitudDetalle(item)}
+                              variant="secundario"
+                              tamano="sm"
+                              disabled={!permisoRevisar.habilitado}
+                              title={
+                                !permisoRevisar.habilitado
+                                  ? TEXTO_SIN_PERMISO
+                                  : isPendiente
+                                    ? "Revisar el legajo y decidir la solicitud"
+                                    : "Ver el detalle de la solicitud"
+                              }
+                            >
+                              <FiEye /> REVISAR
+                            </Button>
+                          )}
                         </>
                       )}
                     </div>
 
-                    <FiChevronRight className={styles.rowChevron} />
+                    {permisoRevisar.habilitado && <FiChevronRight className={styles.rowChevron} />}
                   </div>
                 );
               })

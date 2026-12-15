@@ -8,6 +8,9 @@ import { PuntoEstado } from "../../../../components/ui/PuntoEstado/PuntoEstado";
 import { CampoBusqueda } from "../../../../components/ui/CampoBusqueda/CampoBusqueda";
 import { EstadoVacio } from "../../../../components/ui/EstadoVacio/EstadoVacio";
 import { BotonIcono } from "../../../../components/ui/BotonIcono/BotonIcono";
+import { ConPermiso } from "../../../../components/guards/ConPermiso/ConPermiso";
+import { OCULTO } from "../../../../seguridad/permisos";
+import { usePermisos } from "../../../../hooks/useSeguridad";
 
 const valorComun = (valores) =>
   valores.length > 0 && valores.every((v) => v === valores[0]) ? valores[0] : null;
@@ -138,6 +141,10 @@ export function Catalogo({
   onEditar,
   onNuevo,
   textoNuevo,
+  tarea,
+  controlNuevo,
+  controlGrilla,
+  controlEditar,
   placeholder,
   nota,
   cargando,
@@ -150,7 +157,12 @@ export function Catalogo({
     (i) => !termino || i.titulo.toLowerCase().includes(termino) || String(i.id).includes(termino),
   );
 
+  const grillaVisible = usePermisos().permiso(tarea, controlGrilla) !== OCULTO;
+
   const renderLista = () => {
+    if (!grillaVisible) {
+      return <EstadoVacio borde={false} icon={FiInbox} message="Tu perfil no tiene habilitado este catálogo." />;
+    }
     if (cargando) {
       return Array.from({ length: 6 }).map((_, i) => (
         <div key={i} className={styles.itemSkeleton}>
@@ -195,14 +207,16 @@ export function Catalogo({
             </span>
             <FiChevronRight className={styles.itemFlecha} aria-hidden="true" />
           </button>
-          <BotonIcono
-            variant="fantasma"
-            className={styles.botonIcono}
-            icon={FiEdit2}
-            onClick={() => onEditar(item.id)}
-            title="Editar el nombre"
-            etiqueta={`Editar ${item.titulo}`}
-          />
+          <ConPermiso tarea={tarea} control={controlEditar}>
+            <BotonIcono
+              variant="fantasma"
+              className={styles.botonIcono}
+              icon={FiEdit2}
+              onClick={() => onEditar(item.id)}
+              title="Editar el nombre"
+              etiqueta={`Editar ${item.titulo}`}
+            />
+          </ConPermiso>
         </div>
       );
     });
@@ -213,11 +227,13 @@ export function Catalogo({
       <div className={styles.catalogoCabecera}>
         <h2>
           {titulo}
-          {!cargando && !error && <span className={styles.contador}>{items.length}</span>}
+          {!cargando && !error && grillaVisible && <span className={styles.contador}>{items.length}</span>}
         </h2>
-        <Button type="button" variant="suave" tamano="sm" onClick={onNuevo}>
-          <FiPlus aria-hidden="true" /> {textoNuevo}
-        </Button>
+        <ConPermiso tarea={tarea} control={controlNuevo}>
+          <Button type="button" variant="suave" tamano="sm" onClick={onNuevo}>
+            <FiPlus aria-hidden="true" /> {textoNuevo}
+          </Button>
+        </ConPermiso>
       </div>
       <CampoBusqueda
         className={styles.buscador}

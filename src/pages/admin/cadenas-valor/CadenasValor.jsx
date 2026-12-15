@@ -22,6 +22,8 @@ import { obtenerInicialesEmpresa, obtenerVarianteAvatarEmpresa } from "../../../
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
 import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
+import { usePermisos } from "../../../hooks/useSeguridad";
+import { OCULTO, TAREAS, TEXTO_SIN_PERMISO } from "../../../seguridad/permisos";
 
 // Mismo criterio que Empresas.jsx/CdasGlobales.jsx: con el alto de fila
 // blindado a una sola línea (table-layout:fixed + truncado, ver
@@ -84,15 +86,47 @@ const ESTADOS_FILTRO = [
 const OPCION_TODOS = { value: "todos", label: "Todos" };
 
 const ACCIONES = [
-  { tipo: "edit", texto: "Editar", titulo: "Editar los datos de la cadena", icono: <FiEdit2 aria-hidden="true" /> },
-  { tipo: "users", texto: "Usuarios", titulo: "Usuarios autorizados de la cadena", icono: <FiUsers aria-hidden="true" /> },
-  { tipo: "requisitos", texto: "Requisitos", titulo: "Requisitos por tipo de persona", icono: <FiList aria-hidden="true" /> },
-  { tipo: "cda", texto: "CDA", titulo: "Criterios de aceptación activos", icono: <FiShield aria-hidden="true" /> },
+  {
+    tipo: "edit",
+    texto: "Editar",
+    titulo: "Editar los datos de la cadena",
+    icono: <FiEdit2 aria-hidden="true" />,
+    control: "grdCadenas.Editar",
+    tareaModal: TAREAS.EditarCadena,
+  },
+  {
+    tipo: "users",
+    texto: "Usuarios",
+    titulo: "Usuarios autorizados de la cadena",
+    icono: <FiUsers aria-hidden="true" />,
+    control: "grdCadenas.Usuarios",
+    tareaModal: TAREAS.UsuariosCadena,
+  },
+  {
+    tipo: "requisitos",
+    texto: "Requisitos",
+    titulo: "Requisitos por tipo de persona",
+    icono: <FiList aria-hidden="true" />,
+    control: "grdCadenas.Requisitos",
+    tareaModal: TAREAS.RequisitosCadena,
+  },
+  {
+    tipo: "cda",
+    texto: "CDA",
+    titulo: "Criterios de aceptación activos",
+    icono: <FiShield aria-hidden="true" />,
+    control: "grdCadenas.CDA",
+    tareaModal: TAREAS.CdaConfigCadena,
+  },
 ];
 
 export default function CadenasValor() {
   // Defensa en profundidad: ver useBloqueoAdminRestringido.
   const { bloqueado, verificando } = useBloqueoAdminRestringido();
+  const { accion, permiso } = usePermisos();
+  const permisoActivar = accion(TAREAS.CadenasValor, "btnActivarCadena", TAREAS.ActivarCadena);
+  const permisoSwitchActiva = accion(TAREAS.CadenasValor, "grdCadenas.Activa");
+  const grillaVisible = permiso(TAREAS.CadenasValor, "grdCadenas") !== OCULTO;
   const [searchTerm, setSearchTerm] = useState("");
   const [estadoFiltro, setEstadoFiltro] = useState("todas");
   const [canalFiltro, setCanalFiltro] = useState(OPCION_TODOS.value);
@@ -306,9 +340,20 @@ export default function CadenasValor() {
               : `${filteredCadenas.length} de ${activeList.length} cadenas`}
           </span>
         )}
-        <Button type="button" variant="primario" tamano="md" onClick={handleOpenActivarModal} className={l.accionPrincipal} aria-label="Activar cadena">
-          <FiPlus /> <span className={styles.textoBoton}>Activar cadena</span>
-        </Button>
+        {permisoActivar.visible && (
+          <Button
+            type="button"
+            variant="primario"
+            tamano="md"
+            onClick={handleOpenActivarModal}
+            className={l.accionPrincipal}
+            aria-label="Activar cadena"
+            disabled={!permisoActivar.habilitado}
+            title={permisoActivar.habilitado ? undefined : TEXTO_SIN_PERMISO}
+          >
+            <FiPlus /> <span className={styles.textoBoton}>Activar cadena</span>
+          </Button>
+        )}
       </div>
 
       <div className={l.filtros}>
@@ -364,6 +409,7 @@ export default function CadenasValor() {
         {isLoadingActive && Array.from({ length: 6 }).map((_, i) => <CadenaRowSkeleton key={i} />)}
 
         {!isLoadingActive &&
+          grillaVisible &&
           cadenasPagina.map((item) => {
             const puedeActivarse = item.aprobadaVigente;
             const { isManualOff, isInactive } = estadoDe(item);
@@ -397,19 +443,29 @@ export default function CadenasValor() {
                 </div>
 
                 <div className={styles.acciones}>
-                  {ACCIONES.map(({ tipo, texto, titulo, icono }) => (
-                    <button
-                      key={tipo}
-                      type="button"
-                      className={styles.accion}
-                      onClick={() => handleActionClick(item, tipo)}
-                      disabled={isInactive}
-                      title={isInactive ? "Activá la cadena para configurarla" : titulo}
-                    >
-                      {icono}
-                      {texto}
-                    </button>
-                  ))}
+                  {ACCIONES.map(({ tipo, texto, titulo, icono, control, tareaModal }) => {
+                    const permisoAccion = accion(TAREAS.CadenasValor, control, tareaModal);
+                    if (!permisoAccion.visible) return null;
+                    return (
+                      <button
+                        key={tipo}
+                        type="button"
+                        className={styles.accion}
+                        onClick={() => handleActionClick(item, tipo)}
+                        disabled={isInactive || !permisoAccion.habilitado}
+                        title={
+                          !permisoAccion.habilitado
+                            ? TEXTO_SIN_PERMISO
+                            : isInactive
+                              ? "Activá la cadena para configurarla"
+                              : titulo
+                        }
+                      >
+                        {icono}
+                        {texto}
+                      </button>
+                    );
+                  })}
                 </div>
 
                 <div
@@ -425,18 +481,24 @@ export default function CadenasValor() {
                   {isUpdating ? (
                     <Spinner tamano="sm" />
                   ) : (
-                    <Switch
-                      checked={!isInactive}
-                      onChange={() => handleToggleActiva(item)}
-                      disabled={!puedeActivarse}
-                    />
+                    permisoSwitchActiva.visible && (
+                      <Switch
+                        checked={!isInactive}
+                        onChange={() => handleToggleActiva(item)}
+                        disabled={!puedeActivarse || !permisoSwitchActiva.habilitado}
+                      />
+                    )
                   )}
                 </div>
               </div>
             );
           })}
 
-        {!isLoadingActive && filteredCadenas.length === 0 && (
+        {!isLoadingActive && !grillaVisible && (
+          <EstadoVacio icon={FiInbox} message="Tu perfil no tiene habilitada la grilla de cadenas." />
+        )}
+
+        {!isLoadingActive && grillaVisible && filteredCadenas.length === 0 && (
           <EstadoVacio
             icon={FiInbox}
             message={hayFiltrosActivos ? "Ninguna cadena coincide con los filtros." : "No hay cadenas de valor activas en la web."}

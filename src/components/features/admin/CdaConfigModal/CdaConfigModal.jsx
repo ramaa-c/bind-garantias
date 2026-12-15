@@ -10,6 +10,8 @@ import { getCdaId, getCdaProp } from "../../../../utils/cdaUtils";
 import styles from "./CdaConfigModal.module.css";
 import { Pestanas } from "../../../ui/Pestanas/Pestanas";
 import { EstadoVacio } from "../../../ui/EstadoVacio/EstadoVacio";
+import { TAREAS, TEXTO_SIN_PERMISO } from "../../../../seguridad/permisos";
+import { usePermisos } from "../../../../hooks/useSeguridad";
 
 const PANTALLAS = [
   { value: PANTALLAS_CDA[0].value, label: "Validación de CUIT", vacio: "la validación de CUIT" },
@@ -46,6 +48,7 @@ const describirCombinacion = (expresion, ids) => {
 // La edición vive en CDAs por cadena (CadenasCda.jsx).
 export const CdaConfigModal = ({ isOpen, onClose, activeItem }) => {
   const navigate = useNavigate();
+  const editar = usePermisos().accion(TAREAS.CdaConfigCadena, "btnEditarCDAs", TAREAS.CdasPorCadena);
   const [selectedPantalla, setSelectedPantalla] = useState(PANTALLAS[0].value);
   const cadenaId = isOpen ? activeItem?.cadenavalorid : undefined;
 
@@ -80,9 +83,16 @@ export const CdaConfigModal = ({ isOpen, onClose, activeItem }) => {
           <Button variant="neutro" onClick={onClose}>
             Cerrar
           </Button>
-          <Button variant="primario" onClick={irAEditar}>
-            <FiEdit2 aria-hidden="true" /> Editar CDAs
-          </Button>
+          {editar.visible && (
+            <Button
+              variant="primario"
+              onClick={irAEditar}
+              disabled={!editar.habilitado}
+              title={editar.habilitado ? undefined : TEXTO_SIN_PERMISO}
+            >
+              <FiEdit2 aria-hidden="true" /> Editar CDAs
+            </Button>
+          )}
         </>
       }
     >
@@ -118,9 +128,11 @@ export const CdaConfigModal = ({ isOpen, onClose, activeItem }) => {
         />
       ) : activos.length === 0 ? (
         <EstadoVacio tamano="sm" icon={FiShield} message={`Esta cadena no tiene CDAs en ${pantallaActual.vacio}.`}>
-          <button type="button" className={styles.enlace} onClick={irAEditar}>
-            Configurar en CDAs por cadena <FiArrowRight aria-hidden="true" />
-          </button>
+          {editar.visible && editar.habilitado && (
+            <button type="button" className={styles.enlace} onClick={irAEditar}>
+              Configurar en CDAs por cadena <FiArrowRight aria-hidden="true" />
+            </button>
+          )}
         </EstadoVacio>
       ) : (
         <div className={styles.contenido}>

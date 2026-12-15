@@ -20,6 +20,9 @@ import { CadenaSelectCard } from "../../../components/features/admin/CadenaSelec
 import { useBloqueoAdminRestringido } from "../../../hooks/useBloqueoAdminRestringido";
 import styles from "./LineasProductos.module.css";
 import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
+import { ConPermiso } from "../../../components/guards/ConPermiso/ConPermiso";
+import { TAREAS, OCULTO } from "../../../seguridad/permisos";
+import { usePermisos } from "../../../hooks/useSeguridad";
 
 // --- CHILD COMPONENT: SKELETON CARD ---
 const LineaSkeletonCard = () => {
@@ -81,13 +84,15 @@ const ProductoCard = ({ producto, allObligaciones, onEdit }) => {
           </span>
         </div>
         <div className={styles.headerActions}>
-          <button
-            className={styles.iconBtnAction}
-            style={{ padding: "0.4rem" }}
-            onClick={() => onEdit(producto)}
-          >
-            <FiEdit size={14} />
-          </button>
+          <ConPermiso tarea={TAREAS.LineasProducto} control="grdProductos.Editar">
+            <button
+              className={styles.iconBtnAction}
+              style={{ padding: "0.4rem" }}
+              onClick={() => onEdit(producto)}
+            >
+              <FiEdit size={14} />
+            </button>
+          </ConPermiso>
         </div>
       </div>
 
@@ -237,6 +242,7 @@ const ProductoModal = ({
 export default function LineasProducto() {
   // Defensa en profundidad: ver useBloqueoAdminRestringido.
   const { bloqueado, verificando } = useBloqueoAdminRestringido();
+  const grillaVisible = usePermisos().permiso(TAREAS.LineasProducto, "grdProductos") !== OCULTO;
   const [selectedTipoLimiteId, setSelectedTipoLimiteId] = useState("");
   const [activeProducto, setActiveProducto] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -284,15 +290,17 @@ export default function LineasProducto() {
           </p>
         </div>
         <div className={styles.headerActions}>
-          <Button
-            type="button"
-            variant="primario"
-            tamano="md"
-            onClick={() => handleOpenConfigModal(null)}
-            disabled={!selectedTipoLimiteId}
-          >
-            <FiPlus /> Nuevo producto
-          </Button>
+          <ConPermiso tarea={TAREAS.LineasProducto} control="btnNuevoProducto">
+            <Button
+              type="button"
+              variant="primario"
+              tamano="md"
+              onClick={() => handleOpenConfigModal(null)}
+              disabled={!selectedTipoLimiteId}
+            >
+              <FiPlus /> Nuevo producto
+            </Button>
+          </ConPermiso>
         </div>
       </div>
 
@@ -310,7 +318,9 @@ export default function LineasProducto() {
       </div>
 
       <div className={styles.cardSection}>
-        {selectedTipoLimiteId && isFetchingProductos ? (
+        {!grillaVisible ? (
+          <EstadoVacio icon={FiInbox} message="Tu perfil no tiene habilitada la grilla de productos." />
+        ) : selectedTipoLimiteId && isFetchingProductos ? (
           <div className={styles.productoCardGrid}>
             {[1, 2, 3, 4].map((i) => (
               <LineaSkeletonCard key={i} />

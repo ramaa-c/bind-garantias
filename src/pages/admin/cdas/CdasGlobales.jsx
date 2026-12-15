@@ -17,6 +17,8 @@ import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqued
 import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
 import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
 import { Tabla, FilaTabla } from "../../../components/ui/Tabla/Tabla";
+import { usePermisos } from "../../../hooks/useSeguridad";
+import { TAREAS, OCULTO, TEXTO_SIN_PERMISO } from "../../../seguridad/permisos";
 
 // Mismo criterio que Empresas.jsx: con el alto de fila blindado a una sola
 // línea (table-layout:fixed + truncado con elipsis + tope de 2 badges de
@@ -84,6 +86,10 @@ export default function CdasGlobales() {
   // Defensa en profundidad: ver useBloqueoAdminRestringido.
   const { bloqueado, verificando } = useBloqueoAdminRestringido();
   const navigate = useNavigate();
+  const { permiso, accion } = usePermisos();
+  const permisoNuevo = accion(TAREAS.CdasGlobales, "btnNuevoCda", TAREAS.CdaForm);
+  const permisoEditar = accion(TAREAS.CdasGlobales, "grdCdas.Editar", TAREAS.CdaForm);
+  const grillaVisible = permiso(TAREAS.CdasGlobales, "grdCdas") !== OCULTO;
   const { data: cdasConsultados, isLoading: cargandoLista } = useObtenerTodosCdas();
   const todosCdasData = verificando ? undefined : cdasConsultados;
   const isLoadingLista = cargandoLista || verificando;
@@ -165,9 +171,19 @@ export default function CdasGlobales() {
               : `${cdasFiltrados.length} de ${todosCdasList.length} criterios`}
           </span>
         )}
-        <Button type="button" variant="primario" tamano="md" onClick={() => navigate("/admin/cdas/nuevo")} className={l.accionPrincipal}>
-          <FiPlus /> Nuevo CDA
-        </Button>
+        {permisoNuevo.visible && (
+          <Button
+            type="button"
+            variant="primario"
+            tamano="md"
+            onClick={() => navigate("/admin/cdas/nuevo")}
+            className={l.accionPrincipal}
+            disabled={!permisoNuevo.habilitado}
+            title={permisoNuevo.habilitado ? undefined : TEXTO_SIN_PERMISO}
+          >
+            <FiPlus /> Nuevo CDA
+          </Button>
+        )}
       </div>
 
       <div className={l.filtros}>
@@ -205,121 +221,132 @@ export default function CdasGlobales() {
         )}
       </div>
 
-      <Tabla
-        ref={listaRef}
-        tablaClassName={styles.table}
-        columnas={[
-          { titulo: "Descripción", ancho: "21%" },
-          { titulo: "Integración", ancho: "8rem" },
-          { titulo: "Pantallas", ancho: "20%" },
-          { titulo: "Expresión", ancho: "17%" },
-          { titulo: "Mensaje de Rechazo", ancho: "17%" },
-          { titulo: "Default", alineacion: "center", ancho: "6.5rem", title: "Vinculación default" },
-          { ancho: "2.5rem" },
-        ]}
-        cargando={isLoadingLista}
-        filasCargando={6}
-        renderCargando={(i) => <CdaRowSkeleton key={i} />}
-        mostrarVacio={cdasFiltrados.length === 0}
-        vacio={
-          <EstadoVacio
-            icon={FiInbox}
-            borde={false}
-            message={
-              todosCdasList.length === 0
-                ? "No hay criterios de aceptación cargados todavía."
-                : "Ningún criterio coincide con los filtros."
-            }
-          />
-        }
-      >
-        {cdasPagina.map((cda) => {
-          const id = getCdaId(cda);
-          const defaultCv = String(getCdaProp(cda, "vinculadefaultcv"));
-          const esDefault = defaultCv === "1" || defaultCv.toUpperCase() === "S";
-          const integ = detectarIntegracion(getCdaProp(cda, "expresion"));
-          const integColor = INTEGRACION_COLORS[integ] || INTEGRACION_COLOR_DEFAULT;
-          const pantallasCda = pantallasDeCda(id);
-          const descripcion = getCdaProp(cda, "descripcion") || "-";
-          const expresion = getCdaProp(cda, "expresion") || "-";
-          const mensajeRechazo = getCdaProp(cda, "mensajerechazo") || "-";
-          const pantallasVisibles = pantallasCda.slice(0, 2);
-          const pantallasOcultas = pantallasCda.slice(2);
-          return (
-            <FilaTabla key={id} data-fila className={styles.clickableRow} onClick={() => navigate(`/admin/cdas/${id}`)}>
-              <td className={styles.truncateCell}>
-                <strong title={descripcion}>{descripcion}</strong>
-                <span className={styles.rowIdTag}>ID #{id}</span>
-              </td>
-              <td>
-                <span
-                  className={styles.integracionBadge}
-                  style={{ background: integColor.bg, color: integColor.color, borderColor: integColor.border }}
-                >
-                  {integ || "—"}
-                </span>
-              </td>
-              <td data-label="Pantallas">
-                {pantallasCda.length === 0 ? (
-                  <span className={styles.pantallaBadgeVacio}>Sin vincular</span>
-                ) : (
-                  <div className={styles.pantallaBadgeGroup}>
-                    {pantallasVisibles.map((p, i) => (
-                      <span
-                        key={p.value}
-                        className={`${styles.pantallaBadge} ${i > 0 ? styles.soloAncho : ""}`}
-                        title={p.label}
-                      >
-                        {ETIQUETA_CORTA_PANTALLA[p.value] || p.label}
-                      </span>
-                    ))}
-                    {pantallasOcultas.length > 0 && (
-                      <span
-                        className={`${styles.pantallaBadgeMore} ${styles.soloAncho}`}
-                        title={pantallasOcultas.map((p) => p.label).join(", ")}
-                      >
-                        +{pantallasOcultas.length}
-                      </span>
-                    )}
-                    {pantallasCda.length > 1 && (
-                      <span
-                        className={`${styles.pantallaBadgeMore} ${styles.soloAngosto}`}
-                        title={pantallasCda.slice(1).map((p) => p.label).join(", ")}
-                      >
-                        +{pantallasCda.length - 1}
-                      </span>
-                    )}
-                  </div>
-                )}
-              </td>
-              <td className={styles.truncateCell} data-label="Expresión">
-                <code className={styles.tableCode} title={expresion}>{expresion}</code>
-              </td>
-              <td className={styles.truncateCell} data-label="Rechazo">
-                <span title={mensajeRechazo}>{mensajeRechazo}</span>
-              </td>
-              <td style={{ textAlign: "center" }} data-label="Vinculación default">
-                <Badge tono={esDefault ? "exito" : "neutro"}>{esDefault ? "Sí" : "No"}</Badge>
-              </td>
-              <td style={{ textAlign: "center" }}>
-                <FiChevronRight className={styles.rowChevron} />
-              </td>
-            </FilaTabla>
-          );
-        })}
-      </Tabla>
+      {!grillaVisible ? (
+        <EstadoVacio icon={FiInbox} message="Tu perfil no tiene habilitada la grilla de criterios." />
+      ) : (
+        <>
+        <Tabla
+          ref={listaRef}
+          tablaClassName={styles.table}
+          columnas={[
+            { titulo: "Descripción", ancho: "21%" },
+            { titulo: "Integración", ancho: "8rem" },
+            { titulo: "Pantallas", ancho: "20%" },
+            { titulo: "Expresión", ancho: "17%" },
+            { titulo: "Mensaje de Rechazo", ancho: "17%" },
+            { titulo: "Default", alineacion: "center", ancho: "6.5rem", title: "Vinculación default" },
+            { ancho: "2.5rem" },
+          ]}
+          cargando={isLoadingLista}
+          filasCargando={6}
+          renderCargando={(i) => <CdaRowSkeleton key={i} />}
+          mostrarVacio={cdasFiltrados.length === 0}
+          vacio={
+            <EstadoVacio
+              icon={FiInbox}
+              borde={false}
+              message={
+                todosCdasList.length === 0
+                  ? "No hay criterios de aceptación cargados todavía."
+                  : "Ningún criterio coincide con los filtros."
+              }
+            />
+          }
+        >
+          {cdasPagina.map((cda) => {
+            const id = getCdaId(cda);
+            const defaultCv = String(getCdaProp(cda, "vinculadefaultcv"));
+            const esDefault = defaultCv === "1" || defaultCv.toUpperCase() === "S";
+            const integ = detectarIntegracion(getCdaProp(cda, "expresion"));
+            const integColor = INTEGRACION_COLORS[integ] || INTEGRACION_COLOR_DEFAULT;
+            const pantallasCda = pantallasDeCda(id);
+            const descripcion = getCdaProp(cda, "descripcion") || "-";
+            const expresion = getCdaProp(cda, "expresion") || "-";
+            const mensajeRechazo = getCdaProp(cda, "mensajerechazo") || "-";
+            const pantallasVisibles = pantallasCda.slice(0, 2);
+            const pantallasOcultas = pantallasCda.slice(2);
+            return (
+              <FilaTabla
+                key={id}
+                data-fila
+                className={permisoEditar.habilitado ? styles.clickableRow : undefined}
+                onClick={permisoEditar.habilitado ? () => navigate(`/admin/cdas/${id}`) : undefined}
+              >
+                <td className={styles.truncateCell}>
+                  <strong title={descripcion}>{descripcion}</strong>
+                  <span className={styles.rowIdTag}>ID #{id}</span>
+                </td>
+                <td>
+                  <span
+                    className={styles.integracionBadge}
+                    style={{ background: integColor.bg, color: integColor.color, borderColor: integColor.border }}
+                  >
+                    {integ || "—"}
+                  </span>
+                </td>
+                <td data-label="Pantallas">
+                  {pantallasCda.length === 0 ? (
+                    <span className={styles.pantallaBadgeVacio}>Sin vincular</span>
+                  ) : (
+                    <div className={styles.pantallaBadgeGroup}>
+                      {pantallasVisibles.map((p, i) => (
+                        <span
+                          key={p.value}
+                          className={`${styles.pantallaBadge} ${i > 0 ? styles.soloAncho : ""}`}
+                          title={p.label}
+                        >
+                          {ETIQUETA_CORTA_PANTALLA[p.value] || p.label}
+                        </span>
+                      ))}
+                      {pantallasOcultas.length > 0 && (
+                        <span
+                          className={`${styles.pantallaBadgeMore} ${styles.soloAncho}`}
+                          title={pantallasOcultas.map((p) => p.label).join(", ")}
+                        >
+                          +{pantallasOcultas.length}
+                        </span>
+                      )}
+                      {pantallasCda.length > 1 && (
+                        <span
+                          className={`${styles.pantallaBadgeMore} ${styles.soloAngosto}`}
+                          title={pantallasCda.slice(1).map((p) => p.label).join(", ")}
+                        >
+                          +{pantallasCda.length - 1}
+                        </span>
+                      )}
+                    </div>
+                  )}
+                </td>
+                <td className={styles.truncateCell} data-label="Expresión">
+                  <code className={styles.tableCode} title={expresion}>{expresion}</code>
+                </td>
+                <td className={styles.truncateCell} data-label="Rechazo">
+                  <span title={mensajeRechazo}>{mensajeRechazo}</span>
+                </td>
+                <td style={{ textAlign: "center" }} data-label="Vinculación default">
+                  <Badge tono={esDefault ? "exito" : "neutro"}>{esDefault ? "Sí" : "No"}</Badge>
+                </td>
+                <td style={{ textAlign: "center" }}>
+                  {permisoEditar.habilitado && <FiChevronRight className={styles.rowChevron} />}
+                </td>
+              </FilaTabla>
+            );
+          })}
+        </Tabla>
 
-      {!isLoadingLista && cdasFiltrados.length > 0 && (
-        <Paginacion
-          page={paginaActual}
-          onPageChange={setPagina}
-          hasMoreData={paginaActual < totalPaginas}
-          isLoading={isLoadingLista}
-          knownEndPage={totalPaginas}
-          totalItems={cdasFiltrados.length}
-          pageSize={filasPorPagina}
-          itemLabel="criterios"
-        />
+        {!isLoadingLista && cdasFiltrados.length > 0 && (
+          <Paginacion
+            page={paginaActual}
+            onPageChange={setPagina}
+            hasMoreData={paginaActual < totalPaginas}
+            isLoading={isLoadingLista}
+            knownEndPage={totalPaginas}
+            totalItems={cdasFiltrados.length}
+            pageSize={filasPorPagina}
+            itemLabel="criterios"
+          />
+        )}
+        </>
       )}
     </div>
   );
