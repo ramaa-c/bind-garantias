@@ -23,7 +23,7 @@ import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqued
 import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
 import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
 import { usePermisos } from "../../../hooks/useSeguridad";
-import { OCULTO, TAREAS, TEXTO_SIN_PERMISO } from "../../../seguridad/permisos";
+import { CONTROL_PANTALLA, HABILITADO, OCULTO, TAREAS, TEXTO_SIN_PERMISO } from "../../../seguridad/permisos";
 
 // Mismo criterio que Empresas.jsx/CdasGlobales.jsx: con el alto de fila
 // blindado a una sola línea (table-layout:fixed + truncado, ver
@@ -125,6 +125,10 @@ export default function CadenasValor() {
   const { bloqueado, verificando } = useBloqueoAdminRestringido();
   const { accion, permiso } = usePermisos();
   const permisoActivar = accion(TAREAS.CadenasValor, "btnActivarCadena", TAREAS.ActivarCadena);
+  const puedeActivarCadena =
+    permisoActivar.habilitado &&
+    permiso(TAREAS.ActivarCadena, CONTROL_PANTALLA) === HABILITADO &&
+    permiso(TAREAS.ActivarCadena, "btnActivar") === HABILITADO;
   const permisoSwitchActiva = accion(TAREAS.CadenasValor, "grdCadenas.Activa");
   const grillaVisible = permiso(TAREAS.CadenasValor, "grdCadenas") !== OCULTO;
   const [searchTerm, setSearchTerm] = useState("");
@@ -348,8 +352,8 @@ export default function CadenasValor() {
             onClick={handleOpenActivarModal}
             className={l.accionPrincipal}
             aria-label="Activar cadena"
-            disabled={!permisoActivar.habilitado}
-            title={permisoActivar.habilitado ? undefined : TEXTO_SIN_PERMISO}
+            disabled={!puedeActivarCadena}
+            title={puedeActivarCadena ? undefined : TEXTO_SIN_PERMISO}
           >
             <FiPlus /> <span className={styles.textoBoton}>Activar cadena</span>
           </Button>

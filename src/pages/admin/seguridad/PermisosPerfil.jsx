@@ -27,6 +27,7 @@ import {
   CONTROL_MENU,
   CONTROL_PANTALLA,
   DESHABILITADO,
+  HABILITADO,
   OCULTO,
   TAREAS,
   VALORES_PERMISO,
@@ -60,6 +61,32 @@ const comoLista = (data) => {
   if (Array.isArray(data?.items)) return data.items;
   if (Array.isArray(data?.data)) return data.data;
   return [];
+};
+
+const TONO_PERMISO = {
+  [HABILITADO]: "exito",
+  [DESHABILITADO]: "advertencia",
+  [OCULTO]: "neutro",
+};
+
+const PLURAL_PERMISO = {
+  [HABILITADO]: ["habilitado", "habilitados"],
+  [DESHABILITADO]: ["deshabilitado", "deshabilitados"],
+  [OCULTO]: ["oculto", "ocultos"],
+};
+
+const resumenPermisos = (controles, valorDe) => {
+  const conteo = new Map(VALORES_PERMISO.map((valor) => [valor, 0]));
+  controles.forEach(({ control }) => {
+    const valor = valorDe(control);
+    conteo.set(valor, (conteo.get(valor) ?? 0) + 1);
+  });
+  return VALORES_PERMISO.filter((valor) => conteo.get(valor) > 0)
+    .map((valor) => {
+      const cantidad = conteo.get(valor);
+      return `${cantidad} ${PLURAL_PERMISO[valor][cantidad === 1 ? 0 : 1]}`;
+    })
+    .join(" · ");
 };
 
 const avisoJerarquia = (controles, valorDe) => {
@@ -296,26 +323,57 @@ export default function PermisosPerfil() {
           const aviso = avisoJerarquia(t.controles, valorDe);
           const modificados = t.controles.filter((c) => cambios.has(claveCambio(t.tarea, c.control))).length;
           const tareaCompleta = tareas.find((x) => x.tarea === t.tarea) || t;
+          const raiz =
+            tareaCompleta.controles.find((c) => c.control === CONTROL_PANTALLA) ||
+            tareaCompleta.controles.find((c) => c.control === CONTROL_MENU);
+          const valorDeCompleta = (control) =>
+            valorEfectivo(
+              t.tarea,
+              control,
+              tareaCompleta.controles.find((c) => c.control === control)?.permiso,
+            );
+          const estadoRaiz = raiz ? valorDeCompleta(raiz.control) : null;
+          const parcial =
+            estadoRaiz === HABILITADO &&
+            tareaCompleta.controles.some((c) => valorDeCompleta(c.control) !== HABILITADO);
+          const resumen = resumenPermisos(tareaCompleta.controles, valorDeCompleta);
 
           return (
             <Acordeon
               key={t.tarea}
               title={t.descripcion}
-              subtitle={`${t.tarea} · ${t.controles.length} control${t.controles.length === 1 ? "" : "es"}${
-                modificados ? ` · ${modificados} sin guardar` : ""
-              }`}
+              subtitle={`${t.tarea} · ${resumen}${modificados ? ` · ${modificados} sin guardar` : ""}`}
               status={modificados ? "warn" : "default"}
               isOpen={!!texto || abiertas.has(t.tarea)}
               onToggle={(abierta) => alternarTarea(t.tarea, abierta)}
               headerAction={
-                puedeGuardar ? (
-                  <FiltroDesplegable
-                    etiqueta="Aplicar a todo"
-                    valor={SIN_APLICAR}
-                    opciones={OPCIONES_APLICAR}
-                    onChange={(valor) => aplicarATarea(tareaCompleta, valor)}
-                  />
-                ) : null
+                <div className={styles.accionesTarea}>
+                  {estadoRaiz && (
+                    <Badge
+                      tono={parcial ? "info" : TONO_PERMISO[estadoRaiz]}
+                      punto
+                      title={
+                        parcial
+                          ? raiz.control === CONTROL_PANTALLA
+                            ? "La pantalla está habilitada, pero no todos sus controles"
+                            : "El menú está habilitado, pero no todos sus submenús"
+                          : raiz.control === CONTROL_PANTALLA
+                            ? "Estado de la pantalla"
+                            : "Estado del menú"
+                      }
+                    >
+                      {parcial ? "Parcial" : estadoRaiz}
+                    </Badge>
+                  )}
+                  {puedeGuardar && (
+                    <FiltroDesplegable
+                      etiqueta="Aplicar a todo"
+                      valor={SIN_APLICAR}
+                      opciones={OPCIONES_APLICAR}
+                      onChange={(valor) => aplicarATarea(tareaCompleta, valor)}
+                    />
+                  )}
+                </div>
               }
             >
               {aviso && (
