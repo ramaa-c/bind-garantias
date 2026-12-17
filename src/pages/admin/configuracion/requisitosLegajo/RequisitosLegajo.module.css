@@ -660,7 +660,6 @@
   padding: 0.8rem 1.25rem;
   border-top: 1px solid var(--borde);
   background: rgba(10, 13, 20, 0.85);
-  backdrop-filter: blur(8px);
 }
 
 .pieEstado {

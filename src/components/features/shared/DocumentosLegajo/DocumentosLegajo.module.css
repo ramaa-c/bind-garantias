@@ -916,8 +916,6 @@
   border: 1px solid rgba(var(--overlay-rgb), 0.05);
   border-radius: var(--radio-md);
   padding: var(--esp-2) var(--esp-3);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   animation: fadeIn 0.2s ease-out;
   transition: border-color var(--dur-rapida) ease;
 }
@@ -1273,8 +1271,6 @@
   border-radius: var(--radio-xl);
   background: rgba(var(--overlay-rgb), 0.02);
   box-shadow: var(--vidrio-sombra);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 
 :global(.legajoAdmin) .viewer {

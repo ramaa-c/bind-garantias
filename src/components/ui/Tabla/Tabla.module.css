@@ -48,10 +48,8 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-texto-suave);
-  background-color: var(--tabla-cabecera);
+  background: linear-gradient(var(--tabla-cabecera), var(--tabla-cabecera)), linear-gradient(var(--vidrio-fondo), var(--vidrio-fondo)), var(--color-fondo);
   border-bottom-color: var(--vidrio-borde);
-  backdrop-filter: var(--desenfoque-fijo);
-  -webkit-backdrop-filter: var(--desenfoque-fijo);
 }
 
 .tabla td {

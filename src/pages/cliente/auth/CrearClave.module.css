@@ -321,8 +321,6 @@
   width: 100%;
   padding: 1.25rem 1.375rem;
   border-radius: 1rem;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   text-align: left;
   animation: phaseIn 0.35s ease both;
 }
