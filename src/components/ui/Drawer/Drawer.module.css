@@ -10,8 +10,6 @@
   position: absolute;
   inset: 0;
   background-color: rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
   animation: fondoEntra var(--dur-media) ease-out;
 }
 

@@ -124,6 +124,7 @@ Reglas de negocio evaluadas contra datos de integraciones externas para aprobar/
 - Acciones destructivas o de creación importantes llevan modal de confirmación.
 - Diseño mobile-first en la app cliente; el panel admin prioriza desktop (idealmente sin scroll de página en full HD).
 - Estética fintech dark (fuente Metropolis): superficies oscuras o translúcidas, bordes sutiles y radios generosos, siempre a través de los tokens de `src/styles/tokens.css`.
+- `backdrop-filter` solo en elementos únicos que tapan contenido que se mueve por debajo (barra superior, pie o encabezado fijo). Nunca en elementos que se repiten (filas, tarjetas de lista) ni en fondos de pantalla completa (velo de Drawer): cada capa se vuelve a desenfocar en cada repintado y la pantalla se pone lenta.
 - Los datos de respuesta de API siempre en minúsculas (`item.cadenavalorid`); defensivamente se aceptan variantes, pero lo canónico es minúscula.
 
 ## UI: componentes y tokens

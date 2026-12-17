@@ -61,8 +61,6 @@
     background: rgba(var(--overlay-rgb), 0.02);
     border: 1px solid rgba(var(--overlay-rgb), 0.06);
     box-shadow: var(--sombra-1);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
   }
 }
 
@@ -560,8 +558,6 @@
   background: rgba(var(--overlay-rgb), 0.02);
   border: 1px solid rgba(var(--overlay-rgb), 0.06);
   box-shadow: var(--sombra-1);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border-radius: var(--radio-lg);
   padding: var(--esp-3) var(--esp-5);
   display: flex;

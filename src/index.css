@@ -163,7 +163,6 @@ input[type="password"]::-ms-clear {
 * {
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
-  transition: scrollbar-color 0.3s ease;
 }
 
 :root {
@@ -196,7 +195,6 @@ input[type="password"]::-ms-clear {
 ::-webkit-scrollbar-thumb {
   background: transparent; /* Invisible por defecto */
   border-radius: 10px;
-  transition: background-color 0.3s ease;
 }
 
 *:hover::-webkit-scrollbar-thumb {
