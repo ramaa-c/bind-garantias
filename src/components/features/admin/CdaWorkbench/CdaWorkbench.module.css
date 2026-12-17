@@ -459,7 +459,6 @@
 
 .fieldValorComparacion > div:first-child > div {
   border-radius: 0 var(--radio-lg) var(--radio-lg) 0;
-  min-height: calc(3.2rem + 2px);
 }
 
 .vacioCheckWrap {
