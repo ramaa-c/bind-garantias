@@ -49,6 +49,60 @@ const COLUMNAS = [
 
 const COLUMNAS_LECTURA = COLUMNAS.slice(1);
 
+const FilaCargando = ({ conSwitch }) => (
+  <tr>
+    {conSwitch && (
+      <td>
+        <Skeleton width="2.5rem" height="1.375rem" radius="pill" />
+      </td>
+    )}
+    <td>
+      <Skeleton width="55%" height="0.875rem" />
+      <Skeleton width="40%" height="0.75rem" style={{ marginTop: "var(--esp-1-5)" }} />
+    </td>
+    <td>
+      <div className={styles.regla}>
+        <Skeleton width="2.75rem" height="1.125rem" radius="pill" />
+        <Skeleton width="45%" height="0.75rem" />
+        <Skeleton width="1.75rem" height="1.5rem" radius="var(--radio-sm)" />
+      </div>
+    </td>
+    <td>
+      <Skeleton width="100%" height="2.35rem" radius="var(--radio-md)" />
+    </td>
+  </tr>
+);
+
+const TablaCargando = ({ isReadOnly }) => (
+  <Tabla
+    columnas={isReadOnly ? COLUMNAS_LECTURA : COLUMNAS}
+    etiqueta="Criterios de aceptación de la pantalla"
+    className={styles.tabla}
+    cargando
+    filasCargando={5}
+    renderCargando={(i) => <FilaCargando key={i} conSwitch={!isReadOnly} />}
+  />
+);
+
+export const CdaPanelCargando = ({ isReadOnly = false }) => (
+  <div className={styles.panel} aria-busy="true">
+    <div className={styles.barra}>
+      <span className={styles.barraEtiqueta}>Aprueba si cumple</span>
+      <Skeleton width="24.5rem" height="2.625rem" radius="var(--radio-lg)" />
+      <span className={styles.separador} />
+      <Skeleton width="6rem" height="0.875rem" />
+      <Skeleton className={styles.buscador} height="2.5rem" radius="var(--radio-lg)" />
+      {!isReadOnly && (
+        <>
+          <Skeleton width="2.5rem" height="1.375rem" radius="pill" />
+          <Skeleton width="6.5rem" height="0.875rem" />
+        </>
+      )}
+    </div>
+    <TablaCargando isReadOnly={isReadOnly} />
+  </div>
+);
+
 // Edita los CDAs (checklist + valor por cadena) y la expresión de agrupación
 // lógica (AND/OR/personalizada) de UN GrupoCda puntual, identificado por la
 // combinación (pantalla, cadena). El padre (CadenasCda.jsx) decide qué
@@ -559,32 +613,14 @@ export const CdaPanel = ({ activeItem, pantalla, isReadOnly = false, contenedorP
           </div>
         ))}
 
+      {isLoading ? (
+        <TablaCargando isReadOnly={isReadOnly} />
+      ) : (
       <Tabla
         columnas={isReadOnly ? COLUMNAS_LECTURA : COLUMNAS}
         etiqueta="Criterios de aceptación de la pantalla"
         className={styles.tabla}
-        cargando={isLoading}
-        filasCargando={5}
-        renderCargando={(i) => (
-          <tr key={i}>
-            {!isReadOnly && (
-              <td>
-                <Skeleton width="2rem" height="1.1rem" radius="var(--radio-pill)" />
-              </td>
-            )}
-            <td>
-              <Skeleton width="70%" height="0.9rem" />
-              <Skeleton width="45%" height="0.7rem" style={{ marginTop: "var(--esp-2)" }} />
-            </td>
-            <td>
-              <Skeleton width="80%" height="0.9rem" />
-            </td>
-            <td>
-              <Skeleton width="100%" height="2rem" radius="var(--radio-md)" />
-            </td>
-          </tr>
-        )}
-        mostrarVacio={!isLoading && cdasVisibles.length === 0}
+        mostrarVacio={cdasVisibles.length === 0}
         vacio={vacio}
       >
         {cdasVisibles.map((cda) => {
@@ -598,13 +634,11 @@ export const CdaPanel = ({ activeItem, pantalla, isReadOnly = false, contenedorP
           const integracion = integracionDe(config.expresion);
           const apagadoGlobal = !esCdaActivoEstricto(cda);
 
-          let nota = "Valor global";
-          let notaCambiada = false;
+          let indicador = null;
           if (config.checked && valor !== valorGuardado) {
-            nota = `Cambiado · antes ${valorGuardado || "vacío"}`;
-            notaCambiada = true;
+            indicador = { tono: "acento", texto: `Cambiado, antes ${valorGuardado || "vacío"}` };
           } else if (valor !== valorGlobal) {
-            nota = `Propio · global ${valorGlobal || "vacío"}`;
+            indicador = { tono: "neutro", texto: `Propio de la cadena, el global es ${valorGlobal || "vacío"}` };
           }
 
           return (
@@ -659,13 +693,21 @@ export const CdaPanel = ({ activeItem, pantalla, isReadOnly = false, contenedorP
                       aria-label={`Valor en esta cadena: ${descripcion}`}
                     />
                   )}
-                  <span className={`${styles.nota} ${notaCambiada ? styles.notaCambiada : ""}`}>{nota}</span>
+                  <span
+                    className={styles.indicador}
+                    role={indicador ? "img" : undefined}
+                    aria-label={indicador?.texto}
+                    title={indicador?.texto}
+                  >
+                    {indicador && <PuntoEstado tono={indicador.tono} />}
+                  </span>
                 </div>
               </td>
             </FilaTabla>
           );
         })}
       </Tabla>
+      )}
 
       {!isReadOnly && contenedorPie && createPortal(pie, contenedorPie)}
 

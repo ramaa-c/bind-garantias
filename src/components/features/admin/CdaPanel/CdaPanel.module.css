@@ -123,8 +123,7 @@
 }
 
 .filaApagada .criterio strong,
-.filaApagada .regla,
-.filaApagada .nota {
+.filaApagada .regla {
   color: var(--color-texto-tenue);
 }
 
@@ -133,7 +132,6 @@
   flex-direction: column;
   gap: var(--esp-1);
   min-width: 0;
-  padding-block: var(--esp-2);
 }
 
 .criterioTitulo {
@@ -150,8 +148,11 @@
 }
 
 .rechazo {
+  overflow: hidden;
   color: var(--color-texto-tenue);
   font-size: var(--texto-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .regla {
@@ -187,24 +188,30 @@
 
 .valor {
   display: flex;
-  flex-direction: column;
-  gap: var(--esp-1);
-  padding-block: var(--esp-2);
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+.valor > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.indicador {
+  display: inline-flex;
+  flex-shrink: 0;
+  justify-content: center;
+  width: 0.5rem;
+}
+
+.indicador[role="img"] {
+  cursor: help;
 }
 
 .valorLectura {
   color: var(--color-texto);
   font-family: monospace;
   font-size: var(--texto-sm);
-}
-
-.nota {
-  color: var(--color-texto-tenue);
-  font-size: var(--texto-2xs);
-}
-
-.notaCambiada {
-  color: var(--color-acento-texto);
 }
 
 .pendientes {

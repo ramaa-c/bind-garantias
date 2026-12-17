@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { FiFileText, FiUsers, FiDollarSign, FiInbox } from "react-icons/fi";
 import styles from "./CadenasCda.module.css";
 import { Skeleton } from "../../../components/ui/Skeleton/Skeleton";
-import { CdaPanel } from "../../../components/features/admin/CdaPanel/CdaPanel";
+import { CdaPanel, CdaPanelCargando } from "../../../components/features/admin/CdaPanel/CdaPanel";
 import { CadenaSelectCard } from "../../../components/features/admin/CadenaSelectCard/CadenaSelectCard";
 import { PANTALLAS_CDA, PANTALLA_LINEAS } from "../../../utils/pantallasCda";
 import { useObtenerTodasWebConEstado, useObtenerGrupoCdaConCdas } from "../../../hooks/useCadenaValor";
@@ -116,6 +116,7 @@ export default function CadenasCda() {
             )
           )}
         </div>
+        {isLoadingActive && <Skeleton className={styles.pantallas} width="27rem" height="2.5rem" radius="var(--radio-lg)" />}
         {activeItem && (
           <Pestanas
             className={styles.pantallas}
@@ -129,9 +130,8 @@ export default function CadenasCda() {
 
       {!activeItem ? (
         isLoadingActive ? (
-          <div className={styles.cuerpo} aria-busy="true">
-            <Skeleton width="60%" height="2.25rem" radius="var(--radio-md)" />
-            <Skeleton width="100%" height="18rem" radius="var(--radio-tarjeta)" />
+          <div className={styles.cuerpo}>
+            <CdaPanelCargando isReadOnly={soloLectura} />
           </div>
         ) : (
           <EstadoVacio icon={FiInbox} message="Activá una cadena de valor para configurar sus CDAs." />
