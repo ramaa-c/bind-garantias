@@ -1,0 +1,30 @@
+.menu {
+  transform-origin: top center;
+  animation: menuEntra var(--dur-media) var(--ease-out);
+}
+
+.menuArriba {
+  transform-origin: bottom center;
+  animation: menuEntraArriba var(--dur-media) var(--ease-out);
+}
+
+@keyframes menuEntra {
+  from {
+    opacity: 0;
+    transform: translateY(-0.375rem) scale(0.97);
+  }
+}
+
+@keyframes menuEntraArriba {
+  from {
+    opacity: 0;
+    transform: translateY(0.375rem) scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .menuArriba {
+    animation: none;
+  }
+}

@@ -111,37 +111,37 @@
 }
 
 .label {
+  --label-izq: 1rem;
+  --label-escala: 0.777;
   position: absolute;
-  left: 1rem;
+  left: var(--label-izq);
   right: 1rem;
-  top: calc(var(--alto-control) / 2 - 1px);
-  transform: translateY(-50%);
+  top: calc(var(--alto-control) * 0.16);
+  transform: translateY(calc(var(--alto-control) * 0.34 - 1px)) translateY(-50%);
   font-size: calc(var(--texto-control) * 0.875);
   color: var(--color-texto-suave);
   pointer-events: none;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  transform-origin: left center;
+  transform-origin: left top;
   font-family: var(--fuente);
   transition:
-    top 0.22s ease,
-    font-size 0.22s ease,
-    color 0.22s ease,
-    transform 0.22s ease;
+    color var(--dur-media) var(--ease-out),
+    transform var(--dur-media) var(--ease-out);
+  will-change: transform;
 }
 
 .compact .label {
-  left: 0.75rem;
+  --label-izq: 0.75rem;
 }
 
 .hasValue .label,
 .statusFocus .label,
 .input:-webkit-autofill ~ .label,
 .input:autofill ~ .label {
-  top: calc(var(--alto-control) * 0.16);
-  transform: none;
-  font-size: calc(var(--texto-control) * 0.68);
+  right: calc(100% - var(--label-izq) - (100% - var(--label-izq) - 1rem) / var(--label-escala));
+  transform: scale(var(--label-escala));
   letter-spacing: 0.04em;
   text-transform: uppercase;
   font-weight: var(--peso-medio);
@@ -164,7 +164,7 @@
 }
 
 .conIcono .label {
-  left: calc(var(--alto-control) + 0.75rem);
+  --label-izq: calc(var(--alto-control) + 0.75rem);
 }
 
 .iconoInicio {

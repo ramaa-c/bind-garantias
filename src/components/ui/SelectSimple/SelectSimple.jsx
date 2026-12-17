@@ -3,10 +3,15 @@ import { Controller } from "react-hook-form";
 import ReactSelect from "react-select";
 import CreatableSelect from "react-select/creatable";
 import inputStyles from "../InputSimple/InputSimple.module.css";
+import styles from "./SelectSimple.module.css";
 import { Spinner } from "../Spinner/Spinner";
 import { useMenuFlotante } from "./useMenuFlotante";
 
 const ALTO_INTERNO = "calc(var(--alto-control) - 2px)";
+
+const clasesSelect = {
+  menu: (state) => (state.placement === "top" ? styles.menuArriba : styles.menu),
+};
 
 const estilosSelect = {
   control: (base, state) => ({
@@ -195,6 +200,7 @@ export const SelectSimple = ({
                 if (onBl) onBl();
               }}
               aria-label={label}
+              classNames={clasesSelect}
               formatCreateLabel={(texto) => `Crear "${texto}"`}
               {...propsMenuFlotante}
               {...props}
