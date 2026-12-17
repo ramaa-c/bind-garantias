@@ -37,6 +37,7 @@ import {
   estadoTextoDesde,
   esPorConfirmar,
   ESTADO_TEXTO_POR_CONFIRMAR_ADMIN,
+  ESTADO_TEXTO_CORTO_POR_CONFIRMAR,
   esRechazoAutomatico,
   esRetiroDelVendor,
   esRechazoDeLaEmpresa,
@@ -1099,8 +1100,14 @@ export default function Dashboard() {
                       </span>
                     </div>
 
-                    <Badge tono={tono} tamano="md" punto className={styles.rowPill}>
-                      {item.estado}
+                    <Badge
+                      tono={tono}
+                      tamano="md"
+                      punto
+                      className={styles.rowPill}
+                      title={esPorConfirmar(item.tipoLimiteEstadoId) ? item.estado : undefined}
+                    >
+                      {esPorConfirmar(item.tipoLimiteEstadoId) ? ESTADO_TEXTO_CORTO_POR_CONFIRMAR : item.estado}
                     </Badge>
 
                     <div className={styles.rowAmountBlock}>

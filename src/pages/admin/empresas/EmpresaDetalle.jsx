@@ -74,6 +74,7 @@ import {
   estadoTextoDesde,
   esPorConfirmar,
   ESTADO_TEXTO_POR_CONFIRMAR_ADMIN,
+  ESTADO_TEXTO_CORTO_POR_CONFIRMAR,
   esRechazoAutomatico,
 } from "../../../utils/estadoLimiteSocio";
 import { importeOriginalDeLimite } from "../../../utils/monedaUtils";
@@ -1285,6 +1286,7 @@ function CdasLineasSection({ socio, descripcionPorCda, reglaGlobalPorCda }) {
           cadenaNombre: (cadena && nombrePorCadena.get(cadena)) || (cadena ? `Cadena #${cadena}` : "Sin cadena"),
           nombre: descripcionPorTipo.get(tipoLimiteId) || `Línea #${tipoLimiteId}`,
           estadoTexto: esPorConfirmar(estadoId) ? ESTADO_TEXTO_POR_CONFIRMAR_ADMIN : estadoTextoDesde(estadoId),
+          porConfirmar: esPorConfirmar(estadoId),
           rechazoAutomatico: estadoId === ESTADO_RECHAZADA && esRechazoAutomatico(l.observaciones),
           monto: `${simboloDe(l.monedaid)} ${new Intl.NumberFormat("es-AR").format(importeOriginalDeLimite(l))}`,
         };
@@ -1489,7 +1491,11 @@ function CdasLineasSection({ socio, descripcionPorCda, reglaGlobalPorCda }) {
                             : `Estado de la solicitud: ${linea.estadoTexto}`
                         }
                       >
-                        {linea.rechazoAutomatico ? "Rechazo automático" : linea.estadoTexto}
+                        {linea.rechazoAutomatico
+                          ? "Rechazo automático"
+                          : linea.porConfirmar
+                            ? ESTADO_TEXTO_CORTO_POR_CONFIRMAR
+                            : linea.estadoTexto}
                       </Badge>
                     }
                     detalle={

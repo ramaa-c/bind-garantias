@@ -121,6 +121,8 @@ export const ESTADO_TEXTO_POR_CONFIRMAR = "Pendiente de confirmación de la empr
 
 export const ESTADO_TEXTO_POR_CONFIRMAR_ADMIN = "Pendiente de confirmación del cliente";
 
+export const ESTADO_TEXTO_CORTO_POR_CONFIRMAR = "Por confirmar";
+
 export const esPorConfirmar = (estadoId) => Number(estadoId) === ESTADO_INICIAL;
 
 const OBSERVACION_RETIRO_VENDOR = "Retirada por el asesor";

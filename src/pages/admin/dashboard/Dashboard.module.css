@@ -743,12 +743,6 @@
   flex-shrink: 0;
 }
 
-.row .rowPill {
-  white-space: normal;
-  text-align: center;
-  line-height: 1.25;
-}
-
 @media (min-width: 64rem) {
   .rowPill {
     width: 100%;
