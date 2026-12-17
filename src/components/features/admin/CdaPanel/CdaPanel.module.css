@@ -1,1120 +1,227 @@
-.cdasSection {
-  min-height: 0;
-}
-
-.cdasList {
-  display: flex;
-  flex-direction: column;
-  gap: var(--esp-2);
-}
-
-/* Fuera del modo de columnas con scroll propio (ver el mismo umbral único
-   del panel admin en .mainLayout/.leftCol/.rightCol más abajo - 1440px de
-   ancho u 716px de alto, ver AdminLayout.module.css), la página entera pasa
-   a scrollear - pero una lista de CDAs puede tener muchos ítems, y no tiene
-   sentido que estire el scroll de toda la página hasta mostrarlos todos.
-   Mismo criterio que otras listas largas del panel admin (ej. el picker de
-   variables NOSIS en CdaWorkbench): un tope propio con scroll interno. */
-@media (max-width: 1440px), (max-height: 716px) {
-  .cdasList {
-    max-height: 24rem;
-    overflow-y: auto;
-  }
-}
-
-/* --- CDA Card List --- */
-.cdaCard {
-  display: flex;
-  align-items: stretch;
-  padding: var(--esp-2) var(--esp-3);
-  background: linear-gradient(135deg, rgba(var(--color-acento-rgb), 0.04) 0%, rgba(var(--overlay-rgb), 0.01) 100%);
-  border: 1px solid rgba(var(--color-acento-rgb), 0.12);
-  border-radius: var(--radio-lg);
-  gap: var(--esp-3);
-  transition: all var(--dur-media) cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: var(--sombra-tarjeta);
-}
-
-.cdaCard:hover {
-  border-color: rgba(var(--color-acento-rgb), 0.35);
-  background: linear-gradient(135deg, rgba(var(--color-acento-rgb), 0.08) 0%, rgba(var(--color-acento-rgb), 0.02) 100%);
-  box-shadow: var(--sombra-1);
-  transform: translateY(-1px);
-}
-
-.cdaCardChecked {
-  border-color: rgba(var(--color-exito-rgb), 0.22);
-  background: linear-gradient(135deg, rgba(var(--color-exito-rgb), 0.05) 0%, rgba(var(--overlay-rgb), 0.01) 100%);
-}
-
-.cdaCardChecked:hover {
-  border-color: rgba(var(--color-exito-rgb), 0.35);
-  background: linear-gradient(135deg, rgba(var(--color-exito-rgb), 0.08) 0%, rgba(var(--overlay-rgb), 0.01) 100%);
-}
-
-/* Se aplica un instante cuando un CDA se acaba de tildar/destildar y la
-   lista lo reordena, para que quede claro adónde se movió (ver
-   `recienTogglado` en CdaPanel.jsx). */
-.cdaCardJustMoved {
-  animation: cdaJustMovedPulse 1s ease-out;
-}
-
-@keyframes cdaJustMovedPulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(var(--color-acento-rgb), 0.55);
-  }
-  100% {
-    box-shadow: 0 0 0 var(--esp-3) rgba(var(--color-acento-rgb), 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cdaCardJustMoved {
-    animation: none;
-  }
-}
-
-/* --- Checkbox custom --- */
-.checkboxWrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-.customCheckbox {
-  width: 22px;
-  height: 22px;
-  border-radius: var(--radio-sm);
-  border: 2px solid rgba(var(--color-acento-rgb), 0.35);
-  background: var(--color-hundido);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all var(--dur-rapida) ease;
-}
-
-.cdaCard:hover .customCheckbox {
-  border-color: rgba(var(--color-acento-rgb), 0.65);
-}
-
-.customCheckbox.checked {
-  background: var(--color-exito);
-  border-color: var(--color-exito);
-}
-
-.checkmarkIcon {
-  color: var(--color-texto);
-  animation: checkScale 0.15s cubic-bezier(0.12, 0.4, 0.29, 1.46);
-}
-
-@keyframes checkScale {
-  from {
-    transform: scale(0.6);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
-/* --- Content --- */
-.cdaContent {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: var(--esp-1);
-  cursor: pointer;
-  min-width: 0; /* Evita que el contenedor desborde con textos muy largos */
-}
-
-.cdaTitleText {
-  color: var(--color-texto);
-  font-size: var(--texto-sm);
-  font-weight: var(--peso-semi);
-  line-height: 1.3;
-  transition: color var(--dur-rapida);
-}
-
-.cdaCard:hover .cdaTitleText {
-  color: var(--color-texto);
-}
-
-.cdaStatusBadge {
-  min-width: 60px;
-}
-
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.modalBody {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--esp-5);
-}
-
-/* El sangrado negativo tiene que calzar exacto con el padding del contenedor
-   (--panel-pad, definido en .panelWrap de CadenasCda.module.css; 1.5rem si
-   no lo define nadie): con un valor fijo distinto, el fondo se salía del
-   borde de la tarjeta apenas ese contenedor dejó de recortarlo con
-   overflow (reportado el 2026-09-23). El radio inferior reemplaza al
-   recorte que antes hacía el overflow:hidden del contenedor. */
-.mainFooter {
-  margin: var(--esp-6) calc(-1 * var(--esp-6)) calc(-1 * var(--esp-6)) calc(-1 * var(--esp-6));
-  padding: var(--esp-4) var(--esp-6);
-  border-radius: 0 0 var(--radio-lg) var(--radio-lg);
-  border-top: 1px solid rgba(var(--color-info-rgb), 0.12);
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: var(--esp-3);
-  background-color: var(--color-hundido);
-}
-
-/* --- Regla global (solo lectura): expresión, operador y mensaje de rechazo
-   vienen de Criterios de Aceptación y nunca se editan por cadena --- */
-.globalRuleRow {
-  display: flex;
-  align-items: center;
-  gap: var(--esp-2);
-  background: rgba(var(--overlay-rgb), 0.02);
-  border: 1px dashed rgba(var(--overlay-rgb), 0.09);
-  padding: var(--esp-1) var(--esp-2);
-  border-radius: var(--radio-sm);
-  max-width: 100%;
-}
-
-.lockIcon {
-  color: var(--color-texto-suave);
-  flex-shrink: 0;
-}
-
-.globalRuleLabel {
-  font-size: var(--texto-2xs);
-  color: var(--color-texto-suave);
-  text-transform: uppercase;
-  font-weight: var(--peso-fuerte);
-  letter-spacing: 0.04em;
-  flex-shrink: 0;
-}
-
-.globalRuleExpr {
-  font-family: monospace;
-  font-size: var(--texto-xs);
-  color: var(--color-texto-suave);
-  min-width: 0;
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.globalRuleOperator {
-  font-family: monospace;
-  font-size: var(--texto-sm);
-  font-weight: var(--peso-fuerte);
-  color: var(--color-advertencia);
-  background: rgba(var(--color-advertencia-rgb), 0.12);
-  border: 1px solid rgba(var(--color-advertencia-rgb), 0.4);
-  border-radius: var(--radio-xs);
-  padding: var(--esp-0-5) var(--esp-2);
-  flex-shrink: 0;
-}
-
-.globalRechazoRow {
-  display: flex;
-  align-items: flex-start;
-  padding: 0 var(--esp-0-5);
-  min-width: 0;
-}
-
-.globalRechazoText {
-  font-size: var(--texto-xs);
-  color: var(--color-texto-suave);
-  line-height: 1.3;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  min-width: 0;
-  max-width: 100%;
-}
-
-.globalRechazoLabel {
-  color: var(--color-texto-suave);
-  font-weight: var(--peso-semi);
-}
-
-.globalRechazoTextEmpty {
-  font-size: var(--texto-xs);
-  color: var(--color-texto-suave);
-  font-style: italic;
-  line-height: 1.3;
-}
-
-/* --- Buscador --- */
-.searchRow {
-  display: flex;
-  align-items: center;
-  gap: var(--esp-3);
-}
-
-/* --- Toggle "Solo activos": switch en vez de checkbox cuadrado para no
-   confundirlo visualmente con los checks de la lista (esos activan un CDA,
-   este solo filtra la vista). El verde es el mismo de .badgeActive. --- */
-.activosToggle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--esp-2);
-  flex-shrink: 0;
-  white-space: nowrap;
-  cursor: pointer;
-  user-select: none;
-}
-
-.activosToggleInput {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: calc(-1 * var(--esp-0-5));
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.activosToggleTrack {
-  position: relative;
-  flex-shrink: 0;
-  width: 34px;
-  height: 19px;
-  border-radius: var(--radio-pill);
-  background: rgba(var(--overlay-rgb), 0.06);
-  border: 1px solid rgba(var(--overlay-rgb), 0.14);
-  transition: background var(--dur-media) cubic-bezier(0.16, 1, 0.3, 1), border-color var(--dur-media) cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.activosToggle:hover .activosToggleTrack {
-  border-color: rgba(var(--overlay-rgb), 0.28);
-}
-
-.activosToggleThumb {
-  position: absolute;
-  top: 1px;
-  left: 1px;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background: var(--color-texto-suave);
-  transition: transform var(--dur-media) cubic-bezier(0.16, 1, 0.3, 1), background var(--dur-media) ease;
-}
-
-.activosToggleInput:checked + .activosToggleTrack {
-  background: linear-gradient(135deg, var(--color-exito) 0%, var(--color-exito) 100%);
-  border-color: rgba(var(--color-exito-rgb), 0.55);
-}
-
-.activosToggle:hover .activosToggleInput:checked + .activosToggleTrack {
-  border-color: rgba(var(--color-exito-rgb), 0.8);
-}
-
-.activosToggleInput:checked + .activosToggleTrack .activosToggleThumb {
-  transform: translateX(15px);
-  background: var(--color-texto);
-  box-shadow: 0 0 var(--esp-1-5) rgba(var(--color-exito-rgb), 0.65);
-}
-
-.activosToggleInput:focus-visible + .activosToggleTrack {
-  outline: 2px solid var(--color-acento);
-  outline-offset: 2px;
-}
-
-.activosToggleText {
-  font-size: var(--texto-sm);
-  font-weight: var(--peso-semi);
-  color: var(--color-texto-suave);
-  transition: color var(--dur-rapida) ease;
-}
-
-.activosToggleInput:checked ~ .activosToggleText {
-  color: var(--color-exito);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .activosToggleTrack,
-  .activosToggleThumb {
-    transition: none;
-  }
-}
-
-.searchWrap {
-  flex: 1;
-  min-width: 0;
-}
-
-/* --- Panel de control: lo único editable por cadena (valor + estado) --- */
-.controlPanel {
-  flex-shrink: 0;
-  width: 140px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--esp-1);
-  background: rgba(var(--color-acento-rgb), 0.06);
-  border: 1px solid rgba(var(--color-acento-rgb), 0.25);
-  border-radius: var(--radio-md);
-  padding: var(--esp-2) var(--esp-3);
-}
-
-.controlPanelLabel {
-  font-size: var(--texto-2xs);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--color-acento-texto);
-  font-weight: var(--peso-fuerte);
-  text-align: center;
-}
-
-.controlValueWrap {
-  position: relative;
-  width: 100%;
-}
-
-.controlValueInput {
-  width: 100%;
-  background: var(--color-hundido);
-  border: 1px solid rgba(var(--color-acento-rgb), 0.4);
-  border-radius: var(--radio-sm);
-  color: var(--color-texto);
-  padding: var(--esp-1) var(--esp-6) var(--esp-1) var(--esp-2);
-  font-family: monospace;
-  font-size: var(--texto-sm);
-  text-align: center;
-  transition: all var(--dur-rapida) ease;
-}
-
-.controlValueInput:focus {
-  outline: none;
-  border-color: var(--color-acento);
-  background: rgba(var(--color-acento-rgb), 0.12);
-  box-shadow: var(--anillo-foco);
-}
-
-.controlValueInput:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  background: var(--color-hundido);
-  border-color: rgba(var(--overlay-rgb), 0.08);
-}
-
-/* Solo-lectura: texto plano en vez de un input deshabilitado - no hay nada
-   que editar acá, así que no debería parecer un campo de formulario roto. */
-.controlValueReadOnly {
-  width: 100%;
-  color: var(--color-texto);
-  font-family: monospace;
-  font-size: var(--texto-sm);
-  text-align: center;
-  padding: var(--esp-1) var(--esp-2);
-  word-break: break-word;
-}
-
-.controlPencilIcon {
-  position: absolute;
-  right: 0.5rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--color-acento);
-  opacity: 0.65;
-  pointer-events: none;
-}
-
-.overrideHint {
-  font-size: var(--texto-2xs);
-  color: var(--color-advertencia);
-  text-align: center;
-  font-weight: var(--peso-semi);
-}
-
-/* --- Layout de 2 columnas: agrupación a la izquierda, checklist a la
-   derecha (mismo espíritu que la vieja pantalla "CDAs por Pantalla") ---
-   Rango 1 (base): fila con 2 columnas, cada una con su propio scroll
-   independiente - la de agrupación queda siempre a la vista sin importar
-   cuán larga sea la lista de CDAs. Mismo umbral único (ancho Y alto, 1440px
-   / 716px) que .container/.panelWrap en CadenasCda.module.css: el scroll
-   independiente por columna solo tiene sentido cuando el panel de afuera
-   tiene una altura fija que respetar. Rango 2 (más abajo): sin alto de
-   sobra, .leftCol/.rightCol vuelven a su alto natural (apiladas, sin
-   overflow propio) y la página entera pasa a scrollear. */
-.mainLayout {
-  display: flex;
-  flex-direction: row;
-  align-items: stretch;
-  gap: var(--esp-5);
-  flex: 1;
-  min-height: 0;
-}
-
-@media (max-width: 1440px), (max-height: 716px) {
-  .mainLayout {
-    flex-direction: column;
-    min-height: auto;
-    gap: var(--esp-3);
-  }
-}
-
-.leftCol,
-.rightCol {
-  overflow-y: auto;
-  min-height: 0;
-  padding-right: var(--esp-2);
-  margin-right: calc(-1 * var(--esp-2));
-}
-
-.leftCol {
-  flex: 0 0 320px;
-}
-
-.rightCol {
-  flex: 1;
-  min-width: 0;
-}
-
-@media (max-width: 1440px), (max-height: 716px) {
-  .leftCol,
-  .rightCol {
-    overflow-y: visible;
-    min-height: auto;
-    padding-right: 0;
-    margin-right: 0;
-  }
-
-  .leftCol {
-    flex: 0 0 auto;
-  }
-}
-
-.leftCol,
-.rightCol {
-  display: flex;
-  flex-direction: column;
-  gap: var(--esp-3);
-}
-
-.checklistHeader {
-  font-size: var(--texto-xs);
-  font-weight: var(--peso-fuerte);
-  color: var(--color-acento-texto);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding-bottom: var(--esp-1-5);
-  border-bottom: 1px solid rgba(var(--overlay-rgb), 0.06);
-}
-
-/* Reemplazo compacto de agrupacionSection en modo solo-lectura: mismo dato
-   (cómo se combinan los criterios activos) en una sola línea en vez de un
-   selector de 3 opciones deshabilitado. */
-.readOnlyRuleBadge {
-  display: flex;
-  align-items: center;
-  gap: var(--esp-2);
-  background: rgba(var(--color-acento-rgb), 0.05);
-  border: 1px solid rgba(var(--color-acento-rgb), 0.18);
-  border-radius: var(--radio-md);
-  padding: var(--esp-2) var(--esp-3);
-  font-size: var(--texto-xs);
-  color: var(--color-texto-secundario);
-  line-height: 1.4;
-}
-
-.readOnlyRuleBadge strong {
-  color: var(--color-texto);
-}
-
-.readOnlyRuleCode {
-  font-family: monospace;
-  font-size: var(--texto-xs);
-  color: var(--color-advertencia);
-  background: rgba(var(--color-advertencia-rgb), 0.1);
-  padding: var(--esp-0-5) var(--esp-1-5);
-  border-radius: var(--radio-xs);
-}
-
-/* --- Expresión de Agrupación (AND/OR/personalizada) del GrupoCda --- */
-.agrupacionSection {
-  display: flex;
-  flex-direction: column;
-  gap: var(--esp-3);
-  background: rgba(var(--overlay-rgb), 0.015);
-  border: 1px solid rgba(var(--overlay-rgb), 0.06);
-  border-radius: var(--radio-lg);
-  padding: var(--esp-4);
-}
-
-.typeSelector {
-  display: flex;
-  flex-direction: column;
-  gap: var(--esp-2);
-}
-
-.radioOption {
-  display: flex;
-  align-items: center;
-  gap: var(--esp-3);
-  background: var(--color-hundido);
-  border: 1px solid rgba(var(--overlay-rgb), 0.04);
-  padding: var(--esp-3) var(--esp-4);
-  border-radius: var(--radio-md);
-  cursor: pointer;
-  font-size: var(--texto-md);
-  color: var(--color-texto-secundario);
-  transition: all var(--dur-rapida) ease;
-  user-select: none;
-}
-
-.radioOption:hover {
-  background: rgba(var(--overlay-rgb), 0.02);
-  border-color: rgba(var(--overlay-rgb), 0.08);
-}
-
-.radioActive {
-  border-color: var(--color-acento);
-  background: rgba(var(--color-acento-rgb), 0.04);
-}
-
-.radioInput {
-  accent-color: var(--color-info);
-  cursor: pointer;
-  width: 16px;
-  height: 16px;
-  margin: 0;
-}
-
-.radioLabel {
-  display: flex;
-  flex-direction: column;
-  gap: var(--esp-0-5);
-  cursor: pointer;
-}
-
-.radioLabelText {
-  font-weight: var(--peso-semi);
-  color: var(--color-texto);
-  font-size: var(--texto-sm);
-}
-
-.radioDescText {
-  font-size: var(--texto-2xs);
-  color: var(--color-texto-suave);
-}
-
-.customTextareaGroup {
-  display: flex;
-  flex-direction: column;
-  gap: var(--esp-2);
-}
-
-.customTextareaLabel {
-  font-size: var(--texto-sm);
-  font-weight: var(--peso-semi);
-  color: var(--color-texto-suave);
-}
-
-.customTextarea {
-  background: var(--color-hundido);
-  border: 1px solid rgba(var(--overlay-rgb), 0.1);
-  color: var(--color-texto);
-  font-family: monospace;
-  font-size: var(--texto-md);
-  padding: var(--esp-3) var(--esp-4);
-  border-radius: var(--radio-md);
-  resize: vertical;
-  min-height: 70px;
-  outline: none;
-  transition: border-color var(--dur-rapida), box-shadow var(--dur-rapida);
-}
-
-.customTextarea:focus {
-  border-color: var(--color-acento);
-  box-shadow: var(--anillo-foco);
-}
-
-.customTextarea:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.pillsContainer {
-  display: flex;
-  flex-direction: column;
-  gap: var(--esp-3);
-  background: var(--color-hundido);
-  border: 1px solid rgba(var(--overlay-rgb), 0.05);
-  border-radius: var(--radio-md);
-  padding: var(--esp-3);
-}
-
-.pillGroupTitle {
-  font-size: var(--texto-2xs);
-  font-weight: var(--peso-fuerte);
-  color: var(--color-texto-suave);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin: 0;
-}
-
-.pillsList {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--esp-1-5);
-}
-
-.cdaPill {
-  background: rgba(var(--color-acento-rgb), 0.1);
-  border: 1px solid rgba(var(--color-acento-rgb), 0.25);
-  color: var(--color-info);
-  font-size: var(--texto-xs);
-  font-family: monospace;
-  padding: var(--esp-1) var(--esp-2);
-  border-radius: var(--radio-xs);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  transition: all var(--dur-rapida) ease;
-}
-
-.cdaPill:hover {
-  background: rgba(var(--color-acento-rgb), 0.25);
-  border-color: var(--color-info);
-  box-shadow: 0 0 var(--esp-1) rgba(var(--color-info-rgb), 0.3);
-}
-
-.operatorPill {
-  background: rgba(var(--overlay-rgb), 0.05);
-  border: 1px solid rgba(var(--overlay-rgb), 0.12);
-  color: var(--color-texto);
-  font-size: var(--texto-2xs);
-  font-weight: var(--peso-fuerte);
-  padding: var(--esp-1) var(--esp-2);
-  border-radius: var(--radio-xs);
-  cursor: pointer;
-  transition: all var(--dur-rapida) ease;
-}
-
-.operatorPill:hover {
-  background: rgba(var(--overlay-rgb), 0.12);
-  border-color: rgba(var(--overlay-rgb), 0.25);
-}
-
-.infoBox code {
-  background: var(--color-fondo);
-  padding: var(--esp-0-5) var(--esp-1);
-  border-radius: var(--radio-xs);
-  font-family: monospace;
-  color: var(--color-error);
-}
-
-/* --- Overrides para modo Solo Lectura (Ej: Cadena Inactiva) --- */
-.readOnly .cdaCardChecked {
-  border-color: rgba(var(--overlay-rgb), 0.3) !important;
-  background: linear-gradient(135deg, rgba(var(--overlay-rgb), 0.08) 0%, rgba(var(--overlay-rgb), 0.01) 100%) !important;
-}
-
-.readOnly .customCheckbox.checked {
-  background: var(--color-texto-secundario) !important;
-  border-color: var(--color-texto-secundario) !important;
-}
-
-.readOnly .checkmarkIcon {
-  color: var(--color-fondo) !important;
-}
-
-@media (max-width: 35.99rem) {
-  .searchRow {
-    flex-wrap: wrap;
-    gap: var(--esp-2) var(--esp-3);
-  }
-
-  .searchWrap {
-    flex: 1 1 100%;
-  }
-
-  .cdaCard {
-    flex-wrap: wrap;
-  }
-
-  .cdaContent {
-    flex: 1 1 0;
-  }
-
-  .controlPanel {
-    flex: 1 1 100%;
-    width: auto;
-  }
-}
-
 .panel {
   display: flex;
   flex-direction: column;
-  height: 100%;
-}
-
-/* ── Dentro del modal de admin (CdaConfigModal) ─────────────────────────── */
-.enModal .modalBody {
   gap: var(--esp-4);
+  min-height: 0;
+  flex: 1;
 }
 
-.enModal .modalBody > p {
-  margin: 0;
-}
-
-.enModal .mainLayout {
+.barra {
   display: flex;
-  flex-direction: column;
-  gap: var(--esp-5);
-}
-
-.enModal .leftCol,
-.enModal .rightCol {
-  flex: none;
-  width: auto;
-  overflow: visible;
-  padding: 0;
-  margin: 0;
-}
-
-.enModal .agrupacionSection {
-  padding: 0;
-  background: none;
-  border: 0;
-  gap: var(--esp-2);
-}
-
-.enModal .customTextareaLabel {
-  color: var(--color-texto-suave);
-  font-size: var(--texto-2xs);
-  font-weight: var(--peso-fuerte);
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-.enModal .radioOption {
-  padding: var(--esp-3) var(--esp-3);
-  border-radius: var(--radio-lg);
-  border: 1px solid var(--color-borde);
-  background: transparent;
-}
-
-.enModal .radioOption.radioActive {
-  border-color: rgba(var(--color-acento-rgb), 0.45);
-  background: rgba(var(--color-acento-rgb), 0.08);
-}
-
-.enModal .customTextarea {
-  border-radius: var(--radio-lg);
-  background: var(--color-superficie);
-  border-color: var(--color-borde-fuerte);
-}
-
-.enModal .pillsContainer,
-.enModal .searchRow {
+  align-items: center;
   flex-wrap: wrap;
-  gap: var(--esp-2) var(--esp-4);
+  gap: var(--esp-3);
 }
 
-.enModal .searchWrap {
-  flex: 1 1 14rem;
-}
-
-.enModal .checklistHeader {
-  margin: var(--esp-1) 0 0;
+.barraEtiqueta,
+.conteo {
   color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+  white-space: nowrap;
+}
+
+.conteo strong {
+  color: var(--color-texto);
+  font-weight: var(--peso-semi);
+}
+
+.evalua {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-width: 0;
+  color: var(--color-texto-tenue);
   font-size: var(--texto-xs);
 }
 
-.enModal .cdasSection {
-  margin-top: var(--esp-2);
-}
-
-.enModal .cdasList {
-  max-height: none;
-  gap: 0;
-  border-radius: var(--radio-lg);
-  background: var(--color-fondo);
-  border: 1px solid var(--color-borde);
+.evalua code {
   overflow: hidden;
+  color: var(--color-texto-suave);
+  font-family: monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.enModal .cdaCard,
-.enModal .cdaCard.cdaCardChecked {
+.separador {
+  flex: 1;
+}
+
+.buscador {
+  width: 15rem;
+}
+
+.expresion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  padding: var(--esp-4);
+  border: 1px solid var(--vidrio-borde);
+  border-radius: var(--radio-tarjeta);
+  background: var(--vidrio-fondo);
+}
+
+.expresionEtiqueta,
+.insertarTitulo {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-semi);
+}
+
+.expresionCampo {
+  min-height: 4.5rem;
+  padding: var(--esp-3);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  background: var(--color-hundido);
+  color: var(--color-texto);
+  font-family: monospace;
+  font-size: var(--texto-sm);
+  resize: vertical;
+}
+
+.expresionCampo:focus {
+  outline: none;
+  border-color: var(--color-acento);
+  box-shadow: var(--anillo-foco);
+}
+
+.insertar {
+  display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  align-items: flex-start;
-  gap: var(--esp-3);
-  padding: var(--esp-3) var(--esp-3);
-  border: 0;
-  border-bottom: 1px solid var(--color-superficie-hover);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.enModal .cdaCard:last-child {
-  border-bottom: 0;
-}
-
-.enModal .cdaCard.cdaCardChecked {
-  background: rgba(var(--color-acento-rgb), 0.04);
-}
-
-.enModal .cdaContent {
-  flex: 1 1 16rem;
   gap: var(--esp-1-5);
 }
 
-.enModal .globalRuleRow {
-  align-self: flex-start;
+.ficha {
   padding: var(--esp-1) var(--esp-2);
-  border-radius: var(--radio-md);
-  background: var(--color-superficie);
-  border: 1px solid var(--color-borde-fuerte);
-}
-
-.enModal .controlPanel {
-  flex: 0 0 auto;
-  width: 11rem;
-  align-items: stretch;
-  padding: 0;
-  background: none;
-  border: 0;
-}
-
-.enModal .controlPanelLabel {
-  color: var(--color-texto-suave);
+  border: 1px solid rgba(var(--color-acento-rgb), 0.35);
+  border-radius: var(--radio-sm);
+  background: rgba(var(--color-acento-rgb), 0.1);
+  color: var(--color-acento-texto);
+  font-family: monospace;
   font-size: var(--texto-xs);
+  cursor: pointer;
 }
 
-.enModal .controlValueInput {
-  border-radius: var(--radio-md);
-  background: var(--color-superficie);
+.fichaOperador {
   border-color: var(--color-borde-fuerte);
+  background: transparent;
+  color: var(--color-texto-secundario);
 }
 
-.enModal .mainFooter {
-  margin: var(--esp-4) calc(-1 * var(--esp-5)) calc(-1 * (var(--esp-4) + var(--esp-0-5)));
-  padding: var(--esp-3) var(--esp-5);
-  border-radius: 0;
-  border-top: 1px solid rgba(var(--overlay-rgb), 0.06);
-  background: none;
-  gap: var(--esp-2);
+.ficha:hover {
+  border-color: var(--color-acento);
 }
 
-@media (min-width: 56rem) {
-  .enModal .mainLayout {
-    display: grid;
-    grid-template-columns: 19rem minmax(0, 1fr);
-    align-items: start;
-  }
-
-  .enModal .mainLayout:has(> .rightCol:only-child) {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.ficha:focus-visible {
+  outline: none;
+  box-shadow: var(--anillo-foco);
 }
 
-@media (max-width: 35.99rem) {
-  .enModal .controlPanel {
-    width: 100%;
-  }
-
-  .enModal .mainFooter {
-    margin: var(--esp-4) calc(-1 * var(--esp-4)) calc(-1 * var(--esp-4));
-    padding: var(--esp-3) var(--esp-4) var(--esp-5);
-  }
-
-  .enModal .mainFooter > * {
-    flex: 1 1 auto;
-    white-space: nowrap;
-  }
+.tabla {
+  flex: 0 1 auto;
 }
 
-/* ── En página (CadenasCda): dos secciones con cabecera propia (título,
-   ayuda y contador a la misma altura), contenedores translúcidos y
-   textos más grandes ───────────────────────────────────────────────────── */
-.seccionCabecera {
+.filaApagada .criterio strong,
+.filaApagada .regla,
+.filaApagada .nota {
+  color: var(--color-texto-tenue);
+}
+
+.criterio {
   display: flex;
   flex-direction: column;
   gap: var(--esp-1);
-  min-height: 3.6rem;
+  min-width: 0;
+  padding-block: var(--esp-2);
 }
 
-.seccionTituloFila {
+.criterioTitulo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+}
+
+.criterioTitulo strong {
+  color: var(--color-texto);
+  font-size: var(--texto-md);
+  font-weight: var(--peso-semi);
+}
+
+.rechazo {
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-xs);
+}
+
+.regla {
   display: flex;
   align-items: center;
   gap: var(--esp-2);
-}
-
-.seccionTitulo {
-  margin: 0;
-  color: var(--color-texto);
-  font-size: var(--texto-base);
-  font-weight: var(--peso-fuerte);
-  letter-spacing: -0.005em;
-}
-
-.seccionAyuda {
-  margin: 0;
+  min-width: 0;
   color: var(--color-texto-suave);
-  font-size: var(--texto-sm);
-  line-height: 1.45;
 }
 
-.seccionContador {
-  padding: var(--esp-0-5) var(--esp-2);
-  border-radius: var(--radio-pill);
-  background: rgba(var(--color-acento-rgb), 0.14);
-  color: var(--color-secundario);
+.reglaExpresion {
+  min-width: 0;
+  max-width: 16rem;
+  overflow: hidden;
+  font-family: monospace;
   font-size: var(--texto-xs);
-  font-weight: var(--peso-fuerte);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.radioTag {
-  margin-left: var(--esp-1-5);
-  padding: var(--esp-0-5) var(--esp-1-5);
+.operador {
+  flex-shrink: 0;
+  min-width: 1.75rem;
+  padding: var(--esp-1) var(--esp-1-5);
   border-radius: var(--radio-sm);
-  background: rgba(var(--overlay-rgb), 0.07);
-  color: var(--color-texto-suave);
-  font-size: var(--texto-2xs);
-  font-weight: var(--peso-fuerte);
-  letter-spacing: 0.04em;
-  vertical-align: 0.1em;
+  background: rgba(var(--overlay-rgb), 0.06);
+  color: var(--color-texto-secundario);
+  font-family: monospace;
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-semi);
+  text-align: center;
 }
 
-.enPagina .modalBody {
-  gap: 0;
-}
-
-@media (min-width: 56rem) {
-  .enPagina .mainLayout {
-    grid-template-columns: 18.5rem minmax(0, 1fr);
-    column-gap: 0;
-  }
-
-  .enPagina .leftCol {
-    padding-right: var(--esp-6);
-    border-right: 1px solid rgba(var(--overlay-rgb), 0.06);
-  }
-
-  .enPagina .rightCol {
-    padding-left: var(--esp-6);
-  }
-}
-
-.enPagina .leftCol,
-.enPagina .rightCol {
-  gap: var(--esp-4);
-}
-
-.enPagina .agrupacionSection {
-  gap: var(--esp-4);
-}
-
-.enPagina .typeSelector {
-  gap: var(--esp-2);
-}
-
-.enPagina .radioOption {
-  align-items: flex-start;
-  padding: var(--esp-3) var(--esp-3);
-  border-color: rgba(var(--overlay-rgb), 0.06);
-  background: rgba(var(--overlay-rgb), 0.02);
-}
-
-.enPagina .radioOption.radioActive {
-  border-color: rgba(var(--color-acento-rgb), 0.5);
-  background: rgba(var(--color-acento-rgb), 0.1);
-}
-
-.enPagina .radioInput {
-  margin-top: var(--esp-0-5);
-}
-
-.enPagina .radioLabel {
+.valor {
+  display: flex;
+  flex-direction: column;
   gap: var(--esp-1);
+  padding-block: var(--esp-2);
 }
 
-.enPagina .radioLabelText {
-  font-size: var(--texto-md);
-  line-height: 1.3;
-}
-
-.enPagina .radioDescText {
+.valorLectura {
+  color: var(--color-texto);
+  font-family: monospace;
   font-size: var(--texto-sm);
-  line-height: 1.4;
 }
 
-.enPagina .searchRow {
+.nota {
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-2xs);
+}
+
+.notaCambiada {
+  color: var(--color-acento-texto);
+}
+
+.pendientes {
+  display: inline-flex;
   align-items: center;
-  margin: 0;
-}
-
-.enPagina .searchWrap,
-.enPagina .customTextarea,
-.enPagina .controlValueInput {
-  background: color-mix(in srgb, var(--color-fondo) 50%, transparent);
-  border-color: rgba(var(--overlay-rgb), 0.1);
-  box-shadow: inset 0 var(--esp-0-5) var(--esp-1) var(--color-hundido);
-}
-
-.enPagina .cdasSection {
-  margin-top: 0;
-}
-
-.enPagina .cdasList {
-  background: rgba(var(--overlay-rgb), 0.015);
-  border-color: rgba(var(--overlay-rgb), 0.06);
-}
-
-.enPagina .cdaCard,
-.enPagina .cdaCard.cdaCardChecked {
-  padding: var(--esp-4) var(--esp-4);
-  border-bottom-color: rgba(var(--overlay-rgb), 0.05);
-}
-
-.enPagina .cdaCard.cdaCardChecked {
-  background: rgba(var(--color-acento-rgb), 0.06);
-}
-
-.enPagina .globalRuleRow {
-  background: rgba(var(--overlay-rgb), 0.03);
-  border-color: rgba(var(--overlay-rgb), 0.07);
-}
-
-.enPagina .pillsContainer,
-.enPagina .customTextareaLabel {
-  font-size: var(--texto-xs);
-}
-
-.enPagina .cdaTitleText {
-  font-size: var(--texto-md);
-}
-
-.enPagina .globalRuleExpr {
+  gap: var(--esp-2);
+  margin-right: auto;
+  color: var(--color-texto-secundario);
   font-size: var(--texto-sm);
 }
 
-.enPagina .globalRechazoText {
-  font-size: var(--texto-sm);
-}
+@media (max-width: 47.99rem) {
+  .buscador {
+    width: 100%;
+  }
 
-.enPagina .controlPanelLabel {
-  font-size: var(--texto-xs);
+  .separador {
+    display: none;
+  }
 }

@@ -60,6 +60,8 @@ const InputSimpleField = forwardRef(function InputSimpleField(
     iconoInicio ? styles.conIcono : "",
     adornoFinal ? styles.conAdorno : "",
     tamano === "lg" ? styles.grande : "",
+    tamano === "sm" ? styles.compact : "",
+    tamano === "sm" && !label ? styles.sinLabel : "",
     hideErrorSpace ? styles.noErrorSpace : "",
     sinIconos || sinAccionesVisibles ? styles.sinIconos : "",
     className,

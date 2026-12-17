@@ -151,7 +151,7 @@ Los campos se integran con react-hook-form a través de `control` y `name`, o se
 
 | Componente | Para qué | Props propias |
 |---|---|---|
-| `InputSimple` | texto, email, número, contraseña de login | `type`, `iconoInicio`, `adornoFinal`, `ayuda` (abre un `InfoTooltip`), `tamano`, `mask`, `hideErrorSpace`, `sinIconos` |
+| `InputSimple` | texto, email, número, contraseña de login | `type`, `iconoInicio`, `adornoFinal`, `ayuda` (abre un `InfoTooltip`), `tamano` (`sm` compacto, para celdas de tabla; sin `label` lleva `aria-label` · `lg`), `mask`, `hideErrorSpace`, `sinIconos` |
 | `InputMonto` | importes con moneda | `currency`, `locked`, `lockedMessage` |
 | `MontoEnPalabras` | el importe escrito en letras, debajo de un `InputMonto` | `value` |
 | `InputPasswordSeguro` | contraseña nueva, con medidor de fuerza | |
@@ -161,7 +161,7 @@ Los campos se integran con react-hook-form a través de `control` y `name`, o se
 | `CampoBusqueda` | buscador de un listado, con botón para limpiar | `value`, `onLimpiar`, `placeholder` |
 | `BuscadorCuit` | CUIT con botón de validar | `onValidar`, `isLoading`, `buttonText`, `inline` |
 | `FiltroDesplegable` | filtro de una opción en una barra de filtros | `etiqueta`, `valor`, `opciones`, `onChange`, `valorPorDefecto` |
-| `Switch` | encendido o apagado | `checked`, `onChange`, `tamano` (`sm` · `md` · `lg`), `label` |
+| `Switch` | encendido o apagado | `checked`, `onChange`, `tamano` (`sm` · `md` · `lg`), `label`, `etiqueta` (texto accesible; si no se pasa, se usa `label`. Obligatoria sin `label`, por ejemplo en una fila de tabla) |
 | `CargaArchivos` | subir, ver y reemplazar archivos | `variant="fila"` o zona grande, `compact`, `file`, `onDrop`, `onView`, `onDownload`, `onDelete`, `isUploading`, `hasError`, `mensajeError`, `formatos` |
 
 ```jsx
@@ -306,7 +306,7 @@ Componentes de dominio que usan las dos apps. Los que muestran algo distinto en 
 |---|---|
 | `CadenaSelectCard` / `CadenaHeaderCard` | selector y cabecera de una cadena de valor (avatar con `colorCategoria`) |
 | `FichaModal` | cabecera con avatar y datos para modales (no es un modal) |
-| `CdaPanel` | vincular CDAs a una cadena o pantalla y armar la expresión |
+| `CdaPanel` | tabla de los CDAs de una cadena en una pantalla: switch para activarlos, valor por cadena y cómo se combinan; el pie de guardado va al `contenedorPie` que le pasa la página |
 | `CdaWorkbench` | crear y editar un CDA |
 | `ReglaAsistente` | asistente para armar la expresión de una regla |
 | `SolicitudPanel` | revisar, aceptar, rechazar o migrar una solicitud |

@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState } from "react";
 import { createPortal } from "react-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { FiCheck, FiRotateCcw, FiSave, FiLock, FiEdit3, FiInfo } from "react-icons/fi";
+import { FiRotateCcw, FiSave, FiAlertTriangle, FiSearch, FiAlertCircle } from "react-icons/fi";
 import { toast } from "sonner";
 import { useObtenerGrupoCdaConCdas, useVincularCdasAGrupo, useActualizarVinculacionCda, useObtenerCdaIdsPorPantalla } from "../../../../hooks/useCadenaValor";
 import { useObtenerTodosCdas, useActualizarGrupoCda } from "../../../../hooks/useCda";
@@ -10,39 +10,50 @@ import { esCdaActivo, esCdaActivoEstricto } from "../../../../utils/cdaUtils";
 import { resolverGrupoCda } from "../../../../utils/grupoCdaUtils";
 import { Button } from "../../../ui/Button/Button";
 import { Skeleton } from "../../../ui/Skeleton/Skeleton";
-import { CadenaHeaderCard } from "../CadenaHeaderCard/CadenaHeaderCard";
 import { ConfirmacionModal } from "../../../ui/ConfirmacionModal/ConfirmacionModal";
-import styles from "./CdaPanel.module.css";
-import { mensajeNegocio } from "../../../../utils/mensajesError";
 import { Badge } from "../../../ui/Badge/Badge";
 import { CampoBusqueda } from "../../../ui/CampoBusqueda/CampoBusqueda";
 import { Aviso } from "../../../ui/Aviso/Aviso";
+import { Pestanas } from "../../../ui/Pestanas/Pestanas";
+import { Switch } from "../../../ui/Switch/Switch";
+import { InputSimple } from "../../../ui/InputSimple/InputSimple";
+import { Tabla, FilaTabla } from "../../../ui/Tabla/Tabla";
+import { EstadoVacio } from "../../../ui/EstadoVacio/EstadoVacio";
+import { PuntoEstado } from "../../../ui/PuntoEstado/PuntoEstado";
 import { ConPermiso } from "../../../guards/ConPermiso/ConPermiso";
 import { TAREAS } from "../../../../seguridad/permisos";
+import { mensajeNegocio } from "../../../../utils/mensajesError";
+import styles from "./CdaPanel.module.css";
 
 const SIN_SINCRONIZAR = Symbol("sinSincronizar");
 
-// Busca, subiendo por los ancestros de `el`, el primer contenedor con scroll
-// PROPIO real (overflowY auto/scroll Y contenido más alto que su caja).
-// Se detiene antes de document.body: nunca deja que el scroll se le escape
-// al layout de la página (ver uso en el efecto de "recienTogglado" abajo).
-function encontrarContenedorScrolleable(el) {
-  let node = el.parentElement;
-  while (node && node !== document.body) {
-    const overflowY = getComputedStyle(node).overflowY;
-    if ((overflowY === "auto" || overflowY === "scroll") && node.scrollHeight > node.clientHeight) {
-      return node;
-    }
-    node = node.parentElement;
-  }
-  return null;
-}
+const INTEGRACIONES = [
+  ["afip.", "ARCA"],
+  ["nosis.", "Nosis"],
+  ["lufe.", "LUFE"],
+  ["casfog.", "CASFOG"],
+  ["sgrplus.", "SGR+"],
+];
+
+const integracionDe = (expresion) => {
+  const texto = String(expresion || "").trim().toLowerCase();
+  return INTEGRACIONES.find(([prefijo]) => texto.startsWith(prefijo))?.[1];
+};
+
+const COLUMNAS = [
+  { titulo: "Valida", ancho: "5rem" },
+  { titulo: "Criterio" },
+  { titulo: "Regla global", ancho: "32%" },
+  { titulo: "Valor en esta cadena", ancho: "14rem" },
+];
+
+const COLUMNAS_LECTURA = COLUMNAS.slice(1);
 
 // Edita los CDAs (checklist + valor por cadena) y la expresión de agrupación
 // lógica (AND/OR/personalizada) de UN GrupoCda puntual, identificado por la
-// combinación (pantalla, cadena). El padre (CadenasCda.jsx / CdaConfigModal.jsx)
-// decide qué pantalla mostrar (tabs); acá solo se edita una a la vez.
-export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hideUnchecked = isReadOnly, hideHeader = false, hideCheckboxes = false, description, enModal = false, enPagina = false, contenedorPie }) => {
+// combinación (pantalla, cadena). El padre (CadenasCda.jsx) decide qué
+// pantalla mostrar; acá solo se edita una a la vez.
+export const CdaPanel = ({ activeItem, pantalla, isReadOnly = false, contenedorPie }) => {
   const queryClient = useQueryClient();
   const cadenaId = activeItem?.cadenavalorid;
 
@@ -124,7 +135,6 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
   const [cdaConfigs, setCdaConfigs] = useState({});
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
-  const [soloActivos, setSoloActivos] = useState(false);
 
   // Expresión de agrupación lógica del GrupoCda (AND / OR / personalizada)
   const [agrupacionType, setAgrupacionType] = useState("and"); // "and" | "or" | "custom"
@@ -204,14 +214,6 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
     }
   }
 
-  // Al tildar/destildar un CDA la lista se reordena (activos arriba de
-  // todo) — sin esto, el item desaparece de donde estaba y aparece en otro
-  // lado sin ningún indicio de qué pasó. Guardamos cuál fue el último
-  // tildado para, una vez que el re-render ya lo movió a su posición nueva,
-  // desplazar la vista hasta ahí y resaltarlo un instante.
-  const [recienTogglado, setRecienTogglado] = useState(null);
-  const cardRefs = useRef({});
-
   // El toggle "Ver todos los CDA globales" puede revelar CDAs que el efecto
   // de arriba nunca sembró en cdaConfigs (solo corre cuando cambian
   // todosCdas/grupoData, no cuando cambia el filtro de pantalla - a
@@ -237,32 +239,7 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
       const base = prev[cdaId] || getDefaultConfigFor(cdaId);
       return { ...prev, [cdaId]: { ...base, checked: !base.checked } };
     });
-    setRecienTogglado(cdaId);
   };
-
-  useEffect(() => {
-    if (recienTogglado === null) return;
-    const el = cardRefs.current[recienTogglado];
-    if (el) {
-      // OJO: `el.scrollIntoView()` nativo recorre TODOS los ancestros con
-      // overflow no-visible para decidir qué scrollear, y eso incluye a
-      // `.adminRoot` (overflow:hidden, pero igual "scrolleable" para el
-      // browser) — termina moviendo esa caja entera y tapando la navbar
-      // global, sin ninguna scrollbar visible para volver a subir. Por eso
-      // acá se scrollea a mano el contenedor scrolleable más cercano
-      // (`.rightCol` en desktop, `.adminContent` en mobile) y nunca se le
-      // pasa el trabajo al navegador.
-      const contenedor = encontrarContenedorScrolleable(el);
-      if (contenedor) {
-        const elRect = el.getBoundingClientRect();
-        const contRect = contenedor.getBoundingClientRect();
-        const offset = elRect.top - contRect.top - contenedor.clientHeight / 2 + elRect.height / 2;
-        contenedor.scrollBy({ top: offset, behavior: "smooth" });
-      }
-    }
-    const timer = setTimeout(() => setRecienTogglado(null), 1000);
-    return () => clearTimeout(timer);
-  }, [recienTogglado, cdaConfigs]);
 
   const handleValueChange = (cdaId, val) => {
     setCdaConfigs(prev => {
@@ -303,25 +280,6 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
     }, 0);
   };
 
-  // Comparar estado actual vs inicial para habilitar el botón de Guardar
-  const hasChanges = () => {
-    const baseConfigs = buildCdaConfigs(allCdasListSinAcotar, linkedCdasList);
-    const baseExpr = grupoData?.grupo?.expresionagrupacion || "";
-
-    const checklistChanged = Object.entries(cdaConfigs).some(([idStr, config]) => {
-      const base = baseConfigs[Number(idStr)];
-      if (!base) return false;
-      if (config.checked !== base.checked) return true;
-      if (config.checked && String(config.valorcomparacion || "") !== String(base.valorcomparacion || "")) return true;
-      return false;
-    });
-
-    const finalExpresion = calcularExpresionFinal();
-    const expresionChanged = finalExpresion !== baseExpr;
-
-    return checklistChanged || expresionChanged;
-  };
-
   const calcularExpresionFinal = () => {
     if (agrupacionType === "or") {
       return checkedIds.map((id) => `cda${id}`).join(" or ");
@@ -338,8 +296,8 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
 
   const handleReset = () => {
     setCdaConfigs(buildCdaConfigs(allCdasListSinAcotar, linkedCdasList));
-    setExpresionAgrupacion(grupoData?.grupo?.expresionagrupacion || "");
-    toast.success("CDAs restablecidos a la configuración guardada");
+    setGrupoDataSincronizadoExpr(SIN_SINCRONIZAR);
+    toast.success("Cambios descartados");
   };
 
   // Solo recorta espacios: el valor ya viene con el formato definitivo
@@ -427,7 +385,6 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
       await queryClient.invalidateQueries({ queryKey: ['cadenaValor', 'grupoCdaConCdas', pantalla, cadenaId] });
       toast.success("Criterios de aceptación y vinculación actualizados correctamente");
       setConfirmOpen(false);
-      if (onClose) onClose();
     } catch (err) {
       console.error(err);
       toast.error("Ocurrió un error al guardar los cambios", { description: mensajeNegocio(err, "") });
@@ -438,491 +395,287 @@ export const CdaPanel = ({ activeItem, pantalla, onClose, isReadOnly = false, hi
   const isLoading = isLoadingTodos || isLoadingGrupo || isLoadingCdaIdsPantalla;
   const isSaving = isVinculandoCda || isActualizandoVinculacion || isActualizandoGrupo;
 
+  const baseConfigs = buildCdaConfigs(allCdasListSinAcotar, linkedCdasList);
+  const baseExpresion = grupoData?.grupo?.expresionagrupacion || "";
+
+  const cantidadCambios =
+    Object.entries(cdaConfigs).filter(([idStr, config]) => {
+      const base = baseConfigs[Number(idStr)];
+      if (!base) return false;
+      if (config.checked !== base.checked) return true;
+      return config.checked && String(config.valorcomparacion || "") !== String(base.valorcomparacion || "");
+    }).length + (calcularExpresionFinal() !== baseExpresion ? 1 : 0);
+
+  const termino = searchTerm.trim().toLowerCase();
   const cdasVisibles = cdasEnPantalla
-    .filter(cda => !hideUnchecked || (cdaConfigs[getCdaId(cda)]?.checked))
-    .filter(cda => !soloActivos || (cdaConfigs[getCdaId(cda)]?.checked))
-    .filter(cda => {
-      const term = searchTerm.trim().toLowerCase();
-      if (!term) return true;
-      return (
-        String(getCdaProperty(cda, "descripcion")).toLowerCase().includes(term) ||
-        String(getCdaProperty(cda, "expresion")).toLowerCase().includes(term)
-      );
-    })
-    // Los activos (o que estaban activos al abrir) siempre arriba; Array.prototype.sort es estable,
-    // así que dentro de cada grupo se conserva el orden original.
+    .filter((cda) => !isReadOnly || cdaConfigs[getCdaId(cda)]?.checked)
+    .filter(
+      (cda) =>
+        !termino ||
+        String(getCdaProperty(cda, "descripcion")).toLowerCase().includes(termino) ||
+        String(getCdaProperty(cda, "expresion")).toLowerCase().includes(termino),
+    )
     .sort((a, b) => {
-      const confA = cdaConfigs[getCdaId(a)];
-      const confB = cdaConfigs[getCdaId(b)];
-      const aChecked = confA?.checked || confA?.initiallyChecked ? 1 : 0;
-      const bChecked = confB?.checked || confB?.initiallyChecked ? 1 : 0;
-      return bChecked - aChecked;
+      const aInicial = cdaConfigs[getCdaId(a)]?.initiallyChecked ? 1 : 0;
+      const bInicial = cdaConfigs[getCdaId(b)]?.initiallyChecked ? 1 : 0;
+      return bInicial - aInicial;
     });
 
-  // Skeleton con la forma real del panel (columna de agrupación + checklist
-  // de CDAs) en vez de un spinner centrado.
-  if (isLoading) {
-    return (
-      <div style={{ flex: 1, minHeight: "18rem", display: "flex", flexDirection: "column", gap: "1rem", padding: "0.5rem 0" }}>
-        <Skeleton width="85%" height="0.8rem" />
-        <div style={{ display: "flex", gap: "1.25rem", flex: 1, flexWrap: "wrap" }}>
-          <div style={{ flex: "1 1 16rem", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-            <Skeleton width="60%" height="0.8rem" />
-            <Skeleton width="100%" height="3.2rem" radius="0.6rem" />
-            <Skeleton width="100%" height="3.2rem" radius="0.6rem" />
-            <Skeleton width="100%" height="5rem" radius="0.6rem" />
-          </div>
-          <div style={{ flex: "1 1 18rem", display: "flex", flexDirection: "column", gap: "0.6rem" }}>
-            <Skeleton width="100%" height="2.4rem" radius="0.6rem" />
-            {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-                <Skeleton width="1.1rem" height="1.1rem" radius="0.3rem" />
-                <div style={{ flex: 1 }}>
-                  <Skeleton width="65%" height="0.85rem" />
-                  <Skeleton width="40%" height="0.65rem" style={{ marginTop: "0.35rem" }} />
-                </div>
-                <Skeleton width="4.5rem" height="1.6rem" radius="0.4rem" />
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const cantidadActivos = cdasEnPantalla.filter((cda) => cdaConfigs[getCdaId(cda)]?.checked).length;
+  const expresionVista =
+    agrupacionType === "custom" ? expresionAgrupacion.trim() : checkedIds.map((id) => `cda${id}`).join(` ${agrupacionType} `);
 
-  // Nunca mostrar el checklist como si "no hubiera nada vinculado" cuando en
-  // realidad falló la petición de red: eso invita a re-vincular algo que ya
-  // estaba vinculado y genera duplicados. Mostrar el error y dejar reintentar.
+  const opcionesAgrupacion = [
+    { valor: "and", etiqueta: "Todos", contador: "AND" },
+    { valor: "or", etiqueta: "Al menos uno", contador: "OR" },
+    { valor: "custom", etiqueta: "Expresión propia" },
+  ].map((o) => ({ ...o, deshabilitada: (isReadOnly || isSaving) && o.valor !== agrupacionType }));
+
   if (isErrorTodos || isErrorGrupo) {
     return (
-      <div style={{ flex: 1, minHeight: "18rem", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "2rem" }}>
-        <p style={{ color: "var(--color-error)", marginBottom: "var(--esp-4)" }}>
-          Ocurrió un error de red al traer los CDAs. No se muestra el listado para evitar vincular algo que ya podría estar vinculado.
-        </p>
-        <Button
-          type="button"
-          variant="secundario"
-          tamano="sm"
-          onClick={() => {
-            if (isErrorTodos) refetchTodos();
-            if (isErrorGrupo) refetchGrupo();
-          }}
-        >
-          Reintentar
-        </Button>
-      </div>
+      <EstadoVacio
+        icon={FiAlertCircle}
+        tono="error"
+        title="No se pudieron traer los CDAs"
+        message="No se muestra el listado para evitar vincular algo que ya podría estar vinculado."
+        actionLabel="Reintentar"
+        onAction={() => {
+          if (isErrorTodos) refetchTodos();
+          if (isErrorGrupo) refetchGrupo();
+        }}
+      />
     );
   }
 
-  const botonesPie = (
+  const vacio =
+    allCdasListSinAcotar.length === 0 ? (
+      <EstadoVacio tamano="sm" borde={false} message="No hay CDAs creados en el sistema." />
+    ) : termino ? (
+      <EstadoVacio tamano="sm" borde={false} icon={FiSearch} message="Ningún criterio coincide con la búsqueda." />
+    ) : isReadOnly ? (
+      <EstadoVacio tamano="sm" borde={false} message="Esta cadena no valida ningún criterio en esta pantalla." />
+    ) : (
+      <EstadoVacio
+        tamano="sm"
+        borde={false}
+        message="Ningún CDA está vinculado a esta pantalla. Activá «Todo el catálogo» o creá uno en CDAs globales."
+      />
+    );
+
+  const pie = cantidadCambios > 0 && (
     <>
-      <Button
-        type="button"
-        variant={enModal ? "neutro" : "secundario"}
-        tamano={enModal ? "md" : "sm"}
-        onClick={handleReset}
-      >
-        <FiRotateCcw aria-hidden="true" />
-        Restablecer
+      <span className={styles.pendientes}>
+        <PuntoEstado tono="acento" />
+        {cantidadCambios} cambio{cantidadCambios !== 1 ? "s" : ""} sin guardar
+      </span>
+      <Button type="button" variant="neutro" tamano="sm" icono={<FiRotateCcw />} onClick={handleReset} disabled={isSaving}>
+        Descartar
       </Button>
       <ConPermiso tarea={TAREAS.CdasPorCadena} control="btnGuardarVinculacion">
-        <Button
-          type="button"
-          variant="primario"
-          tamano={enModal ? "md" : "sm"}
-          onClick={handleSaveVinculacion}
-          disabled={!hasChanges()}
-          isLoading={isSaving}
-        >
-          <FiSave aria-hidden="true" />
-          Guardar vinculación
+        <Button type="button" variant="primario" tamano="sm" icono={<FiSave />} onClick={handleSaveVinculacion} isLoading={isSaving}>
+          Guardar cambios
         </Button>
       </ConPermiso>
     </>
   );
 
   return (
-    <div className={`${styles.panel} ${enModal ? styles.enModal : ""} ${enPagina ? styles.enPagina : ""}`}>
-      <div className={styles.modalBody}>
-        {!hideHeader && (
-          <CadenaHeaderCard
-            denominacion={activeItem?.denominacion}
-            logo={activeItem?.logo}
-            referencia={activeItem?.referencia}
-            cadenavalorid={activeItem?.cadenavalorid}
-            cuittercero={activeItem?.cuittercero}
-          />
+    <div className={styles.panel}>
+      <div className={styles.barra}>
+        <span className={styles.barraEtiqueta}>Aprueba si cumple</span>
+        <Pestanas
+          modo="filtro"
+          etiqueta="Cómo se combinan los criterios"
+          valor={agrupacionType}
+          onChange={setAgrupacionType}
+          opciones={opcionesAgrupacion}
+        />
+        {agrupacionType !== "custom" && expresionVista && (
+          <span className={styles.evalua}>
+            Se evalúa <code>{expresionVista}</code>
+          </span>
         )}
-        {!enPagina && (
-        <p style={{ fontSize: "var(--texto-sm)", color: "var(--color-texto-suave)", lineHeight: "1.4" }}>
-          {description ||
-            (isReadOnly
-              ? "CDAs activos para esta cadena y pantalla. La regla se define en Criterios de Aceptación."
-              : "Activá los CDAs a ejecutar y cómo se combinan. La regla se define en Criterios de Aceptación; acá solo el valor por cadena.")}
-        </p>
+        <span className={styles.separador} />
+        {isLoading ? (
+          <Skeleton width="6rem" height="0.9rem" />
+        ) : (
+          <span className={styles.conteo}>
+            <strong>{cantidadActivos}</strong> de {cdasEnPantalla.length} activos
+          </span>
         )}
-
-        {/* En modo solo-lectura el selector AND/OR/personalizada (leftCol)
-            queda deshabilitado y no aporta nada interactivo - ocupa espacio
-            para mostrar un dato que cabe en una línea. Se reemplaza por este
-            badge compacto con la misma información. */}
-        {isReadOnly && (
-          <div className={styles.readOnlyRuleBadge}>
-            <FiLock size={11} className={styles.lockIcon} />
-            {agrupacionType === "and" && (
-              <span>Se deben cumplir <strong>todos</strong> los criterios activos (AND)</span>
-            )}
-            {agrupacionType === "or" && (
-              <span>Alcanza con <strong>cualquiera</strong> de los criterios activos (OR)</span>
-            )}
-            {agrupacionType === "custom" && (
-              <span>
-                Expresión personalizada:{" "}
-                <code className={styles.readOnlyRuleCode}>{expresionAgrupacion || "(vacía)"}</code>
-              </span>
-            )}
-          </div>
-        )}
-
-        <div className={styles.mainLayout}>
+        <CampoBusqueda
+          className={styles.buscador}
+          placeholder="Buscar criterio"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          onLimpiar={() => setSearchTerm("")}
+          aria-label="Buscar criterio por descripción o expresión"
+        />
         {!isReadOnly && (
-        <div className={styles.leftCol}>
-          <div className={styles.agrupacionSection}>
-            {enPagina ? (
-              <div className={styles.seccionCabecera}>
-                <h3 className={styles.seccionTitulo}>Cómo se combinan</h3>
-                <p className={styles.seccionAyuda}>Qué tiene que cumplir la empresa para aprobar.</p>
-              </div>
-            ) : (
-              <span className={styles.customTextareaLabel}>Agrupación lógica de esta cadena y pantalla</span>
-            )}
-
-            <div className={styles.typeSelector}>
-              <div
-                className={`${styles.radioOption} ${agrupacionType === "and" ? styles.radioActive : ""}`}
-                onClick={() => !isReadOnly && setAgrupacionType("and")}
-              >
-                <input
-                  type="radio"
-                  className={styles.radioInput}
-                  checked={agrupacionType === "and"}
-                  onChange={() => setAgrupacionType("and")}
-                  disabled={isReadOnly || isSaving}
-                />
-                <div className={styles.radioLabel}>
-                  <span className={styles.radioLabelText}>{enPagina ? <>Todos los criterios <span className={styles.radioTag}>AND</span></> : "Cumplir todos los criterios (AND)"}</span>
-                  <span className={styles.radioDescText}>Se deben cumplir todos los CDAs activos.</span>
-                </div>
-              </div>
-
-              <div
-                className={`${styles.radioOption} ${agrupacionType === "or" ? styles.radioActive : ""}`}
-                onClick={() => !isReadOnly && setAgrupacionType("or")}
-              >
-                <input
-                  type="radio"
-                  className={styles.radioInput}
-                  checked={agrupacionType === "or"}
-                  onChange={() => setAgrupacionType("or")}
-                  disabled={isReadOnly || isSaving}
-                />
-                <div className={styles.radioLabel}>
-                  <span className={styles.radioLabelText}>{enPagina ? <>Al menos uno <span className={styles.radioTag}>OR</span></> : "Cumplir al menos un criterio (OR)"}</span>
-                  <span className={styles.radioDescText}>Basta con que se cumpla cualquiera de los CDAs activos.</span>
-                </div>
-              </div>
-
-              <div
-                className={`${styles.radioOption} ${agrupacionType === "custom" ? styles.radioActive : ""}`}
-                onClick={() => !isReadOnly && setAgrupacionType("custom")}
-              >
-                <input
-                  type="radio"
-                  className={styles.radioInput}
-                  checked={agrupacionType === "custom"}
-                  onChange={() => setAgrupacionType("custom")}
-                  disabled={isReadOnly || isSaving}
-                />
-                <div className={styles.radioLabel}>
-                  <span className={styles.radioLabelText}>{enPagina ? <>Personalizada <span className={styles.radioTag}>Avanzado</span></> : "Expresión personalizada (Avanzado)"}</span>
-                  <span className={styles.radioDescText}>Escribí una expresión lógica compleja utilizando los IDs de los CDAs.</span>
-                </div>
-              </div>
-            </div>
-
-            {agrupacionType === "custom" && (
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-                <div className={styles.customTextareaGroup}>
-                  <label htmlFor="expresion-agrupacion-textarea" className={styles.customTextareaLabel}>
-                    Fórmula de Agrupación
-                  </label>
-                  <textarea
-                    id="expresion-agrupacion-textarea"
-                    className={styles.customTextarea}
-                    value={expresionAgrupacion}
-                    onChange={(e) => setExpresionAgrupacion(e.target.value)}
-                    placeholder="Ej: cda1042 and (cda1043 or cda1044)"
-                    disabled={isReadOnly || isSaving}
-                  />
-                </div>
-
-                {!isReadOnly && (
-                  <div className={styles.pillsContainer}>
-                    <h4 className={styles.pillGroupTitle}>Insertar CDAs Activos</h4>
-                    <div className={styles.pillsList}>
-                      {checkedIds.length === 0 ? (
-                        <span style={{ fontSize: "var(--texto-xs)", color: "var(--color-texto-suave)" }}>
-                          Activá criterios en la lista de la derecha para ver sus botones de inserción rápida.
-                        </span>
-                      ) : (
-                        checkedIds.map(id => {
-                          const found = allCdasListSinAcotar.find(c => getCdaId(c) === id);
-                          const label = found ? getCdaProperty(found, "descripcion") : `Criterio ${id}`;
-                          return (
-                            <button
-                              type="button"
-                              key={id}
-                              className={styles.cdaPill}
-                              title={label}
-                              onClick={() => insertTextAtCursor(`cda${id}`)}
-                            >
-                              cda{id}
-                            </button>
-                          );
-                        })
-                      )}
-                    </div>
-
-                    <h4 className={styles.pillGroupTitle} style={{ marginTop: "0.5rem" }}>Insertar Conectores</h4>
-                    <div className={styles.pillsList}>
-                      <button type="button" className={styles.operatorPill} onClick={() => insertTextAtCursor("and")}>and</button>
-                      <button type="button" className={styles.operatorPill} onClick={() => insertTextAtCursor("or")}>or</button>
-                      <button type="button" className={styles.operatorPill} onClick={() => insertTextAtCursor("(")}>(</button>
-                      <button type="button" className={styles.operatorPill} onClick={() => insertTextAtCursor(")")}>)</button>
-                    </div>
-                  </div>
-                )}
-
-                <Aviso tono="info" className={styles.infoBox}>
-                  Recordá combinar los IDs de la forma: <code>cda1042 and (cda1043 or cda1044)</code>.
-                </Aviso>
-              </div>
-            )}
-          </div>
-        </div>
+          <Switch tamano="sm" label="Todo el catálogo" checked={mostrarTodosLosCdas} onChange={setMostrarTodosLosCdas} />
         )}
-
-        <div className={styles.rightCol}>
-        {enPagina && (
-          <div className={styles.seccionCabecera}>
-            <div className={styles.seccionTituloFila}>
-              <h3 className={styles.seccionTitulo}>Criterios</h3>
-              {allCdasListSinAcotar.length > 0 && (
-                <span className={styles.seccionContador}>
-                  {cdasEnPantalla.filter((cda) => cdaConfigs[getCdaId(cda)]?.checked).length} de {cdasEnPantalla.length} activos
-                </span>
-              )}
-            </div>
-            <p className={styles.seccionAyuda}>
-              {description || "Tildá los que se validan. La regla se define en CDAs globales; acá solo el valor."}
-            </p>
-          </div>
-        )}
-        {/* Se gatea por el catálogo SIN acotar (no por cdasEnPantalla): si el
-            filtro por pantalla deja la vista en 0 pero el catálogo global
-            tiene CDAs, igual hace falta mostrar el toggle "Ver todos" para
-            poder salir de ese estado - si se gatea por cdasEnPantalla, el
-            toggle que saca del filtro queda escondido justo cuando más
-            falta hace. */}
-        {!hideUnchecked && allCdasListSinAcotar.length > 0 && (
-          <div className={styles.searchRow}>
-            <CampoBusqueda
-              className={styles.searchWrap}
-              placeholder={enPagina ? "Buscar criterio" : "Buscar por descripción o expresión..."}
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              onLimpiar={() => setSearchTerm("")}
-            />
-            <label className={styles.activosToggle}>
-              <input
-                type="checkbox"
-                className={styles.activosToggleInput}
-                checked={soloActivos}
-                onChange={(e) => setSoloActivos(e.target.checked)}
-              />
-              <span className={styles.activosToggleTrack}>
-                <span className={styles.activosToggleThumb} />
-              </span>
-              <span className={styles.activosToggleText}>Solo activos</span>
-            </label>
-            <label className={styles.activosToggle} title="Por defecto solo se muestran los CDAs ya vinculados a esta pantalla en alguna cadena. Activá esto para ver también los que todavía no se vincularon a ninguna.">
-              <input
-                type="checkbox"
-                className={styles.activosToggleInput}
-                checked={mostrarTodosLosCdas}
-                onChange={(e) => setMostrarTodosLosCdas(e.target.checked)}
-              />
-              <span className={styles.activosToggleTrack}>
-                <span className={styles.activosToggleThumb} />
-              </span>
-              <span className={styles.activosToggleText}>Ver todos</span>
-            </label>
-          </div>
-        )}
-
-        {!enPagina && !hideUnchecked && allCdasListSinAcotar.length > 0 && (
-          <div className={styles.checklistHeader}>
-            {/* Cuenta relativa a lo VISIBLE (cdasEnPantalla), no al total
-                global marcado (checkedIds): si se cuenta contra el total,
-                un CDA tildado vía "Ver todos" y luego ocultado por el
-                filtro de pantalla podía mostrar algo como "5 de 3". */}
-            <span>{cdasEnPantalla.filter((cda) => cdaConfigs[getCdaId(cda)]?.checked).length} de {cdasEnPantalla.length} CDA{cdasEnPantalla.length !== 1 ? "s" : ""} activo{cdasEnPantalla.length !== 1 ? "s" : ""}</span>
-          </div>
-        )}
-
-        <div className={`${styles.cdasSection} ${isReadOnly ? styles.readOnly : ""}`}>
-          <div className={styles.cdasList}>
-            {cdasEnPantalla.length === 0 ? (
-              <div style={{ padding: "var(--esp-8)", textAlign: "center", color: "var(--color-texto-suave)", border: "1px dashed var(--color-borde-fuerte)", borderRadius: "var(--radio-md)" }}>
-                {allCdasListSinAcotar.length === 0
-                  ? "No hay CDAs creados en el sistema."
-                  : mostrarTodosLosCdas
-                    ? "No se encontró ningún CDA."
-                    : 'Sin CDAs vinculados a esta pantalla. Probá "Ver todos" arriba, o creá uno en Criterios de Aceptación Globales.'}
-              </div>
-            ) : cdasVisibles.length === 0 ? (
-              <div style={{ padding: "var(--esp-8)", textAlign: "center", color: "var(--color-texto-suave)", border: "1px dashed var(--color-borde-fuerte)", borderRadius: "var(--radio-md)" }}>
-                No se encontraron CDAs que coincidan con la búsqueda.
-              </div>
-            ) : (
-              cdasVisibles
-                .map((cda) => {
-                  const id = getCdaId(cda);
-                  if (id === undefined) return null;
-
-                  const config = cdaConfigs[id] || {
-                    checked: false,
-                    valorcomparacion: getCdaProperty(cda, "valorcomparacion") || "",
-                    simbolocomparacion: getCdaProperty(cda, "simbolocomparacion") || "=",
-                    expresion: getCdaProperty(cda, "expresion") || "",
-                    mensajerechazo: getCdaProperty(cda, "mensajerechazo") || ""
-                  };
-
-                  const isChecked = config.checked;
-                  const valComparacion = config.valorcomparacion;
-                  const simboloComparacion = config.simbolocomparacion;
-                  const exprComparacion = config.expresion;
-                  const mensajeRechazo = config.mensajerechazo;
-
-                  const isDefault = String(getCdaProperty(cda, "vinculadefaultcv")) === "1" || String(getCdaProperty(cda, "vinculadefaultcv")).toUpperCase() === "S";
-
-                  const valorGlobal = getCdaProperty(cda, "valorcomparacion") || "";
-                  const esValorPersonalizado = isChecked && String(valComparacion || "") !== String(valorGlobal);
-
-                  return (
-                    <div
-                      key={id}
-                      ref={(el) => { cardRefs.current[id] = el; }}
-                      className={`${styles.cdaCard} ${isChecked ? styles.cdaCardChecked : ""} ${recienTogglado === id ? styles.cdaCardJustMoved : ""}`}
-                    >
-                      {!hideCheckboxes && (
-                        <div className={styles.checkboxWrapper} onClick={() => { if(!isReadOnly) handleToggleCda(id) }}>
-                          <div className={`${styles.customCheckbox} ${isChecked ? styles.checked : ""}`}>
-                            {isChecked && <FiCheck size={14} className={styles.checkmarkIcon} />}
-                          </div>
-                        </div>
-                      )}
-                      <div
-                        className={styles.cdaContent}
-                      >
-                        <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
-                          <strong className={styles.cdaTitleText}>{getCdaProperty(cda, "descripcion")}</strong>
-                          {isDefault && (
-                            <Badge forma="tag" tono="acento">Por defecto</Badge>
-                          )}
-                          {!esCdaActivoEstricto(cda) && (
-                            <Badge
-                              forma="tag"
-                              tono="advertencia"
-                              title="Este CDA está desactivado en Criterios de Aceptación, pero sigue vinculado a esta cadena."
-                            >
-                              Desactivado globalmente
-                            </Badge>
-                          )}
-                        </div>
-
-                        {/* Regla global: solo lectura, definida en Criterios de Aceptación */}
-                        <div className={styles.globalRuleRow} title="Definida en Criterios de Aceptación. No se edita por cadena.">
-                          <FiLock className={styles.lockIcon} size={11} />
-                          <span className={styles.globalRuleLabel}>Regla global</span>
-                          <code className={styles.globalRuleExpr}>{exprComparacion}</code>
-                          <span className={styles.globalRuleOperator}>{simboloComparacion}</span>
-                        </div>
-
-                        <div className={styles.globalRechazoRow}>
-                          {mensajeRechazo ? (
-                            <span className={styles.globalRechazoText} title={mensajeRechazo}>
-                              <span className={styles.globalRechazoLabel}>Mensaje de rechazo global:</span> "{mensajeRechazo}"
-                            </span>
-                          ) : (
-                            <span className={styles.globalRechazoTextEmpty}>Sin mensaje de rechazo configurado</span>
-                          )}
-                        </div>
-                      </div>
-
-                      <div className={styles.controlPanel}>
-                        <span className={styles.controlPanelLabel}>Valor en esta cadena</span>
-                        {isReadOnly ? (
-                          <span className={styles.controlValueReadOnly}>{valComparacion || "—"}</span>
-                        ) : (
-                          <div className={styles.controlValueWrap}>
-                            <input
-                              type="text"
-                              value={valComparacion}
-                              onChange={(e) => handleValueChange(id, e.target.value)}
-                              className={styles.controlValueInput}
-                              placeholder="Valor"
-                              disabled={!isChecked}
-                              onClick={(e) => e.stopPropagation()}
-                            />
-                            <FiEdit3 className={styles.controlPencilIcon} size={12} />
-                          </div>
-                        )}
-                        {esValorPersonalizado && (
-                          <span className={styles.overrideHint} title={`El valor definido en Criterios de Aceptación es "${valorGlobal || "(vacío)"}"`}>
-                            ≠ global: {valorGlobal || "(vacío)"}
-                          </span>
-                        )}
-                        {/* En solo-lectura todas las tarjetas visibles son
-                            activas por definición del filtro (hideUnchecked) -
-                            el badge "Activo" repetido en cada una no aporta
-                            nada, solo ruido. */}
-                        {!isReadOnly && (
-                          <Badge tono={isChecked ? "exito" : "error"} className={styles.cdaStatusBadge}>
-                            {isChecked ? "Activo" : "Inactivo"}
-                          </Badge>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })
-            )}
-          </div>
-        </div>
-        </div>
-        </div>
       </div>
 
-      {!isReadOnly && contenedorPie && createPortal(<>{botonesPie}</>, contenedorPie)}
-      {!isReadOnly && !contenedorPie && <div className={styles.mainFooter}>{botonesPie}</div>}
+      {agrupacionType === "custom" &&
+        (isReadOnly ? (
+          <Aviso tono="info">
+            Expresión personalizada: <code>{expresionAgrupacion || "(vacía)"}</code>
+          </Aviso>
+        ) : (
+          <div className={styles.expresion}>
+            <label htmlFor="expresion-agrupacion-textarea" className={styles.expresionEtiqueta}>
+              Expresión
+            </label>
+            <textarea
+              id="expresion-agrupacion-textarea"
+              className={styles.expresionCampo}
+              value={expresionAgrupacion}
+              onChange={(e) => setExpresionAgrupacion(e.target.value)}
+              placeholder="Ej: cda1042 and (cda1043 or cda1044)"
+              disabled={isSaving}
+            />
+            <div className={styles.insertar}>
+              <span className={styles.insertarTitulo}>Insertar</span>
+              {checkedIds.map((id) => {
+                const encontrado = allCdasListSinAcotar.find((c) => getCdaId(c) === id);
+                return (
+                  <button
+                    type="button"
+                    key={id}
+                    className={styles.ficha}
+                    title={encontrado ? getCdaProperty(encontrado, "descripcion") : `Criterio ${id}`}
+                    onClick={() => insertTextAtCursor(`cda${id}`)}
+                  >
+                    cda{id}
+                  </button>
+                );
+              })}
+              {["and", "or", "(", ")"].map((op) => (
+                <button type="button" key={op} className={`${styles.ficha} ${styles.fichaOperador}`} onClick={() => insertTextAtCursor(op)}>
+                  {op}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+
+      <Tabla
+        columnas={isReadOnly ? COLUMNAS_LECTURA : COLUMNAS}
+        etiqueta="Criterios de aceptación de la pantalla"
+        className={styles.tabla}
+        cargando={isLoading}
+        filasCargando={5}
+        renderCargando={(i) => (
+          <tr key={i}>
+            {!isReadOnly && (
+              <td>
+                <Skeleton width="2rem" height="1.1rem" radius="var(--radio-pill)" />
+              </td>
+            )}
+            <td>
+              <Skeleton width="70%" height="0.9rem" />
+              <Skeleton width="45%" height="0.7rem" style={{ marginTop: "var(--esp-2)" }} />
+            </td>
+            <td>
+              <Skeleton width="80%" height="0.9rem" />
+            </td>
+            <td>
+              <Skeleton width="100%" height="2rem" radius="var(--radio-md)" />
+            </td>
+          </tr>
+        )}
+        mostrarVacio={!isLoading && cdasVisibles.length === 0}
+        vacio={vacio}
+      >
+        {cdasVisibles.map((cda) => {
+          const id = getCdaId(cda);
+          if (id === undefined) return null;
+          const config = cdaConfigs[id] || getDefaultConfigFor(id);
+          const descripcion = getCdaProperty(cda, "descripcion");
+          const valorGlobal = String(getCdaProperty(cda, "valorcomparacion") || "");
+          const valorGuardado = String(baseConfigs[id]?.valorcomparacion || "");
+          const valor = String(config.valorcomparacion || "");
+          const integracion = integracionDe(config.expresion);
+          const apagadoGlobal = !esCdaActivoEstricto(cda);
+
+          let nota = "Valor global";
+          let notaCambiada = false;
+          if (config.checked && valor !== valorGuardado) {
+            nota = `Cambiado · antes ${valorGuardado || "vacío"}`;
+            notaCambiada = true;
+          } else if (valor !== valorGlobal) {
+            nota = `Propio · global ${valorGlobal || "vacío"}`;
+          }
+
+          return (
+            <FilaTabla key={id} className={config.checked ? "" : styles.filaApagada}>
+              {!isReadOnly && (
+                <td>
+                  <Switch tamano="sm" checked={config.checked} onChange={() => handleToggleCda(id)} disabled={isSaving} etiqueta={`Validar: ${descripcion}`} />
+                </td>
+              )}
+              <td>
+                <div className={styles.criterio}>
+                  <div className={styles.criterioTitulo}>
+                    <strong>{descripcion}</strong>
+                    {apagadoGlobal && (
+                      <Badge
+                        forma="tag"
+                        tono="advertencia"
+                        icono={<FiAlertTriangle />}
+                        title="Está apagado en CDAs globales: aunque esté vinculado, no se evalúa hasta que se reactive."
+                      >
+                        Apagado global
+                      </Badge>
+                    )}
+                  </div>
+                  <span className={styles.rechazo} title={config.mensajerechazo || undefined}>
+                    {config.mensajerechazo ? `Si no cumple: “${config.mensajerechazo}”` : "Sin mensaje de rechazo"}
+                  </span>
+                </div>
+              </td>
+              <td>
+                <div className={styles.regla} title="Se define en CDAs globales">
+                  {integracion && <Badge>{integracion}</Badge>}
+                  <code className={styles.reglaExpresion} title={config.expresion}>
+                    {config.expresion}
+                  </code>
+                  <span className={styles.operador}>{config.simbolocomparacion}</span>
+                </div>
+              </td>
+              <td>
+                <div className={styles.valor}>
+                  {isReadOnly ? (
+                    <span className={styles.valorLectura}>{valor || "—"}</span>
+                  ) : (
+                    <InputSimple
+                      tamano="sm"
+                      hideErrorSpace
+                      sinIconos
+                      value={valor}
+                      onChange={(v) => handleValueChange(id, v)}
+                      disabled={!config.checked || isSaving}
+                      placeholder="Valor"
+                      aria-label={`Valor en esta cadena: ${descripcion}`}
+                    />
+                  )}
+                  <span className={`${styles.nota} ${notaCambiada ? styles.notaCambiada : ""}`}>{nota}</span>
+                </div>
+              </td>
+            </FilaTabla>
+          );
+        })}
+      </Tabla>
+
+      {!isReadOnly && contenedorPie && createPortal(pie, contenedorPie)}
 
       <ConfirmacionModal
         isOpen={confirmOpen}
         onClose={() => setConfirmOpen(false)}
         onConfirm={confirmSaveVinculacion}
-        titulo="Confirmar vinculación de CDAs"
-        mensaje="¿Estás seguro de que deseas guardar la vinculación de criterios de aceptación para esta cadena de valor?"
-        confirmText="Vincular"
+        titulo="Guardar los criterios de la cadena"
+        mensaje={`Se guardan ${cantidadCambios} cambio${cantidadCambios !== 1 ? "s" : ""} en los criterios de ${activeItem?.denominacion || "la cadena"}.`}
+        confirmText="Guardar"
         cancelText="Cancelar"
         isLoading={isSaving}
       />

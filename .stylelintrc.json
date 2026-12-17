@@ -128,7 +128,6 @@
         "src/components/ui/Switch/Switch.module.css",
         "src/components/ui/Tabla/Tabla.module.css",
         "src/components/ui/Tarjeta/Tarjeta.module.css",
-        "src/pages/admin/cadenas-valor/CadenasCda.module.css",
         "src/pages/admin/cadenas-valor/CadenasValor.module.css",
         "src/pages/admin/cdas/CdaFormPage.module.css",
         "src/pages/admin/cdas/CdasGlobales.module.css",
