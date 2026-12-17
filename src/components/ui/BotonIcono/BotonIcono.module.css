@@ -73,6 +73,14 @@
   box-shadow: var(--anillo-foco);
 }
 
+.boton[data-atenuado] {
+  opacity: 0.55;
+}
+
+.boton[data-atenuado]:hover:not(:disabled) {
+  opacity: 0.8;
+}
+
 .boton:disabled {
   opacity: 0.45;
   cursor: not-allowed;

@@ -10,15 +10,15 @@
 }
 
 .sm {
-  padding: 0.75rem 0.875rem;
+  padding: var(--esp-3) var(--esp-3);
 }
 
 .md {
-  padding: 1rem 1.25rem;
+  padding: var(--esp-4) var(--esp-5);
 }
 
 .lg {
-  padding: 1.5rem;
+  padding: var(--esp-6);
 }
 
 .conAcento {

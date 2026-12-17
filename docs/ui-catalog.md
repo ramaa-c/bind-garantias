@@ -95,7 +95,7 @@ Todos están en `src/styles/tokens.css`. En los componentes se usan **solo** est
 | Transiciones | `--dur-rapida` 0.15s · `--dur-media` 0.25s · `--ease-out` |
 | Estados | `--color-exito`, `--color-advertencia`, `--color-error`, `--color-error-solido`, `--color-info` (cada uno con su `-rgb`) |
 | Acento y texto | `--color-acento`, `--color-acento-rgb`, `--color-sobre-acento`, `--color-acento-texto`, `--color-secundario`, `--color-texto*` · `--color-monto` y `-rgb` (montos destacados: amarillo de marca en los dos temas) · `--color-pendiente` y `-rgb` (estado pendiente: amarillo en el cliente, ámbar en el admin) |
-| Superficies | `--color-fondo`, `--color-superficie`, `--color-superficie-hover`, `--color-modal`, `--color-hundido` (fondo de un bloque hundido dentro de una tarjeta), `--color-borde`, `--color-borde-fuerte` |
+| Superficies | `--color-fondo`, `--color-superficie`, `--color-superficie-hover`, `--color-modal`, `--color-hundido` (fondo de un bloque hundido dentro de una tarjeta), `--color-velo` (fondo oscuro detrás de un `Drawer`), `--color-borde`, `--color-borde-fuerte` |
 | Tarjeta, vidrio y tabla | `--tarjeta-fondo`, `--tarjeta-fondo-hover`, `--tarjeta-borde`, `--vidrio-*`, `--tabla-separador`, `--tabla-cabecera`, `--desenfoque-fijo` |
 | Paletas categóricas | `--categoria-1` … `--categoria-16` (se asignan con `colorCategoria(clave)` de `src/utils/empresaAvatar.js`) · `--integracion-arca`, `-nosis`, `-lufe`, `-casfog`, `-sgrplus`, `-otra` (cada uno con su `-rgb`) · resaltado de sintaxis (visor JSON): `--sintaxis-clave`, `-texto`, `-numero`, `-booleano` |
 | Medidas de control | `--alto-control`, `--alto-boton`, `--alto-boton-sm`, `--alto-fila`, `--padding-panel`, `--barra-acento` |
@@ -136,7 +136,7 @@ Todos se exportan desde `src/components/ui/index.js`, funcionan en los dos temas
 - `etiqueta` es obligatoria: es el texto accesible.
 - `variant`: `neutro` · `suave` · `fantasma`.
 - `tamano`: `sm` · `md` · `lg`.
-- Otras props: `tono`, `isLoading`, `isDone`.
+- Otras props: `tono`, `isLoading`, `isDone`, `atenuado` (se ve apagado pero sigue clickeable, por ejemplo cuando la acción explica por qué no está disponible).
 - `BotonCerrar` es la cruz de los modales y paneles.
 
 ```jsx
@@ -181,7 +181,7 @@ Los campos se integran con react-hook-form a través de `control` y `name`, o se
 <Badge tono={tonoDeEstado("solicitud", s.estadoid, s.estado)}>{s.estado}</Badge>
 ```
 
-**PuntoEstado.** Punto de color sin texto, para estados en listas densas. Props: `tono`, `vivo` (late), `cargando`. Lleva un texto accesible al lado o en un `title`.
+**PuntoEstado.** Punto de color sin texto, para estados en listas densas. Props: `tono`, `vivo` (halo fijo), `pulso` (halo que late, para un estado en vivo como la conexión), `cargando`. Lleva un texto accesible al lado o en un `title`.
 
 **Aviso.** Mensaje dentro de la página.
 - `tono` (`info` por defecto).
@@ -262,9 +262,12 @@ Los campos se integran con react-hook-form a través de `control` y `name`, o se
 ```
 
 **Tabla / FilaTabla / AccionFila.** Listados del admin.
-- `columnas`: lista de `{ titulo, ancho, alineacion, clave }`.
-- Otras props: `cargando` + `renderCargando`, `mostrarVacio` + `vacio`.
-- `AccionFila` es el botón de acción de una fila (`icono`, `tono`).
+- `columnas`: lista de `{ titulo, ancho, alineacion, numerica, title, clave }`. `numerica` alinea a la derecha con cifras tabulares.
+- `etiqueta`: texto accesible de la tabla.
+- Carga: `cargando` + `renderCargando(i)`, que dibuja `filasCargando` filas (6 por defecto) con la forma de las reales.
+- Vacío: `mostrarVacio` + `vacio`.
+- `FilaTabla` con `onClick` se vuelve clickeable y se activa con Enter o Espacio.
+- `AccionFila` es el botón de acción de una fila (`icono`, `tono`); en mobile oculta el texto.
 
 ```jsx
 <Tabla columnas={[{ titulo: "Nombre" }, { titulo: "Estado", ancho: "8rem" }]} cargando={cargando} mostrarVacio={!filas.length} vacio={<EstadoVacio title="Sin datos" />}>
@@ -272,9 +275,13 @@ Los campos se integran con react-hook-form a través de `control` y `name`, o se
 </Tabla>
 ```
 
-**ListaFilas / FilaLista.** Listados del cliente: tabla en escritorio, tarjetas en mobile.
-- `ListaFilas` recibe `variante`: `plana` · `agrupada` · `tarjetas`.
-- `FilaLista` recibe `inicio`, `titulo`, `etiquetas`, `meta`, `lado`, `acciones`, `tono`, `onClick`, `columnas`.
+**ListaFilas / FilaLista.** Listados apilados, sobre todo del cliente. En mobile siempre es una lista plana con separadores; desde tablet la `variante` decide el contenedor.
+- `ListaFilas` recibe `variante`: `plana` (sin contenedor) · `agrupada` (todas las filas en una tarjeta) · `tarjetas` (una tarjeta por fila), y `etiqueta` (texto accesible de la lista).
+- `FilaLista` arma una grilla con las partes que recibe: `inicio`, `titulo`, `etiquetas`, `meta`, `lado`, `acciones`. `columnas` reemplaza la grilla de escritorio.
+- `onClick` vuelve clickeable toda la fila (las `acciones` siguen funcionando aparte) y exige `etiqueta`, el texto accesible de la fila.
+- `chevron`: `true` (por defecto si hay `onClick`) · `"escritorio"` (solo desde tablet) · `false`.
+- `accionesDebajo`: en mobile, las acciones bajan a una segunda línea.
+- `tono` define el color de acento de la fila; en `tarjetas` se ve como una barra lateral.
 
 **Paginacion.** Props: `page`, `onPageChange`, `hasMoreData`, `totalItems`, `pageSize`, `itemLabel`.
 

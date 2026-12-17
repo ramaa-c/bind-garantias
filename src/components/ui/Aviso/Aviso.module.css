@@ -1,7 +1,7 @@
 .aviso {
   display: flex;
   align-items: flex-start;
-  gap: 0.65rem;
+  gap: var(--esp-3);
   font-size: var(--texto-sm);
   line-height: 1.5;
   color: var(--color-texto-secundario);
@@ -12,21 +12,21 @@
 
 .box {
   width: 100%;
-  padding: 0.75rem 0.9rem;
+  padding: var(--esp-3) var(--esp-4);
 }
 
 .pill {
   display: inline-flex;
   align-items: center;
-  padding: 0.4rem 0.8rem;
+  padding: var(--esp-1-5) var(--esp-3);
   border-radius: var(--radio-pill);
 }
 
 .icono {
   display: inline-flex;
   flex-shrink: 0;
-  margin-top: 0.15rem;
-  font-size: 1rem;
+  margin-top: var(--esp-0-5);
+  font-size: var(--texto-base);
   color: var(--tono);
 }
 
@@ -37,7 +37,7 @@
 .contenido {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: var(--esp-1);
   min-width: 0;
 }
 

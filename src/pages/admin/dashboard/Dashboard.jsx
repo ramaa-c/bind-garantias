@@ -1131,7 +1131,7 @@ export default function Dashboard() {
                               onClick={() => abrirModeloDocumento(item, modeloDocumentoId, parametrosModelo, tieneApoderadoFirmante)}
                               title={modeloDocumento.motivo || "Previsualizar documento"}
                               isLoading={pendienteModeloDocumentoId === item.id}
-                              className={modeloDocumento.disponible ? "" : styles.btnDocumentoNoDisponible}
+                              atenuado={!modeloDocumento.disponible}
                             />
                           </ConPermiso>
                           <span className={styles.actionsDivider} />

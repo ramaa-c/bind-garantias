@@ -16,6 +16,7 @@ export const BotonIcono = forwardRef(function BotonIcono(
     tono,
     isLoading = false,
     isDone = false,
+    atenuado = false,
     disabled = false,
     className = "",
     ...props
@@ -33,6 +34,7 @@ export const BotonIcono = forwardRef(function BotonIcono(
       type="button"
       className={`${styles.boton} ${styles[variant] || ""} ${styles[tamano] || ""} ${isDone ? styles.hecho : ""} ${className}`}
       data-tono={tono}
+      data-atenuado={atenuado || undefined}
       aria-label={etiqueta ?? title}
       aria-busy={isLoading || undefined}
       title={title ?? etiqueta}

@@ -11,11 +11,37 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--tono) 18%, transparent);
 }
 
+.pulso {
+  position: relative;
+}
+
+.pulso::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--tono);
+  animation: pulsoPunto 2s var(--ease-out) infinite;
+}
+
 .cargando {
   background: transparent;
   border: 1.5px solid rgba(var(--overlay-rgb), 0.15);
   border-top-color: var(--color-acento-texto);
   animation: girarPunto 0.7s linear infinite;
+}
+
+@keyframes pulsoPunto {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
 }
 
 @keyframes girarPunto {
@@ -25,6 +51,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .pulso::after {
+    animation: none;
+    opacity: 0;
+  }
+
   .cargando {
     animation: none;
     border-top-color: rgba(var(--overlay-rgb), 0.15);

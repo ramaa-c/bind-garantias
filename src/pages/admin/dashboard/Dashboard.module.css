@@ -792,14 +792,6 @@
    esta solicitud (ver evaluarModeloDocumento). El botón sigue siendo
    clickeable a propósito: el click muestra el motivo completo, que no entra
    en el tooltip de todos los navegadores. */
-.btnDocumentoNoDisponible {
-  opacity: 0.55;
-}
-
-.btnDocumentoNoDisponible:hover {
-  opacity: 0.8;
-}
-
 .actionsDivider {
   width: 1px;
   align-self: stretch;

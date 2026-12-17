@@ -16,9 +16,9 @@
   grid-template-columns: var(--fila-columnas-movil);
   grid-template-areas: var(--fila-areas-movil);
   align-items: center;
-  column-gap: 0.8rem;
-  row-gap: 0.45rem;
-  padding: 0.8rem 0.25rem;
+  column-gap: var(--esp-3);
+  row-gap: var(--esp-2);
+  padding: var(--esp-3) var(--esp-1);
   border-bottom: 1px solid rgba(var(--overlay-rgb), 0.07);
   transition:
     background-color var(--dur-rapida) ease,
@@ -79,7 +79,7 @@
   grid-area: cuerpo;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: var(--esp-1);
   min-width: 0;
 }
 
@@ -87,7 +87,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.3rem 0.5rem;
+  gap: var(--esp-1) var(--esp-2);
   min-width: 0;
 }
 
@@ -105,7 +105,7 @@
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem;
+  gap: var(--esp-1-5);
 }
 
 .meta {
@@ -119,7 +119,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 0.3rem;
+  gap: var(--esp-1);
   font-variant-numeric: tabular-nums;
 }
 
@@ -130,12 +130,12 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 0.5rem;
+  gap: var(--esp-2);
 }
 
 .chevron {
   grid-area: chevron;
-  font-size: 1.05rem;
+  font-size: var(--texto-base);
   color: var(--color-texto-suave);
   transition:
     transform var(--dur-rapida) ease,
@@ -150,7 +150,7 @@
   .fila {
     grid-template-columns: var(--fila-columnas);
     grid-template-areas: var(--fila-areas);
-    column-gap: 1rem;
+    column-gap: var(--esp-4);
   }
 
   .soloEscritorio {
@@ -165,7 +165,7 @@
   }
 
   .lista[data-variante="agrupada"] > .fila {
-    padding: 0.8rem 1rem;
+    padding: var(--esp-3) var(--esp-4);
   }
 
   .lista[data-variante="agrupada"] > .fila:last-child {
@@ -173,11 +173,11 @@
   }
 
   .lista[data-variante="tarjetas"] {
-    gap: 0.55rem;
+    gap: var(--esp-2);
   }
 
   .lista[data-variante="tarjetas"] > .fila {
-    padding: 0.7rem 1rem 0.7rem 1.1rem;
+    padding: var(--esp-3) var(--esp-4) var(--esp-3) var(--esp-4);
     background-color: var(--color-superficie);
     border: 1px solid var(--color-borde);
     border-radius: var(--radio-tarjeta);

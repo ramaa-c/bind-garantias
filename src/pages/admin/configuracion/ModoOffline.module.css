@@ -324,14 +324,6 @@
   color: var(--text-muted);
 }
 
-.pulso {
-  animation: dotPulse 2s ease-in-out infinite;
-}
-
-.statusOffline .pulso {
-  animation-duration: 1.2s;
-}
-
 .statusInfo h2 {
   font-size: 1.05rem;
   font-weight: 800;
@@ -385,18 +377,6 @@
   font-weight: 600;
   color: rgba(255, 255, 255, 0.65);
   white-space: nowrap;
-}
-
-@keyframes dotPulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 currentColor;
-    opacity: 1;
-  }
-  50% {
-    box-shadow: 0 0 0 0.35rem transparent;
-    opacity: 0.7;
-  }
 }
 
 @keyframes iconPulse {

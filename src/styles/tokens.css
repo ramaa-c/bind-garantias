@@ -111,6 +111,7 @@
   --color-superficie: var(--bg-elevado);
   --color-superficie-hover: #252525;
   --color-modal: var(--bg-modal);
+  --color-velo: rgba(0, 0, 0, 0.55);
   --color-monto: var(--color-amarillo-bind);
   --color-monto-rgb: 245, 244, 0;
   --color-pendiente: var(--color-amarillo-bind);
@@ -158,6 +159,7 @@
   --color-superficie: #161b22;
   --color-superficie-hover: #1c2128;
   --color-modal: #0d1117;
+  --color-velo: rgba(0, 0, 0, 0.55);
   --color-monto: var(--color-amarillo-bind);
   --color-monto-rgb: 245, 244, 0;
   --color-pendiente: #f5a623;

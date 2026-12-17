@@ -131,18 +131,32 @@
   list-style: none;
 }
 
-.lista::before {
-  content: "";
-  position: absolute;
-  left: 0.22rem;
-  top: 0.6rem;
-  bottom: 0.6rem;
-  width: 1px;
-  background: #21262d;
-}
-
 .item {
   position: relative;
+}
+
+.item::before,
+.item::after {
+  content: "";
+  position: absolute;
+  left: -0.7rem;
+  width: 1px;
+  background: var(--color-borde);
+}
+
+.item::before {
+  top: 0;
+  height: 0.7rem;
+}
+
+.item::after {
+  top: 1.7rem;
+  bottom: 0;
+}
+
+.item:first-child::before,
+.item:last-child::after {
+  display: none;
 }
 
 .item + .item {
@@ -153,7 +167,6 @@
   position: absolute;
   left: -0.95rem;
   top: 0.95rem;
-  box-shadow: 0 0 0 3px var(--bg-surface);
 }
 
 .itemMain {
