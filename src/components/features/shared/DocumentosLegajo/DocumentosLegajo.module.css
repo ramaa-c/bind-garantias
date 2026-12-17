@@ -1297,13 +1297,14 @@
 
   :global(.legajoAdmin) .tabTitleGroup {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--esp-2);
+    gap: var(--esp-1) var(--esp-2);
     min-width: 0;
   }
 
   :global(.legajoAdmin) .tabTitle {
-    flex: 1;
+    flex: 1 1 auto;
     min-width: 0;
     font-size: var(--texto-md);
   }
