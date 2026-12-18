@@ -1300,8 +1300,8 @@
   }
 
   :global(.legajoAdmin) .tabTitle {
-    flex: 1 1 auto;
-    min-width: 0;
+    flex: 1 0 auto;
+    max-width: 100%;
     font-size: var(--texto-md);
   }
 
