@@ -24,6 +24,7 @@ import { InfoTooltip } from "../../../ui/InfoTooltip/InfoTooltip";
 import { ConPermiso } from "../../../guards/ConPermiso/ConPermiso";
 import { TAREAS } from "../../../../seguridad/permisos";
 import { mensajeNegocio } from "../../../../utils/mensajesError";
+import { validarExpresionAgrupacion } from "../../../../utils/expresionAgrupacion";
 import styles from "./CdaPanel.module.css";
 
 const SIN_SINCRONIZAR = Symbol("sinSincronizar");
@@ -395,12 +396,23 @@ export const CdaPanel = ({ activeItem, pantalla, isReadOnly = false, contenedorP
       return checkedIds.map((id) => `cda${id}`).join(" or ");
     }
     if (agrupacionType === "custom") {
-      return expresionAgrupacion.trim();
+      return expresionAgrupacion.trim().replace(/\bcda(?=\d)/gi, "cda");
     }
     return ""; // "and": expresión vacía, el backend interpreta AND de todos los activos por defecto
   };
 
+  const validacionExpresion =
+    agrupacionType === "custom" && !isReadOnly
+      ? validarExpresionAgrupacion(expresionAgrupacion, checkedIds)
+      : { errores: [], advertencias: [] };
+  const expresionInvalida = validacionExpresion.errores.length > 0;
+  const mostrarErroresExpresion = expresionInvalida && expresionAgrupacion.trim() !== "";
+
   const handleSaveVinculacion = () => {
+    if (expresionInvalida) {
+      toast.error("Corregí la expresión antes de guardar", { description: validacionExpresion.errores[0] });
+      return;
+    }
     setConfirmOpen(true);
   };
 
@@ -582,7 +594,7 @@ export const CdaPanel = ({ activeItem, pantalla, isReadOnly = false, contenedorP
         Descartar
       </Button>
       <ConPermiso tarea={TAREAS.CdasPorCadena} control="btnGuardarVinculacion">
-        <Button type="button" variant="primario" tamano="sm" icono={<FiSave />} onClick={handleSaveVinculacion} isLoading={isSaving}>
+        <Button type="button" variant="primario" tamano="sm" icono={<FiSave />} onClick={handleSaveVinculacion} isLoading={isSaving} disabled={expresionInvalida} title={expresionInvalida ? validacionExpresion.errores[0] : undefined}>
           Guardar cambios
         </Button>
       </ConPermiso>
@@ -666,12 +678,30 @@ export const CdaPanel = ({ activeItem, pantalla, isReadOnly = false, contenedorP
             </span>
             <textarea
               id="expresion-agrupacion-textarea"
-              className={styles.expresionCampo}
+              className={`${styles.expresionCampo} ${mostrarErroresExpresion ? styles.expresionCampoError : ""}`}
+              aria-invalid={mostrarErroresExpresion}
+              aria-describedby={mostrarErroresExpresion || validacionExpresion.advertencias.length > 0 ? "expresion-agrupacion-validacion" : undefined}
+              spellCheck={false}
               value={expresionAgrupacion}
               onChange={(e) => setExpresionAgrupacion(e.target.value)}
               placeholder="Ej: cda1042 and cda1043 or cda1044"
               disabled={isSaving}
             />
+            {mostrarErroresExpresion ? (
+              <Aviso tono="error" id="expresion-agrupacion-validacion">
+                {validacionExpresion.errores.map((error) => (
+                  <span key={error} className={styles.validacionLinea}>{error}</span>
+                ))}
+              </Aviso>
+            ) : (
+              validacionExpresion.advertencias.length > 0 && (
+                <Aviso tono="advertencia" id="expresion-agrupacion-validacion">
+                  {validacionExpresion.advertencias.map((aviso) => (
+                    <span key={aviso} className={styles.validacionLinea}>{aviso}</span>
+                  ))}
+                </Aviso>
+              )
+            )}
             <div className={styles.insertar}>
               <span className={styles.insertarTitulo}>Insertar</span>
               {checkedIds.map((id) => {

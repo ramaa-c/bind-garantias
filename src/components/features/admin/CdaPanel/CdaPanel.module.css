@@ -158,6 +158,19 @@
   box-shadow: var(--anillo-foco);
 }
 
+.expresionCampoError,
+.expresionCampoError:focus {
+  border-color: var(--color-error);
+}
+
+.expresionCampoError:focus {
+  box-shadow: var(--anillo-error);
+}
+
+.validacionLinea {
+  display: block;
+}
+
 .insertar {
   display: flex;
   align-items: center;
