@@ -147,8 +147,8 @@
 }
 
 .admin-theme {
-  --color-acento: var(--color-azul-bind);
-  --color-acento-rgb: 76, 101, 230;
+  --color-acento: var(--color-azul-bind-600);
+  --color-acento-rgb: 59, 78, 209;
   --color-sobre-acento: #ffffff;
   --peso-sobre-acento: var(--peso-semi);
   --color-acento-texto: var(--color-azul-bind-300);
