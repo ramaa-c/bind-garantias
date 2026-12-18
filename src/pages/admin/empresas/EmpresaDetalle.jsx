@@ -126,10 +126,15 @@ import {
 import styles from "./EmpresaDetalle.module.css";
 import { mensajeNegocio } from "../../../utils/mensajesError";
 import { Badge } from "../../../components/ui/Badge/Badge";
+import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
 import { PuntoEstado } from "../../../components/ui/PuntoEstado/PuntoEstado";
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
 import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
 import { Tarjeta } from "../../../components/ui/Tarjeta/Tarjeta";
+import { EncabezadoLegajo } from "../../../components/features/shared/EncabezadoLegajo/EncabezadoLegajo";
+import { FilaUsuarioEmpresa } from "../../../components/features/shared/UsuariosEmpresa/FilaUsuarioEmpresa";
+import { SeccionUsuarios } from "../../../components/features/shared/UsuariosEmpresa/SeccionUsuarios";
+import { resumenRoles, rolDeVinculo } from "../../../components/features/shared/UsuariosEmpresa/usuariosEmpresa";
 import { Aviso } from "../../../components/ui/Aviso/Aviso";
 import { BotonIcono, BotonCerrar } from "../../../components/ui/BotonIcono/BotonIcono";
 import { tonoDeEstado } from "../../../utils/tonoDeEstado";
@@ -238,59 +243,55 @@ const construirEstadoInicial = (socio) => ({
   fechacierreejercicio: socio.fechacierreejercicio || "",
 });
 
-// Pestaña de solo lectura - muestra qué usuarios tienen acceso a esta
-// empresa, algo que hasta SGRPLUSPLA-201/mejora de api/SocioUsuario no se
-// podía ver desde ningún lado del panel admin. Hoy solo trae email/fecha de
-// vinculación/estado de la cuenta (lo único que expone
-// api/SocioUsuario/{SocioID}:PorSocio + api/usuario/{id}) - a futuro se
-// puede sumar más info propia de cada usuario si hace falta.
-function UsuariosVinculadosTab({ socioId }) {
+// Pestaña de solo lectura: misma vista que la pantalla Usuarios del cliente,
+// sin las acciones, porque los accesos los gestiona la empresa.
+function UsuariosVinculadosTab({ socioId, nombreEmpresa }) {
   const { usuariosVinculados, isLoading } = useUsuariosVinculadosASocio(socioId);
+  const usuarios = usuariosVinculados.map((vinculo) => ({
+    id: String(vinculo.usuarioWebId),
+    email: vinculo.email || `Usuario #${vinculo.usuarioWebId}`,
+    rol: rolDeVinculo(vinculo),
+    desde: vinculo.momentoCreacion || null,
+    vinculo,
+  }));
 
   return (
     <div className={styles.usuariosVinculadosTab}>
-      <Tarjeta as="section" padding="md" className={styles.sectionCard}>
-        <header className={styles.sectionCardHeader}>
-          <span className={styles.sectionCardIcon}>
-            <FiUserCheck size={15} />
-          </span>
-          <h3>Usuarios vinculados</h3>
-        </header>
-
-        {isLoading ? (
-          <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
-            <Skeleton width="100%" height="2.3rem" radius="0.6rem" />
-            <Skeleton width="100%" height="2.3rem" radius="0.6rem" />
-          </div>
-        ) : usuariosVinculados.length === 0 ? (
-          <p className={styles.usuariosVinculadosVacio}>
-            Todavía no hay ningún usuario vinculado a esta empresa.
-          </p>
+      <Tarjeta as="section" padding="md" className={styles.usuariosVinculadosTarjeta}>
+        <EncabezadoLegajo
+          icono={FiUsers}
+          titulo="Usuarios"
+          descripcion={`Quiénes pueden operar en ${nombreEmpresa || "esta empresa"}. Los accesos los gestionan los administradores de la empresa desde su cuenta.`}
+        />
+        {!isLoading && usuarios.length === 0 ? (
+          <EstadoVacio
+            icon={<FiUsers />}
+            title="Sin usuarios vinculados"
+            message="Todavía nadie tiene acceso a esta empresa."
+          />
         ) : (
-          <ul className={styles.usuariosVinculadosLista}>
-            {usuariosVinculados.map((u) => (
-              <li key={u.usuarioWebId} className={styles.usuarioVinculadoRow}>
-                <span className={styles.usuarioVinculadoEmail}>
-                  {u.email || `Usuario #${u.usuarioWebId}`}
-                </span>
-                <span className={styles.usuarioVinculadoMeta}>
-                  {esUsuarioPendienteActivacion(u) && (
-                    <Badge tono="advertencia" tamano="md">
-                      Pendiente de activación
-                    </Badge>
-                  )}
-                  {esUsuarioBloqueado(u) && (
-                    <Badge tono="advertencia" tamano="md">
-                      Bloqueado
-                    </Badge>
-                  )}
-                  {u.momentoCreacion
-                    ? new Date(u.momentoCreacion).toLocaleDateString("es-AR")
-                    : "—"}
-                </span>
-              </li>
+          <SeccionUsuarios
+            titulo="Con acceso"
+            cantidad={usuarios.length}
+            resumen={resumenRoles(usuarios)}
+            cargando={isLoading}
+            filasCargando={2}
+          >
+            {usuarios.map((usuario) => (
+              <FilaUsuarioEmpresa
+                key={usuario.id}
+                usuario={usuario}
+                etiquetasExtra={
+                  <>
+                    {esUsuarioPendienteActivacion(usuario.vinculo) && (
+                      <Badge tono="advertencia">Pendiente de activación</Badge>
+                    )}
+                    {esUsuarioBloqueado(usuario.vinculo) && <Badge tono="error">Bloqueado</Badge>}
+                  </>
+                }
+              />
             ))}
-          </ul>
+          </SeccionUsuarios>
         )}
       </Tarjeta>
     </div>
@@ -3147,7 +3148,7 @@ export default function EmpresaDetalle() {
           <CertificadoPymeAdmin socioId={socio?.socioid} cuit={socio?.cuit} />
         )}
         {activeTab === "usuarios" && (
-          <UsuariosVinculadosTab socioId={socio?.socioid} />
+          <UsuariosVinculadosTab socioId={socio?.socioid} nombreEmpresa={socio?.denominacion} />
         )}
       </div>
 

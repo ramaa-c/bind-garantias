@@ -4,16 +4,12 @@ import { toast } from "sonner";
 import {
   FiUsers,
   FiUserPlus,
-  FiMail,
   FiShield,
   FiUserX,
-  FiClock,
-  FiInfo,
   FiMoreVertical,
   FiSend,
-  FiBriefcase,
 } from "react-icons/fi";
-import { Button, Skeleton, SelectSimple } from "../../../components/ui";
+import { Button, SelectSimple } from "../../../components/ui";
 import { ConfirmacionModal } from "../../../components/ui/ConfirmacionModal/ConfirmacionModal";
 import { useEmpresaActiva } from "../../../hooks/useEmpresaActiva";
 import { useChannel } from "../../../context/useChannel";
@@ -27,35 +23,10 @@ import {
 } from "../../../hooks/useUsuariosEmpresa";
 import { InvitarUsuarioModal } from "../../../components/features/cliente/InvitarUsuarioModal/InvitarUsuarioModal";
 import styles from "./UsuariosEmpresa.module.css";
-import { Badge } from "../../../components/ui/Badge/Badge";
 import { Aviso } from "../../../components/ui/Aviso/Aviso";
-import { ListaFilas, FilaLista } from "../../../components/ui/ListaFilas/ListaFilas";
-
-
-const formatearFecha = (iso) => {
-  if (!iso) return "";
-  const fecha = new Date(iso);
-  if (Number.isNaN(fecha.getTime())) return "";
-  return new Intl.DateTimeFormat("es-AR", { dateStyle: "short" }).format(fecha);
-};
-
-const inicialesDeEmail = (email) => {
-  const local = String(email || "").split("@")[0];
-  const partes = local.split(/[._\-+]+/).filter(Boolean);
-  return ((partes[0]?.[0] || "") + (partes[1]?.[0] || partes[0]?.[1] || "")).toUpperCase() || "?";
-};
-
-const ETIQUETA_ROL = {
-  [ROL_ADMIN]: "Administrador",
-  [ROL_USUARIO]: "Usuario",
-  [ROL_VENDOR]: "Vendor",
-};
-
-const TONO_ROL = {
-  [ROL_ADMIN]: "acento",
-  [ROL_USUARIO]: "neutro",
-  [ROL_VENDOR]: "info",
-};
+import { FilaUsuarioEmpresa } from "../../../components/features/shared/UsuariosEmpresa/FilaUsuarioEmpresa";
+import { SeccionUsuarios } from "../../../components/features/shared/UsuariosEmpresa/SeccionUsuarios";
+import { ETIQUETA_ROL, resumenRoles } from "../../../components/features/shared/UsuariosEmpresa/usuariosEmpresa";
 
 const OPCIONES_ROL = [
   { value: ROL_ADMIN, label: "Administrador" },
@@ -172,30 +143,12 @@ export default function UsuariosEmpresa() {
 
   const vinculados = usuarios.filter((u) => u.estado !== ESTADO_INVITACION);
   const invitaciones = usuarios.filter((u) => u.estado === ESTADO_INVITACION);
-  const admins = vinculados.filter((u) => u.rol === ROL_ADMIN).length;
-  const comunes = vinculados.filter((u) => u.rol === ROL_USUARIO).length;
-  const vendors = vinculados.filter((u) => u.rol === ROL_VENDOR).length;
 
   const renderInvitacion = (usuario) => (
-    <FilaLista
+    <FilaUsuarioEmpresa
       key={usuario.id}
-      className={styles.filaInvitacion}
-      inicio={
-        <span className={styles.avatar} aria-hidden="true">
-          <FiMail />
-        </span>
-      }
-      titulo={
-        <span className={styles.email} title={usuario.email}>
-          {usuario.nombre || usuario.email}
-        </span>
-      }
-      etiquetas={
-        <Badge tono="advertencia" icono={<FiClock />}>
-          Pendiente
-        </Badge>
-      }
-      meta={`${usuario.nombre ? `${usuario.email} · ` : ""}Todavía no se registró`}
+      usuario={usuario}
+      invitacion
       acciones={
         <button
           type="button"
@@ -217,29 +170,9 @@ export default function UsuariosEmpresa() {
     const esUltimoAdmin = usuario.rol === ROL_ADMIN && cantidadAdmins <= 1;
     const textoQuitar = usuario.esVos ? "Dejar la empresa" : "Quitar acceso";
     return (
-      <FilaLista
+      <FilaUsuarioEmpresa
         key={usuario.id}
-        inicio={
-          <span className={styles.avatar} aria-hidden="true">
-            {inicialesDeEmail(usuario.email)}
-          </span>
-        }
-        titulo={
-          <span className={styles.email} title={usuario.email}>
-            {usuario.email}
-          </span>
-        }
-        etiquetas={
-          <>
-            {usuario.esVos && <Badge>Vos</Badge>}
-            <Badge tono={TONO_ROL[usuario.rol]}>
-              {usuario.rol === ROL_ADMIN && <FiShield aria-hidden="true" />}
-              {usuario.rol === ROL_VENDOR && <FiBriefcase aria-hidden="true" />}
-              {ETIQUETA_ROL[usuario.rol]}
-            </Badge>
-          </>
-        }
-        meta={usuario.desde ? `Con acceso desde el ${formatearFecha(usuario.desde)}` : "Con acceso"}
+        usuario={usuario}
         acciones={
           soyAdmin &&
           usuario.rol !== ROL_VENDOR && (
@@ -363,43 +296,19 @@ export default function UsuariosEmpresa() {
         </Aviso>
       )}
 
-      <section className={styles.seccion} aria-labelledby="usuarios-lista">
-        <div className={styles.seccionCabecera}>
-          <h2 id="usuarios-lista" className={styles.seccionTitulo}>
-            Con acceso {!cargando && <span className={styles.cuenta}>{vinculados.length}</span>}
-          </h2>
-          {!cargando && (
-            <span className={styles.contador}>
-              {[
-                `${admins} ${admins === 1 ? "administrador" : "administradores"}`,
-                `${comunes} ${comunes === 1 ? "usuario" : "usuarios"}`,
-                vendors > 0 && `${vendors} ${vendors === 1 ? "vendor" : "vendors"}`,
-              ]
-                .filter(Boolean)
-                .join(" · ")}
-            </span>
-          )}
-        </div>
-        <ListaFilas variante="agrupada" etiqueta="Usuarios con acceso">
-          {cargando
-            ? Array.from({ length: 3 }).map((_, i) => (
-                <li key={i} className={styles.filaEsqueleto}>
-                  <Skeleton height="3.25rem" radius="0.85rem" />
-                </li>
-              ))
-            : vinculados.map(renderVinculado)}
-        </ListaFilas>
-      </section>
+      <SeccionUsuarios
+        titulo="Con acceso"
+        cantidad={vinculados.length}
+        resumen={resumenRoles(vinculados)}
+        cargando={cargando}
+      >
+        {vinculados.map(renderVinculado)}
+      </SeccionUsuarios>
 
       {puedeInvitar && !cargando && invitaciones.length > 0 && (
-        <section className={styles.seccion} aria-labelledby="usuarios-invitaciones">
-          <div className={styles.seccionCabecera}>
-            <h2 id="usuarios-invitaciones" className={styles.seccionTitulo}>
-              Invitaciones pendientes <span className={styles.cuenta}>{invitaciones.length}</span>
-            </h2>
-          </div>
-          <ListaFilas variante="agrupada" etiqueta="Invitaciones pendientes">{invitaciones.map(renderInvitacion)}</ListaFilas>
-        </section>
+        <SeccionUsuarios titulo="Invitaciones pendientes" cantidad={invitaciones.length}>
+          {invitaciones.map(renderInvitacion)}
+        </SeccionUsuarios>
       )}
 
       <InvitarUsuarioModal

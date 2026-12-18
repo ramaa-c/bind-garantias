@@ -81,72 +81,6 @@
   margin: 0;
 }
 
-.seccion {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.seccionCabecera {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.seccionTitulo {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.cuenta {
-  padding: 0.05rem 0.45rem;
-  border-radius: 999px;
-  background: rgba(var(--overlay-rgb), 0.08);
-  color: var(--white-muted);
-  font-size: 0.7rem;
-  letter-spacing: 0;
-}
-
-.contador {
-  color: var(--text-muted);
-  font-size: 0.75rem;
-}
-
-.filaEsqueleto {
-  padding: 0.35rem 0;
-}
-
-.avatar {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 2.35rem;
-  height: 2.35rem;
-  border-radius: 0.7rem;
-  background: rgba(var(--overlay-rgb), 0.08);
-  color: var(--white-muted);
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.filaInvitacion .avatar {
-  background: transparent;
-  border: 1px dashed rgba(var(--overlay-rgb), 0.22);
-  color: var(--text-muted);
-}
-
-.filaInvitacion .email {
-  color: var(--white-muted);
-}
-
 .accionesEscritorio {
   display: none;
   align-items: center;
@@ -293,10 +227,6 @@
 @media (min-width: 48rem) {
   .pagina {
     padding: 1.25rem 1.5rem 2.5rem;
-  }
-
-  .filaEsqueleto {
-    padding: 0.35rem;
   }
 
   .accionesEscritorio {

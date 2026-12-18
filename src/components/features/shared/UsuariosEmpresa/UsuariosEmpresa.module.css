@@ -1,0 +1,66 @@
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+}
+
+.seccionCabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-1) var(--esp-4);
+}
+
+.seccionTitulo {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  margin: 0;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-2xs);
+  font-weight: var(--peso-fuerte);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cuenta {
+  padding: 0 var(--esp-2);
+  border-radius: var(--radio-pill);
+  background: rgba(var(--overlay-rgb), 0.08);
+  color: var(--color-texto-secundario);
+  font-size: var(--texto-2xs);
+  letter-spacing: 0;
+}
+
+.resumen {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-xs);
+}
+
+.filaEsqueleto {
+  padding: var(--esp-1) 0;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: var(--radio-lg);
+  background: rgba(var(--overlay-rgb), 0.08);
+  color: var(--color-texto-secundario);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-fuerte);
+}
+
+.avatar[data-invitacion] {
+  border: 1px dashed rgba(var(--overlay-rgb), 0.22);
+  background: transparent;
+  color: var(--color-texto-suave);
+}
+
+.emailInvitacion {
+  color: var(--color-texto-secundario);
+}
