@@ -20,6 +20,7 @@ import { InputSimple } from "../../../ui/InputSimple/InputSimple";
 import { Tabla, FilaTabla } from "../../../ui/Tabla/Tabla";
 import { EstadoVacio } from "../../../ui/EstadoVacio/EstadoVacio";
 import { PuntoEstado } from "../../../ui/PuntoEstado/PuntoEstado";
+import { InfoTooltip } from "../../../ui/InfoTooltip/InfoTooltip";
 import { ConPermiso } from "../../../guards/ConPermiso/ConPermiso";
 import { TAREAS } from "../../../../seguridad/permisos";
 import { mensajeNegocio } from "../../../../utils/mensajesError";
@@ -41,7 +42,19 @@ const integracionDe = (expresion) => {
 };
 
 const COLUMNAS = [
-  { titulo: "Valida", ancho: "5rem" },
+  {
+    titulo: (
+      <span className={styles.columnaValida}>
+        Valida
+        <InfoTooltip
+          tamano="sm"
+          label="Qué hace el switch de cada fila"
+          texto="El switch de cada fila activa el criterio en esta cadena. El valor de comparación se puede cambiar solo para ella."
+        />
+      </span>
+    ),
+    ancho: "6rem",
+  },
   { titulo: "Criterio" },
   { titulo: "Regla global", ancho: "32%" },
   { titulo: "Valor en esta cadena", ancho: "14rem" },
@@ -73,8 +86,40 @@ const FilaCargando = ({ conSwitch }) => (
   </tr>
 );
 
-const TablaCargando = ({ isReadOnly }) => (
+const AYUDA_REGLA = (
+  <>
+    <span className={styles.ayudaLinea}>
+      <strong>Todos</strong>: la empresa pasa si cumple cada criterio activo.
+    </span>
+    <span className={styles.ayudaLinea}>
+      <strong>Al menos uno</strong>: alcanza con que cumpla uno.
+    </span>
+    <span className={styles.ayudaLinea}>
+      <strong>Expresión propia</strong>: los combinás a mano con and y or.
+    </span>
+  </>
+);
+
+const AYUDA_EXPRESION = (
+  <>
+    <span className={styles.ayudaLinea}>
+      Usá el código de cada criterio activo (tocá una ficha para insertarlo) y unilos con and y or.
+    </span>
+    <span className={styles.ayudaLinea}>
+      and se resuelve antes que or: <code>cda8 and cda12 or cda15</code> pasa con los dos primeros o con el último.
+    </span>
+    <span className={styles.ayudaLinea}>
+      Evitá los paréntesis si un código empieza igual que otro, como cda1 y cda1050: hoy el motor no los resuelve.
+    </span>
+  </>
+);
+
+const AYUDA_CATALOGO =
+  "Por defecto se listan solo los criterios pensados para esta pantalla. Activalo para ver el catálogo completo, por ejemplo para aplicar acá un criterio que ya se usa en otra pantalla.";
+
+const TablaCargando = ({ isReadOnly, barra }) => (
   <Tabla
+    barra={barra}
     columnas={isReadOnly ? COLUMNAS_LECTURA : COLUMNAS}
     etiqueta="Criterios de aceptación de la pantalla"
     className={styles.tabla}
@@ -86,20 +131,31 @@ const TablaCargando = ({ isReadOnly }) => (
 
 export const CdaPanelCargando = ({ isReadOnly = false }) => (
   <div className={styles.panel} aria-busy="true">
-    <div className={styles.barra}>
-      <span className={styles.barraEtiqueta}>Aprueba si cumple</span>
-      <Skeleton width="24.5rem" height="2.625rem" radius="var(--radio-lg)" />
-      <span className={styles.separador} />
-      <Skeleton width="6rem" height="0.875rem" />
-      <Skeleton className={styles.buscador} height="2.5rem" radius="var(--radio-lg)" />
-      {!isReadOnly && (
-        <>
-          <Skeleton width="2.5rem" height="1.375rem" radius="pill" />
-          <Skeleton width="6.5rem" height="0.875rem" />
-        </>
-      )}
-    </div>
-    <TablaCargando isReadOnly={isReadOnly} />
+    <TablaCargando
+      isReadOnly={isReadOnly}
+      barra={
+        <div className={styles.barra}>
+          <div className={styles.grupo}>
+            <span className={styles.grupoEtiqueta}>Regla de aprobación</span>
+            <Skeleton width="24.5rem" height="2.625rem" radius="var(--radio-lg)" />
+          </div>
+          <p className={styles.evalua}>
+            <Skeleton width="10rem" height="0.75rem" />
+          </p>
+          <div className={styles.herramientas}>
+            <div className={`${styles.grupo} ${styles.grupoCriterios}`}>
+              <span className={styles.grupoEtiqueta}>Criterios</span>
+              <Skeleton className={styles.buscador} height="2.5rem" radius="var(--radio-lg)" />
+            </div>
+            {!isReadOnly && (
+              <span className={styles.catalogo}>
+                <Skeleton width="12rem" height="1.375rem" radius="pill" />
+              </span>
+            )}
+          </div>
+        </div>
+      }
+    />
   </div>
 );
 
@@ -533,59 +589,87 @@ export const CdaPanel = ({ activeItem, pantalla, isReadOnly = false, contenedorP
     </>
   );
 
-  return (
-    <div className={styles.panel}>
+  const barra = (
+    <>
       <div className={styles.barra}>
-        <span className={styles.barraEtiqueta}>Aprueba si cumple</span>
-        <Pestanas
-          modo="filtro"
-          etiqueta="Cómo se combinan los criterios"
-          valor={agrupacionType}
-          onChange={setAgrupacionType}
-          opciones={opcionesAgrupacion}
-        />
-        {agrupacionType !== "custom" && expresionVista && (
-          <span className={styles.evalua}>
-            Se evalúa <code>{expresionVista}</code>
+        <div className={styles.grupo}>
+          <span className={styles.grupoEtiqueta}>
+            Regla de aprobación
+            <InfoTooltip tamano="sm" label="Cómo funciona la regla de aprobación" texto={AYUDA_REGLA} />
           </span>
-        )}
-        <span className={styles.separador} />
-        {isLoading ? (
-          <Skeleton width="6rem" height="0.9rem" />
-        ) : (
-          <span className={styles.conteo}>
-            <strong>{cantidadActivos}</strong> de {cdasEnPantalla.length} activos
+          <Pestanas
+            modo="filtro"
+            etiqueta="Regla de aprobación"
+            valor={agrupacionType}
+            onChange={setAgrupacionType}
+            opciones={opcionesAgrupacion}
+          />
+        </div>
+        <p className={styles.evalua}>
+          {agrupacionType === "custom" ? (
+            "Escribí la expresión debajo."
+          ) : expresionVista ? (
+            <>
+              Se evalúa <code>{expresionVista}</code>
+            </>
+          ) : (
+            "Activá al menos un criterio para armar la regla."
+          )}
+        </p>
+        <div className={styles.herramientas}>
+        <div className={`${styles.grupo} ${styles.grupoCriterios}`}>
+          <span className={styles.grupoEtiqueta}>
+            Criterios
+            {isLoading ? (
+              <Skeleton className={styles.conteo} width="5rem" height="0.75rem" />
+            ) : (
+              <span className={styles.conteo}>
+                <strong>{cantidadActivos}</strong> de {cdasEnPantalla.length} activos
+              </span>
+            )}
           </span>
-        )}
-        <CampoBusqueda
-          className={styles.buscador}
-          placeholder="Buscar criterio"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          onLimpiar={() => setSearchTerm("")}
-          aria-label="Buscar criterio por descripción o expresión"
-        />
+          <CampoBusqueda
+            className={styles.buscador}
+            placeholder="Buscar por nombre o expresión"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            onLimpiar={() => setSearchTerm("")}
+            aria-label="Buscar criterio por nombre o expresión"
+          />
+        </div>
         {!isReadOnly && (
-          <Switch tamano="sm" label="Todo el catálogo" checked={mostrarTodosLosCdas} onChange={setMostrarTodosLosCdas} />
+          <span className={styles.catalogo}>
+            <Switch
+              tamano="sm"
+              label="Mostrar todo el catálogo"
+              checked={mostrarTodosLosCdas}
+              onChange={setMostrarTodosLosCdas}
+            />
+            <InfoTooltip tamano="sm" label="Qué muestra todo el catálogo" texto={AYUDA_CATALOGO} />
+          </span>
         )}
+        </div>
       </div>
 
       {agrupacionType === "custom" &&
         (isReadOnly ? (
-          <Aviso tono="info">
+          <Aviso tono="info" className={styles.expresionAviso}>
             Expresión personalizada: <code>{expresionAgrupacion || "(vacía)"}</code>
           </Aviso>
         ) : (
           <div className={styles.expresion}>
-            <label htmlFor="expresion-agrupacion-textarea" className={styles.expresionEtiqueta}>
-              Expresión
-            </label>
+            <span className={styles.expresionEncabezado}>
+              <label htmlFor="expresion-agrupacion-textarea" className={styles.expresionEtiqueta}>
+                Expresión
+              </label>
+              <InfoTooltip tamano="sm" label="Cómo escribir la expresión" texto={AYUDA_EXPRESION} />
+            </span>
             <textarea
               id="expresion-agrupacion-textarea"
               className={styles.expresionCampo}
               value={expresionAgrupacion}
               onChange={(e) => setExpresionAgrupacion(e.target.value)}
-              placeholder="Ej: cda1042 and (cda1043 or cda1044)"
+              placeholder="Ej: cda1042 and cda1043 or cda1044"
               disabled={isSaving}
             />
             <div className={styles.insertar}>
@@ -612,14 +696,19 @@ export const CdaPanel = ({ activeItem, pantalla, isReadOnly = false, contenedorP
             </div>
           </div>
         ))}
+    </>
+  );
 
+  return (
+    <div className={styles.panel}>
       {isLoading ? (
-        <TablaCargando isReadOnly={isReadOnly} />
+        <TablaCargando isReadOnly={isReadOnly} barra={barra} />
       ) : (
       <Tabla
         columnas={isReadOnly ? COLUMNAS_LECTURA : COLUMNAS}
         etiqueta="Criterios de aceptación de la pantalla"
         className={styles.tabla}
+        barra={barra}
         mostrarVacio={cdasVisibles.length === 0}
         vacio={vacio}
       >

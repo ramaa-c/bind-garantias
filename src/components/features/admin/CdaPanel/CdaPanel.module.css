@@ -7,16 +7,67 @@
 }
 
 .barra {
+  container: barraCda / inline-size;
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: var(--esp-3);
+  align-items: flex-end;
+  gap: var(--esp-3) var(--esp-6);
 }
 
-.barraEtiqueta,
-.conteo {
+.herramientas {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--esp-3) var(--esp-6);
+  margin-left: auto;
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-2);
+  min-width: 0;
+}
+
+.grupoCriterios {
+  align-items: stretch;
+  width: 20rem;
+}
+
+@container barraCda (max-width: 72rem) {
+  .herramientas {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .grupoCriterios {
+    flex: 1;
+    width: auto;
+  }
+}
+
+.grupoEtiqueta,
+.expresionEtiqueta,
+.insertarTitulo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  min-height: 1.5rem;
   color: var(--color-texto-suave);
-  font-size: var(--texto-sm);
+  font-size: var(--texto-2xs);
+  font-weight: var(--peso-fuerte);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.conteo {
+  margin-left: auto;
+  padding-left: var(--esp-4);
+  color: var(--color-texto-suave);
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-normal);
+  letter-spacing: 0;
+  text-transform: none;
   white-space: nowrap;
 }
 
@@ -26,45 +77,67 @@
 }
 
 .evalua {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: var(--esp-2);
-  min-width: 0;
+  min-height: 2.625rem;
+  margin: 0;
   color: var(--color-texto-tenue);
   font-size: var(--texto-xs);
-}
-
-.evalua code {
-  overflow: hidden;
-  color: var(--color-texto-suave);
-  font-family: monospace;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.separador {
-  flex: 1;
+.evalua code {
+  margin-left: var(--esp-1-5);
+  color: var(--color-texto-suave);
+  font-family: monospace;
 }
 
 .buscador {
-  width: 15rem;
+  width: 100%;
+}
+
+.catalogo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+  min-height: 2.5rem;
+}
+
+.columnaValida {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
+}
+
+.ayudaLinea {
+  display: block;
+}
+
+.ayudaLinea + .ayudaLinea {
+  margin-top: var(--esp-1-5);
+}
+
+.ayudaLinea code {
+  font-family: monospace;
+}
+
+.expresionEncabezado {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
 }
 
 .expresion {
   display: flex;
   flex-direction: column;
   gap: var(--esp-2);
-  padding: var(--esp-4);
-  border: 1px solid var(--vidrio-borde);
-  border-radius: var(--radio-tarjeta);
-  background: var(--vidrio-fondo);
+  margin-top: var(--esp-4);
+  padding-top: var(--esp-4);
+  border-top: 1px solid var(--vidrio-borde);
 }
 
-.expresionEtiqueta,
-.insertarTitulo {
-  color: var(--color-texto-suave);
-  font-size: var(--texto-xs);
-  font-weight: var(--peso-semi);
+.expresionAviso {
+  margin-top: var(--esp-4);
 }
 
 .expresionCampo {
@@ -224,11 +297,17 @@
 }
 
 @media (max-width: 47.99rem) {
-  .buscador {
+  .grupo,
+  .grupoCriterios {
     width: 100%;
   }
 
-  .separador {
-    display: none;
+  .herramientas {
+    flex-wrap: wrap;
+  }
+
+  .evalua {
+    min-height: 0;
+    white-space: normal;
   }
 }

@@ -12,6 +12,7 @@ export const Tabla = forwardRef(function Tabla(
     etiqueta,
     className = "",
     tablaClassName = "",
+    barra,
     children,
   },
   ref,
@@ -31,6 +32,7 @@ export const Tabla = forwardRef(function Tabla(
 
   return (
     <div className={`${styles.caja} ${className}`}>
+      {barra && <div className={styles.barra}>{barra}</div>}
       <div className={styles.scroll} ref={ref}>
         <table className={`${styles.tabla} ${tablaClassName}`} aria-label={etiqueta} aria-busy={cargando || undefined}>
           <thead>

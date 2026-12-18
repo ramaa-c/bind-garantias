@@ -14,14 +14,40 @@ import { useBloqueoAdminRestringido } from "../../../hooks/useBloqueoAdminRestri
 import { Pestanas } from "../../../components/ui/Pestanas/Pestanas";
 import { Aviso } from "../../../components/ui/Aviso/Aviso";
 import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
+import { InfoTooltip } from "../../../components/ui/InfoTooltip/InfoTooltip";
+import { Tarjeta } from "../../../components/ui/Tarjeta/Tarjeta";
 import { TAREAS, OCULTO, HABILITADO, TEXTO_SIN_PERMISO } from "../../../seguridad/permisos";
 import { usePermisos } from "../../../hooks/useSeguridad";
 
 const PANTALLAS = [
-  { value: PANTALLAS_CDA[0].value, label: "Validación de CUIT", corta: "CUIT", icono: <FiFileText />, control: "tabValidacionCuit" },
-  { value: PANTALLAS_CDA[1].value, label: "Socios y representantes", corta: "Socios", icono: <FiUsers />, control: "tabSociosRepresentantes" },
-  { value: PANTALLA_LINEAS, label: "Alta de línea", corta: "Líneas", icono: <FiDollarSign />, control: "tabAltaLinea" },
+  {
+    value: PANTALLAS_CDA[0].value,
+    label: "Validación de CUIT",
+    corta: "CUIT",
+    icono: <FiFileText />,
+    control: "tabValidacionCuit",
+    ayuda: "Se evalúa cuando la empresa ingresa su CUIT en el primer paso del alta.",
+  },
+  {
+    value: PANTALLAS_CDA[1].value,
+    label: "Socios y representantes",
+    corta: "Socios",
+    icono: <FiUsers />,
+    control: "tabSociosRepresentantes",
+    ayuda: "Se evalúa en cada accionista, representante o apoderado que se carga en el legajo.",
+  },
+  {
+    value: PANTALLA_LINEAS,
+    label: "Alta de línea",
+    corta: "Líneas",
+    icono: <FiDollarSign />,
+    control: "tabAltaLinea",
+    ayuda: "Se evalúa cuando la empresa pide una línea.",
+  },
 ];
+
+const AYUDA_PANTALLAS =
+  "Cada pantalla del recorrido de la empresa valida con su propio grupo de criterios. Elegí cuál configurar; el número indica cuántos criterios tiene activos en esta cadena.";
 
 const contarCdasActivos = (data) => {
   const cdas = Array.isArray(data?.cdas) ? data.cdas : data?.cdas?.items || data?.cdas?.data || [];
@@ -98,34 +124,66 @@ export default function CadenasCda() {
 
   if (bloqueado) return null;
 
+  const pantallaActual = PANTALLAS.find((p) => p.value === selectedPantalla);
+  let ayudaPantalla = pantallaActual?.ayuda;
+  if (esLineas && !isLoadingLineas && nombresLineasActivas.length > 0) {
+    ayudaPantalla = (
+      <>
+        Se evalúa cuando la empresa pide{" "}
+        {nombresLineasActivas.length === 1 ? "la línea activa" : `alguna de las ${nombresLineasActivas.length} líneas activas`}:{" "}
+        <strong>{nombresLineasActivas.join(", ")}</strong>.
+      </>
+    );
+  }
+
   return (
     <div className={styles.container}>
-      <header className={styles.barra}>
+      <header className={styles.encabezado}>
         <h1 className={styles.titulo}>CDAs por cadena</h1>
-        <div className={styles.selector}>
-          {isLoadingActive ? (
-            <Skeleton width="100%" height="3rem" radius="var(--radio-lg)" />
-          ) : (
-            activeList.length > 0 && (
-              <CadenaSelectCard
-                compacta
-                options={activeList}
-                value={cadenaId}
-                onChange={(id) => setSelectedCadenaId(String(id))}
-              />
-            )
-          )}
-        </div>
-        {isLoadingActive && <Skeleton className={styles.pantallas} width="27rem" height="2.5rem" radius="var(--radio-lg)" />}
-        {activeItem && (
-          <Pestanas
-            className={styles.pantallas}
-            etiqueta="Pantalla"
-            valor={selectedPantalla}
-            onChange={setSelectedPantalla}
-            opciones={opcionesPantalla}
-          />
-        )}
+        <Tarjeta padding="md" className={styles.contexto}>
+          <div className={styles.contextoFila}>
+            <div className={`${styles.campo} ${styles.campoCadena}`}>
+              <span className={styles.campoEtiqueta}>Cadena de valor</span>
+              {isLoadingActive ? (
+                <Skeleton width="100%" height="3rem" radius="var(--radio-lg)" />
+              ) : (
+                activeList.length > 0 && (
+                  <CadenaSelectCard
+                    compacta
+                    options={activeList}
+                    value={cadenaId}
+                    onChange={(id) => setSelectedCadenaId(String(id))}
+                  />
+                )
+              )}
+            </div>
+            {(isLoadingActive || activeItem) && (
+              <div className={`${styles.campo} ${styles.campoPantalla}`}>
+                <span className={styles.campoEtiqueta}>
+                  Pantalla
+                  <InfoTooltip tamano="sm" label="Qué es una pantalla" texto={AYUDA_PANTALLAS} />
+                </span>
+                {isLoadingActive ? (
+                  <Skeleton width="100%" height="3rem" radius="var(--radio-lg)" />
+                ) : (
+                  <Pestanas
+                    tamano="lg"
+                    llenar
+                    etiqueta="Pantalla"
+                    valor={selectedPantalla}
+                    onChange={setSelectedPantalla}
+                    opciones={opcionesPantalla}
+                  />
+                )}
+                {isLoadingActive || (esLineas && isLoadingLineas) ? (
+                  <Skeleton width="22rem" height="0.75rem" />
+                ) : (
+                  ayudaPantalla && <p className={styles.campoAyuda}>{ayudaPantalla}</p>
+                )}
+              </div>
+            )}
+          </div>
+        </Tarjeta>
       </header>
 
       {!activeItem ? (
@@ -139,20 +197,11 @@ export default function CadenasCda() {
       ) : (
         <>
           <div className={styles.cuerpo}>
-            {esLineas &&
-              (isLoadingLineas ? (
-                <Skeleton width="50%" height="2.5rem" radius="var(--radio-lg)" />
-              ) : nombresLineasActivas.length === 0 ? (
-                <Aviso tono="advertencia">
-                  La cadena no tiene líneas activas: estos criterios no tienen efecto hasta que tenga alguna.
-                </Aviso>
-              ) : (
-                <Aviso tono="info">
-                  Se validan al pedir una línea y aplican a{" "}
-                  {nombresLineasActivas.length === 1 ? "la línea activa" : `las ${nombresLineasActivas.length} líneas activas`}:{" "}
-                  <strong>{nombresLineasActivas.join(", ")}</strong>.
-                </Aviso>
-              ))}
+            {esLineas && !isLoadingLineas && nombresLineasActivas.length === 0 && (
+              <Aviso tono="advertencia">
+                La cadena no tiene líneas activas: estos criterios no tienen efecto hasta que tenga alguna.
+              </Aviso>
+            )}
 
             {selectedPantalla ? (
               <CdaPanel

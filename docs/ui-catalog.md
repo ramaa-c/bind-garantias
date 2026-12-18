@@ -255,6 +255,7 @@ Los campos se integran con react-hook-form a través de `control` y `name`, o se
 - `opciones`: lista de `{ valor, etiqueta, icono?, deshabilitada? }`.
 - `variante`: `segmentada` · `subrayada`.
 - `modo`: `pestanas` (rol tablist) · `filtro` (rol radiogroup).
+- `tamano`: `md` · `lg` (solo `segmentada`: mide 3rem, el alto de `CadenaSelectCard compacta`, para ponerlas lado a lado).
 - Otras props: `llenar`, `sinLinea`, `idPanel`.
 
 ```jsx
@@ -264,6 +265,7 @@ Los campos se integran con react-hook-form a través de `control` y `name`, o se
 **Tabla / FilaTabla / AccionFila.** Listados del admin.
 - `columnas`: lista de `{ titulo, ancho, alineacion, numerica, title, clave }`. `numerica` alinea a la derecha con cifras tabulares.
 - `etiqueta`: texto accesible de la tabla.
+- `barra`: contenido que va dentro de la caja, arriba de la cabecera (filtros, buscador, acciones de la tabla).
 - Carga: `cargando` + `renderCargando(i)`, que dibuja `filasCargando` filas (6 por defecto) con la forma de las reales.
 - Vacío: `mostrarVacio` + `vacio`.
 - `FilaTabla` con `onClick` se vuelve clickeable y se activa con Enter o Espacio.

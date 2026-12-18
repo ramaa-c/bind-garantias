@@ -6,6 +6,7 @@ export const Pestanas = ({
   valor,
   onChange,
   variante = "segmentada",
+  tamano = "md",
   modo = "pestanas",
   etiqueta,
   llenar = false,
@@ -36,7 +37,7 @@ export const Pestanas = ({
 
   return (
     <div
-      className={`${styles.pestanas} ${styles[variante] || ""} ${llenar ? styles.llenar : ""} ${sinLinea ? styles.sinLinea : ""} ${className}`}
+      className={`${styles.pestanas} ${styles[variante] || ""} ${tamano === "lg" ? styles.lg : ""} ${llenar ? styles.llenar : ""} ${sinLinea ? styles.sinLinea : ""} ${className}`}
       role={esFiltro ? "radiogroup" : "tablist"}
       aria-label={etiqueta}
     >
