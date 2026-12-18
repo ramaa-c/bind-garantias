@@ -98,7 +98,7 @@ Todos están en `src/styles/tokens.css`. En los componentes se usan **solo** est
 | Superficies | `--color-fondo`, `--color-superficie`, `--color-superficie-hover`, `--color-modal`, `--color-hundido` (fondo de un bloque hundido dentro de una tarjeta), `--color-velo` (fondo oscuro detrás de un `Drawer`), `--color-borde`, `--color-borde-fuerte` |
 | Tarjeta, vidrio y tabla | `--tarjeta-fondo`, `--tarjeta-fondo-hover`, `--tarjeta-borde`, `--vidrio-*`, `--tabla-separador`, `--tabla-cabecera`, `--desenfoque-fijo` |
 | Paletas categóricas | `--categoria-1` … `--categoria-16` (se asignan con `colorCategoria(clave)` de `src/utils/empresaAvatar.js`) · `--integracion-arca`, `-nosis`, `-lufe`, `-casfog`, `-sgrplus`, `-otra` (cada uno con su `-rgb`) · resaltado de sintaxis (visor JSON): `--sintaxis-clave`, `-texto`, `-numero`, `-booleano` |
-| Medidas de control | `--alto-control`, `--alto-boton`, `--alto-boton-sm`, `--alto-fila`, `--padding-panel`, `--barra-acento` |
+| Medidas de control | `--alto-control`, `--alto-boton`, `--alto-boton-sm`, `--alto-fila`, `--padding-panel`, `--barra-acento`, `--ancho-lista-lateral` (columna de la lista lateral en Documentación, Terceros y CDAs del admin) |
 
 Las transparencias se arman con la tripleta `-rgb`, por ejemplo `rgba(var(--color-acento-rgb), 0.12)`. Para bordes y brillos sutiles sobre fondo oscuro, `rgba(var(--overlay-rgb), alfa)`.
 

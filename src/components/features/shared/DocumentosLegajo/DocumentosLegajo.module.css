@@ -1178,7 +1178,7 @@
 
 @media (min-width: 48rem) {
   .workspace:global(.legajoAdmin) {
-    grid-template-columns: 17rem minmax(0, 1fr);
+    grid-template-columns: var(--ancho-lista-lateral) minmax(0, 1fr);
   }
 
   :global(.legajoAdmin) .tabBtn {

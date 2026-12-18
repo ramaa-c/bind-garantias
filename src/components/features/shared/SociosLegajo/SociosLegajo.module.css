@@ -674,10 +674,10 @@
 }
 
 .workspace:global(.legajoAdmin) {
-  border-color: rgba(255, 255, 255, 0.06);
-  border-radius: 0.9rem;
-  background: rgba(255, 255, 255, 0.02);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  border-color: rgba(var(--overlay-rgb), 0.06);
+  border-radius: var(--radio-xl);
+  background: rgba(var(--overlay-rgb), 0.02);
+  box-shadow: var(--vidrio-sombra);
 }
 
 :global(.legajoAdmin) .viewer {
@@ -689,6 +689,20 @@
 }
 
 @media (min-width: 48rem) {
+  .workspace:global(.legajoAdmin) {
+    grid-template-columns: var(--ancho-lista-lateral) minmax(0, 1fr);
+  }
+
+  :global(.legajoAdmin) .sidebarBg {
+    width: var(--ancho-lista-lateral);
+    min-width: var(--ancho-lista-lateral);
+    background: var(--color-hundido);
+  }
+
+  :global(.legajoAdmin) .viewer {
+    left: var(--ancho-lista-lateral);
+  }
+
   :global(.legajoAdmin) .tabBtn {
     margin-bottom: 0.15rem;
     padding: 0.6rem 0.75rem;

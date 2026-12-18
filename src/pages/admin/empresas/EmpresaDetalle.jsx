@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useForm, FormProvider } from "react-hook-form";
 import { useQuery, useQueries, useQueryClient } from "@tanstack/react-query";
@@ -24,7 +24,7 @@ import {
   FiDownload,
   FiLink,
   FiAward,
-  FiBell,
+  FiMail,
   FiUserCheck,
   FiRotateCcw,
   FiCheck,
@@ -126,6 +126,7 @@ import {
 import styles from "./EmpresaDetalle.module.css";
 import { mensajeNegocio } from "../../../utils/mensajesError";
 import { Badge } from "../../../components/ui/Badge/Badge";
+import { InfoTooltip } from "../../../components/ui/InfoTooltip/InfoTooltip";
 import { EstadoVacio } from "../../../components/ui/EstadoVacio/EstadoVacio";
 import { PuntoEstado } from "../../../components/ui/PuntoEstado/PuntoEstado";
 import { CampoBusqueda } from "../../../components/ui/CampoBusqueda/CampoBusqueda";
@@ -198,9 +199,9 @@ const SECCIONES_DATOS_CARGANDO = [
 
 const CdasPanelSkeleton = () => (
   <section className={styles.cdasSection}>
-    <div className={`${styles.sectionCardHeader} ${styles.cdasSectionHeaderRow}`}>
-      <Skeleton width="16rem" height="1.85rem" radius="0.55rem" />
-      <Skeleton width="13rem" height="1.85rem" radius="0.55rem" />
+    <div className={styles.cdasCabeceraEsqueleto}>
+      <Skeleton width="16rem" height="2.25rem" radius="var(--radio-lg)" />
+      <Skeleton width="9rem" height="2rem" radius="var(--radio-md)" />
     </div>
     <div className={styles.listaCdas}>
       {Array.from({ length: 4 }).map((_, i) => (
@@ -583,6 +584,18 @@ function DatosTab({ socio }) {
 // Socio, así que se resuelve con useCadenaDelSocio (líneas, después alta,
 // después elección del admin) — mismo dato que usa la pestaña CDAs para
 // reejecutar/forzar.
+const ORIGEN_CADENA_NOTA = {
+  [ORIGEN_CADENA_LINEA]: "Tomada de sus líneas de crédito",
+  [ORIGEN_CADENA_ALTA]: "Tomada de su alta: todavía no tiene líneas",
+  [ORIGEN_CADENA_MANUAL]: "Elegida a mano para revisar",
+};
+
+const AYUDA_CADENA_EVALUACION =
+  "Con esta cadena se arman los requisitos del legajo y se ejecutan los CDAs. Se toma de sus líneas o, si no tiene, de la cadena por la que se dio de alta. Podés elegir otra para revisar la empresa con sus criterios.";
+
+const AYUDA_AVISO_MAIL =
+  "Le manda un mail a la empresa y a los usuarios que elijas, para pedirle que corrija o complete algo (por ejemplo, un documento vencido o mal cargado).";
+
 const ORIGEN_CADENA_TEXTO = {
   [ORIGEN_CADENA_LINEA]: "la cadena de sus líneas",
   [ORIGEN_CADENA_ALTA]: "la cadena por la que se dio de alta (todavía no tiene líneas)",
@@ -807,24 +820,14 @@ const useMapasCatalogoCdas = () => {
   }, [todosCdas]);
 };
 
-function EncabezadoPlegable({ abierta, onToggle, icono, titulo, detalle }) {
-  return (
-    <button
-      type="button"
-      className={styles.cdasSectionToggle}
-      onClick={onToggle}
-      aria-expanded={abierta}
-      title={abierta ? "Contraer" : "Expandir"}
-    >
-      <FiChevronDown
-        size={16}
-        className={`${styles.cdasSectionChevron} ${abierta ? "" : styles.cdasSectionChevronCerrado}`}
-      />
-      <span className={styles.sectionCardIcon}>{icono}</span>
-      <h3>{titulo}</h3>
-      {detalle && <span className={styles.cdasSectionContador}>{detalle}</span>}
-    </button>
-  );
+function ReportarResumen({ clave, resumen, onResumen }) {
+  const label = resumen?.label;
+  const tono = resumen?.tono;
+  const aviso = !!resumen?.aviso;
+  useEffect(() => {
+    onResumen?.(clave, label ? { label, tono, aviso } : null);
+  }, [clave, label, tono, aviso, onResumen]);
+  return null;
 }
 
 function EstadoBadge({ label, titulo, tono: tonoForzado, className = "" }) {
@@ -924,11 +927,10 @@ const mensajeResultadoReejecucion = ({ status, data }) => {
   return { ok: false, mensaje: "No se pudo re-ejecutar el CDA." };
 };
 
-function CdasTercerosSection({ socio, cadenaValorId, descripcionPorCda, reglaGlobalPorCda }) {
+function CdasTercerosSection({ socio, cadenaValorId, descripcionPorCda, reglaGlobalPorCda, onResumen }) {
   const queryClient = useQueryClient();
   const { ejecutarValidaciones } = useCdaEngine();
   const { mutateAsync: reejecutarCda } = useReejecutarCda();
-  const [abierta, setAbierta] = useState(true);
   const [terceroEnCurso, setTerceroEnCurso] = useState(null);
   const [cdaEnCurso, setCdaEnCurso] = useState(null);
   const [terceroExpandido, setTerceroExpandido] = useState(null);
@@ -1070,43 +1072,61 @@ function CdasTercerosSection({ socio, cadenaValorId, descripcionPorCda, reglaGlo
 
   return (
     <section className={styles.cdasSection}>
-      <header className={`${styles.sectionCardHeader} ${styles.cdasSectionHeaderRow}`}>
-        <EncabezadoPlegable
-          abierta={abierta}
-          onToggle={() => setAbierta((v) => !v)}
-          icono={<FiUsers size={15} />}
-          titulo="CDAs de terceros relacionados"
-          detalle={personas.length > 0 ? `${personas.length} persona${personas.length !== 1 ? "s" : ""}` : null}
-        />
-        <div className={styles.cdasSectionHeaderActions}>
-          {!cargando && personas.length > 0 && (
-            <EstadoBadge
-              label={cantidadNoAprobados === 0 ? "Todos aprobados" : `${cantidadNoAprobados} sin aprobar`}
-              tono={cantidadNoAprobados === 0 ? "exito" : "error"}
-              titulo={
-                cadena
-                  ? "Evaluados con los CDAs activos de la cadena."
-                  : "Sin cadena detectada: se muestra el último resultado registrado de cada persona."
-              }
-            />
-          )}
+      <ReportarResumen
+        clave="terceros"
+        onResumen={onResumen}
+        resumen={
+          cargando
+            ? null
+            : personas.length === 0
+              ? { label: "Sin terceros", tono: "neutro" }
+              : {
+                  label: cantidadNoAprobados === 0 ? "Todos aprobados" : `${cantidadNoAprobados} sin aprobar`,
+                  tono: cantidadNoAprobados === 0 ? "exito" : "error",
+                }
+        }
+      />
+      <EncabezadoLegajo
+        icono={FiUsers}
+        titulo="Terceros relacionados"
+        extra={
+          !cargando &&
+          personas.length > 0 && (
+            <>
+              <EstadoBadge
+                label={cantidadNoAprobados === 0 ? "Todos aprobados" : `${cantidadNoAprobados} sin aprobar`}
+                tono={cantidadNoAprobados === 0 ? "exito" : "error"}
+                titulo={
+                  cadena
+                    ? "Evaluados con los CDAs activos de la cadena."
+                    : "Sin cadena detectada: se muestra el último resultado registrado de cada persona."
+                }
+              />
+              <span className={styles.cdasSectionMeta}>
+                {personas.length} persona{personas.length !== 1 ? "s" : ""}
+              </span>
+            </>
+          )
+        }
+        descripcion="Se evalúan al cargar cada accionista, representante o apoderado en el legajo."
+        accion={
           <ConPermiso tarea={TAREAS.EmpresaCDAs} control="btnReejecutarGrupo">
             <Button
               variant="secundario"
               tamano="sm"
+              icono={<FiRefreshCw />}
               onClick={() => setConfirmReejecutarTodosOpen(true)}
               isLoading={reejecutandoTodos}
               disabled={ocupado || !cadena || personas.length === 0}
               title={!cadena ? motivoSinCadena : "Volver a evaluar a todas las personas"}
             >
-              <FiRefreshCw size={13} /> Reejecutar todos
+              Reejecutar todos
             </Button>
           </ConPermiso>
-        </div>
-      </header>
+        }
+      />
 
-      {abierta &&
-        (cargando ? (
+      {(cargando ? (
           <div className={styles.listaCdas}>
             {Array.from({ length: 2 }).map((_, i) => (
               <div key={i} className={styles.filaCda}>
@@ -1248,11 +1268,10 @@ function CdasTercerosSection({ socio, cadenaValorId, descripcionPorCda, reglaGlo
 
 const AVISO_REEJECUCION_LINEA = "El resultado queda en el historial: no cambia el estado de la solicitud.";
 
-function CdasLineasSection({ socio, descripcionPorCda, reglaGlobalPorCda }) {
+function CdasLineasSection({ socio, descripcionPorCda, reglaGlobalPorCda, onResumen }) {
   const queryClient = useQueryClient();
   const { ejecutarValidaciones } = useCdaEngine();
   const { mutateAsync: reejecutarCda } = useReejecutarCda();
-  const [abierta, setAbierta] = useState(true);
   const [lineaEnCurso, setLineaEnCurso] = useState(null);
   const [cdaEnCurso, setCdaEnCurso] = useState(null);
   const [lineaExpandida, setLineaExpandida] = useState(null);
@@ -1419,39 +1438,60 @@ function CdasLineasSection({ socio, descripcionPorCda, reglaGlobalPorCda }) {
 
   return (
     <section className={styles.cdasSection}>
-      <header className={`${styles.sectionCardHeader} ${styles.cdasSectionHeaderRow}`}>
-        <EncabezadoPlegable
-          abierta={abierta}
-          onToggle={() => setAbierta((v) => !v)}
-          icono={<FiDollarSign size={15} />}
-          titulo="CDAs de línea"
-          detalle={lineas.length > 0 ? `${lineas.length} línea${lineas.length !== 1 ? "s" : ""}` : null}
-        />
-        <div className={styles.cdasSectionHeaderActions}>
-          {!cargando && evaluadas.length > 0 && (
-            <EstadoBadge
-              label={cantidadNoAprobadas === 0 ? "Todas aprobadas" : `${cantidadNoAprobadas} sin aprobar`}
-              tono={cantidadNoAprobadas === 0 ? "exito" : "error"}
-              titulo="Último resultado de cada línea, con los CDAs de alta de línea activos en su cadena."
-            />
-          )}
+      <ReportarResumen
+        clave="lineas"
+        onResumen={onResumen}
+        resumen={
+          cargando
+            ? null
+            : lineas.length === 0
+              ? { label: "Sin líneas", tono: "neutro" }
+              : evaluadas.length === 0
+                ? { label: "Sin evaluar", tono: "neutro" }
+                : {
+                    label: cantidadNoAprobadas === 0 ? "Todas aprobadas" : `${cantidadNoAprobadas} sin aprobar`,
+                    tono: cantidadNoAprobadas === 0 ? "exito" : "error",
+                  }
+        }
+      />
+      <EncabezadoLegajo
+        icono={FiDollarSign}
+        titulo="Alta de línea"
+        extra={
+          <>
+            {!cargando && evaluadas.length > 0 && (
+              <EstadoBadge
+                label={cantidadNoAprobadas === 0 ? "Todas aprobadas" : `${cantidadNoAprobadas} sin aprobar`}
+                tono={cantidadNoAprobadas === 0 ? "exito" : "error"}
+                titulo="Último resultado de cada línea, con los CDAs de alta de línea activos en su cadena."
+              />
+            )}
+            {lineas.length > 0 && (
+              <span className={styles.cdasSectionMeta}>
+                {lineas.length} línea{lineas.length !== 1 ? "s" : ""}
+              </span>
+            )}
+          </>
+        }
+        descripcion="Se evalúan cuando la empresa pide una línea de crédito."
+        accion={
           <ConPermiso tarea={TAREAS.EmpresaCDAs} control="btnReejecutarGrupo">
             <Button
               variant="secundario"
               tamano="sm"
+              icono={<FiRefreshCw />}
               onClick={() => setConfirmReejecutarTodasOpen(true)}
               isLoading={reejecutandoTodas}
               disabled={ocupado || lineasConCadena.length === 0}
               title={lineasConCadena.length === 0 ? motivoSinCadena : "Volver a evaluar todas las líneas"}
             >
-              <FiRefreshCw size={13} /> Reejecutar todas
+              Reejecutar todas
             </Button>
           </ConPermiso>
-        </div>
-      </header>
+        }
+      />
 
-      {abierta &&
-        (cargando ? (
+      {(cargando ? (
           <div className={styles.listaCdas}>
             {Array.from({ length: 2 }).map((_, i) => (
               <div key={i} className={styles.filaCda}>
@@ -1608,37 +1648,94 @@ function CdasLineasSection({ socio, descripcionPorCda, reglaGlobalPorCda }) {
   );
 }
 
+const PANTALLAS_CDA_EMPRESA = [
+  { clave: "empresa", titulo: "Alta de la empresa", Seccion: CdasEmpresaPanel },
+  { clave: "terceros", titulo: "Terceros relacionados", Seccion: CdasTercerosSection },
+  { clave: "lineas", titulo: "Alta de línea", Seccion: CdasLineasSection },
+];
+
 function CdasTab({ socio, cadenaValorIdDetectada, nombreCadenaDetectada }) {
   const { descripcionPorCda, reglaGlobalPorCda } = useMapasCatalogoCdas();
+  const [pantallaActiva, setPantallaActiva] = useState(PANTALLAS_CDA_EMPRESA[0].clave);
+  const [resumenes, setResumenes] = useState({});
+
+  const reportarResumen = useCallback((clave, resumen) => {
+    setResumenes((previos) => {
+      const actual = previos[clave];
+      if (
+        actual?.label === resumen?.label &&
+        actual?.tono === resumen?.tono &&
+        actual?.aviso === resumen?.aviso
+      ) {
+        return previos;
+      }
+      return { ...previos, [clave]: resumen };
+    });
+  }, []);
 
   return (
-    <div className={styles.cdasScroll}>
-      <CdasEmpresaPanel
-        socio={socio}
-        cadenaValorIdDetectada={cadenaValorIdDetectada}
-        nombreCadenaDetectada={nombreCadenaDetectada}
-      />
-      <CdasTercerosSection
-        socio={socio}
-        cadenaValorId={cadenaValorIdDetectada}
-        descripcionPorCda={descripcionPorCda}
-        reglaGlobalPorCda={reglaGlobalPorCda}
-      />
-      <CdasLineasSection
-        socio={socio}
-        descripcionPorCda={descripcionPorCda}
-        reglaGlobalPorCda={reglaGlobalPorCda}
-      />
+    <div className={styles.cdasWorkspace}>
+      <nav className={styles.cdasPantallas} aria-label="Pantallas donde se evalúan CDAs">
+        <span className={styles.cdasPantallasCategoria}>Pantallas</span>
+        {PANTALLAS_CDA_EMPRESA.map(({ clave, titulo }) => {
+          const resumen = resumenes[clave];
+          const activa = pantallaActiva === clave;
+          return (
+            <button
+              key={clave}
+              type="button"
+              className={styles.cdasPantallaBtn}
+              aria-current={activa ? "true" : undefined}
+              onClick={() => setPantallaActiva(clave)}
+            >
+              <span className={styles.cdasPantallaTexto}>
+                <span className={styles.cdasPantallaTitulo}>
+                  {titulo}
+                  {resumen?.aviso && (
+                    <FiAlertTriangle
+                      className={styles.cdasPantallaAviso}
+                      aria-label="Los criterios cambiaron desde la última evaluación"
+                    />
+                  )}
+                </span>
+                {resumen ? (
+                  <Badge forma="tag" tono={resumen.tono}>
+                    {resumen.label}
+                  </Badge>
+                ) : (
+                  <Skeleton width="5rem" height="1.1rem" radius="pill" />
+                )}
+              </span>
+              <PuntoEstado tono={resumen?.tono || "neutro"} />
+            </button>
+          );
+        })}
+      </nav>
+
+      <div className={styles.cdasDetalle}>
+        {PANTALLAS_CDA_EMPRESA.map((pantalla) => (
+          <div key={pantalla.clave} hidden={pantallaActiva !== pantalla.clave}>
+            <pantalla.Seccion
+              socio={socio}
+              cadenaValorId={cadenaValorIdDetectada}
+              cadenaValorIdDetectada={cadenaValorIdDetectada}
+              nombreCadenaDetectada={nombreCadenaDetectada}
+              descripcionPorCda={descripcionPorCda}
+              reglaGlobalPorCda={reglaGlobalPorCda}
+              onResumen={reportarResumen}
+            />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
 
-function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada }) {
+function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada, onResumen }) {
   const queryClient = useQueryClient();
   const [cdaEnCurso, setCdaEnCurso] = useState(null);
   const [isReejecutandoGrupo, setIsReejecutandoGrupo] = useState(false);
   const [confirmReejecutarGrupoOpen, setConfirmReejecutarGrupoOpen] = useState(false);
-  const [abiertaAlta, setAbiertaAlta] = useState(true);
 
   const {
     data: historialSocio,
@@ -2049,17 +2146,31 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
     );
   };
 
+  const cabeceraAlta = (extra, accion) => (
+    <EncabezadoLegajo
+      icono={FiShield}
+      titulo="Alta de la empresa"
+      descripcion="Se evalúan cuando la empresa ingresa su CUIT en el onboarding."
+      extra={extra}
+      accion={accion}
+    />
+  );
+
   if (isLoading) {
     return <CdasPanelSkeleton />;
   }
 
   if (isError) {
     return (
-      <div className={styles.cdasPlaceholderBloque}>
-        <div className={styles.cdasPlaceholder}>
-          <FiAlertTriangle className={styles.cdasPlaceholderIcon} />
-          <h3>No se pudo cargar el historial de CDAs</h3>
-          <p>Ocurrió un error al consultar las evaluaciones de esta empresa. Probá de nuevo en unos segundos.</p>
+      <div className={styles.cdasBloque}>
+        <ReportarResumen clave="empresa" onResumen={onResumen} resumen={{ label: "Error", tono: "error" }} />
+        {cabeceraAlta()}
+        <div className={styles.cdasPlaceholderBloque}>
+          <div className={styles.cdasPlaceholder}>
+            <FiAlertTriangle className={styles.cdasPlaceholderIcon} />
+            <h3>No se pudo cargar el historial de CDAs</h3>
+            <p>Ocurrió un error al consultar las evaluaciones de esta empresa. Probá de nuevo en unos segundos.</p>
+          </div>
         </div>
       </div>
     );
@@ -2067,15 +2178,19 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
 
   if (ultimasPorCda.length === 0) {
     return (
-      <div className={styles.cdasPlaceholderBloque}>
-        <div className={styles.cdasPlaceholder}>
-          <FiShield className={styles.cdasPlaceholderIcon} />
-          <h3>Sin evaluaciones de alta</h3>
-          <p>
-            Todavía no se ejecutaron los CDAs de alta para esta empresa. Elegí la cadena y ejecutalos
-            para ver el resultado.
-          </p>
-          <EjecutarCriteriosAlta socio={socio} />
+      <div className={styles.cdasBloque}>
+        <ReportarResumen clave="empresa" onResumen={onResumen} resumen={{ label: "Sin evaluar", tono: "neutro" }} />
+        {cabeceraAlta()}
+        <div className={styles.cdasPlaceholderBloque}>
+          <div className={styles.cdasPlaceholder}>
+            <FiShield className={styles.cdasPlaceholderIcon} />
+            <h3>Sin evaluaciones de alta</h3>
+            <p>
+              Todavía no se ejecutaron los CDAs de alta para esta empresa. Elegí la cadena y ejecutalos
+              para ver el resultado.
+            </p>
+            <EjecutarCriteriosAlta socio={socio} />
+          </div>
         </div>
       </div>
     );
@@ -2110,6 +2225,51 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
 
   return (
     <div className={styles.cdasBloque}>
+      <ReportarResumen
+        clave="empresa"
+        onResumen={onResumen}
+        resumen={{
+          label: estadoLabelAlta,
+          tono: tonoDeEstado("empresa", null, estadoLabelAlta),
+          aviso: !!cdaDefinicionCambio,
+        }}
+      />
+      {cabeceraAlta(
+        <>
+          <EstadoBadge label={`Resultado: ${estadoLabelAlta}`} titulo={explicacionResultadoAlta} />
+          <span className={styles.cdasSectionMeta}>
+            {cdasIndividualesOrdenados.length} CDA{cdasIndividualesOrdenados.length !== 1 ? "s" : ""}
+            {cantidadAltaNoAprobados > 0 ? ` · ${cantidadAltaNoAprobados} sin aprobar` : ""}
+          </span>
+        </>,
+        <div className={styles.cdasCabeceraAcciones}>
+          {grupoItem ? (
+            <span className={styles.cdasSectionMeta} title={formatearMomentoControl(grupoItem.momentocontrol)}>
+              Último cierre {formatearFechaCorta(grupoItem.momentocontrol)}
+            </span>
+          ) : !hayCadenaDetectada ? (
+            <span
+              className={styles.cdasSectionMeta}
+              title="Este socio todavía no tiene ejecuciones con la cadena registrada: no se puede reejecutar desde acá."
+            >
+              Cadena no detectada
+            </span>
+          ) : null}
+          <ConPermiso tarea={TAREAS.EmpresaCDAs} control="btnReejecutarGrupo">
+            <Button
+              variant="secundario"
+              tamano="sm"
+              icono={<FiRefreshCw />}
+              onClick={() => setConfirmReejecutarGrupoOpen(true)}
+              isLoading={isReejecutandoGrupo}
+              disabled={isReejecutandoGrupo || !hayCadenaDetectada}
+              title={!hayCadenaDetectada ? "No se detectó la cadena de este socio" : "Volver a evaluar todos los CDAs de alta"}
+            >
+              Reejecutar grupo
+            </Button>
+          </ConPermiso>
+        </div>,
+      )}
 
       {cdaDefinicionCambio && (
         <Aviso tono="advertencia" className={styles.avisoCambioCda}>
@@ -2117,10 +2277,10 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
           la última evaluación de este socio.
           <span className={styles.avisoCambioCdaSub}>
             {estadoSinCadena == null ? (
-              "No hay ninguna evaluación real reciente que respalde el estado que ves arriba — reejecutar el grupo puede cambiarlo."
+              "No hay ninguna evaluación real reciente que respalde el resultado de arriba — reejecutar el grupo puede cambiarlo."
             ) : (
               <>
-                El estado que ves arriba es el de la última evaluación real
+                El resultado de arriba es el de la última evaluación real
                 (<strong>{ESTADO_LABEL_EFECTIVO[estadoSinCadena]}</strong>) — puede
                 cambiar si reejecutás el grupo.
               </>
@@ -2185,136 +2345,94 @@ function CdasEmpresaPanel({ socio, cadenaValorIdDetectada, nombreCadenaDetectada
         isLoading={isReejecutandoGrupo}
       />
 
-      <section className={styles.cdasSection}>
-        <header className={`${styles.sectionCardHeader} ${styles.cdasSectionHeaderRow}`}>
-          <EncabezadoPlegable
-            abierta={abiertaAlta}
-            onToggle={() => setAbiertaAlta((v) => !v)}
-            icono={<FiShield size={15} />}
-            titulo="CDAs de alta de la empresa"
-            detalle={`${cdasIndividualesOrdenados.length} CDA${cdasIndividualesOrdenados.length !== 1 ? "s" : ""}${
-              cantidadAltaNoAprobados > 0 ? ` · ${cantidadAltaNoAprobados} sin aprobar` : ""
-            }`}
-          />
-          <div className={styles.cdasSectionHeaderActions}>
-            {grupoItem ? (
-              <span className={styles.cdasSectionMeta} title={formatearMomentoControl(grupoItem.momentocontrol)}>
-                Último cierre {formatearFechaCorta(grupoItem.momentocontrol)}
-              </span>
-            ) : !hayCadenaDetectada ? (
-              <span
-                className={styles.cdasSectionMeta}
-                title="Este socio todavía no tiene ejecuciones con la cadena registrada: no se puede reejecutar desde acá."
-              >
-                Cadena no detectada
-              </span>
-            ) : null}
-            <EstadoBadge label={`Resultado: ${estadoLabelAlta}`} titulo={explicacionResultadoAlta} />
-            <ConPermiso tarea={TAREAS.EmpresaCDAs} control="btnReejecutarGrupo">
-              <Button
-                variant="secundario"
-                tamano="sm"
-                onClick={() => setConfirmReejecutarGrupoOpen(true)}
-                isLoading={isReejecutandoGrupo}
-                disabled={isReejecutandoGrupo || !hayCadenaDetectada}
-                title={!hayCadenaDetectada ? "No se detectó la cadena de este socio" : "Volver a evaluar todos los CDAs de alta"}
-              >
-                <FiRefreshCw size={13} /> Reejecutar grupo
-              </Button>
-            </ConPermiso>
-          </div>
-        </header>
-        {abiertaAlta && (
-          <div className={styles.listaCdas}>
-            {cdasIndividualesOrdenados.map((item, index) => {
-              const estadoLabel =
-                resolverLabel(estadosExecuteCda?.opciones, item.estadoexecutecdaid) || "Desconocido";
-              const descripcion =
-                descripcionPorCda.get(Number(item.cdaid)) || item.expresion || `CDA #${item.cdaid}`;
-              const estaVinculado =
-                !hayGrupoVigente || cdasActivosIdsGrupo.includes(Number(item.cdaid));
-              const anteriorVinculado =
-                index > 0 &&
-                (!hayGrupoVigente ||
-                  cdasActivosIdsGrupo.includes(Number(cdasIndividualesOrdenados[index - 1].cdaid)));
-              const esInicioDeDesvinculados =
-                hayGrupoVigente && !estaVinculado && (index === 0 || anteriorVinculado);
-              const puedeForzar = tonoDeEstado("empresa", null, estadoLabel) !== "exito";
-              const fueForzado = !!item.valorparticularexpresion;
-              const motivo = !estaVinculado
-                ? "Este CDA ya no está vinculado a esta cadena: no pesa en el resultado combinado actual."
-                : !hayCadenaDetectada
-                  ? "No se detectó la cadena de este socio"
-                  : undefined;
-              const deshabilitado = isReejecutando || !hayCadenaDetectada || !estaVinculado;
+      <div className={styles.listaCdas}>
+        {cdasIndividualesOrdenados.map((item, index) => {
+          const estadoLabel =
+            resolverLabel(estadosExecuteCda?.opciones, item.estadoexecutecdaid) || "Desconocido";
+          const descripcion =
+            descripcionPorCda.get(Number(item.cdaid)) || item.expresion || `CDA #${item.cdaid}`;
+          const estaVinculado =
+            !hayGrupoVigente || cdasActivosIdsGrupo.includes(Number(item.cdaid));
+          const anteriorVinculado =
+            index > 0 &&
+            (!hayGrupoVigente ||
+              cdasActivosIdsGrupo.includes(Number(cdasIndividualesOrdenados[index - 1].cdaid)));
+          const esInicioDeDesvinculados =
+            hayGrupoVigente && !estaVinculado && (index === 0 || anteriorVinculado);
+          const puedeForzar = tonoDeEstado("empresa", null, estadoLabel) !== "exito";
+          const fueForzado = !!item.valorparticularexpresion;
+          const motivo = !estaVinculado
+            ? "Este CDA ya no está vinculado a esta cadena: no pesa en el resultado combinado actual."
+            : !hayCadenaDetectada
+              ? "No se detectó la cadena de este socio"
+              : undefined;
+          const deshabilitado = isReejecutando || !hayCadenaDetectada || !estaVinculado;
 
-              return (
-                <React.Fragment key={item.cdaid}>
-                  {esInicioDeDesvinculados && (
-                    <p className={styles.listaCdasSubtitulo}>Ya no vinculados a esta cadena</p>
-                  )}
-                  <FilaCda
-                    titulo={descripcion}
-                    desvinculada={!estaVinculado}
-                    etiquetas={
-                      <>
-                        {fueForzado && (
-                          <Badge
-                            forma="tag"
-                            tono="advertencia"
-                            icono={<FiEdit3 />}
-                            title="Este resultado se forzó con una expresión personalizada"
-                            className={styles.cdaRowForzadoPill}
-                          >
-                            Forzado
-                          </Badge>
-                        )}
-                        {!estaVinculado && (
-                          <Badge forma="tag" icono={<FiX />} title={motivo} className={styles.cdaRowDesvinculadoPill}>
-                            Desvinculado
-                          </Badge>
-                        )}
-                      </>
-                    }
-                    detalle={item.valorresultado ? `Valor: ${item.valorresultado}` : "Sin dato de la integración"}
-                    estadoLabel={estadoLabel}
-                    fecha={item.momentocontrol}
-                    acciones={
-                      <>
-                        {puedeForzar && (
-                          <AccionIcono
-                            control="btnForzarExpresion"
-                            icono={<FiEdit3 size={14} />}
-                            etiqueta="Forzar expresión"
-                            onClick={() => abrirForzarExpresion(item)}
-                            disabled={deshabilitado}
-                            motivoDeshabilitado={motivo}
-                          />
-                        )}
-                        <AccionIcono
-                          control="btnVerExpresion"
-                          icono={<FiEye size={14} />}
-                          etiqueta="Ver expresión evaluada"
-                          onClick={() => setVerExpresionItem(item)}
-                        />
-                        <AccionIcono
-                          control="btnReejecutarCda"
-                          icono={<FiRefreshCw size={14} />}
-                          etiqueta="Volver a ejecutar este CDA"
-                          onClick={() => handleReejecutar(item)}
-                          cargando={isReejecutando && cdaEnCurso === item.cdaid}
-                          disabled={deshabilitado}
-                          motivoDeshabilitado={motivo}
-                        />
-                      </>
-                    }
-                  />
-                </React.Fragment>
-              );
-            })}
-          </div>
-        )}
-      </section>
+          return (
+            <React.Fragment key={item.cdaid}>
+              {esInicioDeDesvinculados && (
+                <p className={styles.listaCdasSubtitulo}>Ya no vinculados a esta cadena</p>
+              )}
+              <FilaCda
+                titulo={descripcion}
+                desvinculada={!estaVinculado}
+                etiquetas={
+                  <>
+                    {fueForzado && (
+                      <Badge
+                        forma="tag"
+                        tono="advertencia"
+                        icono={<FiEdit3 />}
+                        title="Este resultado se forzó con una expresión personalizada"
+                        className={styles.cdaRowForzadoPill}
+                      >
+                        Forzado
+                      </Badge>
+                    )}
+                    {!estaVinculado && (
+                      <Badge forma="tag" icono={<FiX />} title={motivo} className={styles.cdaRowDesvinculadoPill}>
+                        Desvinculado
+                      </Badge>
+                    )}
+                  </>
+                }
+                detalle={item.valorresultado ? `Valor: ${item.valorresultado}` : "Sin dato de la integración"}
+                estadoLabel={estadoLabel}
+                fecha={item.momentocontrol}
+                acciones={
+                  <>
+                    {puedeForzar && (
+                      <AccionIcono
+                        control="btnForzarExpresion"
+                        icono={<FiEdit3 size={14} />}
+                        etiqueta="Forzar expresión"
+                        onClick={() => abrirForzarExpresion(item)}
+                        disabled={deshabilitado}
+                        motivoDeshabilitado={motivo}
+                      />
+                    )}
+                    <AccionIcono
+                      control="btnVerExpresion"
+                      icono={<FiEye size={14} />}
+                      etiqueta="Ver expresión evaluada"
+                      onClick={() => setVerExpresionItem(item)}
+                    />
+                    <AccionIcono
+                      control="btnReejecutarCda"
+                      icono={<FiRefreshCw size={14} />}
+                      etiqueta="Volver a ejecutar este CDA"
+                      onClick={() => handleReejecutar(item)}
+                      cargando={isReejecutando && cdaEnCurso === item.cdaid}
+                      disabled={deshabilitado}
+                      motivoDeshabilitado={motivo}
+                    />
+                  </>
+                }
+              />
+            </React.Fragment>
+          );
+        })}
+      </div>
 
       <VerExpresionModal
         item={verExpresionItem}
@@ -2831,7 +2949,7 @@ export default function EmpresaDetalle() {
   const { data: cadenasWeb } = useObtenerTodasWebConEstado();
   const opcionesCadena = useMemo(() => {
     const etiquetaOrigen = new Map(
-      cadenasCandidatas.map((c) => [c.cadenaValorId, c.origen === ORIGEN_CADENA_LINEA ? "línea" : "alta"]),
+      cadenasCandidatas.map((c) => [c.cadenaValorId, c.origen === ORIGEN_CADENA_LINEA ? "Cadena de sus líneas" : "Cadena de su alta"]),
     );
     const nombrePorId = new Map(
       (cadenasWeb || []).map((c) => [Number(c.cadenavalorid), c.denominacion || `Cadena #${c.cadenavalorid}`]),
@@ -2839,9 +2957,8 @@ export default function EmpresaDetalle() {
     const ids = [...new Set([...etiquetaOrigen.keys(), ...nombrePorId.keys()])].filter(Boolean);
     return ids.map((id) => ({
       value: String(id),
-      label: etiquetaOrigen.has(id)
-        ? `${nombrePorId.get(id) || `Cadena #${id}`} · ${etiquetaOrigen.get(id)}`
-        : nombrePorId.get(id),
+      label: nombrePorId.get(id) || `Cadena #${id}`,
+      origen: etiquetaOrigen.get(id),
     }));
   }, [cadenasCandidatas, cadenasWeb]);
   const nombreCadenaDetectada = useMemo(() => {
@@ -2909,9 +3026,9 @@ export default function EmpresaDetalle() {
                 <Skeleton width="11rem" height="0.8rem" style={{ marginTop: "0.55rem" }} />
               </div>
             </div>
-            <div className={styles.headerBadges}>
-              <Skeleton width="7.5rem" height="1.5rem" radius="pill" />
-              <Skeleton width="6.5rem" height="1.5rem" radius="pill" />
+            <div className={styles.heroActions}>
+              <Skeleton width="16rem" height="2.25rem" radius="var(--radio-md)" />
+              <Skeleton width="11rem" height="2.25rem" radius="var(--radio-md)" />
             </div>
           </div>
         </header>
@@ -2992,7 +3109,7 @@ export default function EmpresaDetalle() {
             <div className={styles.heroAvatar}>{getInitials(socio.denominacion)}</div>
             <div className={styles.heroText}>
               <h1>{socio.denominacion || "Empresa"}</h1>
-              <p className={styles.heroMeta}>
+              <div className={styles.heroMeta}>
                 <span className={styles.heroCuit}>{formatCuit(socio.cuit)}</span>
                 {tipoPersonaLabel && (
                   <>
@@ -3000,67 +3117,79 @@ export default function EmpresaDetalle() {
                     {tipoPersonaLabel}
                   </>
                 )}
-              </p>
+                {estaMigrado ? (
+                  <Badge
+                    tono="exito"
+                    icono={<FiCheckCircle />}
+                    title="El legajo ya se migró al sistema core (SGR+)."
+                  >
+                    Migrado {Number(socio.legajo) > 0 ? `· Legajo #${socio.legajo}` : ""}
+                  </Badge>
+                ) : (
+                  estadoSocioLabel && (
+                    <Badge
+                      tono={estadoTono}
+                      punto
+                      title="Todavía no se migró a SGR+: falta que complete el legajo."
+                    >
+                      {estadoSocioLabel}
+                    </Badge>
+                  )
+                )}
+                {!estaMigrado && !isLoadingLegajo && totalRequisitos > 0 && (
+                  <Badge
+                    tono={legajoCompleto ? "exito" : "advertencia"}
+                    title="Documentación y terceros relacionados obligatorios, según los requisitos de su cadena."
+                  >
+                    Legajo {requisitosCompletados}/{totalRequisitos}
+                    <span className={styles.legajoBarra} aria-hidden="true">
+                      <span style={{ width: `${(requisitosCompletados / totalRequisitos) * 100}%` }} />
+                    </span>
+                  </Badge>
+                )}
+              </div>
             </div>
           </div>
           <div className={styles.heroActions}>
-            <ConPermiso tarea={TAREAS.EmpresaDetalle} control="btnNotificar">
-              <Button
-                type="button"
-                variant="secundario"
-                tamano="sm"
-                onClick={() => setNotificarOpen(true)}
-              >
-                <FiBell size={13} /> Notificar
-              </Button>
-            </ConPermiso>
-            <div className={styles.headerBadges}>
-              {estaMigrado ? (
-              <Badge
-                tono="exito"
-                tamano="md"
-                icono={<FiCheckCircle />}
-                title="El legajo ya se migró al sistema core (SGR+)."
-              >
-                Migrado {Number(socio.legajo) > 0 ? `· Legajo #${socio.legajo}` : ""}
-              </Badge>
-            ) : (
-              estadoSocioLabel && (
-                <Badge
-                  tono={estadoTono}
-                  tamano="md"
-                  punto
-                  title="Todavía no se migró a SGR+: falta que complete el legajo."
-                >
-                  {estadoSocioLabel}
-                </Badge>
-              )
-            )}
-            {!estaMigrado && !isLoadingLegajo && totalRequisitos > 0 && (
-              <Badge
-                tono={legajoCompleto ? "exito" : "advertencia"}
-                tamano="md"
-                punto
-                title="Documentación + terceros relacionados obligatorios, según los requisitos de su cadena."
-              >
-                Legajo {requisitosCompletados}/{totalRequisitos}
-              </Badge>
-            )}
-            <span
-              className={styles.selectorCadena}
-              title="Cadena con la que se evalúan requisitos y CDAs. Se toma de sus líneas o, si no tiene, de la cadena por la que se dio de alta; podés elegir otra."
-            >
-              <FiLink size={12} aria-hidden="true" />
+            <div className={styles.campoCadena}>
               <SelectSimple
+                label="Cadena de evaluación"
                 options={opcionesCadena}
                 value={cadenaValorIdDetectada ? String(cadenaValorIdDetectada) : ""}
                 onChange={(valor) => valor && elegirCadena(valor)}
                 placeholder="Elegir cadena"
+                iconoInicio={<FiLink />}
+                formatOptionLabel={(opcion, { context }) =>
+                  context === "menu" && opcion.origen ? (
+                    <span className={styles.opcionCadena}>
+                      {opcion.label}
+                      <span className={styles.opcionCadenaOrigen}>{opcion.origen}</span>
+                    </span>
+                  ) : (
+                    opcion.label
+                  )
+                }
                 compact
                 hideErrorSpace
               />
-            </span>
+              <span className={styles.campoCadenaNota}>
+                {cadenaValorIdDetectada
+                  ? ORIGEN_CADENA_NOTA[origenCadena] || "Detectada para esta empresa"
+                  : "Elegí una para ver sus requisitos y CDAs"}
+                <InfoTooltip texto={AYUDA_CADENA_EVALUACION} label="Qué es la cadena de evaluación" tamano="sm" />
+              </span>
             </div>
+            <ConPermiso tarea={TAREAS.EmpresaDetalle} control="btnNotificar">
+              <Button
+                type="button"
+                variant="secundario"
+                icono={<FiMail />}
+                onClick={() => setNotificarOpen(true)}
+                title={AYUDA_AVISO_MAIL}
+              >
+                Enviar aviso por mail
+              </Button>
+            </ConPermiso>
           </div>
         </div>
       </header>
