@@ -21,6 +21,15 @@
   .columna:last-child:not(:first-child) {
     flex-basis: auto;
   }
+
+  .columnas:not(:has(> :nth-child(3))) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .columnas:not(:has(> :nth-child(3))) > .columna {
+    max-width: 20rem;
+  }
 }
 
 .columna {
