@@ -88,13 +88,57 @@
 }
 
 /* ============ WORKBENCH: layout de 3 columnas (Rango 1) / 2 filas (Rango 2) ============ */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-bottom: var(--esp-3);
+}
+
 .workbench {
   display: grid;
-  grid-template-columns: minmax(260px, 0.85fr) minmax(340px, 1.15fr) minmax(300px, 1fr);
+  grid-template-columns: minmax(240px, 0.8fr) minmax(360px, 1.3fr) minmax(300px, 1fr);
   gap: var(--esp-4);
   flex: 1 1 auto;
-  margin-bottom: var(--esp-3);
   min-height: 0;
+}
+
+.barraAcciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3);
+  flex: 0 0 auto;
+  padding: var(--esp-3) var(--esp-4);
+  border: 1px solid rgba(var(--overlay-rgb), 0.06);
+  border-radius: var(--radio-xl);
+  background: rgba(var(--overlay-rgb), 0.02);
+}
+
+.barraEstado {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  margin-right: auto;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-xs);
+}
+
+@media (max-width: 1440px), (max-height: 716px) {
+  .formulario {
+    flex: 0 0 auto;
+    min-height: auto;
+  }
+
+  .barraAcciones {
+    position: sticky;
+    bottom: var(--esp-3);
+    z-index: var(--z-sticky);
+    background: var(--color-superficie);
+    box-shadow: var(--vidrio-sombra);
+  }
 }
 
 /* Rango 2: ya no apila las 3 columnas completas una debajo de otra. Fuente
@@ -212,18 +256,17 @@
 .colAccionesSecondary {
   display: flex;
   flex-direction: column;
-  gap: var(--esp-4);
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  border: 1px solid rgba(var(--overlay-rgb), 0.05);
+  border-radius: var(--radio-lg);
+  background: var(--color-hundido);
 }
 
 @media (max-width: 1440px), (max-height: 716px) {
   .colAccionesSecondary {
     flex: 1 1 0;
     min-width: 0;
-    gap: var(--esp-3);
-    /* Reemplaza al .colDivider horizontal (ver más abajo): acá separa las
-       dos mitades de la fila, no un bloque del siguiente. */
-    padding-left: var(--esp-4);
-    border-left: 1px solid rgba(var(--overlay-rgb), 0.08);
   }
 }
 
@@ -282,16 +325,6 @@
   }
 }
 
-/* Wrapper de los switches de vinculación en la columna 3 (ver .colAcciones):
-   a propósito NO usa flex:1/min-height:0/overflow-y propios como .colScroll
-   - ocupa su alto natural siempre, y si no entra, es .colAcciones (la
-   columna entera) la que scrollea. */
-.colVinculacion {
-  display: flex;
-  flex-direction: column;
-  gap: var(--esp-6);
-}
-
 /* Columna "Definí la Regla": secciones más pegadas entre sí que el
    default de .colScroll, para aprovechar mejor el alto disponible. */
 .colScrollTight {
@@ -331,11 +364,133 @@
 }
 
 .jsonViewerMessage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-2);
+  max-width: 16rem;
+  margin: 0 auto;
+  padding: var(--esp-8) var(--esp-2);
   color: var(--color-texto-suave);
   text-align: center;
-  padding: var(--esp-6) var(--esp-2);
-  font-family: inherit;
+  font-family: var(--fuente);
   font-size: var(--texto-sm);
+  line-height: 1.4;
+}
+
+.jsonViewerMessage strong {
+  color: var(--color-texto);
+  font-weight: var(--peso-semi);
+}
+
+.jsonViewerMessageIcono {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--color-acento-texto);
+}
+
+.integraciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-1-5);
+}
+
+.integracionChip {
+  --chip: var(--color-texto-suave);
+  --chip-rgb: var(--overlay-rgb);
+  display: inline-flex;
+  align-items: center;
+  padding: var(--esp-1) var(--esp-3);
+  border: 1px solid rgba(var(--chip-rgb), 0.3);
+  border-radius: var(--radio-pill);
+  background: rgba(var(--chip-rgb), 0.06);
+  color: var(--chip);
+  font: inherit;
+  font-size: var(--texto-xs);
+  font-weight: var(--peso-semi);
+  cursor: pointer;
+  transition: background-color var(--dur-rapida) ease, border-color var(--dur-rapida) ease;
+}
+
+.integracionChip:hover:not(:disabled) {
+  background: rgba(var(--chip-rgb), 0.12);
+}
+
+.integracionChip[aria-checked="true"] {
+  border-color: var(--chip);
+  background: rgba(var(--chip-rgb), 0.2);
+}
+
+.integracionChip:focus-visible {
+  outline: none;
+  box-shadow: var(--anillo-foco);
+}
+
+.integracionChip:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.integracionARCA {
+  --chip: var(--integracion-arca);
+  --chip-rgb: var(--integracion-arca-rgb);
+}
+
+.integracionNOSIS {
+  --chip: var(--integracion-nosis);
+  --chip-rgb: var(--integracion-nosis-rgb);
+}
+
+.integracionLUFE {
+  --chip: var(--integracion-lufe);
+  --chip-rgb: var(--integracion-lufe-rgb);
+}
+
+.integracionCASFOG {
+  --chip: var(--integracion-casfog);
+  --chip-rgb: var(--integracion-casfog-rgb);
+}
+
+.integracionSGRPLUS {
+  --chip: var(--integracion-sgrplus);
+  --chip-rgb: var(--integracion-sgrplus-rgb);
+}
+
+.reglaVista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-1-5);
+  padding: var(--esp-3);
+  border: 1px solid rgba(var(--overlay-rgb), 0.06);
+  border-radius: var(--radio-lg);
+  background: var(--color-hundido);
+}
+
+.reglaVistaEtiqueta {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-2xs);
+  font-weight: var(--peso-fuerte);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.reglaVistaCodigo {
+  color: var(--color-texto);
+  font-family: monospace;
+  font-size: var(--texto-sm);
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+.reglaVistaPrefijo {
+  color: var(--chip);
+  font-weight: var(--peso-semi);
+}
+
+.reglaVistaFrase {
+  margin: 0;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-xs);
   line-height: 1.4;
 }
 
@@ -684,15 +839,14 @@
   border: 1px solid rgba(var(--overlay-rgb), 0.08);
   border-radius: var(--radio-md);
   overflow: hidden;
-  background: var(--color-hundido);
   flex: 0 0 auto;
 }
 
 .toggleOptionRow {
   display: flex;
   align-items: center;
-  gap: var(--esp-2);
-  padding: var(--esp-4) var(--esp-4);
+  gap: var(--esp-3);
+  padding: var(--esp-3);
   border-bottom: 1px solid rgba(var(--overlay-rgb), 0.06);
 }
 
@@ -702,12 +856,12 @@
 
 .toggleOptionLabel {
   flex: 1;
-  font-size: var(--texto-md);
-  font-weight: var(--peso-fuerte);
+  min-width: 0;
+  font-size: var(--texto-sm);
+  font-weight: var(--peso-semi);
+  line-height: 1.3;
   color: var(--color-texto);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  cursor: pointer;
 }
 
 /* Fila propia debajo de "Valor de Comparación": mensaje de error a la izquierda
@@ -771,29 +925,6 @@
 
 .vacioCheckRow:hover .customCheckbox {
   border-color: var(--color-info);
-}
-
-.formActions {
-  flex: 0 0 auto;
-  padding-top: var(--esp-2);
-  border-top: 1px solid rgba(var(--overlay-rgb), 0.06);
-  display: flex;
-  align-items: center;
-  gap: var(--esp-3);
-}
-
-/* Guardar/Crear (siempre el último botón, ver CdaWorkbench.jsx) es la
-   acción principal: ocupa el espacio que sobra. Eliminar, cuando está,
-   siempre va primero y es secundaria/destructiva - a tamaño de su propio
-   contenido, no compitiendo en peso visual con la principal (antes ambas
-   eran flex:1 al 50%, mismo tamaño que "Guardar Cambios" para una acción
-   que además es irreversible - reportado el 2026-09-22). */
-.formActions button {
-  width: auto;
-}
-
-.formActions button:last-child {
-  flex: 1;
 }
 
 /* Selector de variables de NOSIS (columna 1). Mismo criterio que
@@ -971,22 +1102,10 @@
   min-width: 11rem;
 }
 
-/* Separa el laboratorio de pruebas (zona fija, arriba) de la vinculación (zona con scroll, abajo).
-   En Rango 2 la separación pasa a ser el border-left de .colAccionesSecondary
-   (las dos mitades quedan lado a lado, no una debajo de la otra). */
-.colDivider {
-  flex: 0 0 auto;
-  border-top: 1px solid rgba(var(--overlay-rgb), 0.08);
-  margin: var(--esp-0-5) 0;
-}
-
-@media (max-width: 1440px), (max-height: 716px) {
-  .colDivider {
-    display: none;
-  }
-}
-
 .sandboxTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
   font-size: var(--texto-sm);
   font-weight: var(--peso-fuerte);
   color: var(--color-texto);
@@ -998,6 +1117,11 @@
   color: var(--color-texto-suave);
   line-height: 1.4;
   margin: 0;
+}
+
+.sandboxTitle svg {
+  flex-shrink: 0;
+  color: var(--color-acento-texto);
 }
 
 .sandboxRulePreview code {
@@ -1114,11 +1238,12 @@
     flex-direction: column;
   }
 
-  .colAccionesSecondary {
-    padding-left: 0;
-    padding-top: var(--esp-4);
-    border-left: none;
-    border-top: 1px solid rgba(var(--overlay-rgb), 0.08);
+  .barraAcciones > :not(.barraEstado) {
+    flex: 1 1 auto;
+  }
+
+  .barraEstado {
+    flex-basis: 100%;
   }
 
   .sandboxContainer {

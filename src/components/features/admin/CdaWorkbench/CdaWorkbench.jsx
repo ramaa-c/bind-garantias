@@ -10,9 +10,10 @@ import { SelectSimple } from "../../../ui/SelectSimple/SelectSimple";
 import { ReglaAsistente } from "../ReglaAsistente/ReglaAsistente";
 import { OPERADORES_POR_TIPO, tieneValoresSugeridos } from "../../../../utils/reglaAsistente";
 import { ConfirmacionModal } from "../../../ui/ConfirmacionModal/ConfirmacionModal";
-import { FiAlertCircle, FiCheck, FiChevronDown, FiChevronUp, FiArrowLeft, FiTrash2, FiX } from "react-icons/fi";
+import { FiAlertCircle, FiCheck, FiChevronDown, FiChevronUp, FiArrowLeft, FiDatabase, FiLink, FiPlayCircle, FiTrash2, FiX } from "react-icons/fi";
 import styles from "./CdaWorkbench.module.css";
 import { Badge } from "../../../ui/Badge/Badge";
+import { PuntoEstado } from "../../../ui/PuntoEstado/PuntoEstado";
 import { CampoBusqueda } from "../../../ui/CampoBusqueda/CampoBusqueda";
 import { BotonCerrar } from "../../../ui/BotonIcono/BotonIcono";
 import { Switch } from "../../../ui/Switch/Switch";
@@ -48,6 +49,23 @@ const INTEGRACION_CASING_STRATEGY = {
 // (confirmado en vivo). Ver esCampoNumericoActual/valorDebeIrSinComillas
 // dentro del componente, que sí conocen el tipo real del campo.
 const FECHA_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+
+const INTEGRACIONES = [
+  { valor: "ARCA", etiqueta: "ARCA" },
+  { valor: "NOSIS", etiqueta: "Nosis" },
+  { valor: "LUFE", etiqueta: "LUFE" },
+  { valor: "CASFOG", etiqueta: "CASFOG" },
+  { valor: "SGRPLUS", etiqueta: "SGR+" },
+];
+
+const OPERADOR_EN_TEXTO = {
+  "=": "es igual a",
+  ">": "es mayor a",
+  "<": "es menor a",
+  ">=": "es mayor o igual a",
+  "<=": "es menor o igual a",
+  "<>": "es distinto de",
+};
 
 // Interpreta el status HTTP de `cda/execute:test` (ver docs del motor de CDAs)
 // para diferenciar con claridad "la expresión está mal escrita" (400/500) de
@@ -339,7 +357,7 @@ const detectarIntegracion = (expr) => {
 const COLUMNAS_CARGANDO = [
   { clase: "colFuente", titulo: "Fuente de Datos", subtitulo: "Elegí la integración y el campo a evaluar", bloques: ["3.1rem", "16rem"] },
   { clase: "colRegla", titulo: "Definí la Regla", subtitulo: "Condición, mensaje y datos del criterio", bloques: ["3.1rem", "3rem", "3rem", "3.25rem", "3.1rem"] },
-  { clase: "colAcciones", titulo: "Probá y Publicá", subtitulo: "Vinculación por defecto, prueba en vivo y guardado", bloques: ["6rem", "3rem", "3rem"] },
+  { clase: "colAcciones", titulo: "Probá y Vinculá", subtitulo: "Prueba en vivo y pantallas donde se aplica", bloques: ["9rem", "14rem"] },
 ];
 
 export function CdaWorkbench({
@@ -405,6 +423,19 @@ export function CdaWorkbench({
 
   const [testCuit, setTestCuit] = useState("");
   const [testResultRaw, setTestResultRaw] = useState(null);
+
+  const valoresFormulario = JSON.stringify([
+    descripcion,
+    expresion,
+    simbolocomparacion,
+    valorcomparacion,
+    comparaPorVacio,
+    mensajerechazo,
+    vinculadefaultcv,
+    expresionLog,
+  ]);
+  const [valoresIniciales] = useState(valoresFormulario);
+  const hayCambios = valoresFormulario !== valoresIniciales;
 
   const esSgrPlus = integracion === "SGRPLUS";
   const currentJsonData = integracion ? INTEGRACIONES_MOCKS[integracion] : null;
@@ -568,6 +599,19 @@ export function CdaWorkbench({
       : `${expresion.trim()} ${simbolocomparacion} ${formatValorParaLog(valor)}`;
 
   const reglaActual = expresion.trim() ? armarExpresionCompleta(valorcomparacion) : "";
+
+  const prefijoIntegracion = INTEGRACION_PREFIXES[integracionGuia] || "";
+  const prefijoRegla =
+    prefijoIntegracion && reglaActual.toLowerCase().startsWith(prefijoIntegracion)
+      ? reglaActual.slice(0, prefijoIntegracion.length)
+      : "";
+  const campoLegible = variableNosisGuia?.Descripcion || expresion.trim();
+  const valorLegible = comparaPorVacio ? "vacío" : valorcomparacion.trim() || "…";
+  const fraseRegla = !reglaActual
+    ? ""
+    : esSgrPlus
+      ? funcionSgrPlusGuia?.descripcion || "Aprueba si la función de SGR+ devuelve verdadero."
+      : `Aprueba si ${campoLegible} ${OPERADOR_EN_TEXTO[simbolocomparacion] || simbolocomparacion} ${valorLegible}.`;
 
   const claveTestActual = `${reglaActual}|${expresionLog.trim()}|${testCuit.trim()}|${comparaPorVacio}`;
   const testResult = testResultRaw && testResultRaw.clave === claveTestActual ? testResultRaw : null;
@@ -824,7 +868,8 @@ export function CdaWorkbench({
         </div>
       </div>
 
-      <form onSubmit={handleSave} className={styles.workbench}>
+      <form onSubmit={handleSave} className={styles.formulario}>
+      <div className={styles.workbench}>
         {/* COLUMNA 1: Fuente de Datos */}
         <div className={`${styles.col} ${styles.colFuente}`}>
           <div className={styles.colHeader}>
@@ -835,24 +880,21 @@ export function CdaWorkbench({
             </div>
           </div>
 
-          <SelectSimple
-            label="Seleccionar Integración"
-            value={integracion}
-            onChange={handleIntegracionChange}
-            options={[
-              { value: "ARCA", label: "ARCA" },
-              { value: "NOSIS", label: "NOSIS" },
-              { value: "LUFE", label: "LUFE" },
-              { value: "CASFOG", label: "CASFOG" },
-              { value: "SGRPLUS", label: "SGR+" }
-            ]}
-            placeholder="Seleccioná una integración"
-            disabled={isGuardando}
-            hideErrorSpace={true}
-          />
-          <p className={styles.helperText}>
-            Es opcional: podés armar la expresión con clics o escribirla manualmente sin seleccionar nada.
-          </p>
+          <div className={styles.integraciones} role="radiogroup" aria-label="Integración">
+            {INTEGRACIONES.map(({ valor, etiqueta }) => (
+              <button
+                key={valor}
+                type="button"
+                role="radio"
+                aria-checked={integracion === valor}
+                className={`${styles.integracionChip} ${styles[`integracion${valor}`]}`}
+                onClick={() => integracion !== valor && handleIntegracionChange(valor)}
+                disabled={isGuardando}
+              >
+                {etiqueta}
+              </button>
+            ))}
+          </div>
 
           {esSgrPlus ? (
             <SgrPlusFuncionPicker
@@ -913,9 +955,9 @@ export function CdaWorkbench({
                 />
               ) : (
                 <div className={styles.jsonViewerMessage}>
-                  Seleccioná una integración arriba para ver su estructura de datos.
-                  <br /><br />
-                  Podrás hacer clic en cualquier valor para usar su campo en la regla.
+                  <FiDatabase className={styles.jsonViewerMessageIcono} aria-hidden="true" />
+                  <strong>Elegí una integración</strong>
+                  <span>Vas a ver sus datos de ejemplo: tocá cualquier valor para usar ese campo en la regla.</span>
                 </div>
               )}
               </div>
@@ -1055,6 +1097,21 @@ export function CdaWorkbench({
                   </div>
                 )}
 
+                {reglaActual && (
+                  <div className={styles.reglaVista} aria-live="polite">
+                    <span className={styles.reglaVistaEtiqueta}>Regla completa</span>
+                    <code className={styles.reglaVistaCodigo}>
+                      {prefijoRegla && (
+                        <span className={`${styles.reglaVistaPrefijo} ${styles[`integracion${integracionGuia}`]}`}>
+                          {prefijoRegla}
+                        </span>
+                      )}
+                      {reglaActual.slice(prefijoRegla.length)}
+                    </code>
+                    <p className={styles.reglaVistaFrase}>{fraseRegla}</p>
+                  </div>
+                )}
+
                 <button
                   type="button"
                   className={styles.advancedToggle}
@@ -1105,8 +1162,8 @@ export function CdaWorkbench({
           <div className={styles.colHeader}>
             <span className={styles.colStepBadge}>3</span>
             <div>
-              <h2 className={styles.colTitle}>Probá y Publicá</h2>
-              <p className={styles.colSubtitle}>Vinculación por defecto, prueba en vivo y guardado</p>
+              <h2 className={styles.colTitle}>Probá y Vinculá</h2>
+              <p className={styles.colSubtitle}>Prueba en vivo y pantallas donde se aplica</p>
             </div>
           </div>
 
@@ -1122,18 +1179,16 @@ export function CdaWorkbench({
                 superpone a este mismo contenedor (overlay), así que nunca
                 crece ni empuja a la vinculación de al lado/abajo. */}
             <div className={styles.sandboxContainer}>
-              <h3 className={styles.sandboxTitle}>Laboratorio de Pruebas</h3>
+              <h3 className={styles.sandboxTitle}>
+                <FiPlayCircle aria-hidden="true" /> Probar la regla
+              </h3>
 
               <div className={styles.sandboxBody}>
-                {reglaActual ? (
-                  <p className={styles.sandboxRulePreview}>
-                    La regla actual que diseñaste es: <code>{reglaActual}</code>
-                  </p>
-                ) : (
-                  <p className={styles.sandboxRulePreview}>
-                    Definí una regla en el paso 2 para poder probarla acá.
-                  </p>
-                )}
+                <p className={styles.sandboxRulePreview}>
+                  {reglaActual
+                    ? "Ejecutá la regla completa contra un CUIT real, sin guardarla."
+                    : "Definí una regla en el paso 2 para poder probarla acá."}
+                </p>
 
                 <div className={styles.sandboxTestRow}>
                   <div className={styles.sandboxTestInput}>
@@ -1204,51 +1259,60 @@ export function CdaWorkbench({
                 entera - así los switches nunca quedan comprimidos a un
                 tamaño inusable. */}
             <div className={styles.colAccionesSecondary}>
-              <div className={styles.colDivider} />
-
-              <div className={styles.colVinculacion}>
-                <div className={styles.toggleOptionsPanel}>
-                  <ConPermiso tarea={TAREAS.CdaForm} control="chkCdaPorDefecto">
-                    <ToggleOptionRow
-                      label="CDA por Defecto"
-                      description="Se vincula automáticamente a las cadenas de valor que se creen de ahora en adelante. No afecta a las cadenas ya existentes."
-                      checked={vinculadefaultcv}
-                      onToggle={() => setVinculadefaultcv(!vinculadefaultcv)}
-                      disabled={isGuardando}
-                    />
-                  </ConPermiso>
-                  {extraToggleOptions}
-                </div>
-              </div>
-
-              <div className={styles.formActions}>
-                {onEliminar && (
-                  <ConPermiso tarea={TAREAS.CdaForm} control="btnEliminar">
-                    <Button
-                      type="button"
-                      variant="peligro"
-                      tamano="sm"
-                      onClick={onEliminar}
-                      disabled={isGuardando || isEliminando}
-                    >
-                      <FiTrash2 /> Eliminar
-                    </Button>
-                  </ConPermiso>
-                )}
-                <ConPermiso tarea={TAREAS.CdaForm} control="btnGuardar">
-                  <Button
-                    type="submit"
-                    variant="primario"
-                    tamano="md"
-                    isLoading={isGuardando}
-                    disabled={isEliminando}
-                  >
-                    {submitLabel || (esEdicion ? "Guardar Cambios" : "Crear Criterio")}
-                  </Button>
+              <h3 className={styles.sandboxTitle}>
+                <FiLink aria-hidden="true" /> Vinculación
+              </h3>
+              <p className={styles.sandboxRulePreview}>Dónde se aplica este criterio al guardarlo.</p>
+              <div className={styles.toggleOptionsPanel}>
+                <ConPermiso tarea={TAREAS.CdaForm} control="chkCdaPorDefecto">
+                  <ToggleOptionRow
+                    label="CDA por Defecto"
+                    description="Se vincula automáticamente a las cadenas de valor que se creen de ahora en adelante. No afecta a las cadenas ya existentes."
+                    checked={vinculadefaultcv}
+                    onToggle={() => setVinculadefaultcv(!vinculadefaultcv)}
+                    disabled={isGuardando}
+                  />
                 </ConPermiso>
+                {extraToggleOptions}
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+        <div className={styles.barraAcciones}>
+          <span className={styles.barraEstado}>
+            {hayCambios ? (
+              <>
+                <PuntoEstado tono="advertencia" /> Cambios sin guardar
+              </>
+            ) : esEdicion ? (
+              "Sin cambios"
+            ) : null}
+          </span>
+          {onEliminar && (
+            <ConPermiso tarea={TAREAS.CdaForm} control="btnEliminar">
+              <Button
+                type="button"
+                variant="peligro"
+                icono={<FiTrash2 />}
+                onClick={onEliminar}
+                disabled={isGuardando || isEliminando}
+              >
+                Eliminar
+              </Button>
+            </ConPermiso>
+          )}
+          {onCancel && (
+            <Button type="button" variant="secundario" onClick={onCancel} disabled={isGuardando}>
+              Cancelar
+            </Button>
+          )}
+          <ConPermiso tarea={TAREAS.CdaForm} control="btnGuardar">
+            <Button type="submit" variant="primario" isLoading={isGuardando} disabled={isEliminando}>
+              {submitLabel || (esEdicion ? "Guardar Cambios" : "Crear Criterio")}
+            </Button>
+          </ConPermiso>
         </div>
       </form>
 
