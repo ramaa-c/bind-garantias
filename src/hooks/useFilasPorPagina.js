@@ -3,6 +3,42 @@ import { useCallback, useEffect, useRef, useState } from "react";
 const RANGO_2 = "(max-width: 1440px), (max-height: 716px)";
 const MARGEN_SEGURIDAD_PX = 2;
 
+const medirFilasQueEntran = (contenedor, lista, items) => {
+  const primera = items[0].getBoundingClientRect();
+  const ultima = items[items.length - 1].getBoundingClientRect();
+  const paso =
+    items.length >= 2 ? items[1].getBoundingClientRect().top - primera.top : primera.height;
+  if (paso <= 0) return null;
+
+  const estiloContenedor = getComputedStyle(contenedor);
+  const fondoContenedor =
+    contenedor.getBoundingClientRect().bottom -
+    parseFloat(estiloContenedor.paddingBottom) -
+    parseFloat(estiloContenedor.borderBottomWidth);
+  let fondoContenido = 0;
+  for (const hijo of contenedor.children) {
+    const estilo = getComputedStyle(hijo);
+    if (estilo.position === "fixed" || estilo.position === "absolute") continue;
+    fondoContenido = Math.max(
+      fondoContenido,
+      hijo.getBoundingClientRect().bottom + parseFloat(estilo.marginBottom || 0),
+    );
+  }
+  const libre = Math.max(0, fondoContenedor - fondoContenido);
+
+  const inicioContenido =
+    lista.getBoundingClientRect().top + lista.clientTop - lista.scrollTop;
+  const altoContenido =
+    lista.lastElementChild.getBoundingClientRect().bottom -
+    inicioContenido +
+    parseFloat(getComputedStyle(lista).paddingBottom);
+
+  const disponible = lista.clientHeight + libre - MARGEN_SEGURIDAD_PX;
+  const sobrante = altoContenido - (ultima.bottom - primera.top);
+
+  return Math.floor((disponible - sobrante - primera.height) / paso) + 1;
+};
+
 export function useFilasPorPagina(
   contenedorRef,
   listaRef,
@@ -26,38 +62,14 @@ export function useFilasPorPagina(
     const items = lista.querySelectorAll("[data-fila]");
     if (items.length === 0) return;
 
-    const primera = items[0].getBoundingClientRect();
-    const ultima = items[items.length - 1].getBoundingClientRect();
-    const paso =
-      items.length >= 2 ? items[1].getBoundingClientRect().top - primera.top : primera.height;
-    if (paso <= 0) return;
-
-    const estiloContenedor = getComputedStyle(contenedor);
-    const fondoContenedor =
-      contenedor.getBoundingClientRect().bottom -
-      parseFloat(estiloContenedor.paddingBottom) -
-      parseFloat(estiloContenedor.borderBottomWidth);
-    let fondoContenido = 0;
-    for (const hijo of contenedor.children) {
-      const estilo = getComputedStyle(hijo);
-      if (estilo.position === "fixed" || estilo.position === "absolute") continue;
-      fondoContenido = Math.max(
-        fondoContenido,
-        hijo.getBoundingClientRect().bottom + parseFloat(estilo.marginBottom || 0),
-      );
+    lista.setAttribute("data-midiendo", "");
+    let entran;
+    try {
+      entran = medirFilasQueEntran(contenedor, lista, items);
+    } finally {
+      lista.removeAttribute("data-midiendo");
     }
-    const libre = Math.max(0, fondoContenedor - fondoContenido);
-
-    const inicioContenido =
-      lista.getBoundingClientRect().top + lista.clientTop - lista.scrollTop;
-    const altoContenido =
-      lista.lastElementChild.getBoundingClientRect().bottom -
-      inicioContenido +
-      parseFloat(getComputedStyle(lista).paddingBottom);
-
-    const disponible = lista.clientHeight + libre - MARGEN_SEGURIDAD_PX;
-    const sobrante = altoContenido - (ultima.bottom - primera.top);
-    const entran = Math.floor((disponible - sobrante - primera.height) / paso) + 1;
+    if (entran === null) return;
 
     setFilas(Math.min(maximo, Math.max(minimo, entran)));
   }, [contenedorRef, listaRef, porDefecto, minimo, maximo]);

@@ -989,8 +989,22 @@ export default function Dashboard() {
     </>
   );
 
+  const estirarFilas = grillaVisible && (loading || filtradas.length > 0);
+
   return (
     <div className={styles.container} ref={contenedorRef}>
+      <div className={styles.header}>
+        <h1 className={styles.titulo}>Gestión de Solicitudes</h1>
+        <button
+          type="button"
+          className={styles.filtrosBtn}
+          onClick={() => setFiltrosAbiertos(true)}
+        >
+          <FiSliders aria-hidden="true" /> Filtros
+          {cantidadFiltrosActivos > 0 && <span className={styles.filtrosBadge}>{cantidadFiltrosActivos}</span>}
+        </button>
+      </div>
+
       <div className={styles.layout}>
         <aside className={styles.panel} aria-label="Cadena y filtros">
           {fichaCadena}
@@ -999,39 +1013,14 @@ export default function Dashboard() {
         </aside>
 
         <section className={styles.principal}>
-          <div className={styles.header}>
-            <h1>Gestión de Solicitudes</h1>
-            {!loading && (
-              <span className={styles.headerResumen}>
-                {filtradas.length === solicitudesCanal.length
-                  ? `${solicitudesCanal.length} solicitudes`
-                  : `${filtradas.length} de ${solicitudesCanal.length} solicitudes`}
-              </span>
-            )}
-            {!loading && filtradas.length > 0 && (
-              <div className={styles.paginacionCompacta}>
-                <Paginacion
-                  page={paginaActual}
-                  onPageChange={setPagina}
-                  hasMoreData={paginaActual < totalPaginas}
-                  knownEndPage={totalPaginas}
-                />
-              </div>
-            )}
-            <button
-              type="button"
-              className={styles.filtrosBtn}
-              onClick={() => setFiltrosAbiertos(true)}
-            >
-              <FiSliders aria-hidden="true" /> Filtros
-              {cantidadFiltrosActivos > 0 && <span className={styles.filtrosBadge}>{cantidadFiltrosActivos}</span>}
-            </button>
-          </div>
-
           {renderMetricas(styles.metricasMovil)}
 
-          {/* Lista de solicitudes */}
-          <div className={styles.listWrapper} ref={listaRef}>
+          <div
+            className={styles.listWrapper}
+            ref={listaRef}
+            data-estirar={estirarFilas || undefined}
+            style={{ "--filas": filasPorPagina }}
+          >
             {!grillaVisible ? (
               <EstadoVacio icon={FiInbox} message="Tu perfil no tiene habilitada la grilla de solicitudes." />
             ) : loading ? (
