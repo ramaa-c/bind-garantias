@@ -123,67 +123,19 @@
   padding: 1.5rem 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: var(--esp-4);
   border-top: 0.5px solid rgba(var(--overlay-rgb), 0.05);
   background: rgba(0, 0, 0, 0.08);
   flex: 1;
 }
 
-/* VIEWER HEADER */
-.viewerHeader {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px dashed rgba(var(--overlay-rgb), 0.07);
-}
-
-.headerActionPortal {
-  flex-shrink: 0;
-  margin-left: auto;
-}
-
 @media (max-width: 48rem) {
-  .headerActionPortal {
-    margin-left: 0;
-    width: 100%;
-    margin-top: 0.5rem;
-  }
-  .headerActionPortal > * {
-    width: 100%;
-    justify-content: center;
-  }
   
   .viewer {
     padding: 1rem 0.5rem;
   }
   
 
-}
-
-/* flex-wrap para que la acción propia de la pestaña (el portal) caiga a su
-   propia línea en mobile en vez de apretarse contra el título - mismo
-   criterio que .headerActionPortal ya aplicaba desde su propio media query. */
-.viewerMeta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.viewerTitle {
-  color: var(--white, #fff);
-  font-size: 1.0625rem;
-  font-weight: 700;
-  margin: 0;
-  letter-spacing: -0.02em;
-}
-
-.viewerInfo {
-  color: var(--text-muted);
-  font-size: 0.86rem;
-  line-height: 1.5;
-  margin: 0;
 }
 
 .helperLink {
@@ -646,19 +598,6 @@
      sobresaliendo en ángulo recto de una esquina ya curva. */
   .activeBar {
     border-radius: 2px;
-  }
-
-  /* Con un nombre largo (una relación de terceros cargada desde
-     /admin/relaciones-documentos) el título tomaba todo su ancho natural y
-     empujaba el botón de acción a una segunda línea. Truncándolo, los dos
-     entran en la misma fila como en el resto de las pantallas. En mobile
-     no aplica: ahí el botón va al 100% en su propia línea a propósito (ver
-     .headerActionPortal), así que conviene que el título envuelva. */
-  .viewerTitle {
-    min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .mobileChevron {

@@ -69,7 +69,8 @@ import {
   normalizarCatalogoActivo,
   resolverRelacionesBaseActivas,
 } from "../../../../utils/relacionesTercerosUtils";
-import { ESTRUCTURA_SOCIOS } from "./SociosLegajo.constants";
+import { ESTRUCTURA_SOCIOS, ICONO_POR_SECCION, ICONO_SECCION_POR_DEFECTO } from "./SociosLegajo.constants";
+import { EncabezadoLegajo } from "../EncabezadoLegajo/EncabezadoLegajo";
 import { soloDigitos } from "../DocumentosLegajo/components/TerceroCard/terceroCardUtils";
 import { Badge } from "../../../ui/Badge/Badge";
 import { PuntoEstado } from "../../../ui/PuntoEstado/PuntoEstado";
@@ -731,25 +732,26 @@ export function SociosLegajo({
                     .perfilIdentidad, más abajo) en vez de en este header
                     genérico compartido con el resto de las pestañas. */}
                 {!isPerfil && (
-                  <header className={styles.viewerHeader}>
-                    <div className={styles.viewerMeta}>
-                      <h4 className={styles.viewerTitle} title={tituloTab(doc)}>{tituloTab(doc)}</h4>
-                      <div id="socios-header-action-portal" className={styles.headerActionPortal} />
-                    </div>
-                    <p className={styles.viewerInfo}>
-                      {infoTab(doc)}
-                      {doc.url && (
-                        <a
-                          href={doc.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={styles.helperLink}
-                        >
-                          {doc.linkText} <FiExternalLink size={11} />
-                        </a>
-                      )}
-                    </p>
-                  </header>
+                  <EncabezadoLegajo
+                    icono={ICONO_POR_SECCION[doc.key] || ICONO_SECCION_POR_DEFECTO}
+                    titulo={tituloTab(doc)}
+                    descripcion={
+                      <>
+                        {infoTab(doc)}
+                        {doc.url && (
+                          <a
+                            href={doc.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.helperLink}
+                          >
+                            {doc.linkText} <FiExternalLink size={11} />
+                          </a>
+                        )}
+                      </>
+                    }
+                    accion={<div id="socios-header-action-portal" />}
+                  />
                 )}
 
                 {isPerfil ? (

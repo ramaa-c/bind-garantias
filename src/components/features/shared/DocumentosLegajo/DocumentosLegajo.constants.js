@@ -1,3 +1,37 @@
+import {
+  FiAward,
+  FiBarChart2,
+  FiBook,
+  FiClipboard,
+  FiDollarSign,
+  FiFeather,
+  FiFileText,
+  FiFolder,
+  FiHome,
+  FiMail,
+  FiPercent,
+  FiTrendingUp,
+  FiUserCheck,
+  FiUsers,
+} from "react-icons/fi";
+
+export const ICONO_POR_DOCUMENTO = {
+  estatuto: FiBook,
+  eecc: FiBarChart2,
+  balance: FiTrendingUp,
+  ddjjIva: FiPercent,
+  poderes: FiFeather,
+  certificadoPyme: FiAward,
+  actaDesignacion: FiUserCheck,
+  actaSocios: FiUsers,
+  f1272: FiClipboard,
+  ddjjGanancias: FiDollarSign,
+  manifestacionBienes: FiHome,
+  constanciaMonotributo: FiFileText,
+  cartasDocumento: FiMail,
+  otrosDocumentos: FiFolder,
+};
+
 export const ESTRUCTURA_LEGAJO = [
   {
     category: "Documentación",

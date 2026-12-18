@@ -86,55 +86,10 @@
   padding: var(--esp-6) var(--esp-5);
   display: flex;
   flex-direction: column;
-  gap: var(--esp-5);
+  gap: var(--esp-4);
   border-top: 0.5px solid rgba(var(--overlay-rgb), 0.05);
   background: var(--color-hundido);
   flex: 1;
-}
-
-/* VIEWER HEADER */
-.viewerHeader {
-  display: flex;
-  flex-direction: column;
-  gap: var(--esp-3);
-  padding-bottom: var(--esp-4);
-  border-bottom: 1px dashed rgba(var(--overlay-rgb), 0.07);
-}
-
-/* Título + estado a la izquierda, acción de descarga a la derecha - todo en
-   una sola fila (antes eran 3: badge de categoría, título+descarga, info).
-   flex-wrap para mobile: si no entra todo junto, el botón (ancho completo
-   ahí, ver .downloadCategoryBtn) cae a su propia línea en vez de recortarse. */
-.viewerMeta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--esp-2) var(--esp-3);
-}
-
-.viewerMetaLeft {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--esp-2);
-  min-width: 0;
-}
-
-
-.viewerTitle {
-  color: var(--color-texto);
-  font-size: var(--texto-base);
-  font-weight: var(--peso-fuerte);
-  margin: 0;
-  letter-spacing: -0.02em;
-}
-
-.viewerInfo {
-  color: var(--color-texto-suave);
-  font-size: var(--texto-md);
-  line-height: 1.5;
-  margin: 0;
 }
 
 .helperLink {
@@ -486,7 +441,7 @@
    Accionista"), pero TerceroRelacionSection arma la suya con el nombre que
    el admin haya cargado en /admin/relaciones-documentos - sin tope, un
    nombre largo estira el botón a lo ancho de todo el header. En mobile no
-   aplica: ahí .headerActionPortal ya lo pone al 100% a propósito. */
+   aplica: ahí EncabezadoLegajo ya lo pone al 100% a propósito. */
 @media (min-width: 48rem) {
   .addButton {
     max-width: 13rem;
@@ -684,7 +639,6 @@
   color: var(--color-acento-texto);
 }
 
-
 .subTabTextGroup {
   display: flex;
   flex-direction: column;
@@ -789,7 +743,6 @@
   flex-wrap: wrap;
   margin-top: var(--esp-0-5);
 }
-
 
 /* ── FORMULARIO DE METADATOS ADICIONALES (COMPACTO) ─────────────────────── */
 

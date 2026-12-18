@@ -300,6 +300,7 @@ Componentes de dominio que usan las dos apps. Los que muestran algo distinto en 
 |---|---|
 | `DocumentosLegajo` | documentación del legajo y de sus terceros; en el admin, con `socioIdOverride` y `adminMode` |
 | `SociosLegajo` | accionistas, representantes y apoderados del legajo |
+| `EncabezadoLegajo` | encabezado de una pestaña del legajo: `icono` (componente de `react-icons`), `titulo`, `extra` (badges junto al título), `descripcion` y `accion` (pasa abajo a ancho completo en mobile) |
 | `LegajoUniversalBar` | barra de estado del legajo con la acción que falta (`context`, `adminMode`; en el admin, `migracionVisible` y `migracionHabilitada` según el perfil) |
 | `EstadoMigracionModal` / `MigracionExitosaModal` | estado y resultado de la migración a SGR+ |
 | `RepresentanteModal` | alta y edición de un tercero; `RepresentanteLegalModal` y `ApoderadoModal` lo envuelven con el tipo de relación |

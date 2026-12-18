@@ -1,3 +1,16 @@
+import { FiBriefcase, FiKey, FiPieChart, FiTrendingUp, FiUserCheck, FiUsers, FiFeather } from "react-icons/fi";
+
+export const ICONO_POR_SECCION = {
+  perfil: FiBriefcase,
+  accionistas: FiPieChart,
+  representanteLegal: FiUserCheck,
+  apoderados: FiFeather,
+  agentesBolsa: FiTrendingUp,
+  usuarios: FiKey,
+};
+
+export const ICONO_SECCION_POR_DEFECTO = FiUsers;
+
 export const ESTRUCTURA_SOCIOS = [
   {
     category: "Empresa",

@@ -44,6 +44,8 @@ import { socioArchivoService } from "../../../../services/socioArchivoService";
 import { useDiasMargenVencimientoBalance } from "../../../../hooks/useValorOperativo";
 import { calcularEstadoBalance } from "../../../../utils/balanceVigencia";
 import styles from "./DocumentosLegajo.module.css";
+import { ICONO_POR_DOCUMENTO } from "./DocumentosLegajo.constants";
+import { EncabezadoLegajo } from "../EncabezadoLegajo/EncabezadoLegajo";
 import { TAREAS, OCULTO, HABILITADO, TEXTO_SIN_PERMISO } from "../../../../seguridad/permisos";
 import { usePermisos } from "../../../../hooks/useSeguridad";
 import { useCadenaActiva } from "../../../../hooks/useCadenaActiva";
@@ -650,45 +652,42 @@ export function DocumentosLegajo({
             repetirlos como badge + título aparte era puro relleno visual.
             Se unifican en una sola fila (título + estado + acción), lo que
             además libera una fila entera de alto. */}
-        <header className={styles.viewerHeader}>
-          <div className={styles.viewerMeta}>
-            <div className={styles.viewerMetaLeft}>
-              <h4 className={styles.viewerTitle}>{doc.title}</h4>
-              {isLufe && (
-                <Badge forma="tag" tono="exito">Vía LUFE</Badge>
+        <EncabezadoLegajo
+          icono={ICONO_POR_DOCUMENTO[doc.key]}
+          titulo={doc.title}
+          extra={isLufe && <Badge forma="tag" tono="exito">Vía LUFE</Badge>}
+          descripcion={
+            <>
+              {doc.info}
+              {doc.url && (
+                <a
+                  href={doc.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.helperLink}
+                >
+                  {doc.linkText} <FiExternalLink size={11} />
+                </a>
               )}
-            </div>
-            {files.length > 1 && (
-              <button
-                type="button"
-                className={`${styles.downloadCategoryBtn}`}
-                onClick={handleDownloadCategoryZip}
-                disabled={faseDe("zip-categoria") !== null}
-                title={`Descargar todos los archivos de tipo ${doc.title}`}
-              >
-                <IconoDescarga fase={faseDe("zip-categoria")} />{" "}
-                {faseDe("zip-categoria") === "cargando"
-                  ? "Generando ZIP..."
-                  : faseDe("zip-categoria") === "listo"
-                    ? "Descargado"
-                    : `${getDownloadCategoryText(doc.key, doc.title)} (${files.length})`}
-              </button>
-            )}
-          </div>
-          <p className={styles.viewerInfo}>
-            {doc.info}
-            {doc.url && (
-              <a
-                href={doc.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.helperLink}
-              >
-                {doc.linkText} <FiExternalLink size={11} />
-              </a>
-            )}
-          </p>
-        </header>
+            </>
+          }
+          accion={files.length > 1 && (
+            <button
+              type="button"
+              className={`${styles.downloadCategoryBtn}`}
+              onClick={handleDownloadCategoryZip}
+              disabled={faseDe("zip-categoria") !== null}
+              title={`Descargar todos los archivos de tipo ${doc.title}`}
+            >
+              <IconoDescarga fase={faseDe("zip-categoria")} />{" "}
+              {faseDe("zip-categoria") === "cargando"
+                ? "Generando ZIP..."
+                : faseDe("zip-categoria") === "listo"
+                  ? "Descargado"
+                  : `${getDownloadCategoryText(doc.key, doc.title)} (${files.length})`}
+            </button>
+          )}
+        />
 
         {cargandoArchivos ? (
           <div className={styles.viewerCargando} aria-busy="true" aria-label="Cargando archivos">
