@@ -155,6 +155,56 @@
   flex: 1 1 0;
 }
 
+.conAccion {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.llenar .conAccion {
+  flex: 1 1 0;
+}
+
+.conAccion .opcion {
+  flex: 1 1 auto;
+  padding-right: calc(var(--esp-3) + var(--esp-5));
+}
+
+.accion {
+  position: absolute;
+  top: 50%;
+  right: var(--esp-1-5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio-sm);
+  background: transparent;
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-xs);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: color var(--dur-rapida), background-color var(--dur-rapida);
+}
+
+.accion:hover:not(:disabled) {
+  color: var(--color-texto);
+  background: rgba(var(--overlay-rgb), 0.08);
+}
+
+.accion:focus-visible {
+  outline: none;
+  box-shadow: var(--anillo-foco);
+}
+
+.accion:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
 @keyframes latido {
   0%,
   100% {

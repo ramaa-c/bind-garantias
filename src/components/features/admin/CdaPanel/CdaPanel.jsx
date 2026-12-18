@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { FiRotateCcw, FiSave, FiAlertTriangle, FiSearch, FiAlertCircle } from "react-icons/fi";
+import { FiRotateCcw, FiSave, FiAlertTriangle, FiSearch, FiAlertCircle, FiX, FiEdit2, FiCheck, FiDelete } from "react-icons/fi";
 import { toast } from "sonner";
 import { useObtenerGrupoCdaConCdas, useVincularCdasAGrupo, useActualizarVinculacionCda, useObtenerCdaIdsPorPantalla } from "../../../../hooks/useCadenaValor";
 import { useObtenerTodosCdas, useActualizarGrupoCda } from "../../../../hooks/useCda";
@@ -9,6 +9,7 @@ import { useUsuarioWebIdActual } from "../../../../hooks/useUsuario";
 import { esCdaActivo, esCdaActivoEstricto } from "../../../../utils/cdaUtils";
 import { resolverGrupoCda } from "../../../../utils/grupoCdaUtils";
 import { Button } from "../../../ui/Button/Button";
+import { BotonCerrar } from "../../../ui/BotonIcono/BotonIcono";
 import { Skeleton } from "../../../ui/Skeleton/Skeleton";
 import { ConfirmacionModal } from "../../../ui/ConfirmacionModal/ConfirmacionModal";
 import { Badge } from "../../../ui/Badge/Badge";
@@ -24,10 +25,17 @@ import { InfoTooltip } from "../../../ui/InfoTooltip/InfoTooltip";
 import { ConPermiso } from "../../../guards/ConPermiso/ConPermiso";
 import { TAREAS } from "../../../../seguridad/permisos";
 import { mensajeNegocio } from "../../../../utils/mensajesError";
-import { validarExpresionAgrupacion } from "../../../../utils/expresionAgrupacion";
+import {
+  validarExpresionAgrupacion,
+  normalizarExpresionAgrupacion,
+  cdaIdsEnExpresion,
+  rangoTokenAnterior,
+} from "../../../../utils/expresionAgrupacion";
 import styles from "./CdaPanel.module.css";
 
 const SIN_SINCRONIZAR = Symbol("sinSincronizar");
+
+const SIN_VALIDACION = { errores: [], advertencias: [] };
 
 const INTEGRACIONES = [
   ["afip.", "ARCA"],
@@ -250,6 +258,10 @@ export const CdaPanel = ({ activeItem, pantalla, isReadOnly = false, contenedorP
   // Expresión de agrupación lógica del GrupoCda (AND / OR / personalizada)
   const [agrupacionType, setAgrupacionType] = useState("and"); // "and" | "or" | "custom"
   const [expresionAgrupacion, setExpresionAgrupacion] = useState("");
+  const [borrador, setBorrador] = useState(null);
+  const [borradorInicial, setBorradorInicial] = useState("");
+  const [confirmarCierre, setConfirmarCierre] = useState(false);
+  const campoExpresionRef = useRef(null);
 
   const buildCdaConfigs = (allList, linkedList) => {
     const configs = {};
@@ -304,6 +316,7 @@ export const CdaPanel = ({ activeItem, pantalla, isReadOnly = false, contenedorP
 
   if (grupoData !== grupoDataSincronizadoExpr) {
     setGrupoDataSincronizadoExpr(grupoData);
+    setBorrador(null);
 
     const grupo = grupoData?.grupo;
     const expr = grupo?.expresionagrupacion || "";
@@ -363,15 +376,24 @@ export const CdaPanel = ({ activeItem, pantalla, isReadOnly = false, contenedorP
     .filter(([, config]) => config.checked)
     .map(([idStr]) => Number(idStr));
 
-  // Función para insertar tokens en la posición del cursor de la textarea
-  const insertTextAtCursor = (textToInsert) => {
-    const textarea = document.getElementById("expresion-agrupacion-textarea");
-    if (!textarea) return;
+  const ubicarCursor = (posicion) => {
+    setTimeout(() => {
+      const campo = campoExpresionRef.current;
+      if (!campo) return;
+      campo.focus();
+      const destino = posicion ?? campo.value.length;
+      campo.setSelectionRange(destino, destino);
+    }, 0);
+  };
 
-    const start = textarea.selectionStart;
-    const end = textarea.selectionEnd;
-    const textBefore = expresionAgrupacion.substring(0, start);
-    const textAfter = expresionAgrupacion.substring(end);
+  const insertTextAtCursor = (textToInsert) => {
+    const campo = campoExpresionRef.current;
+    if (!campo || borrador === null) return;
+
+    const start = campo.selectionStart;
+    const end = campo.selectionEnd;
+    const textBefore = borrador.substring(0, start);
+    const textAfter = borrador.substring(end);
 
     let cleanText = textToInsert;
     if (start > 0 && textBefore[start - 1] !== " " && !cleanText.startsWith(" ")) {
@@ -381,14 +403,21 @@ export const CdaPanel = ({ activeItem, pantalla, isReadOnly = false, contenedorP
       cleanText = cleanText + " ";
     }
 
-    const newText = textBefore + cleanText + textAfter;
-    setExpresionAgrupacion(newText);
+    setBorrador(textBefore + cleanText + textAfter);
+    ubicarCursor(start + cleanText.length);
+  };
 
-    setTimeout(() => {
-      textarea.focus();
-      const newCursorPos = start + cleanText.length;
-      textarea.setSelectionRange(newCursorPos, newCursorPos);
-    }, 0);
+  const borrarTokenAnterior = () => {
+    const campo = campoExpresionRef.current;
+    if (!campo || borrador === null) return;
+    const { selectionStart, selectionEnd } = campo;
+    const rango = selectionStart !== selectionEnd ? { inicio: selectionStart, fin: selectionEnd } : rangoTokenAnterior(borrador, selectionStart);
+    if (!rango) {
+      ubicarCursor(selectionStart);
+      return;
+    }
+    setBorrador(borrador.slice(0, rango.inicio) + borrador.slice(rango.fin));
+    ubicarCursor(rango.inicio);
   };
 
   const calcularExpresionFinal = () => {
@@ -396,21 +425,95 @@ export const CdaPanel = ({ activeItem, pantalla, isReadOnly = false, contenedorP
       return checkedIds.map((id) => `cda${id}`).join(" or ");
     }
     if (agrupacionType === "custom") {
-      return expresionAgrupacion.trim().replace(/\bcda(?=\d)/gi, "cda");
+      return normalizarExpresionAgrupacion(expresionAgrupacion);
     }
-    return ""; // "and": expresión vacía, el backend interpreta AND de todos los activos por defecto
+    return "";
   };
 
-  const validacionExpresion =
-    agrupacionType === "custom" && !isReadOnly
-      ? validarExpresionAgrupacion(expresionAgrupacion, checkedIds)
-      : { errores: [], advertencias: [] };
-  const expresionInvalida = validacionExpresion.errores.length > 0;
-  const mostrarErroresExpresion = expresionInvalida && expresionAgrupacion.trim() !== "";
+  const editorAbierto = borrador !== null;
+  const validacionBorrador = editorAbierto ? validarExpresionAgrupacion(borrador, checkedIds) : SIN_VALIDACION;
+  const validacionAplicada =
+    agrupacionType === "custom" && !isReadOnly ? validarExpresionAgrupacion(expresionAgrupacion, checkedIds) : SIN_VALIDACION;
+  const expresionInvalida = validacionAplicada.errores.length > 0;
+  const borradorNormalizado = editorAbierto ? normalizarExpresionAgrupacion(borrador) : "";
+  const borradorCambiado = editorAbierto && borradorNormalizado !== normalizarExpresionAgrupacion(borradorInicial);
+  const borradorAplicable =
+    editorAbierto &&
+    validacionBorrador.errores.length === 0 &&
+    (agrupacionType !== "custom" || borradorNormalizado !== normalizarExpresionAgrupacion(expresionAgrupacion));
+  const mostrarErroresBorrador = validacionBorrador.errores.length > 0 && borrador.trim() !== "";
+  const idsEnBorrador = new Set(editorAbierto ? cdaIdsEnExpresion(borrador) : []);
+  const motivoBloqueo = editorAbierto
+    ? "Aplicá o cerrá la expresión propia antes de guardar."
+    : expresionInvalida
+      ? validacionAplicada.errores[0]
+      : null;
+
+  const abrirEditor = () => {
+    const inicial =
+      agrupacionType === "custom" ? expresionAgrupacion : checkedIds.map((id) => `cda${id}`).join(` ${agrupacionType} `);
+    setBorrador(inicial);
+    setBorradorInicial(inicial);
+    ubicarCursor();
+  };
+
+  const cerrarEditor = () => {
+    setBorrador(null);
+    setBorradorInicial("");
+    setConfirmarCierre(false);
+  };
+
+  const pedirCierre = () => {
+    if (borradorCambiado && borrador.trim()) {
+      setConfirmarCierre(true);
+      return;
+    }
+    cerrarEditor();
+  };
+
+  const aplicarBorrador = () => {
+    if (!borradorAplicable) return;
+    setExpresionAgrupacion(borradorNormalizado);
+    setAgrupacionType("custom");
+    cerrarEditor();
+  };
+
+  const alTeclearEnExpresion = (e) => {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      aplicarBorrador();
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      pedirCierre();
+    }
+  };
+
+  const cambiarRegla = (valor) => {
+    if (valor === "custom") {
+      abrirEditor();
+      return;
+    }
+    setAgrupacionType(valor);
+  };
+
+  const quitarExpresion = () => {
+    const anterior = expresionAgrupacion;
+    setAgrupacionType("and");
+    setExpresionAgrupacion("");
+    toast.info("Se quitó la expresión propia y la regla volvió a Todos.", {
+      action: {
+        label: "Deshacer",
+        onClick: () => {
+          setExpresionAgrupacion(anterior);
+          setAgrupacionType("custom");
+        },
+      },
+    });
+  };
 
   const handleSaveVinculacion = () => {
-    if (expresionInvalida) {
-      toast.error("Corregí la expresión antes de guardar", { description: validacionExpresion.errores[0] });
+    if (motivoBloqueo) {
+      toast.error("Todavía no se puede guardar", { description: motivoBloqueo });
       return;
     }
     setConfirmOpen(true);
@@ -419,6 +522,7 @@ export const CdaPanel = ({ activeItem, pantalla, isReadOnly = false, contenedorP
   const handleReset = () => {
     setCdaConfigs(buildCdaConfigs(allCdasListSinAcotar, linkedCdasList));
     setGrupoDataSincronizadoExpr(SIN_SINCRONIZAR);
+    cerrarEditor();
     toast.success("Cambios descartados");
   };
 
@@ -526,7 +630,7 @@ export const CdaPanel = ({ activeItem, pantalla, isReadOnly = false, contenedorP
       if (!base) return false;
       if (config.checked !== base.checked) return true;
       return config.checked && String(config.valorcomparacion || "") !== String(base.valorcomparacion || "");
-    }).length + (calcularExpresionFinal() !== baseExpresion ? 1 : 0);
+    }).length + (calcularExpresionFinal() !== normalizarExpresionAgrupacion(baseExpresion) ? 1 : 0);
 
   const termino = searchTerm.trim().toLowerCase();
   const cdasVisibles = cdasEnPantalla
@@ -550,7 +654,14 @@ export const CdaPanel = ({ activeItem, pantalla, isReadOnly = false, contenedorP
   const opcionesAgrupacion = [
     { valor: "and", etiqueta: "Todos", contador: "AND" },
     { valor: "or", etiqueta: "Al menos uno", contador: "OR" },
-    { valor: "custom", etiqueta: "Expresión propia" },
+    {
+      valor: "custom",
+      etiqueta: "Expresión propia",
+      accion:
+        agrupacionType === "custom" && !isReadOnly
+          ? { icono: <FiX />, etiqueta: "Quitar la expresión propia", onClick: quitarExpresion, deshabilitada: isSaving }
+          : undefined,
+    },
   ].map((o) => ({ ...o, deshabilitada: (isReadOnly || isSaving) && o.valor !== agrupacionType }));
 
   if (isErrorTodos || isErrorGrupo) {
@@ -584,50 +695,194 @@ export const CdaPanel = ({ activeItem, pantalla, isReadOnly = false, contenedorP
       />
     );
 
-  const pie = cantidadCambios > 0 && (
+  const pie = (cantidadCambios > 0 || editorAbierto) && (
     <>
-      <span className={styles.pendientes}>
-        <PuntoEstado tono="acento" />
-        {cantidadCambios} cambio{cantidadCambios !== 1 ? "s" : ""} sin guardar
+      <span className={styles.estadoPie}>
+        {cantidadCambios > 0 && (
+          <span className={styles.pendientes}>
+            <PuntoEstado tono="acento" />
+            {cantidadCambios} cambio{cantidadCambios !== 1 ? "s" : ""} sin guardar
+          </span>
+        )}
+        {motivoBloqueo && <span className={styles.bloqueo}>{motivoBloqueo}</span>}
       </span>
       <Button type="button" variant="neutro" tamano="sm" icono={<FiRotateCcw />} onClick={handleReset} disabled={isSaving}>
         Descartar
       </Button>
       <ConPermiso tarea={TAREAS.CdasPorCadena} control="btnGuardarVinculacion">
-        <Button type="button" variant="primario" tamano="sm" icono={<FiSave />} onClick={handleSaveVinculacion} isLoading={isSaving} disabled={expresionInvalida} title={expresionInvalida ? validacionExpresion.errores[0] : undefined}>
+        <Button type="button" variant="primario" tamano="sm" icono={<FiSave />} onClick={handleSaveVinculacion} isLoading={isSaving} disabled={Boolean(motivoBloqueo)} title={motivoBloqueo || undefined}>
           Guardar cambios
         </Button>
       </ConPermiso>
     </>
   );
 
-  const barra = (
-    <>
-      <div className={styles.barra}>
-        <div className={styles.grupo}>
-          <span className={styles.grupoEtiqueta}>
-            Regla de aprobación
-            <InfoTooltip tamano="sm" label="Cómo funciona la regla de aprobación" texto={AYUDA_REGLA} />
-          </span>
-          <Pestanas
-            modo="filtro"
-            etiqueta="Regla de aprobación"
-            valor={agrupacionType}
-            onChange={setAgrupacionType}
-            opciones={opcionesAgrupacion}
-          />
-        </div>
-        <p className={styles.evalua}>
-          {agrupacionType === "custom" ? (
-            "Escribí la expresión debajo."
-          ) : expresionVista ? (
-            <>
-              Se evalúa <code>{expresionVista}</code>
-            </>
+  const evalua = (() => {
+    if (agrupacionType === "custom") {
+      return (
+        <>
+          {expresionInvalida ? (
+            <span className={styles.evaluaError} title={validacionAplicada.errores.join(" ")}>
+              <FiAlertCircle aria-hidden="true" />
+              La expresión tiene errores
+            </span>
           ) : (
-            "Activá al menos un criterio para armar la regla."
+            <>
+              <span className={styles.evaluaTexto}>Se evalúa</span>
+              <code title={expresionAgrupacion}>{expresionAgrupacion}</code>
+              {validacionAplicada.advertencias.length > 0 && (
+                <span className={styles.evaluaAviso} title={validacionAplicada.advertencias[0]} aria-label={validacionAplicada.advertencias[0]}>
+                  <FiAlertTriangle aria-hidden="true" />
+                </span>
+              )}
+            </>
           )}
-        </p>
+          {!isReadOnly && (
+            <Button type="button" variant="suave" tamano="sm" icono={<FiEdit2 />} onClick={abrirEditor} disabled={isSaving}>
+              Editar
+            </Button>
+          )}
+        </>
+      );
+    }
+    if (!expresionVista) return <span className={styles.evaluaTexto}>Activá al menos un criterio para armar la regla.</span>;
+    return (
+      <>
+        <span className={styles.evaluaTexto}>Se evalúa</span>
+        <code title={expresionVista}>{expresionVista}</code>
+      </>
+    );
+  })();
+
+  const editorExpresion = (
+    <div className={styles.editor} role="group" aria-labelledby="expresion-agrupacion-titulo">
+      <div className={styles.editorEncabezado}>
+        <span className={styles.editorTitulo}>
+          <label id="expresion-agrupacion-titulo" htmlFor="expresion-agrupacion-textarea">
+            Expresión propia
+          </label>
+          <InfoTooltip tamano="sm" label="Cómo escribir la expresión" texto={AYUDA_EXPRESION} />
+          {borradorCambiado && (
+            <Badge tono="acento" tamano="sm">
+              Sin aplicar
+            </Badge>
+          )}
+        </span>
+        <span className={styles.editorAcciones}>
+          <span className={styles.editorAtajos}>
+            <kbd>Ctrl</kbd> + <kbd>Enter</kbd> aplica · <kbd>Esc</kbd> cierra
+          </span>
+          <BotonCerrar tamano="sm" variant="fantasma" etiqueta="Cerrar el editor de expresión" onClick={pedirCierre} />
+        </span>
+      </div>
+      <textarea
+        id="expresion-agrupacion-textarea"
+        ref={campoExpresionRef}
+        className={`${styles.expresionCampo} ${mostrarErroresBorrador ? styles.expresionCampoError : ""}`}
+        aria-invalid={mostrarErroresBorrador}
+        aria-describedby={mostrarErroresBorrador || validacionBorrador.advertencias.length > 0 ? "expresion-agrupacion-validacion" : undefined}
+        spellCheck={false}
+        value={borrador ?? ""}
+        onChange={(e) => setBorrador(e.target.value)}
+        onKeyDown={alTeclearEnExpresion}
+        placeholder="Ej: cda1042 and cda1043 or cda1044"
+        disabled={isSaving}
+      />
+      {mostrarErroresBorrador ? (
+        <Aviso tono="error" id="expresion-agrupacion-validacion">
+          {validacionBorrador.errores.map((error) => (
+            <span key={error} className={styles.validacionLinea}>
+              {error}
+            </span>
+          ))}
+        </Aviso>
+      ) : (
+        validacionBorrador.advertencias.length > 0 && (
+          <Aviso tono="advertencia" id="expresion-agrupacion-validacion">
+            {validacionBorrador.advertencias.map((aviso) => (
+              <span key={aviso} className={styles.validacionLinea}>
+                {aviso}
+              </span>
+            ))}
+          </Aviso>
+        )
+      )}
+      <div className={styles.editorBase}>
+        <div className={styles.insertar}>
+          <span className={styles.insertarTitulo}>Insertar</span>
+          {checkedIds.length === 0 && <span className={styles.insertarVacio}>Activá criterios en la tabla para usarlos acá.</span>}
+          {checkedIds.map((id) => {
+            const encontrado = allCdasListSinAcotar.find((c) => getCdaId(c) === id);
+            const usado = idsEnBorrador.has(id);
+            const descripcion = encontrado ? getCdaProperty(encontrado, "descripcion") : `Criterio ${id}`;
+            return (
+              <button
+                type="button"
+                key={id}
+                className={`${styles.ficha} ${usado ? styles.fichaUsada : ""}`}
+                title={usado ? `${descripcion} (ya está en la expresión)` : descripcion}
+                aria-label={`Insertar cda${id}: ${descripcion}`}
+                onClick={() => insertTextAtCursor(`cda${id}`)}
+                disabled={isSaving}
+              >
+                {usado && <FiCheck aria-hidden="true" />}
+                cda{id}
+              </button>
+            );
+          })}
+          <span className={styles.insertarSeparador} aria-hidden="true" />
+          {["and", "or", "(", ")"].map((op) => (
+            <button
+              type="button"
+              key={op}
+              className={`${styles.ficha} ${styles.fichaOperador}`}
+              onClick={() => insertTextAtCursor(op)}
+              disabled={isSaving}
+            >
+              {op}
+            </button>
+          ))}
+          <button
+            type="button"
+            className={`${styles.ficha} ${styles.fichaOperador}`}
+            onClick={borrarTokenAnterior}
+            disabled={isSaving || !borrador}
+            aria-label="Borrar lo anterior al cursor"
+            title="Borra la selección o lo que está justo antes del cursor"
+          >
+            <FiDelete aria-hidden="true" />
+          </button>
+        </div>
+        <div className={styles.editorPie}>
+          <Button type="button" variant="neutro" tamano="sm" onClick={pedirCierre} disabled={isSaving}>
+            Cancelar
+          </Button>
+          <Button type="button" variant="primario" tamano="sm" icono={<FiCheck />} onClick={aplicarBorrador} disabled={!borradorAplicable || isSaving}>
+            Aplicar expresión
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+
+  const barra = editorAbierto ? (
+    editorExpresion
+  ) : (
+    <div className={styles.barra}>
+      <div className={styles.grupo}>
+        <span className={styles.grupoEtiqueta}>
+          Regla de aprobación
+          <InfoTooltip tamano="sm" label="Cómo funciona la regla de aprobación" texto={AYUDA_REGLA} />
+        </span>
+        <Pestanas
+          modo="filtro"
+          etiqueta="Regla de aprobación"
+          valor={agrupacionType}
+          onChange={cambiarRegla}
+          opciones={opcionesAgrupacion}
+        />
+      </div>
+      <div className={styles.evalua}>{evalua}</div>
         <div className={styles.herramientas}>
         <div className={`${styles.grupo} ${styles.grupoCriterios}`}>
           <span className={styles.grupoEtiqueta}>
@@ -661,72 +916,7 @@ export const CdaPanel = ({ activeItem, pantalla, isReadOnly = false, contenedorP
           </span>
         )}
         </div>
-      </div>
-
-      {agrupacionType === "custom" &&
-        (isReadOnly ? (
-          <Aviso tono="info" className={styles.expresionAviso}>
-            Expresión personalizada: <code>{expresionAgrupacion || "(vacía)"}</code>
-          </Aviso>
-        ) : (
-          <div className={styles.expresion}>
-            <span className={styles.expresionEncabezado}>
-              <label htmlFor="expresion-agrupacion-textarea" className={styles.expresionEtiqueta}>
-                Expresión
-              </label>
-              <InfoTooltip tamano="sm" label="Cómo escribir la expresión" texto={AYUDA_EXPRESION} />
-            </span>
-            <textarea
-              id="expresion-agrupacion-textarea"
-              className={`${styles.expresionCampo} ${mostrarErroresExpresion ? styles.expresionCampoError : ""}`}
-              aria-invalid={mostrarErroresExpresion}
-              aria-describedby={mostrarErroresExpresion || validacionExpresion.advertencias.length > 0 ? "expresion-agrupacion-validacion" : undefined}
-              spellCheck={false}
-              value={expresionAgrupacion}
-              onChange={(e) => setExpresionAgrupacion(e.target.value)}
-              placeholder="Ej: cda1042 and cda1043 or cda1044"
-              disabled={isSaving}
-            />
-            {mostrarErroresExpresion ? (
-              <Aviso tono="error" id="expresion-agrupacion-validacion">
-                {validacionExpresion.errores.map((error) => (
-                  <span key={error} className={styles.validacionLinea}>{error}</span>
-                ))}
-              </Aviso>
-            ) : (
-              validacionExpresion.advertencias.length > 0 && (
-                <Aviso tono="advertencia" id="expresion-agrupacion-validacion">
-                  {validacionExpresion.advertencias.map((aviso) => (
-                    <span key={aviso} className={styles.validacionLinea}>{aviso}</span>
-                  ))}
-                </Aviso>
-              )
-            )}
-            <div className={styles.insertar}>
-              <span className={styles.insertarTitulo}>Insertar</span>
-              {checkedIds.map((id) => {
-                const encontrado = allCdasListSinAcotar.find((c) => getCdaId(c) === id);
-                return (
-                  <button
-                    type="button"
-                    key={id}
-                    className={styles.ficha}
-                    title={encontrado ? getCdaProperty(encontrado, "descripcion") : `Criterio ${id}`}
-                    onClick={() => insertTextAtCursor(`cda${id}`)}
-                  >
-                    cda{id}
-                  </button>
-                );
-              })}
-              {["and", "or", "(", ")"].map((op) => (
-                <button type="button" key={op} className={`${styles.ficha} ${styles.fichaOperador}`} onClick={() => insertTextAtCursor(op)}>
-                  {op}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
-    </>
+    </div>
   );
 
   return (
@@ -839,6 +1029,17 @@ export const CdaPanel = ({ activeItem, pantalla, isReadOnly = false, contenedorP
         confirmText="Guardar"
         cancelText="Cancelar"
         isLoading={isSaving}
+      />
+
+      <ConfirmacionModal
+        isOpen={confirmarCierre}
+        onClose={() => setConfirmarCierre(false)}
+        onConfirm={cerrarEditor}
+        titulo="Descartar la expresión"
+        mensaje="La expresión tiene cambios sin aplicar. Si cerrás el editor, se pierden."
+        confirmText="Descartar"
+        cancelText="Seguir editando"
+        tono="advertencia"
       />
     </div>
   );

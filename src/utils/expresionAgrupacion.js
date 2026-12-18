@@ -83,8 +83,8 @@ export const validarExpresionAgrupacion = (expresion, idsActivos = []) => {
   if (estructura) errores.push(estructura);
 
   const activos = new Set(idsActivos.map(String));
-  const usados = [...new Set(tokens.filter((t) => t.tipo === "cda").map((t) => t.texto.match(PATRON_CDA)[1]))];
-  const inactivos = usados.filter((id) => !activos.has(String(Number(id))));
+  const usados = [...new Set(tokens.filter((t) => t.tipo === "cda").map((t) => String(Number(t.texto.match(PATRON_CDA)[1]))))];
+  const inactivos = usados.filter((id) => !activos.has(id));
   if (inactivos.length > 0) {
     const codigos = inactivos.map((id) => `cda${id}`);
     errores.push(
@@ -103,8 +103,8 @@ export const validarExpresionAgrupacion = (expresion, idsActivos = []) => {
     }
   }
 
-  const usadosNormalizados = new Set(usados.map((id) => String(Number(id))));
-  const sinUsar = [...activos].filter((id) => !usadosNormalizados.has(id)).map((id) => `cda${id}`);
+  const usadosSet = new Set(usados);
+  const sinUsar = [...activos].filter((id) => !usadosSet.has(id)).map((id) => `cda${id}`);
   const advertencias =
     errores.length === 0 && sinUsar.length > 0
       ? [
@@ -113,4 +113,35 @@ export const validarExpresionAgrupacion = (expresion, idsActivos = []) => {
       : [];
 
   return { errores, advertencias };
+};
+
+export const normalizarExpresionAgrupacion = (expresion) => {
+  const tokens = String(expresion || "").trim().match(PATRON_TOKEN) || [];
+  return tokens
+    .map((texto) => {
+      const cda = texto.match(PATRON_CDA);
+      if (cda) return `cda${Number(cda[1])}`;
+      if (PATRON_OPERADOR.test(texto)) return texto.toLowerCase();
+      return texto;
+    })
+    .join(" ")
+    .replace(/\( /g, "(")
+    .replace(/ \)/g, ")");
+};
+
+export const cdaIdsEnExpresion = (expresion) =>
+  [...new Set((String(expresion || "").match(PATRON_TOKEN) || []).map((t) => t.match(PATRON_CDA)?.[1]).filter(Boolean).map(Number))];
+
+export const rangoTokenAnterior = (texto, posicion) => {
+  let fin = posicion;
+  while (fin > 0 && texto[fin - 1] === " ") fin -= 1;
+  if (fin === 0) return null;
+  let inicio = fin - 1;
+  if (texto[inicio] !== "(" && texto[inicio] !== ")") {
+    while (inicio > 0 && !/[\s()]/.test(texto[inicio - 1])) inicio -= 1;
+  }
+  if (!texto.slice(posicion).trim()) {
+    while (inicio > 0 && texto[inicio - 1] === " ") inicio -= 1;
+  }
+  return { inicio, fin: posicion };
 };

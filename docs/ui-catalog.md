@@ -252,7 +252,7 @@ Los campos se integran con react-hook-form a través de `control` y `name`, o se
 **Drawer.** Panel lateral. Props: `isOpen`, `onClose`, `ancho` (`md` · `lg`), `etiqueta`, `enfoqueInicialRef`, `pausado`.
 
 **Pestanas.** Pestañas o selector de segmentos.
-- `opciones`: lista de `{ valor, etiqueta, icono?, deshabilitada? }`.
+- `opciones`: lista de `{ valor, etiqueta, icono?, deshabilitada?, accion? }`. `accion` (`{ icono, etiqueta, onClick, deshabilitada? }`) agrega un botón chico dentro de la opción, por ejemplo una cruz para quitarla; es un botón aparte, no cambia la opción elegida.
 - `variante`: `segmentada` · `subrayada`.
 - `modo`: `pestanas` (rol tablist) · `filtro` (rol radiogroup).
 - `tamano`: `md` · `lg` (solo `segmentada`: mide 3rem, el alto de `CadenaSelectCard compacta`, para ponerlas lado a lado).

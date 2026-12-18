@@ -47,7 +47,6 @@
 }
 
 .grupoEtiqueta,
-.expresionEtiqueta,
 .insertarTitulo {
   display: inline-flex;
   align-items: center;
@@ -78,18 +77,44 @@
 
 .evalua {
   display: flex;
+  flex: 0 1 auto;
   align-items: center;
+  gap: var(--esp-2);
+  min-width: 0;
   min-height: 2.625rem;
-  margin: 0;
   color: var(--color-texto-tenue);
   font-size: var(--texto-xs);
+}
+
+.evaluaTexto {
   white-space: nowrap;
 }
 
 .evalua code {
-  margin-left: var(--esp-1-5);
+  min-width: 0;
+  max-width: 24rem;
+  overflow: hidden;
   color: var(--color-texto-suave);
   font-family: monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.evaluaError {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1-5);
+  color: var(--color-error);
+  white-space: nowrap;
+}
+
+.evaluaError svg {
+  flex-shrink: 0;
+}
+
+.evaluaAviso {
+  display: inline-flex;
+  color: var(--color-advertencia);
 }
 
 .buscador {
@@ -121,23 +146,61 @@
   font-family: monospace;
 }
 
-.expresionEncabezado {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--esp-1);
-}
-
-.expresion {
+.editor {
   display: flex;
   flex-direction: column;
-  gap: var(--esp-2);
-  margin-top: var(--esp-4);
-  padding-top: var(--esp-4);
-  border-top: 1px solid var(--vidrio-borde);
+  gap: var(--esp-3);
 }
 
-.expresionAviso {
-  margin-top: var(--esp-4);
+.editorEncabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+}
+
+.editorTitulo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  color: var(--color-texto);
+  font-size: var(--texto-md);
+  font-weight: var(--peso-fuerte);
+}
+
+.editorBase {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3) var(--esp-6);
+}
+
+.editorPie {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  margin-left: auto;
+}
+
+.editorAcciones {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.editorAtajos {
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-xs);
+}
+
+.editorAtajos kbd {
+  padding: 0 var(--esp-1);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+  color: var(--color-texto-suave);
+  font-family: inherit;
+  font-size: var(--texto-2xs);
 }
 
 .expresionCampo {
@@ -173,12 +236,29 @@
 
 .insertar {
   display: flex;
+  flex: 1 1 auto;
   align-items: center;
   flex-wrap: wrap;
   gap: var(--esp-1-5);
+  min-width: 0;
+}
+
+.insertarVacio {
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-xs);
+}
+
+.insertarSeparador {
+  width: 1px;
+  height: 1.25rem;
+  margin: 0 var(--esp-1);
+  background: var(--color-borde);
 }
 
 .ficha {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-1);
   padding: var(--esp-1) var(--esp-2);
   border: 1px solid rgba(var(--color-acento-rgb), 0.35);
   border-radius: var(--radio-sm);
@@ -195,8 +275,19 @@
   color: var(--color-texto-secundario);
 }
 
-.ficha:hover {
+.fichaUsada {
+  border-color: rgba(var(--color-acento-rgb), 0.2);
+  background: transparent;
+  color: var(--color-texto-suave);
+}
+
+.ficha:hover:not(:disabled) {
   border-color: var(--color-acento);
+}
+
+.ficha:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 
 .ficha:focus-visible {
@@ -304,9 +395,21 @@
   display: inline-flex;
   align-items: center;
   gap: var(--esp-2);
-  margin-right: auto;
   color: var(--color-texto-secundario);
   font-size: var(--texto-sm);
+}
+
+.bloqueo {
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-xs);
+}
+
+.estadoPie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--esp-1) var(--esp-3);
+  margin-right: auto;
 }
 
 @media (max-width: 47.99rem) {

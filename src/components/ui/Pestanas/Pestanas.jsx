@@ -44,7 +44,7 @@ export const Pestanas = ({
       {opciones.map((o, indice) => {
         const activa = o.valor === valor;
         const enfocable = activa || (!hayActiva && indice === 0);
-        return (
+        const boton = (
           <button
             key={o.valor}
             ref={(el) => {
@@ -89,6 +89,22 @@ export const Pestanas = ({
             )}
             {o.adorno}
           </button>
+        );
+        if (!o.accion) return boton;
+        return (
+          <span key={o.valor} className={styles.conAccion}>
+            {boton}
+            <button
+              type="button"
+              className={styles.accion}
+              aria-label={o.accion.etiqueta}
+              title={o.accion.etiqueta}
+              onClick={o.accion.onClick}
+              disabled={o.accion.deshabilitada}
+            >
+              {o.accion.icono}
+            </button>
+          </span>
         );
       })}
     </div>
