@@ -1,5 +1,5 @@
 import React from "react";
-import { FiRefreshCw, FiShield } from "react-icons/fi";
+import { FiRefreshCw } from "react-icons/fi";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { useObtenerExecuteCdaTercero } from "../../../../../../hooks/useTerceros";
@@ -15,7 +15,8 @@ import {
 } from "../../../../../../utils/executeCda";
 import { Button } from "../../../../../ui/Button/Button";
 import { Spinner } from "../../../../../ui/Spinner/Spinner";
-import styles from "../../DocumentosLegajo.module.css";
+import { ColumnaDetalle } from "../TerceroDetalle/ColumnaDetalle";
+import styles from "./TerceroCdaEstado.module.css";
 import { Badge } from "../../../../../ui/Badge/Badge";
 import { ConPermisoTercero } from "../ConPermisoTercero/ConPermisoTercero";
 
@@ -24,7 +25,7 @@ import { ConPermisoTercero } from "../ConPermisoTercero/ConPermisoTercero";
 // reejecutarla. Solución rápida acordada con el backend mientras no se justifica
 // construir un historial/panel completo para terceros (como el que ya
 // existe para socios) — ver conversación del 2026-07-21.
-export function TerceroCdaEstado({ terceroId, socioIdActivo }) {
+export function TerceroCdaEstado({ terceroId, rol, socioIdActivo }) {
   const queryClient = useQueryClient();
   const { ejecutarValidaciones, loading: ejecutando } = useCdaEngine();
 
@@ -76,11 +77,30 @@ export function TerceroCdaEstado({ terceroId, socioIdActivo }) {
     queryClient.invalidateQueries({ queryKey: ["terceros", "estadoCdaBulk"] });
   };
 
+  const textoAccion = rol ? `Volver a ejecutar CDAs del ${rol.toLowerCase()}` : "Volver a ejecutar CDAs";
+  const accion = (
+    <ConPermisoTercero control="btnReejecutarCda">
+      <Button
+        className={styles.accion}
+        variant="primario"
+        tamano="sm"
+        icono={<FiRefreshCw />}
+        onClick={handleReejecutar}
+        isLoading={ejecutando}
+        disabled={isLoading || ejecutando || !cadenaValorId}
+        title={!cadenaValorId ? "No se pudo detectar la cadena de valor" : "Volver a ejecutar los CDAs de esta persona"}
+      >
+        {textoAccion}
+      </Button>
+    </ConPermisoTercero>
+  );
+
   if (isLoading) {
     return (
-      <div className={`${styles.socioDetail} ${styles.terceroCdaWrapper}`}>
+      <ColumnaDetalle titulo="Validación CDA">
         <Spinner tamano="sm" />
-      </div>
+        {accion}
+      </ColumnaDetalle>
     );
   }
 
@@ -96,34 +116,17 @@ export function TerceroCdaEstado({ terceroId, socioIdActivo }) {
         : "neutro";
 
   return (
-    <div className={`${styles.socioDetail} ${styles.terceroCdaWrapper}`}>
-      <FiShield className={styles.socioDetailIcon} />
-      <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem", flex: 1 }}>
-        <span className={styles.socioDetailLabel}>Estado CDA (Composición/Representantes)</span>
-        {tieneHistorial ? (
-          <>
-            <Badge forma="tag" tono={tonoBadge}>{hayRechazo ? "Rechazado" : estaAprobado ? "Aprobado" : "Pendiente"}</Badge>
-            <span className={styles.socioDetailVal} style={{ fontSize: "var(--texto-xs)", color: "var(--color-texto-suave)" }}>
-              Última corrida: {formatearMomentoControl(ultimaFila?.momentocontrol)}
-            </span>
-          </>
-        ) : (
-          <span className={styles.socioDetailVal}>Sin ejecuciones registradas todavía.</span>
-        )}
-        <ConPermisoTercero control="btnReejecutarCda">
-          <Button
-            variant="secundario"
-            tamano="sm"
-            onClick={handleReejecutar}
-            isLoading={ejecutando}
-            disabled={ejecutando || !cadenaValorId}
-            title={!cadenaValorId ? "No se pudo detectar la cadena de valor" : "Volver a ejecutar los CDAs de esta persona"}
-          >
-            <FiRefreshCw size={12} /> Volver a ejecutar
-          </Button>
-        </ConPermisoTercero>
-      </div>
-    </div>
+    <ColumnaDetalle titulo="Validación CDA">
+      {tieneHistorial ? (
+        <div className={styles.estado}>
+          <Badge forma="tag" tono={tonoBadge}>{hayRechazo ? "Rechazado" : estaAprobado ? "Aprobado" : "Pendiente"}</Badge>
+          <span className={styles.corrida}>Última corrida: {formatearMomentoControl(ultimaFila?.momentocontrol)}</span>
+        </div>
+      ) : (
+        <span className={styles.vacio}>Sin ejecuciones registradas todavía.</span>
+      )}
+      {accion}
+    </ColumnaDetalle>
   );
 }
 

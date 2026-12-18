@@ -1,35 +1,18 @@
 import React, { useState } from "react";
 import { createPortal } from "react-dom";
-import { FiUser, FiPlus, FiMail, FiPhone, FiMapPin } from "react-icons/fi";
+import { FiUser, FiPlus } from "react-icons/fi";
 import styles from "../../DocumentosLegajo.module.css";
 import s from "../TerceroCard/TerceroCard.module.css";
 import { TerceroCard, TerceroEmpty, TerceroSkeleton } from "../TerceroCard/TerceroCard";
 import { useDocumentacionTerceros } from "../DocumentacionTercero/documentacionTercerosContext";
-import { ordenarPendientesPrimero, sugerenciasPara } from "../TerceroCard/terceroCardUtils";
+import { ordenarPendientesPrimero, sugerenciasPara, faltantesDeDatos } from "../TerceroCard/terceroCardUtils";
 import { RepresentanteModal } from "../../../RepresentanteModal/RepresentanteModal";
-import { TerceroCdaEstado } from "../TerceroCdaEstado/TerceroCdaEstado";
+import { TerceroDetalle } from "../TerceroDetalle/TerceroDetalle";
 import { useEstadoCdaTerceros } from "../../../../../../hooks/useTerceros";
 import { usePortalTarget } from "../../../../../../hooks/usePortalTarget";
 import { AvisoRevisionTercero } from "../EstadoRevisionChip/EstadoRevisionChip";
 import { useLegajoAdmin } from "../../../../../../context/legajoAdminContext";
 import { ConPermisoTercero } from "../ConPermisoTercero/ConPermisoTercero";
-
-// Contacto + domicilio + CUIT (sin DNI: ver el comentario de la sección).
-const calcularFaltantes = (t) => {
-  const faltantes = [];
-  const sEmail = t.email || t.mail || t.Mail || "";
-  const sCel = t.celular || t.telefono || t.Telefono || "";
-  const sDir = t.direccion || t.calle || "";
-  const sProv = t.provincia || t.provinciaid || "";
-
-  if (!sEmail) faltantes.push("Email");
-  if (!sCel) faltantes.push("Teléfono");
-  if (!sDir || !sProv) faltantes.push("Domicilio completo");
-
-  const cuitLimpio = String(t.cuit || "").replace(/\D/g, "");
-  if (!cuitLimpio) faltantes.push("CUIT válido");
-  return faltantes;
-};
 
 // Versión genérica de RepresentantesSection/ApoderadosSection: misma lógica
 // de carga (contacto + domicilio, sin DNI ni campos propios de accionista o
@@ -65,7 +48,7 @@ export function TerceroRelacionSection({
       return {
       item,
       docs,
-      faltantes: [...calcularFaltantes(item), ...(docs?.faltantes || [])],
+      faltantes: [...faltantesDeDatos(item), ...(docs?.faltantes || [])],
       cdaRechazado: estadoCdaMap?.get(Number(item.id)) === "rechazado",
       cdaPendiente: estadoCdaMap?.get(Number(item.id)) === "pendiente",
       };
@@ -135,51 +118,13 @@ export function TerceroRelacionSection({
                   deleteTitle={`Eliminar ${titulo}`}
                 >
                   {cdaRechazado && !isAdmin && <AvisoRevisionTercero />}
-                  <div className={styles.socioDetailGrid}>
-                    {item.email && (
-                      <div className={styles.socioDetail}>
-                        <FiMail className={styles.socioDetailIcon} />
-                        <div>
-                          <span className={styles.socioDetailLabel}>
-                            Email
-                          </span>
-                          <span className={styles.socioDetailVal}>
-                            {item.email}
-                          </span>
-                        </div>
-                      </div>
-                    )}
-                    {item.telefono && (
-                      <div className={styles.socioDetail}>
-                        <FiPhone className={styles.socioDetailIcon} />
-                        <div>
-                          <span className={styles.socioDetailLabel}>
-                            Celular / Teléfono
-                          </span>
-                          <span className={styles.socioDetailVal}>
-                            {item.telefono}
-                          </span>
-                        </div>
-                      </div>
-                    )}
-                    {item.direccion && (
-                      <div className={styles.socioDetail}>
-                        <FiMapPin className={styles.socioDetailIcon} />
-                        <div>
-                          <span className={styles.socioDetailLabel}>
-                            Dirección
-                          </span>
-                          <span className={styles.socioDetailVal}>
-                            {item.direccion}
-                            {item.codpos ? ` (${item.codpos})` : ""}
-                          </span>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                  {isAdmin && (
-                    <TerceroCdaEstado terceroId={item.id} socioIdActivo={socioIdActivo} />
-                  )}
+                  <TerceroDetalle
+                    persona={item}
+                    rol={titulo}
+                    documentacion={docs}
+                    mostrarCda={isAdmin}
+                    socioIdActivo={socioIdActivo}
+                  />
                 </TerceroCard>
               ))}
             </div>

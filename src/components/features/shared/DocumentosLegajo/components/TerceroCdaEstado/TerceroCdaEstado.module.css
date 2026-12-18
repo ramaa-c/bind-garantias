@@ -1,0 +1,21 @@
+.estado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-1-5);
+}
+
+.corrida,
+.vacio {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-xs);
+}
+
+.vacio {
+  font-size: var(--texto-sm);
+}
+
+.accion {
+  align-self: flex-start;
+  margin-top: var(--esp-2);
+}

@@ -1,36 +1,19 @@
 import React, { useState } from "react";
 import { createPortal } from "react-dom";
-import { FiUser, FiPlus, FiMail, FiPhone, FiMapPin } from "react-icons/fi";
+import { FiUser, FiPlus } from "react-icons/fi";
 import styles from "../../DocumentosLegajo.module.css";
 import s from "../TerceroCard/TerceroCard.module.css";
 import { TerceroCard, TerceroEmpty, TerceroSkeleton } from "../TerceroCard/TerceroCard";
 import { useDocumentacionTerceros } from "../DocumentacionTercero/documentacionTercerosContext";
 import { RELACION_APODERADO_ID } from "../../../../../../constants/tiposRelacionSocio";
-import { ordenarPendientesPrimero, sugerenciasPara } from "../TerceroCard/terceroCardUtils";
+import { ordenarPendientesPrimero, sugerenciasPara, faltantesDeDatos } from "../TerceroCard/terceroCardUtils";
 import { ApoderadoModal } from "../../../ApoderadoModal/ApoderadoModal";
-import { TerceroCdaEstado } from "../TerceroCdaEstado/TerceroCdaEstado";
+import { TerceroDetalle } from "../TerceroDetalle/TerceroDetalle";
 import { useEstadoCdaTerceros } from "../../../../../../hooks/useTerceros";
 import { usePortalTarget } from "../../../../../../hooks/usePortalTarget";
 import { AvisoRevisionTercero } from "../EstadoRevisionChip/EstadoRevisionChip";
 import { useLegajoAdmin } from "../../../../../../context/legajoAdminContext";
 import { ConPermisoTercero } from "../ConPermisoTercero/ConPermisoTercero";
-
-// Contacto + domicilio + CUIT (sin DNI: ver el comentario de la sección).
-const calcularFaltantes = (t) => {
-  const faltantes = [];
-  const sEmail = t.email || t.mail || t.Mail || "";
-  const sCel = t.celular || t.telefono || t.Telefono || "";
-  const sDir = t.direccion || t.calle || "";
-  const sProv = t.provincia || t.provinciaid || "";
-
-  if (!sEmail) faltantes.push("Email");
-  if (!sCel) faltantes.push("Teléfono");
-  if (!sDir || !sProv) faltantes.push("Domicilio completo");
-
-  const cuitLimpio = String(t.cuit || "").replace(/\D/g, "");
-  if (!cuitLimpio) faltantes.push("CUIT válido");
-  return faltantes;
-};
 
 // Solo Apoderado (TipoRelacionSocioID 210) - aplica tanto a persona física
 // como jurídica. Representante Legal tiene su propia pestaña/sección (ver
@@ -60,7 +43,7 @@ export function ApoderadosSection({
       return {
       rep,
       docs,
-      faltantes: [...calcularFaltantes(rep), ...(docs?.faltantes || [])],
+      faltantes: [...faltantesDeDatos(rep), ...(docs?.faltantes || [])],
       cdaRechazado: estadoCdaMap?.get(Number(rep.id)) === "rechazado",
       cdaPendiente: estadoCdaMap?.get(Number(rep.id)) === "pendiente",
       };
@@ -128,51 +111,13 @@ export function ApoderadosSection({
                   deleteTitle="Eliminar Apoderado"
                 >
                   {cdaRechazado && !isAdmin && <AvisoRevisionTercero />}
-                  <div className={styles.socioDetailGrid}>
-                    {rep.email && (
-                      <div className={styles.socioDetail}>
-                        <FiMail className={styles.socioDetailIcon} />
-                        <div>
-                          <span className={styles.socioDetailLabel}>
-                            Email
-                          </span>
-                          <span className={styles.socioDetailVal}>
-                            {rep.email}
-                          </span>
-                        </div>
-                      </div>
-                    )}
-                    {rep.telefono && (
-                      <div className={styles.socioDetail}>
-                        <FiPhone className={styles.socioDetailIcon} />
-                        <div>
-                          <span className={styles.socioDetailLabel}>
-                            Celular / Teléfono
-                          </span>
-                          <span className={styles.socioDetailVal}>
-                            {rep.telefono}
-                          </span>
-                        </div>
-                      </div>
-                    )}
-                    {rep.direccion && (
-                      <div className={styles.socioDetail}>
-                        <FiMapPin className={styles.socioDetailIcon} />
-                        <div>
-                          <span className={styles.socioDetailLabel}>
-                            Dirección
-                          </span>
-                          <span className={styles.socioDetailVal}>
-                            {rep.direccion}
-                            {rep.codpos ? ` (${rep.codpos})` : ""}
-                          </span>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                  {isAdmin && (
-                    <TerceroCdaEstado terceroId={rep.id} socioIdActivo={socioIdActivo} />
-                  )}
+                  <TerceroDetalle
+                    persona={rep}
+                    rol="Apoderado"
+                    documentacion={docs}
+                    mostrarCda={isAdmin}
+                    socioIdActivo={socioIdActivo}
+                  />
                 </TerceroCard>
               ))}
             </div>

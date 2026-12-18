@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import { createPortal } from "react-dom";
-import { FiUsers, FiPlus, FiMail, FiPhone, FiMapPin, FiPercent } from "react-icons/fi";
+import { FiUsers, FiPlus } from "react-icons/fi";
 import styles from "../../DocumentosLegajo.module.css";
 import s from "../TerceroCard/TerceroCard.module.css";
 import { TerceroCard, TerceroEmpty, TerceroSkeleton } from "../TerceroCard/TerceroCard";
-import { colorParticipacion, ordenarPendientesPrimero, sugerenciasPara } from "../TerceroCard/terceroCardUtils";
+import { colorParticipacion, ordenarPendientesPrimero, sugerenciasPara, faltantesDeDatos } from "../TerceroCard/terceroCardUtils";
 import { SocioAccionistaModal } from "../SocioAccionistaModal/SocioAccionistaModal";
-import { TerceroCdaEstado } from "../TerceroCdaEstado/TerceroCdaEstado";
+import { TerceroDetalle } from "../TerceroDetalle/TerceroDetalle";
 import { useEstadoCdaTerceros } from "../../../../../../hooks/useTerceros";
 import { usePortalTarget } from "../../../../../../hooks/usePortalTarget";
 import { AvisoRevisionTercero } from "../EstadoRevisionChip/EstadoRevisionChip";
@@ -14,24 +14,6 @@ import { useDocumentacionTerceros } from "../DocumentacionTercero/documentacionT
 import { RELACION_ACCIONISTA_ID } from "../../../../../../constants/tiposRelacionSocio";
 import { useLegajoAdmin } from "../../../../../../context/legajoAdminContext";
 import { ConPermisoTercero } from "../ConPermisoTercero/ConPermisoTercero";
-
-// Contacto + domicilio + CUIT. La documentación configurada para el tipo de
-// relación se suma aparte con useDocumentacionTerceros.
-const calcularFaltantes = (socio) => {
-  const faltantes = [];
-  const sEmail = socio.email || socio.mail || socio.Mail || "";
-  const sCel = socio.celular || socio.telefono || socio.Telefono || "";
-  const sDir = socio.direccion || socio.calle || "";
-  const sProv = socio.provincia || socio.provinciaid || "";
-
-  if (!sEmail) faltantes.push("Email");
-  if (!sCel) faltantes.push("Teléfono");
-  if (!sDir || !sProv) faltantes.push("Domicilio completo");
-
-  const cuitLimpio = String(socio.cuit || "").replace(/\D/g, "");
-  if (!cuitLimpio) faltantes.push("CUIT válido");
-  return faltantes;
-};
 
 // Barra apilada (un segmento por accionista, mismo color que el cuadradito
 // de su tarjeta) en vez de una sola barra de progreso: así se ve de un
@@ -119,7 +101,7 @@ export function AccionistasSection({
       return {
       socio,
       docs,
-      faltantes: [...calcularFaltantes(socio), ...(docs?.faltantes || [])],
+      faltantes: [...faltantesDeDatos(socio), ...(docs?.faltantes || [])],
       cdaRechazado: estadoCdaMap?.get(Number(socio.id)) === "rechazado",
       cdaPendiente: estadoCdaMap?.get(Number(socio.id)) === "pendiente",
       color: colorParticipacion(i),
@@ -194,48 +176,13 @@ export function AccionistasSection({
                   deleteTitle="Eliminar Accionista"
                 >
                   {cdaRechazado && !isAdmin && <AvisoRevisionTercero />}
-                  <div className={styles.socioDetailGrid}>
-                    {socio.email && (
-                      <div className={styles.socioDetail}>
-                        <FiMail className={styles.socioDetailIcon} />
-                        <div>
-                          <span className={styles.socioDetailLabel}>Email</span>
-                          <span className={styles.socioDetailVal}>{socio.email}</span>
-                        </div>
-                      </div>
-                    )}
-                    {socio.telefono && (
-                      <div className={styles.socioDetail}>
-                        <FiPhone className={styles.socioDetailIcon} />
-                        <div>
-                          <span className={styles.socioDetailLabel}>Teléfono</span>
-                          <span className={styles.socioDetailVal}>{socio.telefono}</span>
-                        </div>
-                      </div>
-                    )}
-                    {socio.direccion && (
-                      <div className={styles.socioDetail}>
-                        <FiMapPin className={styles.socioDetailIcon} />
-                        <div>
-                          <span className={styles.socioDetailLabel}>Dirección</span>
-                          <span className={styles.socioDetailVal}>
-                            {socio.direccion}{" "}
-                            {socio.codpos ? ` (${socio.codpos})` : ""}
-                          </span>
-                        </div>
-                      </div>
-                    )}
-                    <div className={styles.socioDetail}>
-                      <FiPercent className={styles.socioDetailIcon} />
-                      <div>
-                        <span className={styles.socioDetailLabel}>Participación</span>
-                        <span className={styles.socioDetailVal}>{socio.participacion}%</span>
-                      </div>
-                    </div>
-                  </div>
-                  {isAdmin && (
-                    <TerceroCdaEstado terceroId={socio.id} socioIdActivo={socioIdActivo} />
-                  )}
+                  <TerceroDetalle
+                    persona={socio}
+                    rol="Accionista"
+                    documentacion={docs}
+                    mostrarCda={isAdmin}
+                    socioIdActivo={socioIdActivo}
+                  />
                 </TerceroCard>
               ))}
             </div>

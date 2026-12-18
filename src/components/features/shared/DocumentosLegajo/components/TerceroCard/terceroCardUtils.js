@@ -52,3 +52,28 @@ export const sugerenciasPara = (personasLegajo, itemsActuales = [], excluirCuits
   );
   return (personasLegajo || []).filter((p) => !excluidos.has(p.cuit));
 };
+
+export const datosDeTercero = (persona) => {
+  const email = persona.email || persona.mail || persona.Mail || "";
+  const telefono = persona.celular || persona.telefono || persona.Telefono || "";
+  const direccion = persona.direccion || persona.calle || "";
+  const provincia = persona.provincia || persona.provinciaid || "";
+  const cuit = soloDigitos(persona.cuit);
+  return [
+    { clave: "email", etiqueta: "Email", faltante: "Email", valor: email, completo: Boolean(email) },
+    { clave: "telefono", etiqueta: "Teléfono", faltante: "Teléfono", valor: telefono, completo: Boolean(telefono) },
+    {
+      clave: "domicilio",
+      etiqueta: "Domicilio",
+      faltante: "Domicilio completo",
+      valor: direccion ? `${direccion}${persona.codpos ? ` (${persona.codpos})` : ""}` : "",
+      completo: Boolean(direccion && provincia),
+    },
+    { clave: "cuit", etiqueta: "CUIT", faltante: "CUIT válido", valor: cuit, completo: Boolean(cuit) },
+  ];
+};
+
+export const faltantesDeDatos = (persona) =>
+  datosDeTercero(persona)
+    .filter((dato) => !dato.completo)
+    .map((dato) => dato.faltante);
