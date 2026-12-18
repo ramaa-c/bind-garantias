@@ -1292,22 +1292,17 @@
   }
 
   :global(.legajoAdmin) .tabTitleGroup {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--esp-1) var(--esp-2);
+    align-items: flex-start;
+    gap: var(--esp-1-5);
     min-width: 0;
   }
 
   :global(.legajoAdmin) .tabTitle {
-    flex: 1 0 auto;
     max-width: 100%;
     font-size: var(--texto-md);
   }
 
   :global(.legajoAdmin) .badgeRow {
-    flex-shrink: 0;
-    flex-wrap: nowrap;
     margin-top: 0;
   }
 }
